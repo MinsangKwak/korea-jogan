@@ -183,6 +183,12 @@ jobs:
           NEWSLETTER_USERNAME: ${{ vars.NEWSLETTER_USERNAME }}
           NEWSLETTER_FULL: ${{ vars.NEWSLETTER_FULL }}
         run: python backend-python/pipeline/build/build_pages.py
+      # 최신 호 원문 링크(약 24개)를 한 번만 확인해 404·410인 주소에 안내를 붙인다. 실패해도 배포는 계속한다
+      - name: 원문 링크 상태 확인
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python backend-python/pipeline/build/build_it_extras.py --check-links
       - name: 기사 저장소 갱신과 공개 읽기 API 생성
         if: steps.gate.outputs.run == 'true'
         run: python3 backend-python/edition_api.py build --issues frontend-vanilla-js/data/issues --database "$RUNNER_TEMP/articles.sqlite3" --output frontend-vanilla-js/api/v1

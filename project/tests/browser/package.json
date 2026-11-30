@@ -1,6 +1,12 @@
 {
   "name": "korea-jogan-browser-checks",
   "private": true,
-  "scripts": { "test": "node run.cjs", "test:admin": "node admin.cjs" },
-  "devDependencies": { "playwright": "1.62.1" }
+  "scripts": {
+    "test": "node run.cjs",
+    "test:admin": "node admin.cjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.3",
+    "playwright": "1.62.1"
+  }
 }

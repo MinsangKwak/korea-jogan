@@ -6,6 +6,8 @@ import html
 import re
 from urllib.parse import urlsplit
 
+import build_it_extras
+
 
 INDICATORS = (
     ("kospi", "코스피 종가", "코스피 종가"),
@@ -24,7 +26,7 @@ REGIONS = (
     ("jeonbuk", "전북"), ("jeonnam", "전남"), ("gyeongbuk", "경북"), ("gyeongnam", "경남"), ("jeju", "제주"),
 )
 # build_pages.py가 지난 생성물을 정리하는 폴더
-FOLDERS = ("archive", "politics", "topics", "indicators", "regions", "compare", "it")
+FOLDERS = ("archive", "politics", "topics", "indicators", "regions", "compare", "it", "about")
 # IT 기사 모음에 싣는 최근 호의 수. 기사별 고정 주소는 모든 호에 만든다
 IT_HUB_ISSUES = 7
 # 검색 결과 제목이 잘리지 않게 <title>에 쓰는 주제명 길이
@@ -454,7 +456,7 @@ def it_rows(issues: list[dict]) -> list[tuple[dict, dict, str]]:
     return rows
 
 
-def it_article(issue: dict, item: dict, slug: str, siblings: list[tuple[dict, dict, str]]) -> dict:
+def it_article(issue: dict, item: dict, slug: str, siblings: list[tuple[dict, dict, str]], related: list[dict] | None = None) -> dict:
     date = issue["date"]
     meta = (f'{esc(item.get("cat") or "IT")} · {esc(item.get("outlet") or "매체 미기록")} · 보도 {date_html(item.get("date"))}'
             f' · <a href="/{date}">{date_html(date)}호</a> 수록 · {esc(review_text(issue))}')
@@ -469,8 +471,17 @@ def it_article(issue: dict, item: dict, slug: str, siblings: list[tuple[dict, di
                     for row, other, other_slug in siblings if row["date"] == date and other_slug != slug)
     if links:
         content += f'<section aria-labelledby="more"><h2 id="more">같은 날 IT 브리핑</h2><ul>{links}</ul></section>'
+    # 단어 겹침으로 고른 앞선 호의 기사. 같은 사안의 흐름을 이어 읽게 한다(build_it_extras.related)
+    earlier = "".join(f'<li><a href="{esc(row["href"])}">{esc(row["title"])}</a> <span class="discovery-meta">{date_html(row["date"])}</span></li>' for row in related or [])
+    if earlier:
+        content += f'<section aria-labelledby="earlier"><h2 id="earlier">관련 지난 기사</h2><ul>{earlier}</ul></section>'
     content += f'<p class="discovery-links"><a href="/it/">최근 IT 브리핑 모아보기</a> · <a href="/{date}">{date}호 전체 읽기</a> · <a href="#readerSubscribe" data-reader-subscribe="it_page">매일 아침 메일로 받기</a></p>'
-    return page(f"it/{slug}/index.html", f'{short_title(item["title"])} · IT 뉴스 요약', item["summary"], content, date, "it-article")
+    result = page(f"it/{slug}/index.html", f'{short_title(item["title"])} · IT 뉴스 요약', item["summary"], content, date, "it-article")
+    # AI 답변·검색이 원문 출처와 보도일을 인용할 수 있게 NewsArticle과 마크다운 판을 함께 싣는다
+    result["article"] = {"headline": item["title"], "summary": item["summary"], "datePublished": (item.get("date") or date),
+                         "issueDate": date, "isBasedOn": item["url"], "outlet": item.get("outlet") or "", "section": item.get("cat") or "IT"}
+    result["markdown"] = "index.md"
+    return result
 
 
 def it_hub(rows: list[tuple[dict, dict, str]]) -> dict:
@@ -538,5 +549,73 @@ def pages(issues: list[dict], trackers: dict) -> list[dict]:
     it = it_rows(published)
     if it:
         result.append(it_hub(it))
-        result.extend(it_article(issue, item, slug, it) for issue, item, slug in it)
+        nearby = build_it_extras.related(it)
+        result.extend(it_article(issue, item, slug, it, nearby.get(slug)) for issue, item, slug in it)
+    result.append(how(published))
     return result
+
+
+REPO = "https://github.com/MinsangKwak/korea-jogan"
+# 작동 원리 페이지의 단계: (이름, 시각, 하는 일, [(링크 이름, 저장소 경로)])
+HOW_STEPS = (
+    ("수집", "04:30", "RSS와 한국은행 ECOS를 하루 한 번 읽어 중복을 지우고 원자료를 남깁니다.",
+     [("daily.yml", ".github/workflows/daily.yml"), ("fetch_rss.py", "backend-python/pipeline/collect/fetch_rss.py"), ("fetch_ecos.py", "backend-python/pipeline/collect/fetch_ecos.py")]),
+    ("초안·검사", "05:00", "기사를 고르고 요약한 초안을 필수값·링크·숫자 일관성 검사에 통과시킵니다.",
+     [("validate.py", "backend-python/pipeline/publish/validate.py"), ("check_editorial.py", "backend-python/pipeline/publish/check_editorial.py")]),
+    ("발행", "06:00", "검사를 통과한 오늘 호와 색인만 골라 main에 반영합니다. 사람이 대조하지 않은 호는 자동 발행으로 표시합니다.",
+     [("publish.yml", ".github/workflows/publish.yml"), ("publish_pending.py", "backend-python/pipeline/publish/publish_pending.py")]),
+    ("배포", "06:04", "호별 HTML·사이트맵·피드·AI용 파일을 만들고 CSP를 계산한 뒤 GitHub Pages에 올립니다.",
+     [("deploy-pages.yml", ".github/workflows/deploy-pages.yml"), ("build_pages.py", "backend-python/pipeline/build/build_pages.py"), ("build_it_extras.py", "backend-python/pipeline/build/build_it_extras.py")]),
+    ("공개 확인", "06:07", "운영 주소에서 오늘 호가 열리고 공개 빌드의 커밋이 배포 대상과 같은지 확인합니다.",
+     [("verify_publication.py", "backend-python/pipeline/publish/verify_publication.py"), ("build-info.json", "")]),
+    ("알림", "06:10", "메일·텔레그램 구독자에게 보내고, 검색엔진(IndexNow)과 AI 도구가 읽을 피드를 갱신합니다.",
+     [("notify_email.py", "backend-python/pipeline/publish/notify_email.py"), ("indexnow.py", "backend-python/pipeline/publish/indexnow.py"), ("llms.txt", "")]),
+)
+
+
+def how_diagram() -> str:
+    """단계를 가로 흐름으로 그린 SVG. 같은 내용을 아래 목록에 글로도 싣는다."""
+    width, box, gap = 980, 140, 28
+    parts = []
+    for index, (name, time, _, _) in enumerate(HOW_STEPS):
+        x = 10 + index * (box + gap)
+        parts.append(f'<rect x="{x}" y="20" width="{box}" height="76" rx="6" class="how-box"/>'
+                     f'<text x="{x + box / 2}" y="52" text-anchor="middle" class="how-name">{esc(name)}</text>'
+                     f'<text x="{x + box / 2}" y="78" text-anchor="middle" class="how-time">{esc(time)}</text>')
+        if index < len(HOW_STEPS) - 1:
+            start = x + box
+            parts.append(f'<path d="M{start + 4} 58h{gap - 10}" class="how-arrow"/><path d="M{start + gap - 10} 52l6 6-6 6" class="how-arrow"/>')
+    return (f'<figure class="how-flow"><svg viewBox="0 0 {width} 116" role="img" aria-labelledby="howTitle howDesc">'
+            '<title id="howTitle">매일 아침 발행 흐름</title><desc id="howDesc">수집, 초안·검사, 발행, 배포, 공개 확인, 알림 순서로 진행합니다.</desc>'
+            + "".join(parts) + '</svg><figcaption>시각은 한국 시간 기준 예상값입니다. 실제 실행 기록은 GitHub Actions에서 볼 수 있습니다.</figcaption></figure>')
+
+
+def how(issues: list[dict]) -> dict:
+    """채용 담당자와 AI 도구가 3분 안에 구조를 파악하도록 수집에서 공개까지를 한 장에 정리한다."""
+    rows = build_it_extras.it_rows(issues)
+    latest = issues[0]["date"] if issues else ""
+    first = issues[-1]["date"] if issues else ""
+    lead = "서버·DB 없이 GitHub Actions와 Pages만으로 매일 06시 신문을 만들고 확인하는 과정입니다."
+    content = heading("작동 원리", "대한민국 조간은 이렇게 만들어집니다", lead,
+                      f'공개 {len(issues)}개 호 · IT 기사 {len(rows)}건 · 첫 호 {date_html(first)} · 최신 {date_html(latest)}')
+    content += how_diagram()
+    steps = ""
+    for name, time, text, links in HOW_STEPS:
+        anchors = " · ".join(
+            f'<a href="{esc(REPO + "/blob/main/" + path if path else "/" + label)}">{esc(label)}</a>' for label, path in links)
+        steps += f'<li><h3>{esc(name)} <span class="discovery-meta">{esc(time)}</span></h3><p>{esc(text)}</p><p class="discovery-meta">{anchors}</p></li>'
+    content += f'<section aria-labelledby="steps"><h2 id="steps">단계별 코드</h2><ol class="how-steps">{steps}</ol></section>'
+    content += (
+        '<section aria-labelledby="cost"><h2 id="cost">비용과 한계</h2><dl class="discovery-facts">'
+        '<div><dt>운영 비용</dt><dd>GitHub Pages·Actions 무료 범위, 이메일은 무료 한도(100명) 안에서 운영</dd></div>'
+        '<div><dt>수집 횟수</dt><dd>하루 1회. 원문 링크 상태도 배포 때 한 번만 확인</dd></div>'
+        '<div><dt>독자 설정</dt><dd>읽음 표시·저장·관심 분야는 서버 없이 이 브라우저에만 저장</dd></div>'
+        '<div><dt>한계</dt><dd>자동 발행 호는 사람이 원문을 대조하기 전이므로 정정 기록으로 바로잡습니다</dd></div>'
+        '</dl></section>')
+    content += (
+        '<section aria-labelledby="open"><h2 id="open">가져다 쓰기</h2><ul>'
+        '<li><a href="/it/today.json">오늘의 IT 한 줄 JSON</a> · 블로그 위젯 <code>&lt;iframe src="https://korea-jogan.com/embed/it/" width="100%" height="260" title="대한민국 조간 IT 브리핑" loading="lazy"&gt;&lt;/iframe&gt;</code></li>'
+        '<li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">최근 IT 요약 전문</a> · <a href="/feed.json">JSON Feed</a> · <a href="/feed.xml">RSS</a></li>'
+        '<li><a href="/api/v1/index.json">공개 읽기 API</a> · <a href="/api/openapi.json">OpenAPI 명세</a></li>'
+        f'<li><a href="{REPO}">저장소</a> · 코드 MIT, 글 CC BY 4.0</li></ul></section>')
+    return page("about/how/index.html", "작동 원리 · 수집부터 공개까지", lead, content, latest, "about")
