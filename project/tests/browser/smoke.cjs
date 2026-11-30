@@ -97,7 +97,11 @@ async function noDetailScroll(detail) {
   assert.equal(await detail.evaluate((node) => [node, ...node.querySelectorAll('*')].some((child) =>
     ['auto', 'scroll'].includes(getComputedStyle(child).overflowY) && child.scrollHeight > child.clientHeight + 1)), false);
 }
+// 전체 검사는 이 파일을 여러 조각으로 나눠 동시에 돌린다. JOGAN_SHARD=번호/조각수(예: 0/3)면 순번이 맞는 검사만 실행한다
+const [shardIndex, shardCount] = (process.env.JOGAN_SHARD || '0/1').split('/').map(Number);
+let sequence = 0;
 async function check(name, options, run) {
+  if (sequence++ % shardCount !== shardIndex) return;
   const { page, context, errors } = await pageFor(options);
   try {
     await run(page);
@@ -622,14 +626,15 @@ async function check(name, options, run) {
     assert.deepEqual(await events('section_'), [['section_fiscal', undefined]]);
     await page.waitForTimeout(1600);
     await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, value: true }); document.dispatchEvent(new Event('visibilitychange')); });
-    const dwell = await events('dwell_');
+    // 첫 화면(home)에 1초 넘게 머문 느린 실행은 dwell_home도 정상으로 남으므로 메뉴로 옮긴 뒤의 기록만 본다
+    const dwell = (await events('dwell_')).filter(([name]) => name !== 'dwell_home');
     assert.equal(dwell.length, 1, JSON.stringify(dwell));
     assert.equal(dwell[0][0], 'dwell_fiscal');
     assert.ok(dwell[0][1] >= 1 && dwell[0][1] <= 3, JSON.stringify(dwell));
     // 숨긴 동안은 시간을 더하지 않아 다시 숨겨도 보낼 것이 없다
     await page.waitForTimeout(1200);
     await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
-    assert.equal((await events('dwell_')).length, 1);
+    assert.equal((await events('dwell_')).filter(([name]) => name !== 'dwell_home').length, 1);
   });
   await check('보조 숫자 오류가 본문에 영향 없음', { badLive: true }, async (page) => {
     await page.goto('http://jogan.test/');
