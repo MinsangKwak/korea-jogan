@@ -1,0 +1,26 @@
+"""지면 스크립트 속성 검사(project/tests/frontend/properties.mjs)를 파이썬 전체 검사에서 함께 돌린다."""
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import unittest
+
+from properties.support import REPO
+
+SCRIPT = REPO / "project/tests/frontend/properties.mjs"
+FAST_CHECK = REPO / "project/tests/browser/node_modules/fast-check"
+
+
+class FrontendPropertiesTest(unittest.TestCase):
+    def test_fast_check_properties_pass(self):
+        if not shutil.which("node") or not FAST_CHECK.is_dir():
+            if os.environ.get("JOGAN_REQUIRE_PROPERTIES") == "1":
+                self.fail("node 또는 fast-check가 없습니다(cd project/tests/browser && npm ci)")
+            self.skipTest("node 또는 fast-check가 없어 지면 속성 검사를 건너뜁니다")
+        result = subprocess.run(["node", "--test", str(SCRIPT)], cwd=REPO, capture_output=True, text=True, timeout=180)
+        self.assertEqual(result.returncode, 0, result.stdout[-4000:] + result.stderr[-2000:])
+
+
+if __name__ == "__main__":
+    unittest.main()
