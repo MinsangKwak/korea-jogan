@@ -10,6 +10,7 @@ import json
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -64,6 +65,24 @@ class BuildVisitsTest(unittest.TestCase):
             with redirect_stdout(io.StringIO()):
                 self.assertTrue(build_visits.reuse(NOW, lambda: None, Path(tmp) / "none.json"))
             self.assertFalse((Path(tmp) / "none.json").exists())
+
+
+    def test_counts_stay_out_of_the_public_site(self):
+        self.assertNotIn("frontend-vanilla-js", str(build_visits.OUT))
+        self.assertFalse((REPO / "frontend-vanilla-js/visits.json").exists())
+
+    def test_log_line_never_carries_counts(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            build_visits.report(build_visits.to_visits(RESPONSE, NOW))
+        self.assertIn("2026-11-27", out.getvalue())
+        for number in ("120", "40", "55", "70"):
+            self.assertNotIn(number, out.getvalue())
+
+    def test_reuse_without_token_asks_ga4(self):
+        with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.dict("os.environ", {}, clear=True):
+            with redirect_stdout(io.StringIO()):
+                self.assertIsNone(build_visits.previous_visits())
 
 
 if __name__ == "__main__":

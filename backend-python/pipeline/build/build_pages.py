@@ -500,11 +500,21 @@ def published_index(issues: list[dict]) -> dict:
     return {"latest": dates[0], "issues": dates}
 
 
+def write_static_spec(source: Path, target: Path) -> None:
+    """운영 지면은 정적 파일만 제공하므로 Python 서버 전용(x-runtime: server) 경로를 뺀 명세를 싣는다."""
+    spec = json.loads(source.read_text(encoding="utf-8"))
+    spec["paths"] = {path: methods for path, methods in spec["paths"].items()
+                     if not any(op.get("x-runtime") == "server" for op in methods.values())}
+    used = {tag for methods in spec["paths"].values() for op in methods.values() for tag in op.get("tags", [])}
+    spec["tags"] = [tag for tag in spec.get("tags", []) if tag["name"] in used]
+    target.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def build() -> list[Path]:
     api_source = ROOT / "backend-python/public/api"
     api_output = PUBLIC / "api"
     shutil.copytree(api_source / "docs", api_output / "docs", dirs_exist_ok=True)
-    shutil.copyfile(api_source / "openapi.json", api_output / "openapi.json")
+    write_static_spec(api_source / "openapi.json", api_output / "openapi.json")
     home = PUBLIC / "index.html"
     # 이미 한 번 돌린 index.html이어도 요약·기사 정보만 바뀌므로 그대로 틀로 쓴다
     template = home.read_text(encoding="utf-8")

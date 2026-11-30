@@ -2,8 +2,16 @@
   "openapi": "3.0.3",
   "info": {
     "title": "대한민국 조간 기사 API",
-    "version": "1.0.0",
-    "description": "공개 발행호의 전국·지역 기사를 조회하는 읽기 전용 API입니다. 로그인이나 API 키 없이 이용할 수 있습니다. 발행 호 목록 → 날짜별 기사 → 기사 한 건 순서로 조회해 보세요."
+    "version": "1.1.0",
+    "description": "공개 발행호의 전국·지역 기사를 조회하는 읽기 전용 API입니다. 로그인이나 API 키 없이 이용할 수 있고 GET·HEAD만 받습니다(그 밖의 메서드는 405). 발행 호 목록 → 날짜별 기사 → 기사 한 건 순서로 조회하거나, Python 서버에서는 검색으로 바로 찾을 수 있습니다.\n\n기사 필드 중 `cat`·`body_read`·`figure_source`는 호 원본 데이터(data-spec)와 같은 이름을 그대로 씁니다. 지면 렌더러가 API 응답과 원본을 같은 코드로 그리기 위한 선택이며, v1 안에서는 이름을 바꾸지 않습니다.",
+    "contact": {
+      "name": "곽민상",
+      "url": "https://github.com/MinsangKwak/korea-jogan"
+    },
+    "license": {
+      "name": "MIT (코드) · 원자료 이용 조건은 각 권리자를 따름",
+      "url": "https://github.com/MinsangKwak/korea-jogan/blob/main/LICENSE"
+    }
   },
   "servers": [
     {
@@ -13,10 +21,130 @@
   ],
   "tags": [
     {
-      "name": "기사 조회"
+      "name": "기사 조회",
+      "description": "정적 파일로도 제공되는 조회(운영 지면·Python 서버 공통)"
+    },
+    {
+      "name": "기사 검색",
+      "description": "SQLite를 직접 조회하는 Python 서버 전용 검색"
     }
   ],
   "paths": {
+    "/articles": {
+      "get": {
+        "operationId": "searchArticles",
+        "tags": [
+          "기사 검색"
+        ],
+        "x-runtime": "server",
+        "summary": "기사 검색",
+        "description": "날짜·지면·지역·검색어로 기사를 고릅니다. 최신 호부터, 같은 호 안에서는 지면 순서대로 반환합니다. 검색어는 제목·요약·언론사에서 부분 일치로 찾습니다. 정적 파일만 제공하는 운영 지면(korea-jogan.com)에는 없고 Python 서버(korea-jogan-backend.vercel.app)에서만 동작합니다.",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "description": "조간 발행일(YYYY-MM-DD)",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "section",
+            "in": "query",
+            "required": false,
+            "description": "전국(national) 또는 지역(regions)",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "national",
+                "regions"
+              ]
+            }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "description": "지역 기사의 지역명. 원자료 표기와 정확히 일치해야 합니다.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "description": "제목·요약·언론사 검색어(부분 일치)",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            },
+            "example": "AI"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "한 번에 받을 기사 수",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "description": "건너뛸 기사 수. total보다 작을 때까지 limit만큼 늘려 다음 쪽을 받습니다.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000,
+              "default": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "조건에 맞는 기사와 전체 건수",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "매개변수 형식이 맞지 않거나 지원하지 않는 매개변수를 보냈습니다. error에 고칠 항목을 적습니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Python 서버가 기사 저장소를 읽지 못했습니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/index.json": {
       "get": {
         "operationId": "listEditions",
@@ -32,6 +160,28 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Index"
+                },
+                "example": {
+                  "version": 1,
+                  "latest": "2026-11-30",
+                  "editions": [
+                    {
+                      "date": "2026-11-30",
+                      "status": "published",
+                      "articleCount": 67,
+                      "href": "/api/v1/editions/2026-11-30.json"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Python 서버가 기사 저장소를 읽지 못했습니다. 정적 파일 경로에서는 발생하지 않습니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }
@@ -59,7 +209,24 @@
             }
           },
           "404": {
-            "description": "공개 자료에서 해당 항목을 찾을 수 없습니다."
+            "description": "공개 자료에서 해당 항목을 찾을 수 없습니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Python 서버가 기사 저장소를 읽지 못했습니다. 정적 파일 경로에서는 발생하지 않습니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         },
         "parameters": [
@@ -97,7 +264,24 @@
             }
           },
           "404": {
-            "description": "공개 자료에서 해당 항목을 찾을 수 없습니다."
+            "description": "공개 자료에서 해당 항목을 찾을 수 없습니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Python 서버가 기사 저장소를 읽지 못했습니다. 정적 파일 경로에서는 발생하지 않습니다.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         },
         "parameters": [
@@ -264,7 +448,7 @@
           },
           "cat": {
             "type": "string",
-            "description": "편집 분야"
+            "description": "편집 분야(예: 과학·IT). 호 원본 데이터의 필드명을 그대로 씁니다."
           },
           "date": {
             "type": "string",
@@ -273,7 +457,7 @@
           },
           "body_read": {
             "type": "boolean",
-            "description": "자료를 수집할 때 원문 본문을 확인했는지 표시합니다."
+            "description": "자료를 수집할 때 원문 본문을 확인했는지 표시합니다. 호 원본 데이터의 필드명을 그대로 씁니다."
           },
           "outlet": {
             "type": "string",
@@ -292,7 +476,7 @@
           },
           "figure_source": {
             "type": "string",
-            "description": "수치의 출처. 원자료에 기재된 경우에만 표시합니다."
+            "description": "수치의 출처. 원자료에 기재된 경우에만 응답에 포함합니다. 호 원본 데이터의 필드명을 그대로 씁니다."
           }
         },
         "example": {
@@ -312,7 +496,62 @@
             "수능 19일 시행"
           ]
         }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "사람이 읽는 오류 설명. 내부 경로나 SQL은 담지 않습니다.",
+            "example": "찾을 수 없는 기사 API 경로입니다"
+          }
+        }
+      },
+      "SearchResult": {
+        "type": "object",
+        "required": [
+          "version",
+          "total",
+          "limit",
+          "offset",
+          "articles"
+        ],
+        "properties": {
+          "version": {
+            "type": "integer",
+            "enum": [
+              1
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "조건에 맞는 전체 기사 수",
+            "example": 172
+          },
+          "limit": {
+            "type": "integer",
+            "example": 20
+          },
+          "offset": {
+            "type": "integer",
+            "example": 0
+          },
+          "articles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Article"
+            }
+          }
+        }
       }
     }
+  },
+  "externalDocs": {
+    "description": "기사 API 설계와 발행 과정",
+    "url": "https://github.com/MinsangKwak/korea-jogan/blob/main/project/docs/dev/article-api.md"
   }
 }
