@@ -101,7 +101,9 @@ async function axe(page, label, exclude = []) {
       assert.equal(await dialog.locator('.kj-saved a').innerText(), title);
       const download = page.waitForEvent('download');
       await dialog.getByRole('button', { name: '마크다운으로 받기' }).click();
-      const file = await (await download).path();
+      // 전체 검사는 원격 연결이라 path()를 쓸 수 없어 임시 폴더에 저장해 읽는다
+      const file = path.join(temp, 'saved.md');
+      await (await download).saveAs(file);
       assert.match(fs.readFileSync(file, 'utf8'), new RegExp('^# 대한민국 조간 · 저장한 기사[\\s\\S]*' + title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
       await page.keyboard.press('Escape');
       // 다시 열면 같은 호에서 읽던 기사로 돌아갈 수 있다
