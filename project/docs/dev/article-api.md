@@ -24,7 +24,15 @@
 | [/api/v1/editions/2026-11-23.json](https://korea-jogan.com/api/v1/editions/2026-11-23.json) | 해당 호의 전국 기사와 지역 기사. 각 지면 안에서 편집 순서를 따릅니다. |
 | `/api/v1/articles/{id}.json` | 호별 응답에서 선택한 기사 한 건. 각 기사의 원문으로 가려면 `url`을 사용합니다. |
 
-호 목록과 호별 응답에는 `version: 1`이 있습니다. 발행 상태는 정식 호 `published`와 공개 시안 `prototype`으로 구분합니다. 빈 발행 목록의 응답은 `latest: null`, `editions: []`입니다. 없는 호·기사 주소의 HTTP 상태는 404입니다.
+### 기사 검색 · Python 서버 전용
+
+| GET 경로 | 응답 |
+| --- | --- |
+| [/api/v1/articles?q=AI&limit=5](https://korea-jogan-backend.vercel.app/api/v1/articles?q=AI&limit=5) | 날짜(`date`)·지면(`section`)·지역(`region`)·검색어(`q`)로 고른 기사와 전체 건수(`total`). 최신 호부터 지면 순서로 `limit`(1~50, 기본 20)·`offset`(기본 0)만큼 돌려줍니다. |
+
+검색어는 제목·요약·언론사에서 부분 일치로 찾고, `%`·`_`는 글자 그대로 비교합니다. 모든 조건은 고정된 SQL에 매개변수로 넘깁니다. 형식이 틀린 값, 지원하지 않는 매개변수, 같은 매개변수 두 번은 고칠 항목을 적은 400 응답을 받습니다. 운영 지면은 정적 파일만 제공하므로 배포할 때 `x-runtime: server`가 붙은 이 경로를 명세에서 빼고 싣습니다. [명세 변환](../../../backend-python/pipeline/build/build_pages.py) · [검색 구현](../../../backend-python/edition_api.py)
+
+호 목록과 호별 응답에는 `version: 1`이 있습니다. 발행 상태는 정식 호 `published`와 공개 시안 `prototype`으로 구분합니다. 빈 발행 목록의 응답은 `latest: null`, `editions: []`입니다. 없는 호·기사 주소의 HTTP 상태는 404입니다. 오류 응답은 모두 `{"error": "설명"}` 한 가지 형태이고, 로그인 없는 공개 API라 `Access-Control-Allow-Origin: *`로 다른 사이트에서도 읽을 수 있습니다.
 
 | 기사 필드 | 의미 |
 | --- | --- |
@@ -32,6 +40,8 @@
 | `title`, `summary`, `cat` | 해당 호에서 편집한 제목·요약·분야 |
 | `outlet`, `url`, `date` | 언론사, 보도 원문 주소, 조간 데이터에 기록된 원문 보도일 |
 | `body_read`, `figures`, `figure_source` | 수집 당시 보도 본문 확인 여부, 지면의 수치 목록, 수치의 출처. 마지막 필드는 원자료에 있을 때만 제공합니다. |
+
+`cat`·`body_read`·`figure_source`는 호 원본 데이터([데이터 규격](../planning/data-spec.md))의 필드명을 그대로 씁니다. 지면 렌더러가 원본과 API 응답을 같은 코드로 그리기 때문이며, 이름을 바꾸면 v1을 쓰는 화면이 깨지므로 다음 버전에서 정리합니다.
 
 ID는 호 날짜·지면·지역면의 지역명·원문 URL에서 계산합니다. 제목이나 요약을 정정하고 기사 순서를 바꿔도 같은 주소를 유지합니다. 같은 보도가 다른 호나 다른 지역 지면에도 실렸다면 각 편집본을 개별 기사로 저장합니다. 기사 건수는 이 편집본 기준입니다.
 
