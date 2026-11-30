@@ -17,9 +17,9 @@ runs:
     - name: 디자인 토큰 CSS 최신 여부
       shell: bash
       run: python3 backend-python/pipeline/build/build_tokens.py --check
-    - name: Python 발행 파이프라인과 기사 API 검사
+    - name: Python 발행 파이프라인과 기사 API 검사(모듈별 동시 실행)
       shell: bash
-      run: python3 -m unittest discover -s project/tests
+      run: python3 project/tests/run_python.py
     - name: PR 커밋 제목
       if: github.event_name == 'pull_request'
       shell: bash
