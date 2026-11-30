@@ -71,12 +71,13 @@ class BuildVisitsTest(unittest.TestCase):
         self.assertNotIn("frontend-vanilla-js", str(build_visits.OUT))
         self.assertFalse((REPO / "frontend-vanilla-js/visits.json").exists())
 
-    def test_summary_lists_last_seven_days_and_top_pages(self):
-        text = build_visits.summary(build_visits.to_visits(RESPONSE, NOW))
-        self.assertIn("2026-11-27까지", text)
-        self.assertIn("| 2026-11-27 | 120 | 40 | 55 |", text)
-        self.assertEqual(text.count("\n| 2026-"), 7)
-        self.assertIn("`/` 70", text)
+    def test_log_line_never_carries_counts(self):
+        out = io.StringIO()
+        with redirect_stdout(out):
+            build_visits.report(build_visits.to_visits(RESPONSE, NOW))
+        self.assertIn("2026-11-27", out.getvalue())
+        for number in ("120", "40", "55", "70"):
+            self.assertNotIn(number, out.getvalue())
 
     def test_reuse_without_token_asks_ga4(self):
         with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.dict("os.environ", {}, clear=True):

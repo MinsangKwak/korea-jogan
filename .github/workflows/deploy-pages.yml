@@ -202,7 +202,7 @@ jobs:
         env:
           ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
         run: python backend-python/pipeline/build/build_live.py
-      # 방문 숫자(visits.json)는 운영 지표라 Pages에 싣지 않고 Actions 아티팩트와 작업 요약에만 남긴다
+      # 방문 숫자(visits.json)는 운영 지표라 Pages와 실행 로그에 싣지 않고 Actions 아티팩트로만 남긴다
       # GA4는 하루 한 번만 묻는다. 직전 아티팩트가 어제까지면 그대로 다시 쓴다
       - id: visits
         name: 방문 숫자 재사용 여부
