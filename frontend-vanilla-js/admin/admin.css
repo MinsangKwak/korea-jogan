@@ -146,3 +146,5 @@
 
 .admin-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .law-file-table { overflow-wrap: anywhere; }
+/* 첫 4주 목표 진행률. 보고서 요약 바로 위 한 줄 */
+.admin-goal { margin: var(--space-3) 0 0; font-weight: 700; }

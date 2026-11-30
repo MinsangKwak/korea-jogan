@@ -60,7 +60,17 @@
       <p class="kj-badge kj-badge--muted" id="connection">연결 전</p>
     </div>
 
-    <nav class="operations-nav" aria-label="운영 업무"><a href="#lawStatusTitle">판례 데이터</a><a href="#publishTitle">신문 발행</a><a href="#authTitle">독자 통계</a><a href="#searchTitle">검색 실적</a></nav>
+    <nav class="operations-nav" aria-label="운영 업무"><a href="#publishTitle">신문 발행</a><a href="#lawStatusTitle">판례 데이터</a><a href="#authTitle">독자 통계</a><a href="#searchTitle">검색 실적</a></nav>
+    <section class="admin-section" aria-labelledby="publishTitle">
+      <div class="admin-section-head"><div><p class="admin-eyebrow">오늘의 운영</p><h2 id="publishTitle">발행 현황</h2></div><a href="https://github.com/MinsangKwak/korea-jogan/actions">배포 기록 ↗</a></div>
+      <p id="publishMessage" role="status">공개된 최신 호를 확인하고 있습니다.</p>
+      <dl class="admin-publish" id="publishData" hidden><div><dt>최신 호</dt><dd id="latestIssue">—</dd></div><div><dt>공개 호</dt><dd id="issueCount">—</dd></div><div><dt>확인 방식</dt><dd id="reviewMode">—</dd></div><div><dt>확인 기록 시각</dt><dd id="reviewTime">—</dd></div><div><dt>발행 경로</dt><dd id="publishRoute">—</dd></div><div><dt>최근 7일 공개</dt><dd id="publishWeek">—</dd></div><div><dt>마지막 배포</dt><dd id="deployTime">—</dd></div></dl>
+      <button type="button" class="kj-btn kj-btn--secondary" id="retryPublish" hidden>발행 현황 다시 확인</button>
+      <p><a href="https://korea-jogan-backend.vercel.app/api/docs/">Python 백엔드 API 조회</a></p>
+      <p id="catalogStatus" role="status">기사 API의 최신 호를 확인하고 있습니다.</p>
+      <button type="button" class="kj-btn kj-btn--secondary" id="retryCatalog" hidden>기사 API 다시 확인</button>
+      <p class="admin-muted">발행 데이터는 공개 자료입니다. 서버 가동률이나 사람의 원문 확인을 대신하는 지표는 아닙니다.</p>
+    </section>
     <section class="admin-section legal-ops" aria-labelledby="lawStatusTitle">
       <div class="admin-section-head"><div><h2 id="lawStatusTitle">판례 데이터</h2><p class="admin-muted">현재 판례면에 배포한 공개 자료를 기준으로 집계합니다.</p></div><a href="/law/calendar/">입법 캘린더 보기</a></div>
       <p id="lawStatusMessage" role="status">수록 목록을 불러오는 중입니다.</p>
@@ -107,6 +117,7 @@
 
       <section aria-labelledby="reportTitle" class="admin-section">
         <div class="admin-section-head"><div><p class="admin-eyebrow">02 / REPORT</p><h2 id="reportTitle">이용 흐름</h2></div><label class="admin-period" for="period">기간 <select id="period"><option value="today">오늘</option><option value="7daysAgo" selected>최근 7일</option><option value="28daysAgo">최근 28일</option></select></label></div>
+        <p class="admin-goal" id="goalProgress" role="status">기간을 최근 28일로 고르면 첫 4주 목표(외부 방문자 100명) 진행률을 함께 보여 줍니다.</p>
         <p class="admin-muted" id="reportTime">기간별 보고서는 GA4 속성 시간대를 따르며, 오늘의 수치는 집계가 늦을 수 있습니다.</p>
         <div class="admin-summary"><div class="admin-stat"><span>방문자</span><strong id="reportUsers">—</strong></div><div class="admin-stat"><span>조회수</span><strong id="reportViews">—</strong></div><div class="admin-stat"><span>세션</span><strong id="reportSessions">—</strong></div><div class="admin-stat"><span>1인 평균 체류</span><strong id="reportTimeAvg">—</strong></div></div>
         <div class="admin-grid admin-grid--wide">
@@ -218,16 +229,6 @@
       <p class="admin-muted">게시할 채널의 운영 규칙에 맞게 소개하세요. 추적 링크는 외부 소개에 사용하며, 신문 안의 메뉴·내부 링크에는 붙이지 않습니다. 게시 후 GA4의 캠페인·소스/매체에서 실제 유입을 비교할 수 있습니다.</p>
     </section>
 
-    <section class="admin-section" aria-labelledby="publishTitle">
-      <div class="admin-section-head"><div><p class="admin-eyebrow">03 / PUBLISHING</p><h2 id="publishTitle">발행 현황</h2></div><a href="https://github.com/MinsangKwak/korea-jogan/actions">배포 기록 ↗</a></div>
-      <p id="publishMessage" role="status">공개된 최신 호를 확인하고 있습니다.</p>
-      <dl class="admin-publish" id="publishData" hidden><div><dt>최신 호</dt><dd id="latestIssue">—</dd></div><div><dt>공개 호</dt><dd id="issueCount">—</dd></div><div><dt>확인 방식</dt><dd id="reviewMode">—</dd></div><div><dt>확인 기록 시각</dt><dd id="reviewTime">—</dd></div></dl>
-      <button type="button" class="kj-btn kj-btn--secondary" id="retryPublish" hidden>발행 현황 다시 확인</button>
-      <p><a href="https://korea-jogan-backend.vercel.app/api/docs/">Python 백엔드 API 조회</a></p>
-      <p id="catalogStatus" role="status">기사 API의 최신 호를 확인하고 있습니다.</p>
-      <button type="button" class="kj-btn kj-btn--secondary" id="retryCatalog" hidden>기사 API 다시 확인</button>
-      <p class="admin-muted">발행 데이터는 공개 자료입니다. 서버 가동률이나 사람의 원문 확인을 대신하는 지표는 아닙니다.</p>
-    </section>
     <footer class="admin-footer"><p>대한민국 조간 · 운영 페이지</p><p>속성 559927668 · 통계 조회 전용</p><p>이 페이지를 연 브라우저는 내부 방문으로 표시돼 신문 통계에서 빠집니다. 다시 세게 하려면 신문 주소 뒤에 <code>?kj-internal=0</code>을 붙여 한 번 여세요.</p><p>통계는 Google의 권한 검사 후 표시됩니다. 인증 토큰과 보고서는 이 창의 메모리에서만 유지되며, 새로고침하면 다시 연결합니다.</p></footer>
   </main>
 </body>
