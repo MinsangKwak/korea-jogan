@@ -1,4 +1,4 @@
-"""robots.txt가 검색 엔진과 AI 검색·답변 봇은 들이고 AI 학습·SEO 수집 봇은 막는지 본다."""
+"""robots.txt가 검색 엔진·AI 검색·주요 AI 학습 봇은 들이고 과도한 수집·SEO 봇은 막는지 본다."""
 from __future__ import annotations
 
 import unittest
@@ -20,14 +20,21 @@ class RobotsTest(unittest.TestCase):
                 self.assertTrue(self.rp.can_fetch(bot, SITE + path), f"{bot} {path}")
             self.assertFalse(self.rp.can_fetch(bot, SITE + "/admin/"), bot)
 
-    def test_ai_training_and_seo_crawlers_are_blocked(self):
-        for bot in ("GPTBot", "ClaudeBot", "Claude-Web", "anthropic-ai", "CCBot", "Google-Extended", "Bytespider", "AhrefsBot", "SemrushBot"):
+    def test_heavy_scrapers_and_seo_crawlers_are_blocked(self):
+        for bot in ("Bytespider", "Diffbot", "AhrefsBot", "SemrushBot"):
             for path in ("/", "/2026-10-19", "/topics/"):
+                self.assertFalse(self.rp.can_fetch(bot, SITE + path), f"{bot} {path}")
+
+    def test_major_ai_training_bots_read_public_pages_and_ai_files(self):
+        for bot in ("GPTBot", "ClaudeBot", "CCBot", "Google-Extended", "Applebot-Extended"):
+            for path in ("/", "/it/", "/llms.txt", "/llms-full.txt", "/feed.json", "/it/2026-11-30-01/index.md"):
+                self.assertTrue(self.rp.can_fetch(bot, SITE + path), f"{bot} {path}")
+            for path in ("/admin/", "/data/issues/index.json"):
                 self.assertFalse(self.rp.can_fetch(bot, SITE + path), f"{bot} {path}")
 
     def test_ai_answer_bots_read_pages_but_not_raw_data(self):
         for bot in ("OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"):
-            for path in ("/", "/2026-10-19", "/topics/", "/indicators/usd-krw/"):
+            for path in ("/", "/2026-10-19", "/topics/", "/indicators/usd-krw/", "/llms.txt", "/it/today.json"):
                 self.assertTrue(self.rp.can_fetch(bot, SITE + path), f"{bot} {path}")
             for path in ("/admin/", "/data/issues/index.json", "/src/main.js"):
                 self.assertFalse(self.rp.can_fetch(bot, SITE + path), f"{bot} {path}")
