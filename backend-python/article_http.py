@@ -57,9 +57,10 @@ def rewritten_path(environ):
         params = parse_qs(environ.get("QUERY_STRING", ""), keep_blank_values=True, max_num_fields=16)
     except ValueError:
         return "", {}
+    # Vercel은 원래 경로(/api/v1/...)를 두고 재작성 값 resource를 쿼리에 덧붙여 넘기므로 항상 떼어 낸다
+    values = params.pop("resource", [])
     if path != "/api/articles":
         return path, params
-    values = params.pop("resource", [])
     return (API_ROOT + "/" + values[0], params) if len(values) == 1 else ("", {})
 
 

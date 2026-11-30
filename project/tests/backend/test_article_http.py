@@ -93,6 +93,9 @@ class ArticleHttpTest(unittest.TestCase):
         self.assertEqual(self.search("q=%25%25")[1]["total"], 0)
         rewritten = self.request("/api/articles", query="resource=articles&q=AI")
         self.assertEqual(json.loads(rewritten[2])["total"], 2)
+        # Vercel이 원래 경로에 재작성 값을 덧붙여 넘기는 경우
+        original = self.request("/api/v1/articles", query="q=AI&resource=articles")
+        self.assertEqual((original[0], json.loads(original[2])["total"]), (200, 2))
 
     def test_search_rejects_bad_parameters_with_400(self):
         for query in ("limit=0", "limit=51", "offset=-1", "date=2026-13-01", "section=world", "q=", "q=a&q=b",
