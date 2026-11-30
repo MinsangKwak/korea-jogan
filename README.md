@@ -13,7 +13,7 @@ HTML·CSS·바닐라 JavaScript로 접근 가능한 지면을 만들고, Python�
 | 위치 | 담당하는 일 | 먼저 볼 구현·문서 |
 | --- | --- | --- |
 | [frontend-vanilla-js/](frontend-vanilla-js/) | HTML·CSS·바닐라 JavaScript로 독자 지면과 관리자 화면을 구성합니다. | [키보드로 쓰는 판례 검색](frontend-vanilla-js/law/) · [날짜별 기사 찾기](frontend-vanilla-js/src/components/national/edition-search.js) |
-| [backend-python/](backend-python/) | Python으로 기사를 수집·정제·발행하고 SQLite에 저장한 기사를 조회합니다. | [기사 API와 데이터 구조](project/docs/dev/article-api.md) · [Python API 배포 설정](backend-python/vercel.json) |
+| [backend-python/](backend-python/) | Python으로 기사를 수집·정제·발행하고 SQLite에 저장한 기사를 조회·검색합니다. | [기사 API와 데이터 구조](project/docs/dev/article-api.md) · [기사 검색 API](https://korea-jogan-backend.vercel.app/api/v1/articles?q=AI&limit=5) · [Python API 배포 설정](backend-python/vercel.json) |
 | [.github/](.github/) | PR 검사와 일일 발행, 운영 지면의 GitHub Pages 배포를 자동화합니다. | [공통 검사](.github/actions/verify/action.yml) · [운영 배포](.github/workflows/deploy-pages.yml) |
 | [project/docs/](project/docs/README.md) | 기획·편집 기준, 설계 판단, 운영 절차와 화면 자료를 모읍니다. | [화면·접근성](project/docs/design/guide.md) · [기술 구조](project/docs/dev/architecture.md) · [저장소 작업 지침](project/docs/CONTRIBUTING.md) |
 | [project/tests/](project/tests/) | 수집·발행, 기사 API, 검색 규칙과 브라우저 동작을 검증합니다. | [파이프라인](project/tests/pipeline/) · [백엔드](project/tests/backend/) · [프런트엔드](project/tests/frontend/) · [브라우저](project/tests/browser/) |
@@ -58,7 +58,7 @@ HTML·CSS·바닐라 JavaScript로 접근 가능한 지면을 만들고, Python�
 
 ## 로컬 실행과 검증
 
-Python 3.12와 Node.js 22를 사용합니다. 새로 복제한 저장소나 기존 로컬 작업본에서 첫 명령을 한 번 실행해 커밋 훅과 로컬 파일 제외 규칙을 설정합니다. 이어서 미리보기를 빌드한 뒤 `http://localhost:8001`을 엽니다.
+Python 3.12와 Node.js 22를 사용합니다. 새로 복제한 저장소나 기존 로컬 작업본에서 첫 명령을 한 번 실행해 커밋 훅을 설정합니다. 이어서 미리보기를 빌드한 뒤 `http://localhost:8001`을 엽니다.
 
 ```bash
 python3 project/tools/setup_git.py
