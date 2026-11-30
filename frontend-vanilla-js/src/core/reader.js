@@ -82,12 +82,16 @@ if (panel) {
     splitEmail(emailForm);
     emailForm.addEventListener('submit', () => subscribe(emailForm));
   }
-  document.querySelectorAll('[data-reader-subscribe]').forEach((link) => link.addEventListener('click', (event) => {
+  // 지면 스크립트가 나중에 그린 링크(IT 브리핑 끝 등)도 받도록 문서에서 한 번에 받는다
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('[data-reader-subscribe]');
+    if (!link) return;
     event.preventDefault();
     details.open = true;
     details.querySelector('summary').focus();
     details.scrollIntoView({ block: 'nearest' });
-  }));
+    if (link.dataset.readerSubscribe) note('subscribe_link_' + link.dataset.readerSubscribe);
+  });
 }
 
 const questionCopy = document.getElementById('questionLinkCopy');

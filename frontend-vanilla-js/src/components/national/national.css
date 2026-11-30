@@ -125,3 +125,12 @@
 body[data-view="it"] main > :not(#national, #itBriefing, [data-reader-tools]),
 body[data-view="it"] :is(#rail, #editionSearch, .kj-tabbar) { display: none; }
 body[data-view] #itBriefing > * { display: none; }
+
+/* IT 브리핑을 다 읽은 자리의 받아보기 링크. 기사 목록과 겹치지 않게 한 줄을 차지한다 */
+.news-edition #national .nat-subscribe {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-block-start: var(--space-3);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
