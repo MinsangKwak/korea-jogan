@@ -10,6 +10,8 @@ a { color: #73372e; text-underline-offset: .2em; }
 .api-intro p { max-width: 48em; margin: 0; }
 .api-fallback { border-inline-start: .2rem solid #84362f; padding-inline-start: 1rem; }
 #swagger-ui { overflow-wrap: anywhere; }
+/* anywhere가 버튼 최소 폭을 글자 하나로 줄여 Execute가 세로로 쪼개지지 않게 한다 */
+#swagger-ui .btn { overflow-wrap: normal; }
 #swagger-ui .wrapper { box-sizing: border-box; padding-inline: max(20px, 3vw); }
 #swagger-ui .info { margin-block: 1.25rem; }
 #swagger-ui pre { overflow-x: auto; white-space: pre-wrap; }
