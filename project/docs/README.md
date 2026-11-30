@@ -23,7 +23,7 @@
 
 ## 구현을 검증하는 코드
 
-날짜별 발행과 정정은 [Python 검사](../tests/pipeline/)에서, 판례 검색 규칙은 [Node.js 검사](../tests/frontend/)에서 확인합니다. [Playwright 검사](../tests/browser/)는 공개 지면과 관리자 화면을 열어 키보드 포커스, 날짜 이동, 조회 실패 후 복구를 검증합니다. SQLite 저장소와 JSON 응답의 일치는 [백엔드 검사](../tests/backend/)에서 다룹니다.
+날짜별 발행과 정정은 [Python 검사](../tests/pipeline/)에서, 판례 검색 규칙은 [Node.js 검사](../tests/frontend/)에서 확인합니다. [Playwright 검사](../tests/browser/)는 공개 지면과 관리자 화면을 열어 키보드 포커스, 날짜 이동, 조회 실패 후 복구를 검증합니다. SQLite 저장소와 JSON 응답의 일치는 [백엔드 검사](../tests/backend/)에서 다룹니다. 고친 버그와 암묵적 불변 조건은 [속성 검사](../tests/properties/)가 무작위 입력과 전수 확인으로 다시 봅니다. [속성 검사·검사 속도](dev/testing.md)
 
 ## 개발·운영 기준
 
