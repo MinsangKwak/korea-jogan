@@ -55,7 +55,8 @@ function setupNewsView() {
 }
 
 let newsPlaybackController;
-let itAutoplayPreference;
+// IT 브리핑은 읽는 도중 넘어가지 않게 자동 넘김을 기본으로 끈다(독자가 켜면 유지)
+let itAutoplayPreference = false;
 
 function renderNational() {
   newsPlaybackController?.abort();
@@ -264,6 +265,10 @@ function renderNational() {
         }, newsPlaybackController.signal);
       }
       toggle.addEventListener('click', () => { itAutoplayPreference = toggle.getAttribute('aria-pressed') === 'true'; });
+    }
+    // 브리핑을 다 읽은 자리에서 바로 받아보기로 이어 준다(받아보기 안내가 있는 지면만)
+    if (document.getElementById('readerSubscribe')) {
+      box.append(el('a', { class: 'nat-subscribe', href: '#readerSubscribe', 'data-reader-subscribe': 'it' }, '이 IT 브리핑을 매일 아침 6시에 받아보기'));
     }
   } else box.append(reading);
   if (list.length > 1) {
