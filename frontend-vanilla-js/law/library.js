@@ -15,10 +15,6 @@ function savedEntries() {
   }
 }
 
-export function getSavedCount() {
-  return savedEntries().length;
-}
-
 function isSaved(id) {
   try {
     return isThemeId(localStorage.getItem(prefix + id));

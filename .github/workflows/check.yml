@@ -26,3 +26,17 @@ jobs:
           ref: ${{ inputs.source_sha || github.sha }}
           fetch-depth: 0
       - uses: ./.github/actions/verify
+      # PR 검사는 GitHub가 만든 병합 결과를 검사한다. 그 파일 내용(트리 해시)을 남겨 병합 직후 배포가 같은 내용을 다시 검사하지 않게 한다
+      - id: tree
+        if: github.event_name == 'pull_request'
+        name: 검사한 파일 내용 기록
+        run: |
+          tree="$(git rev-parse 'HEAD^{tree}')"
+          printf '%s\n' "$tree" > "$RUNNER_TEMP/verified-tree.txt"
+          printf 'tree=%s\n' "$tree" >> "$GITHUB_OUTPUT"
+      - if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-tree-${{ steps.tree.outputs.tree }}
+          path: ${{ runner.temp }}/verified-tree.txt
+          retention-days: 7

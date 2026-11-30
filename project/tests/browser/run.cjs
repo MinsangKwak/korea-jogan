@@ -1,10 +1,12 @@
 'use strict';
 const assert = require('node:assert/strict');
+const os = require('node:os');
 const path = require('node:path');
 const { run } = require('node:test');
 const { spec } = require('node:test/reporters');
 const { chromium } = require('playwright');
 const { launchOptions } = require('./browser.cjs');
+const SMOKE_SHARDS = 3;
 
 (async () => {
   const server = await chromium.launchServer({ ...launchOptions(), host: '127.0.0.1' });
@@ -25,8 +27,10 @@ const { launchOptions } = require('./browser.cjs');
       await second.close();
     }
     console.log('브라우저 엔진 1회 시작 · 검사 연결과 저장소 격리 확인');
-    const files = ['smoke.cjs', 'admin.cjs', 'security.cjs', 'discovery.cjs', 'preview.cjs', 'daily.cjs', 'law.cjs', 'reader.cjs'].map((file) => path.join(__dirname, file));
-    const stream = run({ files, concurrency: 2 });
+    // 가장 긴 smoke.cjs는 조각으로 나누고, 실행 환경의 코어 수만큼 파일을 동시에 돌린다
+    const shards = Array.from({ length: SMOKE_SHARDS }, (_, index) => path.join(__dirname, 'shards', 'smoke-' + index + '.cjs'));
+    const files = [...shards, ...['discovery.cjs', 'admin.cjs', 'law.cjs', 'reader.cjs', 'daily.cjs', 'security.cjs'].map((file) => path.join(__dirname, file))];
+    const stream = run({ files, concurrency: Math.max(2, os.availableParallelism()) });
     stream.on('test:fail', () => { process.exitCode = 1; });
     const completed = new Promise((resolve, reject) => { stream.once('end', resolve); stream.once('error', reject); });
     stream.compose(spec).pipe(process.stdout, { end: false });

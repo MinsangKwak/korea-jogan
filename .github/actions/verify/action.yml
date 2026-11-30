@@ -11,15 +11,15 @@ runs:
         node-version: 22
         cache: npm
         cache-dependency-path: project/tests/browser/package-lock.json
+    - name: 속성 검사 도구 설치
+      shell: bash
+      run: python3 -m pip install --disable-pip-version-check -q -r project/tests/requirements.txt
     - name: 데이터 검사
       shell: bash
       run: python3 backend-python/pipeline/publish/validate.py
     - name: 디자인 토큰 CSS 최신 여부
       shell: bash
       run: python3 backend-python/pipeline/build/build_tokens.py --check
-    - name: Python 발행 파이프라인과 기사 API 검사
-      shell: bash
-      run: python3 -m unittest discover -s project/tests
     - name: PR 커밋 제목
       if: github.event_name == 'pull_request'
       shell: bash
@@ -30,6 +30,12 @@ runs:
       shell: bash
       working-directory: project/tests/browser
       run: npm ci
+    # 속성 검사(hypothesis·fast-check)를 건너뛰지 않고 실패하게 한다
+    - name: Python 발행 파이프라인·기사 API·속성 검사(모듈별 동시 실행)
+      shell: bash
+      env:
+        JOGAN_REQUIRE_PROPERTIES: '1'
+      run: python3 project/tests/run_python.py
     - name: 준비된 Chromium 사용 또는 제한된 재시도 설치
       shell: bash
       working-directory: project/tests/browser

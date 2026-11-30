@@ -51,7 +51,7 @@ Python이 발행 전에 신문과 정치 질문을 HTML로 만듭니다. 독자�
 | GitHub Pages의 정적 HTML과 JSON | 지면에 올린 각 호의 내용과 공개 버전을 Git 이력으로 대조할 수 있습니다. | Pages에서 사용자 지정 응답 헤더를 설정할 수 없어 CSP는 HTML 메타 태그에 둡니다. |
 | 호별 JSON을 배포 전에 검사 | 필수값이나 공개 상태에 오류가 있으면 해당 호와 필드를 식별할 수 있습니다. | 필드를 바꾸면 Python 검사와 브라우저의 `assertIssue()`를 함께 갱신하고 발행된 모든 호를 검사합니다. |
 | 바닐라 JS와 지면별 컴포넌트 | 판례 검색·보관·렌더링은 ES 모듈로 나눠 각각 검사합니다. | 신문 쪽 공통 스크립트의 실행 순서와 전역 의존성은 직접 관리합니다. |
-| PR 검사와 운영 배포 | PR에서 `verify-ci`를 확인하고 `main`에 병합합니다. Pages는 배포할 커밋의 검사와 공개본 확인을 거칩니다. 보호된 Vercel 미리보기는 화면을 미리 봐야 할 때만 `dev/` 브랜치로 붙입니다. | 미리보기와 Pages의 빌드 설정을 함께 유지합니다. [현재 배포 절차](branches.md) |
+| PR 검사와 운영 배포 | PR에서 `verify-ci`를 확인하고 `main`에 병합합니다. Pages는 배포할 커밋의 검사(같은 SHA, 또는 같은 트리를 검사한 PR)와 공개본 확인을 거칩니다. 화면 확인은 로컬에서 지면 폴더를 띄워서 합니다. | 병합 배포는 같은 내용을 두 번 검사하지 않습니다. [현재 배포 절차](branches.md) |
 | 06시 자동 발행 | 매일 같은 시각에 발행을 시작하고 호마다 자동 발행 또는 편집자 확인 상태를 표시합니다. | 자동 호는 발행 뒤 원문 대조와 정정이 필요합니다. [운영 런북](../planning/runbook.md) |
 | 일일 브랜치에서 데이터만 반영 | 아침 호를 발행할 때 지정된 호와 색인 등 허용한 자료만 갱신합니다. | 발행 허용 경로·색인·동시 변경 검사 규칙을 유지합니다. |
 
@@ -119,8 +119,9 @@ Python이 발행 전에 신문과 정치 질문을 HTML로 만듭니다. 독자�
 | --- | --- | --- |
 | 발행 자료 | 호별 필수값, 상태, 링크 형식과 수치의 일관성. 배포 검사에서는 초안도 걸러냅니다. | `python3 backend-python/pipeline/publish/validate.py --deploy` |
 | 디자인 토큰 | 원본 JSON과 생성된 CSS의 일치 | `python3 backend-python/pipeline/build/build_tokens.py --check` |
-| 생성기·발행기 | 질문별 페이지, 호별 HTML, 발행 자료 선별과 공개본 검증 | `python3 -m unittest discover -s project/tests` |
-| 독자·관리자 화면 | Chromium에서 판례 검색, 키보드 조작, 지면 로딩·오류, 관리자 권한별 상태와 미리보기, 독자 도구·오프라인 읽기, axe 접근성 위반 0, 첫 화면 [성능 예산](../../tests/browser/budget.json) 확인 | `cd project/tests/browser && npm ci && npx playwright install chromium && npm test` |
+| 생성기·발행기 | 질문별 페이지, 호별 HTML, 발행 자료 선별과 공개본 검증. 모듈별로 코어 수만큼 동시에 실행합니다. | `python3 project/tests/run_python.py` |
+| 속성·전수 검사 | 고친 버그를 무작위 입력(hypothesis·fast-check)으로 재확인하고, 발행 창·검색 숫자처럼 정의역이 유한한 불변 조건은 전부 훑어 증명합니다. [속성 검사](testing.md) | `pip install -r project/tests/requirements.txt` 뒤 위 명령에 포함 |
+| 독자·관리자 화면 | Chromium에서 판례 검색, 키보드 조작, 지면 로딩·오류, 관리자 권한별 상태와 미리보기, 독자 도구·오프라인 읽기, axe 접근성 위반 0, 첫 화면 [성능 예산](../../tests/browser/budget.json) 확인 | `cd project/tests/browser && npm ci && npx playwright install chromium && npm test`(smoke는 세 조각, 파일은 코어 수만큼 동시 실행) |
 | PR 커밋 제목 | 종류·범위·길이·문장부호 | `node project/tools/check_commit_msg.mjs --range origin/main..HEAD` |
 
 판결문과 보도 원문의 사실관계, 인용 수치의 계산 과정은 편집자가 직접 대조합니다. [편집 기준](../planning/editorial.md)

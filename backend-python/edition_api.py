@@ -227,7 +227,8 @@ SEARCH_OFFSET = 10000
 
 
 def bounded_int(value, name, low, high):
-    if not re.fullmatch(r"\d{1,5}", value) or not low <= int(value) <= high:
+    # \d는 아라비아·전각 숫자도 받으므로 문서(OpenAPI)대로 ASCII 숫자만 받는다
+    if not re.fullmatch(r"[0-9]{1,5}", value) or not low <= int(value) <= high:
         raise QueryError(f"{name}는 {low}~{high} 사이의 정수여야 합니다")
     return int(value)
 
