@@ -1,4 +1,4 @@
-"""운영·미리보기의 완성된 조간 지면에서만 같은 순서로 읽는 CSS와 JS 요청을 묶는다."""
+"""운영 배포의 완성된 조간 지면에서만 같은 순서로 읽는 CSS와 JS 요청을 묶는다."""
 from __future__ import annotations
 
 import argparse

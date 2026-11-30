@@ -1,6 +1,6 @@
 """main 단일 브랜치의 원격 기준 확인과 GitHub Pages 배포 요청을 맡는다.
 
-기능 코드는 PR(Vercel 미리보기)로 확인한 뒤 main에 병합하면 deploy-pages.yml이 바로 배포한다.
+기능 코드는 PR의 verify-ci로 확인한 뒤 main에 병합하면 deploy-pages.yml이 바로 배포한다.
 이 모듈은 일일 발행(publish_pending.py)이 GITHUB_TOKEN으로 main에 반영한 뒤
 후속 배포가 자동으로 시작되지 않는 경우를 위해 같은 SHA의 배포를 명시적으로 요청한다.
 """
