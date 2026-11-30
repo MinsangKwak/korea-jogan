@@ -272,6 +272,41 @@ class DiscoveryTest(unittest.TestCase):
                         self.assertIn("제목·링크만 확인", doc.visible)
                     self.assertIn("/" + issue["date"], doc.links)
 
+    def test_it_articles_get_fixed_pages_hub_and_sitemap(self):
+        issues = copy.deepcopy(self.issues)
+        issues[0]["it"] = {"flow": ["흐름"], "items": [
+            {"title": "반도체 수출 늘어", "summary": "반도체 요약", "url": "https://it.example/a", "outlet": "IT매체", "cat": "반도체", "figures": ["수출 10% 증가"], "body_read": True},
+            {"title": "위험 링크", "summary": "요약", "url": "javascript:alert(1)"},
+            {"title": "보안 사고", "summary": "보안 요약", "url": "https://it.example/b", "outlet": "보안매체", "cat": "보안"}]}
+        pages = {spec["path"]: spec for spec in build_discovery.pages(issues, self.trackers)}
+        date = issues[0]["date"]
+        first, third = f"it/{date}-01/index.html", f"it/{date}-03/index.html"
+        self.assertIn(first, pages)
+        self.assertIn(third, pages)
+        self.assertNotIn(f"it/{date}-02/index.html", pages, "안전하지 않은 원문 주소는 고정 페이지를 만들지 않음")
+        doc = Document(pages[first]["body"])
+        self.assertEqual(doc.h1, ["반도체 수출 늘어"])
+        self.assertIn("https://it.example/a", doc.links)
+        self.assertIn("수출 10% 증가", doc.visible)
+        self.assertIn(f"/it/{date}-03/", doc.links)
+        self.assertIn("/" + date, doc.links)
+        # 받아보기 링크는 닫힌 안내를 펼치는 공통 처리(data-reader-subscribe)를 쓴다
+        self.assertIn('href="#readerSubscribe" data-reader-subscribe="it_page"', pages[first]["body"])
+        self.assertTrue(pages[first]["title"].startswith("반도체 수출 늘어 · IT 뉴스 요약"))
+        hub = Document(pages["it/index.html"]["body"])
+        self.assertIn(f"/it/{date}-01/", hub.links)
+
+    def test_compare_titles_are_short_and_rss_fallback_has_no_page(self):
+        issues = copy.deepcopy(self.issues)
+        long = "아주 긴 주제 제목입니다: " + "설명이 계속 이어지는 문장 " * 8
+        issues[0]["themes"][0]["title"] = long
+        issues[1]["themes"].append({**copy.deepcopy(issues[1]["themes"][0]), "id": "rss-national", "title": "전국 기사 목록 · 본문 미확인"})
+        pages = {spec["path"]: spec for spec in build_discovery.pages(issues, self.trackers)}
+        spec = pages[f"compare/{issues[0]['date']}-{issues[0]['themes'][0]['id']}/index.html"]
+        self.assertLessEqual(len(spec["title"].split(" · ")[0]), build_discovery.TITLE_MAX)
+        self.assertEqual(len(Document(spec["body"]).h1), 1)
+        self.assertNotIn(f"compare/{issues[1]['date']}-rss-national/index.html", pages)
+
     def test_compare_pages_skip_unsafe_ids_and_separate_repeated_ids_by_date(self):
         issues = copy.deepcopy(self.issues)
         issues[0]["themes"][0]["id"] = "../admin"

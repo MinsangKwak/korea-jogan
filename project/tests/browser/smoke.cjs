@@ -812,7 +812,7 @@ async function check(name, options, run) {
       assert.equal(await card.locator('h3').innerText(), last.title);
     });
   }
-  await check('IT 분야 전환 때 큰 글자 본문 위치 유지와 기사 자동 순환', { width: 320, view: 'it' }, async (page) => {
+  await check('IT 분야 전환 때 큰 글자 본문 위치 유지와 켰을 때만 기사 자동 순환', { width: 320, view: 'it' }, async (page) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.clock.install();
     await page.goto('http://jogan.test/');
@@ -840,6 +840,12 @@ async function check(name, options, run) {
     if (await page.locator('.nat-deck .nat-reading').count() < 2) return;
     await category.blur();
     await deck.evaluate((node) => node.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    await page.mouse.move(-20, -20);
+    // 자동 넘김은 기본으로 꺼져 있고 독자가 켤 때만 돈다
+    assert.equal(await deck.getAttribute('data-autoplay'), 'paused');
+    assert.equal(await page.locator('.nat-playback').innerText(), '자동 넘김 켜기');
+    await page.locator('.nat-playback').click();
+    await page.locator('.nat-playback').blur();
     await page.mouse.move(-20, -20);
     await page.waitForFunction(() => document.querySelector('.nat-deck').dataset.autoplay === 'running');
     const title = page.locator('#natArticleTitle');
