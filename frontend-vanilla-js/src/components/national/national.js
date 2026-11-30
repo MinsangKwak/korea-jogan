@@ -62,7 +62,8 @@ function renderNational() {
   newsPlaybackController?.abort();
   const it = newsView === 'it';
   const N = it ? itEdition() : D.national;
-  const order = it ? IT_CATS : NAT_CATS;
+  // 독자가 고른 관심 분야가 있으면 그 분야를 앞에 둔다(reader-kit.js, 브라우저에만 저장)
+  const order = it ? (window.kjReader?.itOrder(IT_CATS) || IT_CATS) : NAT_CATS;
   const name = it ? 'IT' : '전국';
   const heading = $('natH');
   const tag = it ? 'h1' : 'h2';
@@ -230,6 +231,7 @@ function renderNational() {
       if (list.length > 1 && (manual || !it)) expandFor(buttons[index].parentElement);
     }
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    document.dispatchEvent(new CustomEvent('kj:news-select', { detail: { view: newsView, item: selected, index, article: active, manual } }));
     if (focusTitle) {
       title.focus({ preventScroll: true });
       const bounds = title.getBoundingClientRect();
@@ -290,6 +292,8 @@ function renderNational() {
     });
     collapse(headlines, { limit: it ? 6 : 5, noun: '건', start: true });
   }
+  // 읽음 표시·이어 읽기·단축키가 같은 목록과 이동 함수를 쓴다(reader-kit.js, palette.js)
+  document.dispatchEvent(new CustomEvent('kj:news', { detail: { view: newsView, list, buttons, select: (index) => select(index, true, true), step: (by) => step(by, true) } }));
   select(0);
 }
 

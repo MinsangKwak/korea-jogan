@@ -86,3 +86,14 @@
 .discovery-main .discovery-note,.discovery-main>.discovery-card,.discovery-phases,.discovery-main .question-related,.discovery-timeline,.issue-sources,.discovery-main .issue-source-group{max-width:var(--measure)}
 .discovery-main .discovery-note p,.discovery-main .discovery-card p,.discovery-main .question-related p{max-width:none}
 .discovery-note>h2:first-child,.discovery-main>.discovery-card>h2:first-child{margin-top:0}
+/* 작동 원리 페이지: 발행 흐름 그림과 단계별 코드 목록 */
+.how-flow{margin:28px 0;overflow-x:auto}
+.how-flow svg{display:block;width:100%;min-width:640px;height:auto}
+.how-flow figcaption{color:var(--ink-3);font-size:.82rem}
+.how-box{fill:var(--surface-raised);stroke:var(--brand);stroke-width:2}
+.how-name{fill:var(--ink);font:700 17px var(--font-sans)}
+.how-time{fill:var(--ink-3);font:500 14px var(--font-sans)}
+.how-arrow{fill:none;stroke:var(--ink-3);stroke-width:2}
+.how-steps{display:grid;gap:16px;padding-left:1.4rem}
+.how-steps h3{margin:0}
+.how-steps p{margin:4px 0}
