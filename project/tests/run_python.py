@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 # 지난 측정에서 오래 걸린 모듈을 먼저 시작해 마지막에 혼자 남는 시간을 줄인다
-SLOW_FIRST = ("pipeline.test_preview", "pipeline.test_daily_publish", "pipeline.test_publication_recovery", "pipeline.test_discovery", "pipeline.test_build_pages")
+SLOW_FIRST = ("pipeline.test_daily_publish", "pipeline.test_publication_recovery", "pipeline.test_discovery", "pipeline.test_build_pages")
 
 
 def modules():
