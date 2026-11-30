@@ -154,3 +154,28 @@ function measureLawPage() {
   document.body.append(frame);
 }
 if (document.currentScript?.hasAttribute('data-law-pageview')) measureLawPage();
+
+// 실사용 성능(N19). 별도 라이브러리 없이 LCP·CLS·INP(가장 느린 상호작용)를 모아 탭을 숨기거나 떠날 때 GA4로 한 번 보낸다
+// 원문·검색어 같은 내용은 보내지 않고 숫자와 지면 종류만 남긴다
+function trackVitals() {
+  if (!GA || typeof PerformanceObserver !== 'function') return;
+  const supported = PerformanceObserver.supportedEntryTypes || [];
+  const vitals = { lcp: 0, cls: 0, inp: 0 };
+  const watch = (type, handle, options = {}) => {
+    if (!supported.includes(type)) return;
+    try { new PerformanceObserver((list) => list.getEntries().forEach(handle)).observe({ type, buffered: true, ...options }); } catch { /* 지원하지 않는 항목은 건너뛴다 */ }
+  };
+  watch('largest-contentful-paint', (entry) => { vitals.lcp = Math.round(entry.startTime); });
+  watch('layout-shift', (entry) => { if (!entry.hadRecentInput) vitals.cls += entry.value; });
+  watch('event', (entry) => { if (entry.interactionId) vitals.inp = Math.max(vitals.inp, Math.round(entry.duration)); }, { durationThreshold: 40 });
+  let sent = false;
+  const send = () => {
+    if (sent || !window.gtag || !vitals.lcp) return;
+    sent = true;
+    const kind = (document.querySelector('meta[name="kj-page-kind"]') || {}).content || (document.body?.dataset.view ? 'edition' : 'page');
+    window.gtag('event', 'web_vitals', { lcp_ms: vitals.lcp, cls_x1000: Math.round(vitals.cls * 1000), inp_ms: vitals.inp, page_kind: kind, transport_type: 'beacon' });
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) send(); });
+  window.addEventListener('pagehide', send);
+}
+trackVitals();

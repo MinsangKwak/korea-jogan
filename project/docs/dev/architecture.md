@@ -25,7 +25,7 @@ Python이 발행 전에 신문과 정치 질문을 HTML로 만듭니다. 독자�
 
 ## 데이터 지도
 
-[발행 JSON](../../../frontend-vanilla-js/data/)을 화면·페이지 생성기·검사기가 함께 읽습니다. 테마·글자 크기 등 독자의 설정은 브라우저에 저장합니다. [필드별 규격](../planning/data-spec.md)
+[발행 JSON](../../../frontend-vanilla-js/data/)을 화면·페이지 생성기·검사기가 함께 읽습니다. 테마·글자 크기·읽음 표시·저장한 기사·관심 분야·이어 읽기 위치는 서버로 보내지 않고 브라우저 localStorage에만 저장합니다. [필드별 규격](../planning/data-spec.md)
 
 | 파일 | 역할 | 쓰는 쪽 | 읽는 쪽 |
 | --- | --- | --- | --- |
@@ -37,6 +37,9 @@ Python이 발행 전에 신문과 정치 질문을 HTML로 만듭니다. 독자�
 | `corrections.json` | 전체 호의 정정 이력 | 운영자 | `footer.js`, `validate.py` |
 | `live.json` | ECOS 최신 일별 확정값. Git에 없음 | `build_live.py`(배포 시) | `economy.js` 숫자 띠 |
 | `visits.json`(비공개) | GA4 지난 30일 날짜별 조회수·사용자·방문과 어제 많이 본 주소 5개. Git과 공개 사이트에 없음 | `build_visits.py`(배포 시, 하루 1회만 조회) | Actions 아티팩트 `visits`(GitHub 로그인 사용자만 내려받기). 실행 로그에는 기준일만 남김 |
+| `it-glossary.json` | IT 용어 풀이. 편집자가 직접 씀 | 편집자 | `insights.js`(기사별 용어 풀이) |
+| `it-insights.json` | 키워드 흐름·관련 지난 기사·복습 문제·끊긴 원문 주소. Git에 없음 | `build_it_extras.py`(배포 시, 링크 확인은 `--check-links`로 한 번) | `insights.js` |
+| `llms.txt`·`llms-full.txt`·`feed.json`·`it/today.json`·`it/*/index.md`·`embed/it/` | AI 도구·피드·위젯용 정적 파일. Git에 없음 | `build_it_extras.py`(배포 시) | AI 검색·답변 도구, 블로그·노션 위젯. [AI 수집](../planning/ai-discovery.md) |
 | `build-info.json` | 실제 배포 소스. Git에 없음 | `build_info.py`(배포 시) | `verify_publication.py`, 관리자, 복구 확인 |
 
 [법률 수록본](../../../frontend-vanilla-js/law/data/)은 판례면을 열 때 불러옵니다. 판례 보관함은 선택한 식별번호와 분야를 현재 도메인의 브라우저 저장소에 보관하고, 판결 내용은 해당 분야 파일에서 다시 읽습니다. [보관함 구현](../../../frontend-vanilla-js/law/library.js) · [자료의 범위와 갱신 방법](../planning/law-data.md)
@@ -96,6 +99,8 @@ Python이 발행 전에 신문과 정치 질문을 HTML로 만듭니다. 독자�
 | 지면 글꼴 | 기기에 설치된 한글 명조·고딕을 먼저 사용하고 한글 글리프가 없으면 같은 출처의 WOFF2를 불러옴 |
 | 지면 CSS·JS | 홈·날짜별 조간의 CSS와 실행 순서가 같은 스크립트를 배포 시 묶고, 내용 해시를 URL에 붙입니다. 새 코드와 기존 캐시를 구분하며 같은 파일은 다음 호에서도 재사용합니다. |
 | 경제 슬라이더 | 영역 800px 전 지연 로드, 실패·늦은 전환 시 전체 격자 유지 |
+| IT 데이터 카드 | `it-insights.json`·`it-glossary.json`을 본문 뒤에 한 번 읽고, 실패하면 화면에서 매체 분포만 계산해 표시 |
+| 오프라인 읽기 | [sw.js](../../../frontend-vanilla-js/sw.js)가 지면·호 JSON은 네트워크 우선, 해시를 붙인 `/assets/`만 보관본 우선. 최근 지면 6개·자원 60개까지만 보관하고 관리자·API는 거치지 않음. CSP `worker-src 'self'`는 독자 지면에만 |
 
 배치·테마·탐색 동작은 [디자인 가이드](../design/guide.md)에 정리했습니다. 동적으로 그리는 신문 본문의 문자열은 공통 UI 함수에서 `textContent`로 삽입합니다. [UI 함수](../../../frontend-vanilla-js/src/core/ui.js)
 
@@ -115,7 +120,7 @@ Python이 발행 전에 신문과 정치 질문을 HTML로 만듭니다. 독자�
 | 발행 자료 | 호별 필수값, 상태, 링크 형식과 수치의 일관성. 배포 검사에서는 초안도 걸러냅니다. | `python3 backend-python/pipeline/publish/validate.py --deploy` |
 | 디자인 토큰 | 원본 JSON과 생성된 CSS의 일치 | `python3 backend-python/pipeline/build/build_tokens.py --check` |
 | 생성기·발행기 | 질문별 페이지, 호별 HTML, 발행 자료 선별과 공개본 검증 | `python3 -m unittest discover -s project/tests` |
-| 독자·관리자 화면 | Chromium에서 판례 검색, 키보드 조작, 지면 로딩·오류, 관리자 권한별 상태와 미리보기 확인 | `cd project/tests/browser && npm ci && npx playwright install chromium && npm test` |
+| 독자·관리자 화면 | Chromium에서 판례 검색, 키보드 조작, 지면 로딩·오류, 관리자 권한별 상태와 미리보기, 독자 도구·오프라인 읽기, axe 접근성 위반 0, 첫 화면 [성능 예산](../../tests/browser/budget.json) 확인 | `cd project/tests/browser && npm ci && npx playwright install chromium && npm test` |
 | PR 커밋 제목 | 종류·범위·길이·문장부호 | `node project/tools/check_commit_msg.mjs --range origin/main..HEAD` |
 
 판결문과 보도 원문의 사실관계, 인용 수치의 계산 과정은 편집자가 직접 대조합니다. [편집 기준](../planning/editorial.md)

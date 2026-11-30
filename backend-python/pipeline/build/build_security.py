@@ -94,7 +94,8 @@ def policy(page: str, admin: bool = False, *, law: bool = False) -> str:
         "frame-src": frames,
         "form-action": forms,
         "manifest-src": ["'self'"],
-        "worker-src": ["'none'"],
+        # 독자 지면만 오프라인 읽기용 서비스 워커(/sw.js)를 등록한다. 관리자·법률 지면은 막는다
+        "worker-src": ["'none'"] if admin or law else ["'self'"],
     }
     return "; ".join(name + " " + " ".join(values) for name, values in directives.items())
 
