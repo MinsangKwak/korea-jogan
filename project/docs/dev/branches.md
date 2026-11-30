@@ -50,7 +50,8 @@ flowchart LR
 | 파일 | 트리거 | 책임 |
 | --- | --- | --- |
 | [check.yml](../../../.github/workflows/check.yml) | `main` 대상 PR, `daily/**` push | 쓰기 권한 없이 [공통 검사 작업](../../../.github/actions/verify/action.yml) 실행 = `verify-ci` |
-| Vercel Git 연동 | `dev/**` 브랜치 push(그 밖의 브랜치는 자동 배포 끔) | [build_preview.py](../../../backend-python/pipeline/build/build_preview.py)로 보호된 미리보기 빌드 |
+| Vercel Git 연동(지면 미리보기 `korea-jogan-dev`) | `dev/**` 브랜치 push(그 밖의 브랜치는 자동 배포 끔) | [build_preview.py](../../../backend-python/pipeline/build/build_preview.py)로 보호된 미리보기 빌드 |
+| Vercel Git 연동(기사 API `korea-jogan-backend`) | `main` push만(2026.11.30부터 PR·작업 브랜치 미리보기 끔) | [backend-python/vercel.json](../../../backend-python/vercel.json)의 `git.deploymentEnabled`로 운영 기사 API·Swagger만 갱신 |
 | [deploy-pages.yml](../../../.github/workflows/deploy-pages.yml) | `main` push, 수동(고정 SHA), 평일 KST 17:17 하루 1회 | 배포 SHA 고정 → 같은 SHA의 전체 검사 성공 증거가 없으면 전체 검사 → `validate --deploy` → RSS·사이트맵·호별 HTML·`live.json`·`build-info.json` 생성, 비공개 `visits.json`(하루 1회)은 아티팩트로 보관 → Pages → 공개 확인. 실패 시 같은 소스로 최대 두 번 재시도 |
 | [publish.yml](../../../.github/workflows/publish.yml) | KST 06:00·06:07·06:37·07:17·08:17 (`main` 참조) | 오늘 `daily` SHA의 CI 확인 → 허용 데이터만 준비 → 자동 승인 → `main` 반영 → Pages 호출 → 공개 `build-info.json` 오늘 호·SHA 대조 |
 | [daily.yml](../../../.github/workflows/daily.yml) | 매일 04:30 KST·수동 | RSS 원자료·이슈 추적 편집 후보. ECOS는 수동 실행 시 수집 |
