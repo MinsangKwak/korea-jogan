@@ -290,6 +290,8 @@ class DiscoveryTest(unittest.TestCase):
         self.assertIn("수출 10% 증가", doc.visible)
         self.assertIn(f"/it/{date}-03/", doc.links)
         self.assertIn("/" + date, doc.links)
+        # 받아보기 링크는 닫힌 안내를 펼치는 공통 처리(data-reader-subscribe)를 쓴다
+        self.assertIn('href="#readerSubscribe" data-reader-subscribe="it_page"', pages[first]["body"])
         self.assertTrue(pages[first]["title"].startswith("반도체 수출 늘어 · IT 뉴스 요약"))
         hub = Document(pages["it/index.html"]["body"])
         self.assertIn(f"/it/{date}-01/", hub.links)
