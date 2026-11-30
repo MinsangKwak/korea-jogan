@@ -17,7 +17,7 @@ HTML·CSS·바닐라 JavaScript로 접근 가능한 지면을 만들고, Python�
 | [.github/](.github/) | PR 검사와 일일 발행, 운영 지면의 GitHub Pages 배포를 자동화합니다. | [공통 검사](.github/actions/verify/action.yml) · [운영 배포](.github/workflows/deploy-pages.yml) |
 | [project/docs/](project/docs/README.md) | 기획·편집 기준, 설계 판단, 운영 절차와 화면 자료를 모읍니다. | [화면·접근성](project/docs/design/guide.md) · [기술 구조](project/docs/dev/architecture.md) · [저장소 작업 지침](project/docs/CONTRIBUTING.md) |
 | [project/tests/](project/tests/) | 수집·발행, 기사 API, 검색 규칙과 브라우저 동작을 검증합니다. | [파이프라인](project/tests/pipeline/) · [백엔드](project/tests/backend/) · [프런트엔드](project/tests/frontend/) · [브라우저](project/tests/browser/) |
-| [project/tools/](project/tools/) | Git 작업 환경, 검사 브라우저, 앱 아이콘 생성과 선택형 개발 미리보기 빌드를 관리합니다. | [Git 설정](project/tools/setup_git.py) · [브라우저 준비](project/tools/install_browser.py) · [미리보기 설정](project/tools/vercel-preview/vercel.json) |
+| [project/tools/](project/tools/) | Git 작업 환경, 검사 브라우저, 앱 아이콘 생성을 관리합니다. | [Git 설정](project/tools/setup_git.py) · [브라우저 준비](project/tools/install_browser.py) |
 
 저장소 루트의 문서는 이 README와 [라이선스](LICENSE)입니다. 개발과 운영에 쓰는 문서는 [문서 안내](project/docs/README.md)에서 주제별로 찾을 수 있습니다.
 
@@ -59,12 +59,11 @@ HTML·CSS·바닐라 JavaScript로 접근 가능한 지면을 만들고, Python�
 
 ## 로컬 실행과 검증
 
-Python 3.12와 Node.js 22를 사용합니다. 새로 복제한 저장소나 기존 로컬 작업본에서 첫 명령을 한 번 실행해 커밋 훅을 설정합니다. 이어서 미리보기를 빌드한 뒤 `http://localhost:8001`을 엽니다.
+Python 3.12와 Node.js 22를 사용합니다. 새로 복제한 저장소나 기존 로컬 작업본에서 첫 명령을 한 번 실행해 커밋 훅을 설정합니다. 이어서 지면 폴더를 그대로 띄운 뒤 `http://localhost:8001`을 엽니다. 묶음 CSS·JS 대신 원본 파일을 읽고 호 데이터는 `data/issues/`에서 받습니다.
 
 ```bash
 python3 project/tools/setup_git.py
-python3 backend-python/pipeline/build/build_preview.py
-python3 -m http.server -d project/tools/vercel-preview/dist-preview 8001
+python3 -m http.server -d frontend-vanilla-js 8001
 ```
 
 <details>
@@ -73,7 +72,8 @@ python3 -m http.server -d project/tools/vercel-preview/dist-preview 8001
 ```bash
 python3 backend-python/pipeline/publish/validate.py
 python3 backend-python/pipeline/build/build_tokens.py --check
-python3 -m unittest discover -s project/tests
+python3 -m pip install -r project/tests/requirements.txt
+python3 project/tests/run_python.py
 cd project/tests/browser
 npm ci
 npx playwright install chromium
