@@ -36,12 +36,13 @@ def utility(label, edition=False, subscribe_here=False):
 
 def markup(section="", *, edition=False, label="", subscribe_here=False):
     links = []
-    for key, href, label in SECTIONS:
+    # 반복 변수가 위치 표시(label) 인자를 덮어쓰지 않게 이름을 따로 둔다
+    for key, href, name in SECTIONS:
         state = ' aria-current="page"' if key == section else ''
         if edition and key in ("it", "national"):
             href = href[1:]
             state += f' data-view-tab="{key}"'
-        links.append(f'<li><a href="{href}"{state}>{label}</a></li>')
+        links.append(f'<li><a href="{href}"{state}>{name}</a></li>')
     big = switch("big", "bigBtn" if edition else "discoveryBig", "글자 크게")
     theme = switch("theme", "themeToggle" if edition else "discoveryTheme", "어두운 화면")
     return f'''<!-- site-header -->

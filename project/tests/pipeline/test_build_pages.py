@@ -43,6 +43,12 @@ class PagesTest(unittest.TestCase):
     def ld(self, page):
         return json.loads(build_pages.LDJSON.search(page).group(1))
 
+    def test_header_location_keeps_its_own_label(self):
+        markup = build_pages.site_header.markup
+        self.assertIn('<span id="paperSection">이슈 추적</span>', markup("topics", label="이슈 추적"))
+        self.assertIn('<span id="paperSection">편집국</span>', markup())
+        self.assertIn('<span id="paperSection">IT 브리핑</span>', markup(edition=True))
+
     def test_header_and_it_summary_survive_static_publication(self):
         build_pages.build()
         paths = ["index.html", f"{DATE}.html", "topics/index.html", "regions/index.html",
@@ -112,6 +118,16 @@ class PagesTest(unittest.TestCase):
         build_pages.build()
         self.assertIn('<h1 id="leadH"></h1>', (build_pages.PUBLIC / "index.html").read_text(encoding="utf-8"))
 
+    def test_edition_heading_prefers_it_and_falls_back_to_lead(self):
+        issue = {"date": DATE, "lead": {"headline": "종합 머리기사", "standfirst": "종합 요약"},
+                 "it": {"flow": ["IT 흐름 첫 문단"], "items": [{"title": "반도체 수출 늘어", "summary": "요약", "url": "https://example.com/a"}]}}
+        title, desc = build_pages.edition_heading(issue)
+        self.assertEqual(title, "반도체 수출 늘어 외 IT 뉴스 | 2026년 10월 19일 대한민국 조간")
+        self.assertTrue(desc.startswith("2026년 10월 19일 IT 뉴스 요약 1건. IT 흐름 첫 문단"))
+        issue["it"] = {}
+        issue["national"] = {"items": []}
+        self.assertEqual(build_pages.edition_heading(issue)[0], "종합 머리기사 | 2026년 10월 19일 대한민국 조간")
+
     def test_issue_page_has_own_head_and_digest(self):
         build_pages.build()
         page = (self.tmp / "frontend-vanilla-js" / f"{DATE}.html").read_text(encoding="utf-8")
@@ -119,7 +135,10 @@ class PagesTest(unittest.TestCase):
         headline = self.issue["lead"]["headline"]
         self.assertIn(f'<link rel="canonical" href="{url}">', page)
         self.assertIn(f'<meta name="kj-date" content="{DATE}">', page)
-        title = build_pages.esc(headline) + " | 2026년 10월 19일 대한민국 조간"
+        items = build_pages.it_items(self.issue)
+        # 첫 화면이 IT 브리핑이라 IT 기사가 있으면 그 머리기사가 호의 제목이 된다
+        expected = (build_pages.build_discovery.short_title(items[0]["title"]) + " 외 IT 뉴스") if items else headline
+        title = build_pages.esc(expected + " | 2026년 10월 19일 대한민국 조간")
         self.assertIn(f"<title>{title}</title>", page)
         self.assertIn(f'<meta property="og:title" content="{title}">', page)
         self.assertIn(f'<meta name="twitter:title" content="{title}">', page)
@@ -130,7 +149,7 @@ class PagesTest(unittest.TestCase):
         article = [g for g in self.ld(page)["@graph"] if g["@type"] == "NewsArticle"]
         self.assertEqual(len(article), 1)
         self.assertEqual(article[0]["url"], url)
-        description = build_pages.clip("2026년 10월 19일 대한민국 조간. " + self.issue["lead"]["standfirst"])
+        description = build_pages.edition_heading(self.issue)[1]
         self.assertEqual(article[0]["description"], description)
         for key in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
             self.assertIn(f'<meta {key} content="{build_pages.esc(description)}">', page)
