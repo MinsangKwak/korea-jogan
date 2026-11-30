@@ -125,7 +125,8 @@ function trackSections() {
       else if (entry.target.id === current) enter('');
     });
   }, { rootMargin: '-45% 0px -45% 0px' });
-  SECTIONS.forEach(([id]) => { const el = document.getElementById(id); if (el) observer.observe(el); });
+  // IT 첫 화면(itBriefing)은 메뉴 섹션 목록에 없지만 첫 방문자가 가장 먼저 보는 영역이라 함께 잰다
+  [...SECTIONS, ['itBriefing']].forEach(([id]) => { const el = document.getElementById(id); if (el) observer.observe(el); });
   ['scroll', 'wheel', 'pointerdown', 'keydown', 'touchstart'].forEach((type) => window.addEventListener(type, () => {
     settle();
     active = performance.now();
@@ -155,6 +156,14 @@ function measureLawPage() {
 }
 if (document.currentScript?.hasAttribute('data-law-pageview')) measureLawPage();
 
+// Google Web Vitals 기준 등급. good·ni(개선 필요)·poor. INP는 상호작용이 있었을 때만 매긴다
+function vitalRatings(vitals) {
+  const grade = (value, good, poor) => (value <= good ? 'good' : value <= poor ? 'ni' : 'poor');
+  const result = { lcp: grade(vitals.lcp, 2500, 4000), cls: grade(vitals.cls, 0.1, 0.25) };
+  if (vitals.inp > 0) result.inp = grade(vitals.inp, 200, 500);
+  return result;
+}
+
 // 실사용 성능(N19). 별도 라이브러리 없이 LCP·CLS·INP(가장 느린 상호작용)를 모아 탭을 숨기거나 떠날 때 GA4로 한 번 보낸다
 // 원문·검색어 같은 내용은 보내지 않고 숫자와 지면 종류만 남긴다
 function trackVitals() {
@@ -174,6 +183,8 @@ function trackVitals() {
     sent = true;
     const kind = (document.querySelector('meta[name="kj-page-kind"]') || {}).content || (document.body?.dataset.view ? 'edition' : 'page');
     window.gtag('event', 'web_vitals', { lcp_ms: vitals.lcp, cls_x1000: Math.round(vitals.cls * 1000), inp_ms: vitals.inp, page_kind: kind, transport_type: 'beacon' });
+    // 이벤트 매개변수는 GA4 맞춤 측정기준 없이 조회할 수 없어 등급을 이벤트 이름에 담는다(관리자 화면이 이름으로 센다)
+    for (const [name, rating] of Object.entries(vitalRatings(vitals))) window.gtag('event', 'vitals_' + name + '_' + rating, { page_kind: kind, transport_type: 'beacon' });
   };
   document.addEventListener('visibilitychange', () => { if (document.hidden) send(); });
   window.addEventListener('pagehide', send);

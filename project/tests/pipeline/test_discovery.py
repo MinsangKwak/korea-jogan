@@ -295,6 +295,10 @@ class DiscoveryTest(unittest.TestCase):
         self.assertTrue(pages[first]["title"].startswith("반도체 수출 늘어 · IT 뉴스 요약"))
         hub = Document(pages["it/index.html"]["body"])
         self.assertIn(f"/it/{date}-01/", hub.links)
+        # 방문당 1페이지를 넘기도록 원문 아래에 다음 기사를 한 건 크게 둔다. 호의 마지막 기사에는 다음 기사가 없을 수 있다
+        self.assertIn(f'<nav class="discovery-next" aria-label="다음 기사"><a href="/it/{date}-03/" data-next-article><span>다음 IT 기사 →</span>', pages[first]["body"])
+        self.assertLess(pages[first]["body"].index('id="source"'), pages[first]["body"].index("discovery-next"))
+        self.assertEqual(pages[third]["body"].count("discovery-next"), 0)
 
     def test_compare_titles_are_short_and_rss_fallback_has_no_page(self):
         issues = copy.deepcopy(self.issues)

@@ -22,5 +22,16 @@ class FrontendPropertiesTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stdout[-4000:] + result.stderr[-2000:])
 
 
+class AdminInsightsTest(unittest.TestCase):
+    """관리자 화면 통계 해석(admin/insights.js)은 node만 있으면 돈다."""
+
+    def test_admin_insights(self):
+        if not shutil.which("node"):
+            self.skipTest("node가 없어 관리자 통계 해석 검사를 건너뜁니다")
+        script = REPO / "project/tests/frontend/admin-insights.mjs"
+        result = subprocess.run(["node", "--test", str(script)], cwd=REPO, capture_output=True, text=True, timeout=120)
+        self.assertEqual(result.returncode, 0, result.stdout[-4000:] + result.stderr[-2000:])
+
+
 if __name__ == "__main__":
     unittest.main()

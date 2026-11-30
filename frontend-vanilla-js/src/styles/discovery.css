@@ -97,3 +97,10 @@
 .how-steps{display:grid;gap:16px;padding-left:1.4rem}
 .how-steps h3{margin:0}
 .how-steps p{margin:4px 0}
+/* 다음 IT 기사. 원문 바로 아래에서 다음 읽을거리 한 건을 크게 보인다 */
+.discovery-next{margin-block:28px}
+.discovery-next a{display:grid;gap:6px;padding:18px 20px;border:1px solid var(--line-strong);border-left:4px solid var(--brand);border-radius:var(--radius-sm,6px);color:var(--ink);text-decoration:none;min-height:44px}
+.discovery-next a:hover{background:var(--surface)}
+.discovery-next a:focus-visible{outline:2px solid var(--focus,var(--brand));outline-offset:2px}
+.discovery-next span{color:var(--brand);font-size:.82rem;font-weight:700}
+.discovery-next strong{font-size:1.05rem;line-height:1.5}
