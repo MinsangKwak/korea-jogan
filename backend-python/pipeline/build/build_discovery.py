@@ -469,6 +469,15 @@ def it_article(issue: dict, item: dict, slug: str, siblings: list[tuple[dict, di
     read = "원문 본문을 읽고 요약했습니다." if item.get("body_read") else "원문 제목과 공개 요약만 확인했습니다."
     content += (f'<section aria-labelledby="source"><h2 id="source">원문</h2><p>{source_link(item["url"], item["title"] + " · " + (item.get("outlet") or "원문"))}</p>'
                 f'<p class="discovery-meta">{esc(read)} 자세한 내용과 이후 달라진 사실은 원문에서 확인하세요.</p></section>')
+    # 방문 한 번에 1.05페이지만 읽어(2026-11 GA4 30일) 원문 바로 아래에 다음 기사 한 건을 크게 둔다
+    # 순서는 IT 브리핑 목록 그대로(최신 호부터, 호 안에서는 번호 순)라 호의 마지막 기사는 앞선 호의 첫 기사로 이어진다
+    order = [other_slug for _, _, other_slug in siblings]
+    position = order.index(slug) if slug in order else -1
+    if 0 <= position < len(order) - 1:
+        next_row, next_item, next_slug = siblings[position + 1]
+        label = "다음 IT 기사" if next_row["date"] == date else f'앞선 {next_row["date"]}호 첫 기사'
+        content += (f'<nav class="discovery-next" aria-label="다음 기사"><a href="/it/{next_slug}/" data-next-article>'
+                    f'<span>{esc(label)} →</span><strong>{esc(next_item["title"])}</strong></a></nav>')
     links = "".join(f'<li><a href="/it/{other_slug}/">{esc(other["title"])}</a></li>'
                     for row, other, other_slug in siblings if row["date"] == date and other_slug != slug)
     if links:

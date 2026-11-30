@@ -60,11 +60,11 @@
       <p class="kj-badge kj-badge--muted" id="connection">연결 전</p>
     </div>
 
-    <nav class="operations-nav" aria-label="운영 업무"><a href="#publishTitle">신문 발행</a><a href="#lawStatusTitle">판례 데이터</a><a href="#authTitle">독자 통계</a><a href="#searchTitle">검색 실적</a></nav>
+    <nav class="operations-nav" aria-label="운영 업무"><a href="#publishTitle">신문 발행</a><a href="#lawStatusTitle">판례 데이터</a><a href="#authTitle">독자 통계</a><a href="#readerTitle">독자 이해</a><a href="#searchTitle">검색 실적</a></nav>
     <section class="admin-section" aria-labelledby="publishTitle">
       <div class="admin-section-head"><div><p class="admin-eyebrow">오늘의 운영</p><h2 id="publishTitle">발행 현황</h2></div><a href="https://github.com/MinsangKwak/korea-jogan/actions">배포 기록 ↗</a></div>
       <p id="publishMessage" role="status">공개된 최신 호를 확인하고 있습니다.</p>
-      <dl class="admin-publish" id="publishData" hidden><div><dt>최신 호</dt><dd id="latestIssue">—</dd></div><div><dt>공개 호</dt><dd id="issueCount">—</dd></div><div><dt>확인 방식</dt><dd id="reviewMode">—</dd></div><div><dt>확인 기록 시각</dt><dd id="reviewTime">—</dd></div><div><dt>발행 경로</dt><dd id="publishRoute">—</dd></div><div><dt>최근 7일 공개</dt><dd id="publishWeek">—</dd></div><div><dt>마지막 배포</dt><dd id="deployTime">—</dd></div></dl>
+      <dl class="admin-publish" id="publishData" hidden><div><dt>최신 호</dt><dd id="latestIssue">—</dd></div><div><dt>공개 호</dt><dd id="issueCount">—</dd></div><div><dt>확인 방식</dt><dd id="reviewMode">—</dd></div><div><dt>확인 기록 시각</dt><dd id="reviewTime">—</dd></div><div><dt>발행 경로</dt><dd id="publishRoute">—</dd></div><div><dt>최근 7일 공개</dt><dd id="publishWeek">—</dd></div><div><dt>마지막 배포</dt><dd id="deployTime">—</dd></div><div><dt>원문 링크 점검</dt><dd id="linkHealth">—</dd></div></dl>
       <button type="button" class="kj-btn kj-btn--secondary" id="retryPublish" hidden>발행 현황 다시 확인</button>
       <p><a href="https://korea-jogan-backend.vercel.app/api/docs/">Python 백엔드 API 조회</a></p>
       <p id="catalogStatus" role="status">기사 API의 최신 호를 확인하고 있습니다.</p>
@@ -105,8 +105,9 @@
 
     <div id="privateData" hidden>
       <section aria-labelledby="glanceTitle" class="admin-section" id="reportSection">
-        <div class="admin-section-head"><div><p class="admin-eyebrow">01 / OVERVIEW</p><h2 id="glanceTitle">오늘과 이번 주</h2></div><div class="admin-actions"><span class="admin-muted" id="reportClock">불러오기 전</span><button class="kj-btn kj-btn--secondary" type="button" id="refresh">새로고침</button></div></div>
+        <div class="admin-section-head"><div><p class="admin-eyebrow">01 / OVERVIEW</p><h2 id="glanceTitle">오늘과 이번 주</h2></div><div class="admin-actions"><span class="kj-badge kj-badge--muted" id="realtime" role="status">지금 접속 —</span><span class="admin-muted" id="reportClock">불러오기 전</span><button class="kj-btn kj-btn--secondary" type="button" id="refresh">새로고침</button></div></div>
         <p id="reportError" class="admin-error" role="status"></p>
+        <article class="admin-panel admin-notes" aria-labelledby="notesTitle"><h3 id="notesTitle">숫자가 말하는 것</h3><p class="admin-muted">선택한 기간의 숫자를 규칙으로 읽은 요약입니다. 표본이 작으면 판단을 미룹니다.</p><ul id="notes"><li>통계를 불러오면 여기에 먼저 볼 점을 적습니다.</li></ul></article>
         <div class="admin-kpis">
           <div class="admin-stat admin-stat--lead"><span>오늘 방문자</span><strong id="todayUsers">—</strong><small id="todayNote">오늘 0시부터 · 고유 사용자</small></div>
           <div class="admin-stat"><span>오늘 1인 평균 체류</span><strong id="todayTime">—</strong><small>화면을 실제로 보고 있던 시간</small></div>
@@ -117,9 +118,9 @@
 
       <section aria-labelledby="reportTitle" class="admin-section">
         <div class="admin-section-head"><div><p class="admin-eyebrow">02 / REPORT</p><h2 id="reportTitle">이용 흐름</h2></div><label class="admin-period" for="period">기간 <select id="period"><option value="today">오늘</option><option value="7daysAgo" selected>최근 7일</option><option value="28daysAgo">최근 28일</option></select></label></div>
-        <p class="admin-goal" id="goalProgress" role="status">기간을 최근 28일로 고르면 첫 4주 목표(외부 방문자 100명) 진행률을 함께 보여 줍니다.</p>
+        <p class="admin-goal" id="goalProgress" role="status">기간을 최근 28일로 고르면 4주 목표(외부 방문자 150명) 진행률을 함께 보여 줍니다.</p>
         <p class="admin-muted" id="reportTime">기간별 보고서는 GA4 속성 시간대를 따르며, 오늘의 수치는 집계가 늦을 수 있습니다.</p>
-        <div class="admin-summary"><div class="admin-stat"><span>방문자</span><strong id="reportUsers">—</strong></div><div class="admin-stat"><span>조회수</span><strong id="reportViews">—</strong></div><div class="admin-stat"><span>세션</span><strong id="reportSessions">—</strong></div><div class="admin-stat"><span>1인 평균 체류</span><strong id="reportTimeAvg">—</strong></div></div>
+        <div class="admin-summary admin-summary--six"><div class="admin-stat"><span>방문자</span><strong id="reportUsers">—</strong><small id="reportUsersDelta"></small></div><div class="admin-stat"><span>조회수</span><strong id="reportViews">—</strong><small id="reportViewsDelta"></small></div><div class="admin-stat"><span>세션</span><strong id="reportSessions">—</strong><small id="reportSessionsDelta"></small></div><div class="admin-stat"><span>1인 평균 체류</span><strong id="reportTimeAvg">—</strong><small id="reportTimeDelta"></small></div><div class="admin-stat"><span>방문당 페이지</span><strong id="reportDepth">—</strong><small>조회수 ÷ 세션</small></div><div class="admin-stat"><span>참여율</span><strong id="reportEngagement">—</strong><small>10초 넘게 머물거나 2페이지 이상 본 방문</small></div></div>
         <div class="admin-grid admin-grid--wide">
           <article class="admin-panel">
             <h3>방문자 추이</h3>
@@ -160,6 +161,18 @@
           <article class="admin-panel"><h3>읽기·받아보기 행동</h3><p class="admin-muted">전체 지면의 법률면 이동과 RSS 열기·주소 복사를 확인합니다. 법률면 전체 이동에는 경로별 집계를 시작하기 전의 클릭도 포함됩니다.</p><div id="readerActions"></div></article>
         </div>
         <p class="admin-muted" id="acquisitionNote">상위 10개 기준입니다. 방문자 수는 여러 항목에 겹칠 수 있어 합산하지 않습니다.</p>
+      </section>
+      <section class="admin-section" aria-labelledby="readerTitle">
+        <div class="admin-section-head"><div><p class="admin-eyebrow">03 / READERS</p><h2 id="readerTitle">독자는 어떻게 읽고 있나요</h2></div><button class="kj-btn kj-btn--secondary" type="button" id="exportCsv" disabled>이 기간 표를 CSV로 저장</button></div>
+        <p class="admin-muted">위에서 선택한 기간을 함께 사용합니다. 원문·검색어 같은 내용은 수집하지 않고 횟수만 셉니다.</p>
+        <div class="admin-grid">
+          <article class="admin-panel"><h3>어디서 알고 왔나요</h3><p class="admin-muted">유입 출처를 AI 답변 도구·검색엔진·커뮤니티·직접 방문으로 묶은 세션 수입니다.</p><div id="sourceGroups"></div></article>
+          <article class="admin-panel"><h3>언제 읽나요</h3><p class="admin-muted">요일·4시간 단위 조회수 · GA4 속성 시간대 기준 · 진할수록 많이 읽음</p><div class="admin-table-scroll" id="heatmap" tabindex="0" role="region" aria-label="요일과 시간대별 조회수"></div></article>
+          <article class="admin-panel"><h3>끝까지 읽고 원문으로 갔나요</h3><p class="admin-muted">고정 페이지별 조회 중 페이지 끝까지 내려간 비율과 원문 기사를 연 비율입니다.</p><div class="admin-table-scroll" id="pageDepth" tabindex="0" role="region" aria-label="페이지별 끝까지 읽은 비율과 원문 이동"></div></article>
+          <article class="admin-panel"><h3>어떤 기능을 쓰나요</h3><p class="admin-muted">메뉴·검색·빠른 이동·복습 문제처럼 독자가 직접 누른 기능의 횟수입니다.</p><div id="features"></div></article>
+          <article class="admin-panel"><h3>실제 독자 화면의 속도</h3><p class="admin-muted">독자 브라우저가 보낸 LCP·INP·CLS를 Google 기준(좋음·개선 필요·나쁨)으로 나눈 횟수입니다.</p><div id="vitals"></div></article>
+          <article class="admin-panel"><h3>지면 불러오기 상태</h3><p class="admin-muted">첫 화면이 기사 자료를 읽는 데 성공한 횟수와 실패한 횟수입니다.</p><p id="loadHealth" class="admin-health">—</p></article>
+        </div>
       </section>
     </div>
 
@@ -211,7 +224,7 @@
       <p class="admin-muted">주제와 게시할 채널을 고르면 질문형 제목·핵심 3줄·추적 링크가 함께 만들어집니다. 같은 실험은 캠페인 이름을 유지하고 글 구분으로 소개 문구를 나눠 비교하세요.</p>
       <form id="campaignForm" novalidate>
         <div class="admin-field-grid">
-          <div class="admin-field"><label for="campaignTopic">소개할 주제</label><select id="campaignTopic"><option value="muan">무안공항 참사 진행 기록</option><option value="exchange">원·달러 환율의 기준일·출처</option><option value="daily">대한민국 조간 전체 소개</option></select></div>
+          <div class="admin-field"><label for="campaignTopic">소개할 주제</label><select id="campaignTopic"><option value="muan">무안공항 참사 진행 기록</option><option value="exchange">원·달러 환율의 기준일·출처</option><option value="daily">대한민국 조간 전체 소개</option><option value="it">IT 브리핑 날짜별 모아보기</option></select></div>
           <div class="admin-field"><label for="campaignChannel">게시할 채널</label><select id="campaignChannel"><option value="naver_cafe">네이버 카페</option><option value="threads">Threads</option><option value="kakao">카카오 공유</option><option value="blog">블로그</option><option value="newsletter">뉴스레터</option></select></div>
           <div class="admin-field"><label for="campaignName">캠페인 이름</label><input id="campaignName" type="text" autocomplete="off" spellcheck="false" maxlength="64" required aria-describedby="campaignHelp campaignError"></div>
           <div class="admin-field"><label for="campaignContent">글 구분</label><input id="campaignContent" type="text" value="timeline_a" autocomplete="off" spellcheck="false" maxlength="64" required aria-describedby="campaignHelp campaignError"></div>

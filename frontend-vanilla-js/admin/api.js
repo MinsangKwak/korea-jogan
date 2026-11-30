@@ -1,4 +1,5 @@
 import { CONFIG } from './config.js';
+import { previousRange } from './insights.js';
 
 export class ApiError extends Error {
   constructor(status, code = '') {
@@ -9,10 +10,11 @@ export class ApiError extends Error {
 }
 
 const reportUrl = 'https://analyticsdata.googleapis.com/v1beta/properties/' + CONFIG.propertyId + ':batchRunReports';
+export const realtimeUrl = 'https://analyticsdata.googleapis.com/v1beta/properties/' + CONFIG.propertyId + ':runRealtimeReport';
 export const sitesUrl = 'https://www.googleapis.com/webmasters/v3/sites';
 export const inspectionUrl = 'https://searchconsole.googleapis.com/v1/urlInspection/index:inspect';
 export const searchProperties = ['https://' + CONFIG.hostname + '/', 'sc-domain:' + CONFIG.hostname];
-const tokenDestinations = new Set([reportUrl, sitesUrl, inspectionUrl]);
+const tokenDestinations = new Set([reportUrl, realtimeUrl, sitesUrl, inspectionUrl]);
 for (const property of searchProperties) {
   const root = sitesUrl + '/' + encodeURIComponent(property);
   tokenDestinations.add(root + '/searchAnalytics/query');
@@ -66,7 +68,10 @@ export async function loadReports(token, period, signal) {
   const glance = metric('activeUsers', 'userEngagementDuration', 'screenPageViews');
   const batch = (requests) => request(reportUrl, { token, signal, body: { requests } });
   const acquisitionMetrics = metric('sessions', 'activeUsers', 'userEngagementDuration');
-  const [main, more, acquisition] = await Promise.all([
+  // 이전 같은 길이 기간·유입 출처·요일×시간·전체 이벤트·페이지별 읽기 깊이
+  const [previousStart, previousEnd] = previousRange(period);
+  const inList = (values) => ({ filter: { fieldName: 'eventName', inListFilter: { values } } });
+  const [main, more, acquisition, insight, depth] = await Promise.all([
     batch([
       { ...common, metrics: metric('activeUsers', 'screenPageViews', 'sessions', 'userEngagementDuration') },
       { ...range('today'), metrics: glance },
@@ -87,10 +92,26 @@ export async function loadReports(token, period, signal) {
       { ...common, dimensions: [{ name: 'landingPage' }], metrics: acquisitionMetrics, ...byFirst('sessions'), limit: '10' },
       { ...common, dimensions: [{ name: 'newVsReturning' }], metrics: acquisitionMetrics, ...byFirst('sessions'), limit: '5' },
       { ...common, dimensionFilter: { andGroup: { expressions: [host, prefix('reader_')] } }, dimensions: [{ name: 'eventName' }], metrics: metric('eventCount', 'totalUsers'), ...byFirst('eventCount'), limit: '40' }
+    ]),
+    batch([
+      { dateRanges: [{ startDate: previousStart, endDate: previousEnd }], dimensionFilter: host, metrics: metric('activeUsers', 'screenPageViews', 'sessions', 'userEngagementDuration', 'engagementRate') },
+      { ...common, metrics: metric('engagementRate') },
+      { ...common, dimensions: [{ name: 'sessionSource' }], metrics: metric('sessions', 'activeUsers'), ...byFirst('sessions'), limit: '50' },
+      { ...common, dimensions: [{ name: 'dayOfWeek' }, { name: 'hour' }], metrics: metric('screenPageViews'), limit: '200' },
+      { ...common, dimensions: [{ name: 'eventName' }], metrics: metric('eventCount', 'totalUsers'), ...byFirst('eventCount'), limit: '150' }
+    ]),
+    batch([
+      { ...common, dimensionFilter: { andGroup: { expressions: [host, inList(['page_view', 'read_end', 'source_open'])] } }, dimensions: [{ name: 'pagePath' }, { name: 'eventName' }], metrics: metric('eventCount'), limit: '300' }
     ])
   ]);
-  if (main.reports?.length !== 5 || more.reports?.length !== 5 || acquisition.reports?.length !== 5) throw new ApiError(502, 'INVALID_RESPONSE');
-  return [...main.reports, ...more.reports, ...acquisition.reports];
+  if (main.reports?.length !== 5 || more.reports?.length !== 5 || acquisition.reports?.length !== 5 || insight.reports?.length !== 5 || depth.reports?.length !== 1) throw new ApiError(502, 'INVALID_RESPONSE');
+  return [...main.reports, ...more.reports, ...acquisition.reports, ...insight.reports, ...depth.reports];
+}
+
+// 지금(최근 30분) 접속 중인 사용자. 실시간 보고서는 hostName 필터를 받지 않아 속성 전체 기준이다
+export async function loadRealtime(token, signal) {
+  const data = await request(realtimeUrl, { token, signal, body: { metrics: [{ name: 'activeUsers' }], minuteRanges: [{ name: 'last30', startMinutesAgo: 29, endMinutesAgo: 0 }] } });
+  return Number(data.rows?.[0]?.metricValues?.[0]?.value) || 0;
 }
 
 export function values(report) {
