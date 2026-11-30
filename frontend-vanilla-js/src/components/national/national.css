@@ -122,7 +122,7 @@
 .edition-search li a { display: inline-block; padding-block: .25rem; overflow-wrap: anywhere; }
 .edition-search > a { display: inline-block; margin-block: .6rem; }
 
-body[data-view="it"] main > :not(#national, #itBriefing, [data-reader-tools]),
+body[data-view="it"] main > :not(#national, #itInsights, #itBriefing, [data-reader-tools]),
 body[data-view="it"] :is(#rail, #editionSearch, .kj-tabbar) { display: none; }
 body[data-view] #itBriefing > * { display: none; }
 
