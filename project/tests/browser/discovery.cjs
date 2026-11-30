@@ -28,7 +28,7 @@ async function surface(options = {}) {
   const page = await context.newPage();
   const errors = [], missing = [], external = [];
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.route('**/*', async (route) => {
+  await context.route('**/*', async (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== origin) {
       external.push(url.href);
@@ -52,6 +52,21 @@ async function check(name, options, run) {
     console.log('통과:', name);
     checks += 1;
   } finally { await state.context.close(); }
+}
+
+// 같은 맥락에서 탭 몇 개로 생성 페이지를 나눠 읽는다. 첫 탭은 check()가 오류·누락을 모으는 그 탭이다
+const SWEEP_TABS = 3;
+async function sweep(state, visit) {
+  const tabs = [state.page];
+  for (let index = 1; index < SWEEP_TABS; index += 1) {
+    const page = await state.context.newPage();
+    page.on('pageerror', (error) => state.errors.push(error.message));
+    tabs.push(page);
+  }
+  let next = 0;
+  await Promise.all(tabs.map(async (page) => {
+    while (next < pages.length) await visit(page, pages[next++]);
+  }));
 }
 
 (async () => {
@@ -144,46 +159,67 @@ async function check(name, options, run) {
       assert.equal(await page.evaluate(() => window.readerFeedCopied), 'https://korea-jogan.com/feed.xml');
       assert.ok(await page.locator('main h1').isVisible());
     });
-    await check('전체 검색 페이지의 본문·근거가 JavaScript 없이 밝게 읽힘', { javaScriptEnabled: false, dark: true }, async ({ page }) => {
-      const titles = new Set();
-      for (const routePath of pages) {
+    // 생성 페이지 전체 순회는 가장 느린 검사라 네 조건을 동시에 돌리고 한 페이지의 확인을 한 번의 evaluate로 묶는다
+    const titles = new Map();
+    await Promise.all([
+      check('전체 검색 페이지의 본문·근거가 JavaScript 없이 밝게 읽힘', { javaScriptEnabled: false, dark: true }, (state) => sweep(state, async (page, routePath) => {
         const response = await page.goto(origin + routePath);
         assert.equal(response.status(), 200, routePath);
-        assert.equal(await page.locator('html').evaluate((e) => getComputedStyle(e).colorScheme), 'light', routePath);
-        assert.equal(await page.locator('main h1').count(), 1, routePath);
-        assert.ok((await page.locator('main h1').textContent()).trim(), routePath);
-        assert.equal(await page.locator('main h1').isVisible(), true, routePath);
-        assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://korea-jogan.com' + routePath);
-        const title = await page.title();
-        assert.ok(!titles.has(title), '중복 제목: ' + title);
-        titles.add(title);
-        assert.ok(await page.locator('main a[href^="/"]').count(), '내부 링크 없음: ' + routePath);
-        const kind = await page.locator('meta[name="kj-page-kind"]').getAttribute('content');
-        if (kind === 'topic') {
-          assert.equal(await page.locator('#timeline').isVisible(), true);
-          assert.equal(await page.locator('#sources').isVisible(), true);
-          assert.ok(await page.locator('main .issue-sources a[href^="http"]').count(), routePath);
+        const facts = await page.evaluate(() => {
+          const visible = (node) => { if (!node) return false; const rect = node.getBoundingClientRect(); return rect.width > 0 && rect.height > 0 && getComputedStyle(node).visibility !== 'hidden'; };
+          const h1 = document.querySelectorAll('main h1');
+          const kind = document.querySelector('meta[name="kj-page-kind"]');
+          const main = document.querySelector('main');
+          return {
+            scheme: getComputedStyle(document.documentElement).colorScheme,
+            h1: h1.length, h1Text: h1[0] ? h1[0].textContent.trim() : '', h1Visible: visible(h1[0]),
+            canonical: document.querySelector('link[rel="canonical"]')?.getAttribute('href'),
+            title: document.title,
+            internal: document.querySelectorAll('main a[href^="/"]').length,
+            kind: kind && kind.getAttribute('content'),
+            timeline: visible(document.getElementById('timeline')), sources: visible(document.getElementById('sources')),
+            sourceLinks: document.querySelectorAll('main .issue-sources a[href^="http"]').length,
+            history: visible(document.getElementById('history')), rows: document.querySelectorAll('main tbody tr').length,
+            mainText: main ? main.innerText : '', head: document.querySelector('main table thead')?.innerText || '',
+          };
+        });
+        assert.equal(facts.scheme, 'light', routePath);
+        assert.equal(facts.h1, 1, routePath);
+        assert.ok(facts.h1Text, routePath);
+        assert.equal(facts.h1Visible, true, routePath);
+        assert.equal(facts.canonical, 'https://korea-jogan.com' + routePath);
+        assert.ok(!titles.has(facts.title), '중복 제목: ' + facts.title + ' ' + titles.get(facts.title) + ' ' + routePath);
+        titles.set(facts.title, routePath);
+        assert.ok(facts.internal, '내부 링크 없음: ' + routePath);
+        if (facts.kind === 'topic') {
+          assert.equal(facts.timeline, true, routePath);
+          assert.equal(facts.sources, true, routePath);
+          assert.ok(facts.sourceLinks, routePath);
         }
-        if (kind === 'indicator') {
-          assert.equal(await page.locator('#history').isVisible(), true);
-          assert.ok(await page.locator('main tbody tr').count(), routePath);
-          assert.match(await page.locator('main').innerText(), /실시간 시세가 아닌 호별 수록 기록/);
-          assert.match(await page.locator('main table thead').innerText(), /자료 기준·발표/);
+        if (facts.kind === 'indicator') {
+          assert.equal(facts.history, true, routePath);
+          assert.ok(facts.rows, routePath);
+          assert.match(facts.mainText, /실시간 시세가 아닌 호별 수록 기록/);
+          assert.match(facts.head, /자료 기준·발표/);
         }
-      }
-    });
-
-    for (const width of [320, 390, 1440]) {
-      await check('전체 검색 페이지의 모바일·PC 너비 ' + width, { width }, async ({ page }) => {
-        for (const routePath of pages) {
-          await page.goto(origin + routePath);
-          await page.locator('#discoveryTheme:enabled').waitFor();
-          const size = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth }));
+      })),
+      // 너비마다 새로 여는 대신 한 번 연 페이지의 창 너비만 바꿔 같은 확인을 한다
+      check('전체 검색 페이지의 모바일·PC 너비 320·390·1440', { width: 320 }, (state) => sweep(state, async (page, routePath) => {
+        await page.setViewportSize({ width: 320, height: 844 });
+        await page.goto(origin + routePath);
+        await page.locator('#discoveryTheme:enabled').waitFor();
+        for (const width of [320, 390, 1440]) {
+          if (width !== 320) await page.setViewportSize({ width, height: 844 });
+          const size = await page.evaluate(() => {
+            const h1 = document.querySelector('main h1');
+            const rect = h1 && h1.getBoundingClientRect();
+            return { width: document.documentElement.clientWidth, scroll: document.documentElement.scrollWidth, h1: Boolean(rect && rect.width > 0 && rect.height > 0 && getComputedStyle(h1).visibility !== 'hidden') };
+          });
           assert.ok(size.scroll <= size.width + 1, JSON.stringify({ routePath, width, size }));
-          assert.equal(await page.locator('main h1').isVisible(), true, routePath);
+          assert.equal(size.h1, true, routePath + ' ' + width);
         }
-      });
-    }
+      })),
+    ]);
 
     await check('밝은 화면 기본·화면과 글자 크기 저장·정적 본문 유지', { dark: true }, async ({ page }) => {
       await page.goto(origin + '/indicators/');

@@ -9,8 +9,9 @@ function el(tag, attrs, text) {
 }
 
 // 기사 데이터의 원문 주소는 절대 HTTP(S) 주소로만 연결한다
+// 정적 페이지(build_discovery.safe_url)와 같은 규칙: 유니코드 공백·제어·서식 문자와 호스트의 %는 받지 않는다
 function safeSourceHref(value) {
-  if (typeof value !== 'string' || !/^https?:\/\/[^/?#]/i.test(value) || /[\\\u0000-\u0020\u007f]/.test(value)) return '';
+  if (typeof value !== 'string' || !/^https?:\/\/[^/?#%]+(?:[/?#]|$)/i.test(value) || /[\\\u0000-\u0020\u007f\p{Z}\p{C}]/u.test(value)) return '';
   try {
     const url = new URL(value);
     return url.hostname && !url.username && !url.password ? value : '';

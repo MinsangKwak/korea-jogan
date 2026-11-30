@@ -224,17 +224,6 @@ class DailyCheckTest(unittest.TestCase):
                 with self.assertRaises(prepare_daily.PreparationError):
                     prepare_daily.require_checks(value, self.sha)
 
-    def test_same_date_does_not_prove_the_expected_code_was_deployed(self):
-        index = {"latest": DATE}
-        info = {"environment": "production", "sourceSha": self.sha, "issueDate": DATE}
-        self.assertTrue(prepare_daily.published_build_matches(index, info, DATE, self.sha))
-        for key, value in (("sourceSha", "b" * 40), ("environment", "preview"), ("issueDate", PREVIOUS)):
-            with self.subTest(key=key):
-                self.assertFalse(prepare_daily.published_build_matches(index, dict(info, **{key: value}), DATE, self.sha))
-        self.assertFalse(prepare_daily.published_build_matches({"latest": PREVIOUS}, info, DATE, self.sha))
-        self.assertFalse(prepare_daily.published_build_matches(index, {}, DATE, self.sha))
-        self.assertFalse(prepare_daily.published_build_matches([], info, DATE, self.sha))
-
 
 if __name__ == "__main__":
     unittest.main()

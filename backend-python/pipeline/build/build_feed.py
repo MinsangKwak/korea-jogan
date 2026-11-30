@@ -11,7 +11,8 @@ import email.utils
 import json
 import sys
 from pathlib import Path
-from xml.sax.saxutils import escape
+import re
+from xml.sax.saxutils import escape as xml_escape
 import build_politics
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -22,6 +23,14 @@ KST = dt.timezone(dt.timedelta(hours=9))
 LIMIT = 30
 # 피드가 바뀌면 알려 주는 공개 허브(WebSub). 배포 뒤 indexnow.py가 이 허브에 새 피드를 알린다
 HUB = "https://pubsubhubbub.appspot.com/"
+# XML 1.0이 허용하지 않는 제어 문자가 기사 문구에 섞이면 구독기가 피드 전체를 버리므로 지운다
+XML_UNSAFE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")
+
+
+def escape(value: str) -> str:
+    return xml_escape(XML_UNSAFE.sub("", value))
+
+
 # 구글 뉴스 사이트맵은 최근 이틀 안에 게시한 기사만 받는다
 NEWS_WINDOW = dt.timedelta(days=2)
 
