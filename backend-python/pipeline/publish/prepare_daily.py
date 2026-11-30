@@ -123,17 +123,6 @@ def require_checks(payload: dict, ref: str) -> None:
             raise PreparationError(f"일일 커밋의 {name} CI 성공이 확인되지 않았습니다")
 
 
-def published_build_matches(index: object, info: object, date: str, source_ref: str) -> bool:
-    """호 날짜와 실제 배포 소스가 모두 같을 때만 공개 완료로 본다."""
-    return (
-        isinstance(index, dict) and isinstance(info, dict)
-        and index.get("latest") == date
-        and info.get("environment") == "production"
-        and info.get("sourceSha") == source_ref
-        and info.get("issueDate") == date
-    )
-
-
 def prepare(root: Path, date: str, source_ref: str, main_ref: str, allow_archive: bool = False) -> dict:
     if not valid_date(date):
         raise PreparationError("유효한 발행일이 필요합니다")

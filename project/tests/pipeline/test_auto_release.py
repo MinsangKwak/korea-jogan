@@ -14,10 +14,17 @@ REPO = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO / "backend-python/pipeline/publish"))
 import auto_release
 import prepare_daily
-if __package__:
-    from .test_release import SHA, OTHER, checks
-else:
-    from test_release import SHA, OTHER, checks
+
+SHA = "a" * 40
+OTHER = "b" * 40
+
+
+def checks() -> dict:
+    # 통합 검사(verify-ci) 이전 커밋이 남긴 data·browser 두 검사
+    return {"total_count": 2, "check_runs": [
+        {"id": index, "name": name, "head_sha": SHA, "status": "completed", "conclusion": "success", "app": {"slug": "github-actions"}, "started_at": "2026-11-04T00:00:00Z"}
+        for index, name in enumerate(("data", "browser"), 1)
+    ]}
 
 
 class DailyProofTest(unittest.TestCase):
