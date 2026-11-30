@@ -30,13 +30,24 @@ from notify_telegram import ISSUES, ROOT, SITE, WEEKDAYS, first_paragraph, shoul
 API = "https://api.buttondown.com/v1/emails"
 BRIEFS = 5
 NATIONAL = 5
+# 사이트 첫 화면과 같은 순서로 IT 브리핑을 먼저 싣는다
+IT = 5
 NUMS = 4
 
 
-def link(date: str) -> str:
+def link(date: str, path: str = "") -> str:
     query = urllib.parse.urlencode({"utm_source": "newsletter", "utm_medium": "email",
                                     "utm_campaign": date[:4] + date[5:7] + "_readership"})
-    return f"{SITE}{date}?{query}"
+    return f"{SITE}{path or date}?{query}"
+
+
+def it_links(issue: dict) -> list[tuple[dict, str]]:
+    """IT 기사와 사이트의 기사별 고정 주소. 번호는 build_discovery.it_rows와 같게 지면 순서로 매긴다."""
+    rows = []
+    for number, item in enumerate((issue.get("it") or {}).get("items") or [], 1):
+        if isinstance(item, dict) and item.get("title") and item.get("summary") and str(item.get("url") or "").startswith(("https://", "http://")):
+            rows.append((item, link(issue["date"], f'it/{issue["date"]}-{number:02d}/')))
+    return rows[:IT]
 
 
 # 사이트 tokens.css와 같은 색을 쓴다. 메일 앱은 CSS 변수를 못 읽어 값을 그대로 적는다
@@ -122,6 +133,13 @@ def body(issue: dict) -> str:
             cell(f'<strong>{e(str(b["k"]))}</strong>' + (f'<br><span style="color:{MUTED}">{e(str(b["m"]))}</span>' if b.get("m") else ""),
                  f"padding:0 0 14px;font-size:15px;line-height:1.6;color:{INK}")
             for b in briefs]))
+    tech = it_links(issue)
+    if tech:
+        rows.append(section("IT 브리핑", [
+            cell(f'<a href="{e(href, quote=True)}" style="color:{INK};text-decoration:none"><span style="color:{INK}">{e(str(item["title"]))}</span></a>'
+                 + f'<br><span style="font-size:13px;font-weight:400;color:{MUTED}">{e(str(item.get("cat") or "IT"))} · {e(str(item.get("outlet") or ""))}</span>',
+                 f"padding:10px 0;border-bottom:1px solid {LINE};font-size:15px;line-height:1.5;font-weight:600;color:{INK}")
+            for item, href in tech]))
     national = (issue.get("national") or {}).get("items") if isinstance(issue.get("national"), dict) else issue.get("national")
     news = [n for n in items(national, NATIONAL + 3) if n.get("title")][:NATIONAL]
     if news:
@@ -145,6 +163,9 @@ def body(issue: dict) -> str:
     rows.append(cell(button(url, "오늘 지면 전체 읽기"), "padding:32px 0 8px"))
     review = issue.get("review") or {}
     note = "자동 발행 호라 사람의 원문 확인 전입니다. 출처와 기준일은 지면에서 확인해 주세요." if review.get("auto") else "출처와 기준일은 지면에서 확인해 주세요."
+    share = e(SITE, quote=True)
+    rows.append(cell(f'도움이 됐다면 이 메일을 동료에게 전달해 주세요. 구독은 <a href="{share}" style="color:{BRAND}"><span style="color:{BRAND}">korea-jogan.com</span></a>에서 받습니다.',
+                     f"padding:16px 0 0;font-size:14px;line-height:1.6;color:{INK}"))
     rows.append(cell(f'{e(note)}<br>구독 해지는 <a href="{{{{ unsubscribe_url }}}}" style="color:{MUTED}"><span style="color:{MUTED}">여기</span></a>에서 할 수 있습니다.',
                      f"padding:16px 0 0;font-size:13px;line-height:1.6;color:{MUTED}"))
     inner = (f'<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" '

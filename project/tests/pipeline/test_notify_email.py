@@ -109,6 +109,20 @@ class NotifyEmailTest(unittest.TestCase):
         self.assertIn("사람의 원문 확인 전", text)
         self.assertNotIn("사람의 원문 확인 전", notify_email.body(issue(auto=False)))
 
+    def test_it_briefing_links_to_fixed_pages_and_asks_to_forward(self):
+        data = issue()
+        data["it"] = {"items": [{"title": "AI 칩 공개", "summary": "요약", "url": "https://it.example/a", "outlet": "IT매체", "cat": "AI"},
+                                {"title": "요약 없음", "url": "https://it.example/b"},
+                                {"title": "보안 사고", "summary": "요약", "url": "https://it.example/c"}]}
+        text = notify_email.body(data)
+        self.assertIn("IT 브리핑", text)
+        self.assertIn(f"https://korea-jogan.com/it/{DATE}-01/?utm_source=newsletter", text)
+        self.assertIn(f"https://korea-jogan.com/it/{DATE}-03/?utm_source=newsletter", text)
+        self.assertNotIn(f"it/{DATE}-02/", text)
+        self.assertLess(text.index("IT 브리핑"), text.index("전국 주요 뉴스"))
+        self.assertIn("동료에게 전달", text)
+        self.assertNotIn("IT 브리핑", notify_email.body(issue()))
+
     def test_body_uses_only_tables_and_inline_spacing(self):
         text = notify_email.body(issue())
         for banned in ("display:flex", "display:grid", "inline-block", "<p", "<div", "<style", "<script", "class=", " on"):
