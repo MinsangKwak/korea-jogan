@@ -1,5 +1,6 @@
 import { CONFIG } from './config.js';
-import { request, loadReports, values, rows, explain } from './api.js';
+import { request, loadReports, loadRealtime, values, rows, explain } from './api.js';
+import { groupSources, delta, pagesPerSession, heatmap, HOUR_BLOCKS, vitals, features, loadHealth, pageDepth, interpret, csv, pageTitles } from './insights.js';
 import { loadPilotQuestions } from './question-pilot.js';
 import { initSearch } from './search.js';
 
@@ -25,13 +26,24 @@ let authPending = false;
 let searchController;
 
 // 신문 화면의 섹션 id → 메뉴 이름. 이벤트 이름은 section_<id>로 들어온다
-const SECTION_NAMES = { home: '홈', media: '언론', national: '전국', regions: '지역', politics: '정치', economy: '경제', industry: '산업', fiscal: '재정' };
-const LIST_IDS = ['devices', 'topPages', 'channels', 'sections', 'regions', 'sources', 'campaigns', 'landings', 'returning', 'readerActions', 'pilotActions', 'lawEntryActions', 'lawEditionRate'];
+// itBriefing은 2026-11-25 IT 첫 화면 개편 뒤 첫 화면 맨 위 영역이다(2026-11-30부터 측정)
+const SECTION_NAMES = { itBriefing: 'IT 브리핑', home: '종합 1면', track: '추적', media: '언론', national: '전국', regions: '지역', politics: '정치', economy: '경제', industry: '산업', fiscal: '재정' };
+const LIST_IDS = ['devices', 'topPages', 'channels', 'sections', 'regions', 'sources', 'campaigns', 'landings', 'returning', 'readerActions', 'pilotActions', 'lawEntryActions', 'lawEditionRate', 'sourceGroups', 'heatmap', 'pageDepth', 'features', 'vitals'];
+const DELTA_IDS = ['reportUsersDelta', 'reportViewsDelta', 'reportSessionsDelta', 'reportTimeDelta'];
 // 오늘·최근 7일 칸의 기본 설명. 조회 뒤에는 '고유 사용자' 자리에 조회수가 들어간다
 const NOTES = { today: '오늘 0시부터 · 고유 사용자', week: '오늘 포함 7일 · 고유 사용자' };
-const GOAL_USERS = 100;
-const GOAL_HINT = '기간을 최근 28일로 고르면 첫 4주 목표(외부 방문자 100명) 진행률을 함께 보여 줍니다.';
-const STAT_IDS = ['todayUsers', 'todayTime', 'weekUsers', 'weekTime', 'reportUsers', 'reportViews', 'reportSessions', 'reportTimeAvg'];
+const GOAL_USERS = CONFIG.goalUsers28;
+const GOAL_HINT = '기간을 최근 28일로 고르면 4주 목표(외부 방문자 ' + GOAL_USERS + '명) 진행률을 함께 보여 줍니다.';
+const STAT_IDS = ['todayUsers', 'todayTime', 'weekUsers', 'weekTime', 'reportUsers', 'reportViews', 'reportSessions', 'reportTimeAvg', 'reportDepth', 'reportEngagement'];
+const percent = (value) => new Intl.NumberFormat('ko-KR', { style: 'percent', maximumFractionDigits: 0 }).format(value);
+// 마지막으로 그린 표를 CSV로 내보낼 때 쓴다. 연결을 끊으면 비운다
+let lastExport = null;
+// 공개 feed.json으로 IT 기사 경로를 제목으로 바꾼다. 실패하면 경로만 보인다
+let titlesLoading;
+function loadTitles() {
+  titlesLoading ||= request('/feed.json').then(pageTitles).catch(() => { titlesLoading = null; return pageTitles(null); });
+  return titlesLoading;
+}
 // GA4는 지역·도시 이름을 영어로 준다. 국내 시·도와 그 도시 이름만 한국어로 바꾸고 나머지는 그대로 둔다
 const PLACE_NAMES = {
   Seoul: '서울', Busan: '부산', Incheon: '인천', Daegu: '대구', Daejeon: '대전', Gwangju: '광주', Ulsan: '울산',
@@ -89,6 +101,12 @@ function emptyPanels() {
   hideTrendTooltip();
   $('trendViewport').style.removeProperty('--n');
   for (const id of STAT_IDS) $(id).textContent = '—';
+  for (const id of DELTA_IDS) $(id).textContent = '';
+  resetNotes();
+  $('realtime').textContent = '지금 접속 —';
+  $('loadHealth').textContent = '—';
+  $('exportCsv').disabled = true;
+  lastExport = null;
   $('todayNote').textContent = NOTES.today;
   $('weekNote').textContent = NOTES.week;
   for (const id of [...LIST_IDS, 'trendChart', 'trendAxis']) $(id).replaceChildren();
@@ -244,16 +262,70 @@ function trend(data, hourly) {
   }
 }
 
-function renderReports(reports, periodLabel, questions) {
-  const [summary, today, week, trendReport, sections, pages, channels, regions, devices, questionActions, sources, campaigns, landings, returning, readerActions] = reports;
+function resetNotes(text = '통계를 불러오면 여기에 먼저 볼 점을 적습니다.') {
+  const item = document.createElement('li');
+  item.textContent = text;
+  $('notes').replaceChildren(item);
+}
+
+// 요일×4시간 조회수 표. 칸의 진하기(--a)는 가장 많은 칸 대비 비율이고 숫자는 그대로 읽힌다
+function renderHeatmap(data) {
+  const target = $('heatmap');
+  target.replaceChildren();
+  if (!data.rows.some((row) => row.cells.some(Boolean))) {
+    const empty = document.createElement('p');
+    empty.className = 'admin-empty';
+    empty.textContent = '이 기간에 집계된 데이터가 없습니다.';
+    target.append(empty);
+    return;
+  }
+  const element = document.createElement('table');
+  element.className = 'admin-heatmap';
+  const caption = document.createElement('caption');
+  caption.className = 'kj-sr';
+  caption.textContent = '요일·시간대별 조회수';
+  element.append(caption);
+  const head = element.createTHead().insertRow();
+  for (const label of ['요일', ...HOUR_BLOCKS]) {
+    const th = document.createElement('th');
+    th.scope = 'col'; th.textContent = label; head.append(th);
+  }
+  const body = element.createTBody();
+  for (const row of data.rows) {
+    const tr = body.insertRow();
+    const th = document.createElement('th');
+    th.scope = 'row'; th.textContent = row.label; tr.append(th);
+    for (const value of row.cells) {
+      const td = tr.insertCell();
+      td.textContent = number(value);
+      td.style.setProperty('--a', (value / data.max).toFixed(2));
+      if (!value) td.dataset.zero = '';
+    }
+  }
+  target.append(element);
+}
+
+function renderReports(reports, periodLabel, questions, titleOf = () => '') {
+  const [summary, today, week, trendReport, sections, pages, channels, regions, devices, questionActions, sources, campaigns, landings, returning, readerActions, previous, engagement, sourceRows, dayHour, events, depthReport] = reports;
   const totals = values(summary);
+  const before = values(previous);
+  const engagementRate = values(engagement)[0];
   $('reportUsers').textContent = number(totals[0] || 0);
   $('reportViews').textContent = number(totals[1] || 0);
   $('reportSessions').textContent = number(totals[2] || 0);
   $('reportTimeAvg').textContent = duration(perUser(totals[3], totals[0]));
+  $('reportDepth').textContent = totals[2] ? pagesPerSession(totals[1] || 0, totals[2]).toFixed(2) : '—';
+  $('reportEngagement').textContent = Number.isFinite(engagementRate) && totals[2] ? percent(engagementRate) : '—';
+  // 이전 같은 길이 기간 대비. 체류는 1인 평균끼리 비교한다
+  const pairs = [[totals[0], before[0]], [totals[1], before[1]], [totals[2], before[2]], [perUser(totals[3], totals[0]), perUser(before[3], before[0])]];
+  DELTA_IDS.forEach((id, index) => {
+    const change = delta(...pairs[index]);
+    $(id).textContent = change.text;
+    $(id).dataset.direction = String(change.direction);
+  });
   // 첫 4주 목표(외부 방문자 100명, planning/growth.md). 이 브라우저 같은 내부 접속은 GA4에서 이미 빠진다
   $('goalProgress').textContent = $('period').value === '28daysAgo'
-    ? '첫 4주 목표 · 외부 방문자 ' + number(totals[0] || 0) + '명 / ' + number(GOAL_USERS) + '명 (' + Math.min(100, Math.round((totals[0] || 0) / GOAL_USERS * 100)) + '%)'
+    ? '4주 목표 · 외부 방문자 ' + number(totals[0] || 0) + '명 / ' + number(GOAL_USERS) + '명 (' + Math.min(100, Math.round((totals[0] || 0) / GOAL_USERS * 100)) + '%)'
     : GOAL_HINT;
   for (const [key, report] of [['today', today], ['week', week]]) {
     const [users = 0, seconds = 0, views = 0] = values(report);
@@ -263,7 +335,8 @@ function renderReports(reports, periodLabel, questions) {
   }
   trend(rows(trendReport), $('period').value === 'today');
   table($('sections'), sectionStats(rows(sections)), '섹션', ['읽은 사람', '1인 평균', '총 체류']);
-  table($('topPages'), rows(pages).map((item) => ({ ...item, cells: [number(item.value), duration(perUser(item.metrics[2], item.metrics[1]))] })), '페이지 경로', ['조회수', '1인 평균']);
+  const named = (path) => (titleOf(path) ? titleOf(path) + ' · ' + path : path);
+  table($('topPages'), rows(pages).map((item) => ({ ...item, label: named(item.label), cells: [number(item.value), duration(perUser(item.metrics[2], item.metrics[1]))] })), '페이지', ['조회수', '1인 평균']);
   table($('channels'), rows(channels), '채널', '세션');
   table($('regions'), placeRows(rows(regions)), '지역', '방문자');
   const deviceNames = { desktop: '데스크톱', mobile: '모바일', tablet: '태블릿' };
@@ -294,9 +367,52 @@ function renderReports(reports, periodLabel, questions) {
   $('acquisitionNote').textContent = [sources, campaigns, landings, returning, readerActions].some((report) => report.metadata?.subjectToThresholding)
     ? 'Google의 개인정보 보호 기준으로 일부 소규모 자료가 생략될 수 있습니다. 유입 표는 상위 10개이므로 전체 합계와 다를 수 있습니다.'
     : '유입 표는 상위 10개 기준입니다. 방문자는 여러 유입·방문 유형에 겹칠 수 있어 합산하지 않습니다. 적은 표본에서는 인원과 참여 시간을 함께 비교하세요.';
+  renderReaders({ totals, before, engagementRate, sourceRows, dayHour, events, depthReport, named });
   $('reportClock').textContent = clock() + ' 갱신';
   $('reportTime').textContent = `${periodLabel} · ${summary.metadata?.timeZone || 'GA4 속성 시간대'} 기준 · 오늘의 수치는 집계가 늦을 수 있습니다.`;
 }
+
+// 03 독자 이해: 유입 갈래·시간대·읽기 깊이·기능·성능·불러오기 상태와 자동 해석
+function renderReaders({ totals, before, engagementRate, sourceRows, dayHour, events, depthReport, named }) {
+  const groups = groupSources(rows(sourceRows));
+  table($('sourceGroups'), groups.map((group) => ({ label: group.label + (group.sources.length ? ' · ' + group.sources.join(', ') : ''), value: group.value })), '유입 갈래', '세션');
+  const grid = heatmap(rows(dayHour));
+  renderHeatmap(grid);
+  const depth = pageDepth(rows(depthReport));
+  table($('pageDepth'), depth.slice(0, 10).map((page) => ({ label: named(page.path), value: page.views, cells: [number(page.views), percent(page.endRate), percent(page.sourceRate)] })), '페이지', ['조회', '끝까지', '원문 이동']);
+  const eventRows = rows(events);
+  table($('features'), features(eventRows).slice(0, 12).map((item) => ({ ...item, label: item.name, cells: [number(item.value), number(item.second)] })), '기능', ['횟수', '사용자']);
+  const vitalRows = vitals(eventRows);
+  table($('vitals'), vitalRows.map((row) => ({ label: row.label, value: row.good, cells: [percent(row.goodRate), number(row.ni), number(row.poor)] })), '지표', ['좋음 비율', '개선 필요', '나쁨']);
+  const health = loadHealth(eventRows);
+  $('loadHealth').textContent = health ? '성공 ' + number(health.ready) + '회 · 실패 ' + number(health.failed) + '회 · 실패율 ' + percent(health.rate) : '이 기간에 지면 불러오기 기록이 없습니다.';
+  const notes = interpret({ users: totals[0] || 0, views: totals[1] || 0, sessions: totals[2] || 0, previousUsers: before.length ? before[0] || 0 : undefined, engagementRate, groups, load: health, vitalsRows: vitalRows, peak: grid.peak });
+  $('notes').replaceChildren(...notes.map((text) => { const item = document.createElement('li'); item.textContent = text; return item; }));
+  lastExport = [
+    ['구분', '항목', '값1', '값2', '값3'],
+    ['요약', '방문자·조회수·세션', totals[0] || 0, totals[1] || 0, totals[2] || 0],
+    ['요약', '이전 기간 방문자·조회수·세션', before[0] || 0, before[1] || 0, before[2] || 0],
+    ...groups.map((group) => ['유입 갈래', group.label, group.value, group.sources.join(' '), '']),
+    ...grid.rows.map((row) => ['요일·시간대', row.label, ...row.cells]),
+    ...depth.map((page) => ['읽기 깊이', page.path, page.views, page.ends, page.sources]),
+    ...features(eventRows).map((item) => ['기능', item.name, item.value, item.second, '']),
+    ...vitalRows.map((row) => ['성능', row.label, row.good, row.ni, row.poor]),
+  ];
+  $('exportCsv').disabled = false;
+}
+
+function exportCsv() {
+  if (!lastExport) return;
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(new Blob([csv(lastExport)], { type: 'text/csv;charset=utf-8' }));
+  link.href = url;
+  link.download = 'korea-jogan-stats-' + $('period').value + '-' + new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date()) + '.csv';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+$('exportCsv').addEventListener('click', exportCsv);
 
 const LAW_PATHS = new Map([
   ['reader_law_from_search', '1면 검색창에서 검색'],
@@ -345,9 +461,15 @@ async function refresh() {
   const period = $('period').value;
   const label = $('period').selectedOptions[0].textContent;
   try {
-    const [data, questions] = await Promise.all([loadReports(token, period, signal), loadPilotQuestions().catch(() => null)]);
+    const [data, questions, titleOf] = await Promise.all([loadReports(token, period, signal), loadPilotQuestions().catch(() => null), loadTitles()]);
     if (currentEpoch !== epoch) return;
-    renderReports(data, label, questions);
+    renderReports(data, label, questions, titleOf);
+    // 실시간 숫자는 보조 정보라 실패해도 보고서 표시는 그대로 둔다
+    loadRealtime(token, signal).then((active) => {
+      if (currentEpoch === epoch) $('realtime').textContent = '지금 접속 ' + number(active) + '명';
+    }).catch(() => {
+      if (currentEpoch === epoch) $('realtime').textContent = '지금 접속 확인 실패';
+    });
     $('reportError').textContent = '';
   } catch (error) {
     if (currentEpoch !== epoch) return;
@@ -460,7 +582,12 @@ $('period').addEventListener('change', () => {
   epoch += 1;
   controller?.abort();
   busy = false;
-  for (const id of ['reportUsers', 'reportViews', 'reportSessions', 'reportTimeAvg']) $(id).textContent = '—';
+  for (const id of ['reportUsers', 'reportViews', 'reportSessions', 'reportTimeAvg', 'reportDepth', 'reportEngagement']) $(id).textContent = '—';
+  for (const id of DELTA_IDS) $(id).textContent = '';
+  resetNotes('선택한 기간의 통계를 불러오고 있습니다.');
+  $('loadHealth').textContent = '—';
+  $('exportCsv').disabled = true;
+  lastExport = null;
   $('goalProgress').textContent = GOAL_HINT;
   for (const id of [...LIST_IDS, 'trendChart', 'trendAxis']) $(id).replaceChildren();
   $('trendChart').setAttribute('aria-label', '선택한 기간의 통계를 불러오는 중');
@@ -548,6 +675,18 @@ async function loadDeployTime() {
   }
 }
 
+// 배포 때 확인한 IT 원문 링크 중 열리지 않는 주소 수(공개 it-insights.json)
+async function loadLinkHealth() {
+  $('linkHealth').textContent = '확인 중';
+  try {
+    const data = await request('/data/it-insights.json');
+    if (!Array.isArray(data.broken)) throw new Error('링크 점검 없음');
+    $('linkHealth').textContent = data.broken.length ? '열리지 않는 원문 ' + number(data.broken.length) + '건' : '모두 열림';
+  } catch {
+    $('linkHealth').textContent = '확인하지 못함';
+  }
+}
+
 async function loadPublishing() {
   publishedDate = '';
   compareCatalog();
@@ -573,6 +712,7 @@ async function loadPublishing() {
     $('publishWeek').textContent = '7일 중 ' + recentDays(today).filter((day) => index.issues.includes(day)).length + '일';
     $('publishData').hidden = false;
     loadDeployTime();
+    loadLinkHealth();
     $('publishMessage').textContent = (today === index.latest ? '오늘 호가 공개되어 있습니다.' : '최신 공개 호는 ' + index.latest + '입니다. 오늘 호 발행 여부를 확인해 주세요.') + ' · ' + clock() + ' 확인';
   } catch {
     $('publishData').hidden = true;

@@ -29,7 +29,16 @@ const report = (metrics, dimension) => ({ rows: [row(metrics, dimension)], metad
 // 요청한 차원·기간에 맞춰 GA4 응답을 흉내 낸다
 function fake(item, state) {
   const dimension = item.dimensions?.[0]?.name;
+  // 이전 같은 길이 기간(지표 5개)과 참여율(지표 1개)
+  if (!dimension && item.metrics.length === 5) return report([6, 20, 10, 900, 0.5]);
+  if (!dimension && item.metrics[0].name === 'engagementRate') return report([0.625]);
   if (!dimension) return item.dateRanges[0].startDate === 'today' ? report([4, 480, 8]) : item.metrics.length === 4 ? report([12, 39, 15, 1800]) : report([12, 2160, 39]);
+  if (dimension === 'sessionSource') return { rows: [row([6, 5], '(direct)'), row([4, 3], 'google'), row([2, 2], 'chatgpt.com'), row([1, 1], '<img src=x onerror=alert(1)>')] };
+  if (dimension === 'dayOfWeek') return { rows: [row([5], ['1', '06']), row([3], ['1', '07']), row([2], ['0', '22'])] };
+  if (dimension === 'eventName' && !item.dimensionFilter.andGroup) return { rows: [row([9, 4], 'app_ready'), row([1, 1], 'app_load_error'), row([3, 2], 'palette_run'), row([6, 6], 'vitals_lcp_good'), row([2, 2], 'vitals_lcp_poor'), row([2, 1], 'section_media')] };
+  if (dimension === 'pagePath' && item.dimensionFilter.andGroup?.expressions[1].filter?.inListFilter) return {
+    rows: [row([4], ['/it/2026-11-30-01/', 'page_view']), row([1], ['/it/2026-11-30-01/', 'read_end']), row([2], ['/it/2026-11-30-01/', 'source_open'])],
+  };
   if (dimension === 'date') return { rows: state.trendRows || ['20261019', '20261020', '20261021'].map((date, index) => row([index + 2, index * 3], date)) };
   if (dimension === 'dateHour') return { rows: state.trendRows || ['2026110600', '2026110608', '2026110614'].map((date, index) => row([index * 2, index * 3], date)) };
   if (dimension === 'sessionSourceMedium') return { ...report([7, 5, 210], 'naver_cafe / referral'), metadata: { subjectToThresholding: !!state.threshold } };
@@ -60,6 +69,7 @@ async function fixture(options = {}) {
   const errors = [];
   const requests = [];
   const searchRequests = [];
+  const realtime = [];
   const state = { error: options.error, empty: options.empty, trendRows: options.trendRows, threshold: options.threshold, hang: false, delay: false, batchError: false, noSite: options.noSite, searchError: options.searchError, searchEmpty: false, searchDelay: false };
   page.on('pageerror', (error) => errors.push(error.message));
   await page.route('**/*', async (route) => {
@@ -67,6 +77,12 @@ async function fixture(options = {}) {
     if (url.hostname === 'accounts.google.com') {
       if (options.gisFailed) return route.abort();
       return route.fulfill({ body: gis, contentType: 'application/javascript' });
+    }
+    if (url.hostname === 'analyticsdata.googleapis.com' && url.pathname.endsWith(':runRealtimeReport')) {
+      realtime.push(route.request());
+      assert.equal(route.request().headers().authorization, 'Bearer test-only-token');
+      if (state.hang) return;
+      return route.fulfill(state.error ? { status: state.error, json: { error: { status: 'ERROR' } } } : { json: { rows: [row([2])] } });
     }
     if (url.hostname === 'analyticsdata.googleapis.com') {
       requests.push(route.request());
@@ -120,7 +136,7 @@ async function fixture(options = {}) {
     catch { return route.fulfill({ status: 404, body: '' }); }
   });
   await page.goto('http://jogan.test/admin/');
-  return { context, page, errors, requests, searchRequests, state };
+  return { context, page, errors, requests, searchRequests, realtime, state };
 }
 
 async function connect(page) {
@@ -410,7 +426,7 @@ async function check(name, options, fn) {
       assert.deepEqual(data.local, { [storageKey]: clientId, 'kj-internal': '1' });
       assert.deepEqual(data.session, {});
       assert.ok(data.scroll <= data.width, JSON.stringify(data));
-      assert.equal(requests.length, 3);
+      assert.equal(requests.length, 5);
       assert.equal(await page.locator('#trendChart .admin-bar').count(), 3);
       assert.ok((await page.locator('#trendAxis').innerText()).includes('최고 10/21'));
       // 섹션은 총 체류 시간 순서로, 읽은 사람·1인 평균·총 체류를 함께 보인다
@@ -556,7 +572,7 @@ async function check(name, options, fn) {
     await points.last().hover({ position: { x: 8, y: 180 } });
     assert.equal(await page.locator('#trendTooltipDate').innerText(), '2026년 11월 6일');
     assert.equal(await page.locator('#trendTooltipViews').innerText(), '89회');
-    assert.equal(requests.length, 3);
+    assert.equal(requests.length, 5);
     if (process.env.SCREENSHOT_DIR) await page.locator('#trendPlot').locator('..').screenshot({ path: path.join(process.env.SCREENSHOT_DIR, 'admin-tooltip-desktop.png') });
     await page.locator('h1').hover();
     assert.equal(await tooltip.isVisible(), false);
@@ -620,6 +636,46 @@ async function check(name, options, fn) {
     if (process.env.SCREENSHOT_DIR) await page.locator('#trendPlot').locator('..').screenshot({ path: path.join(process.env.SCREENSHOT_DIR, 'admin-tooltip-mobile-dark.png') });
     await page.locator('h1').tap();
     assert.equal(await tooltip.isVisible(), false);
+  });
+  await check('기간 비교·자동 해석·독자 이해·실시간·CSV', { width: 390 }, async ({ page, requests, realtime }) => {
+    await connect(page); await settled(page);
+    await page.waitForFunction(() => document.getElementById('realtime').textContent === '지금 접속 2명');
+    assert.equal(realtime.length, 1);
+    assert.equal(await page.locator('#reportUsersDelta').innerText(), '이전 기간보다 100% 늘었음');
+    assert.equal(await page.locator('#reportUsersDelta').getAttribute('data-direction'), '1');
+    assert.equal(await page.locator('#reportDepth').innerText(), '2.60');
+    assert.equal(await page.locator('#reportEngagement').innerText(), '63%');
+    const notes = await page.locator('#notes').innerText();
+    assert.match(notes, /12명이라/);
+    assert.match(notes, /AI 답변 도구에서 2번 들어왔습니다\(chatgpt.com\)/);
+    assert.match(notes, /실패가 10%/);
+    assert.match(notes, /월요일 4~7시/);
+    assert.match(await page.locator('#sourceGroups').innerText(), /직접·북마크\s+6/);
+    assert.match(await page.locator('#sourceGroups').innerText(), /AI 답변 도구 · chatgpt.com\s+2/);
+    assert.equal(await page.locator('#sourceGroups img').count(), 0);
+    assert.equal(await page.locator('#heatmap tbody tr').count(), 7);
+    assert.match(await page.locator('#heatmap tbody tr').first().innerText(), /월\s+0\s+8/);
+    assert.match(await page.locator('#pageDepth').innerText(), /\/it\/2026-11-30-01\/\s+4\s+25%\s+50%/);
+    assert.match(await page.locator('#features').innerText(), /빠른 이동\(Ctrl\+K\) 실행\s+3\s+2/);
+    assert.match(await page.locator('#vitals').innerText(), /첫 화면 표시\(LCP\)\s+75%\s+0\s+2/);
+    assert.equal(await page.locator('#loadHealth').innerText(), '성공 9회 · 실패 1회 · 실패율 10%');
+    const insight = requests.map((item) => item.postDataJSON()).find((item) => item.requests[0].metrics.length === 5);
+    assert.deepEqual(insight.requests[0].dateRanges[0], { startDate: '13daysAgo', endDate: '7daysAgo' });
+    const [download] = await Promise.all([page.waitForEvent('download'), page.locator('#exportCsv').click()]);
+    assert.match(download.suggestedFilename(), /^korea-jogan-stats-7daysAgo-\d{4}-\d{2}-\d{2}\.csv$/);
+    // 전체 검사는 원격 브라우저에 연결하므로 download.path() 대신 스트림으로 읽는다
+    const chunks = [];
+    for await (const chunk of await download.createReadStream()) chunks.push(chunk);
+    const text = Buffer.concat(chunks).toString('utf8');
+    assert.ok(text.startsWith('\ufeff구분,항목'));
+    assert.match(text, /유입 갈래,AI 답변 도구,2,chatgpt.com/);
+    assert.match(text, /그 밖의 사이트,1/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+    if (process.env.SCREENSHOT_DIR) await page.locator('#readerTitle').locator('../../..').screenshot({ path: path.join(process.env.SCREENSHOT_DIR, 'admin-readers-mobile.png') });
+    await page.locator('#disconnect').click();
+    assert.equal(await page.locator('#realtime').innerText(), '지금 접속 —');
+    assert.equal(await page.locator('#exportCsv').isDisabled(), true);
+    assert.equal(await page.locator('#notes').innerText(), '통계를 불러오면 여기에 먼저 볼 점을 적습니다.');
   });
   await check('0명과 빈 목록을 정상 데이터로 표시', { empty: true }, async ({ page }) => {
     await connect(page); await settled(page);
@@ -698,13 +754,13 @@ async function check(name, options, fn) {
     await page.clock.runFor(60010);
     assert.equal(requests.length, firstCount);
     await page.clock.runFor(240010); await settled(page);
-    assert.equal(requests.length, firstCount + 3);
+    assert.equal(requests.length, firstCount + 5);
     await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, value: true }); document.dispatchEvent(new Event('visibilitychange')); });
     await page.clock.runFor(300010);
-    assert.equal(requests.length, firstCount + 3);
+    assert.equal(requests.length, firstCount + 5);
     await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, value: false }); document.dispatchEvent(new Event('visibilitychange')); });
     await settled(page);
-    assert.equal(requests.length, firstCount + 6);
+    assert.equal(requests.length, firstCount + 10);
   });
   await check('12초 요청 중단 후 재시도', {}, async ({ page, state, requests }) => {
     await page.clock.install();
@@ -712,7 +768,7 @@ async function check(name, options, fn) {
     state.hang = true;
     await page.locator('#refresh').click();
     await page.waitForFunction(() => document.getElementById('refresh').disabled);
-    while (requests.length < 4) await page.waitForTimeout(10);
+    while (requests.length < 6) await page.waitForTimeout(10);
     await page.clock.runFor(12010); await settled(page);
     assert.ok((await page.locator('#reportError').innerText()).includes('초과'));
     assert.equal(await page.locator('#todayUsers').innerText(), '4');
