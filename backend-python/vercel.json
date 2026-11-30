@@ -9,7 +9,7 @@
       "excludeFiles": "{pipeline/**,public/**}"
     }
   },
-  "git": { "deploymentEnabled": { "daily/*": false } },
+  "git": { "deploymentEnabled": { "**": false, "main": true } },
   "redirects": [
     { "source": "/", "destination": "/api/docs/", "permanent": false },
     { "source": "/docs", "destination": "/api/docs/", "permanent": false }
