@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 import html
 import re
+import unicodedata
 from urllib.parse import urlsplit
 
 import build_it_extras
@@ -50,11 +51,12 @@ def date_value(value) -> str:
 
 
 def safe_url(value) -> str:
-    if not isinstance(value, str) or "\\" in value or any(ord(char) <= 32 or ord(char) == 127 for char in value):
+    # 지면 스크립트(ui.js safeSourceHref)와 같은 규칙: 유니코드 공백·제어·서식 문자(NBSP, U+202E 등)와 호스트의 %는 받지 않는다
+    if not isinstance(value, str) or "\\" in value or any(ord(char) <= 32 or ord(char) == 127 or unicodedata.category(char)[0] in "ZC" for char in value):
         return ""
     try:
         parsed = urlsplit(value)
-        if parsed.scheme.lower() not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password:
+        if parsed.scheme.lower() not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password or "%" in parsed.netloc:
             return ""
         parsed.port
     except ValueError:
