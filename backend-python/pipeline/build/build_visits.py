@@ -6,7 +6,7 @@
 
 원칙
 - 운영 지표라 공개 사이트에 싣지 않는다. 파일은 RUNNER_TEMP에 만들고 Actions 아티팩트(visits)로만 보관한다.
-- 매 실행의 작업 요약과 로그에 최근 7일 숫자를 남겨 저장소 권한이 있는 사람만 읽는다.
+- 공개 저장소의 실행 로그·작업 요약에는 숫자를 쓰지 않는다. 아티팩트는 GitHub에 로그인한 사용자만 내려받는다.
 - GA4 조회는 하루 한 번만 한다. 배포는 평일 매시 돌지만, 직전 아티팩트가 이미 어제까지 담고 있으면 다시 묻지 않는다.
 - 개인을 식별하는 값은 담지 않는다. 날짜별 합계와 어제 많이 본 주소 5개만 둔다.
 - 실패해도 조간 배포는 막지 않는다. 워크플로에서 continue-on-error로 돌린다.
@@ -126,23 +126,9 @@ def set_output(need: bool) -> None:
             handle.write(f"need={'true' if need else 'false'}\n")
 
 
-def summary(visits: dict) -> str:
-    """작업 요약(마크다운)에 남길 최근 7일 표와 어제 많이 본 주소."""
-    lines = [f"### 방문 숫자 · {visits['through']}까지", "", "| 날짜 | 조회 | 사용자 | 방문 |", "| --- | ---: | ---: | ---: |"]
-    for day in visits["days"][-7:]:
-        lines.append(f"| {day['date']} | {day['views']} | {day['users']} | {day['sessions']} |")
-    pages = ", ".join(f"`{p['path']}` {p['views']}" for p in visits.get("topPagesYesterday", []))
-    lines += ["", f"어제 많이 본 주소: {pages or '없음'}", ""]
-    return "\n".join(lines)
-
-
 def report(visits: dict) -> None:
-    last = visits["days"][-1]
-    print(f"방문 숫자 {visits['through']} · 조회 {last['views']} · 사용자 {last['users']} · 방문 {last['sessions']}")
-    path = os.environ.get("GITHUB_STEP_SUMMARY")
-    if path:
-        with open(path, "a", encoding="utf-8") as handle:
-            handle.write(summary(visits))
+    # 공개 저장소의 실행 로그는 누구나 읽으므로 숫자는 남기지 않고 기준일만 적는다
+    print(f"방문 숫자 {visits['through']}까지 준비 · 값은 visits 아티팩트에만 보관")
 
 
 def reuse(now: dt.datetime, fetch_previous=previous_visits, out: Path = OUT) -> bool:
