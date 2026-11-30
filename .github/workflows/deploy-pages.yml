@@ -109,6 +109,12 @@ jobs:
       (needs.verify.result == 'success' || (needs.verify.result == 'skipped' && needs.plan.outputs.proven == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # actions: read는 직전 실행의 비공개 방문 숫자 아티팩트를 읽는 데만 쓴다
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
@@ -196,12 +202,14 @@ jobs:
         env:
           ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
         run: python backend-python/pipeline/build/build_live.py
-      # 방문 숫자(visits.json)는 GA4를 하루 한 번만 묻는다. 공개 중인 파일이 어제까지면 그대로 다시 싣는다
+      # 방문 숫자(visits.json)는 운영 지표라 Pages와 실행 로그에 싣지 않고 Actions 아티팩트로만 남긴다
+      # GA4는 하루 한 번만 묻는다. 직전 아티팩트가 어제까지면 그대로 다시 쓴다
       - id: visits
         name: 방문 숫자 재사용 여부
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
         env:
+          GITHUB_TOKEN: ${{ github.token }}
           GA4_KEY_CONFIGURED: ${{ secrets.GA4_SERVICE_ACCOUNT_KEY != '' && 'present' || 'absent' }}
         run: |
           echo "key=$GA4_KEY_CONFIGURED" >> "$GITHUB_OUTPUT"
@@ -222,6 +230,16 @@ jobs:
         env:
           GA4_ACCESS_TOKEN: ${{ steps.ga4_auth.outputs.access_token }}
         run: python backend-python/pipeline/build/build_visits.py --fetch
+      - name: 방문 숫자 비공개 보관
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: visits
+          path: ${{ runner.temp }}/visits.json
+          if-no-files-found: ignore
+          retention-days: 7
+          overwrite: true
       - name: 실제 배포 소스 기록
         if: steps.gate.outputs.run == 'true'
         env:

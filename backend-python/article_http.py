@@ -6,11 +6,13 @@ import re
 import sqlite3
 from urllib.parse import parse_qs
 
-from edition_api import API_ROOT, encode, read_resource
+from edition_api import API_ROOT, QueryError, encode, read_resource
 
 
 PUBLIC = Path(__file__).resolve().parent / "public"
+# 로그인 없는 공개 읽기 API라 어느 출처에서든 읽게 한다. 쿠키는 쓰지 않는다
 SECURITY_HEADERS = [
+    ("Access-Control-Allow-Origin", "*"),
     ("X-Content-Type-Options", "nosniff"),
     ("X-Frame-Options", "DENY"),
     ("Referrer-Policy", "no-referrer"),
@@ -49,14 +51,17 @@ def documentation(path):
 
 
 def rewritten_path(environ):
+    """Vercel 재작성(/api/articles?resource=...)과 로컬 경로를 같은 (경로, 매개변수)로 맞춘다."""
     path = environ.get("PATH_INFO", "")
-    if path != "/api/articles":
-        return path
     try:
-        values = parse_qs(environ.get("QUERY_STRING", ""), max_num_fields=8).get("resource", [])
+        params = parse_qs(environ.get("QUERY_STRING", ""), keep_blank_values=True, max_num_fields=16)
     except ValueError:
-        return ""
-    return API_ROOT + "/" + values[0] if len(values) == 1 else ""
+        return "", {}
+    # Vercel은 원래 경로(/api/v1/...)를 두고 재작성 값 resource를 쿼리에 덧붙여 넘기므로 항상 떼어 낸다
+    values = params.pop("resource", [])
+    if path != "/api/articles":
+        return path, params
+    return (API_ROOT + "/" + values[0], params) if len(values) == 1 else ("", {})
 
 
 def make_app(database):
@@ -64,7 +69,7 @@ def make_app(database):
 
     def app(environ, start_response):
         method = environ.get("REQUEST_METHOD", "")
-        path = rewritten_path(environ)
+        path, params = rewritten_path(environ)
         policy = DATA_POLICY
         headers = list(SECURITY_HEADERS)
         content_type = JSON_TYPE
@@ -90,9 +95,11 @@ def make_app(database):
                         db.row_factory = sqlite3.Row
                         db.execute("PRAGMA query_only = ON")
                         db.execute("BEGIN")
-                        record = read_resource(db, path)
+                        record = read_resource(db, path, params)
                     if record is not None:
                         status, body = 200, json_body(record)
+                except QueryError as error:
+                    status, body = 400, json_body({"error": str(error)})
                 except (sqlite3.Error, ValueError):
                     status, body = 503, json_body({"error": "기사 저장소를 읽을 수 없습니다"})
         headers.extend([
