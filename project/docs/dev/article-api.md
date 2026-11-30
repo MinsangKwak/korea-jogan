@@ -9,7 +9,7 @@
 
 | 이용 경로 | 응답을 만드는 곳 | OpenAPI 3.0 명세 |
 | --- | --- | --- |
-| [Vercel Python API](https://korea-jogan-backend.vercel.app/api/docs/) | 배포 시 `backend-python/build_runtime.py`가 만든 SQLite를 Python 3.12 WSGI 앱이 조회합니다. Vercel 프로젝트의 루트는 `backend-python/`입니다. | [백엔드 명세](https://korea-jogan-backend.vercel.app/api/openapi.json) |
+| [Vercel Python API](https://korea-jogan-backend.vercel.app/api/docs/) | 배포 시 `backend-python/build_runtime.py`가 만든 SQLite를 Python 3.12 WSGI 앱이 조회합니다. Vercel 프로젝트의 루트는 `backend-python/`이며, `main` push에서만 배포하고 PR 미리보기 빌드는 끕니다. | [백엔드 명세](https://korea-jogan-backend.vercel.app/api/openapi.json) |
 | [운영 지면의 API](https://korea-jogan.com/api/docs/) | 발행할 때 같은 저장소에서 내보낸 JSON을 GitHub Pages가 제공합니다. | [운영 지면 명세](https://korea-jogan.com/api/openapi.json) |
 
 로컬 Python 서버도 `/api/docs/`와 `/api/openapi.json`을 제공합니다. [함수 진입점](../../../backend-python/api/articles.py) · [백엔드 배포 설정](../../../backend-python/vercel.json)
