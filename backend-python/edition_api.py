@@ -217,7 +217,66 @@ def build_catalog(issues_dir, database, output):
     return catalog
 
 
-def read_resource(connection, path):
+class QueryError(ValueError):
+    """검색 매개변수가 규약에 맞지 않는다. HTTP 400으로 응답한다."""
+
+
+SEARCH_FIELDS = {"date", "section", "region", "q", "limit", "offset"}
+SEARCH_LIMIT = 50
+SEARCH_OFFSET = 10000
+
+
+def bounded_int(value, name, low, high):
+    if not re.fullmatch(r"\d{1,5}", value) or not low <= int(value) <= high:
+        raise QueryError(f"{name}는 {low}~{high} 사이의 정수여야 합니다")
+    return int(value)
+
+
+def search_articles(connection, params):
+    """공개 기사를 날짜·지면·지역·검색어로 고르고 최신 호부터 limit·offset 단위로 돌려준다."""
+    unknown = set(params) - SEARCH_FIELDS
+    if unknown:
+        raise QueryError("지원하지 않는 매개변수입니다: " + ", ".join(sorted(unknown)))
+    if any(len(values) != 1 for values in params.values()):
+        raise QueryError("같은 매개변수를 두 번 보낼 수 없습니다")
+    value = {key: values[0].strip() for key, values in params.items()}
+    where, args = [], []
+    if "date" in value:
+        try:
+            where.append("edition_date = ?")
+            args.append(iso_date(value["date"]))
+        except ValueError:
+            raise QueryError("date는 YYYY-MM-DD 형식이어야 합니다") from None
+    if "section" in value:
+        if value["section"] not in ("national", "regions"):
+            raise QueryError("section은 national 또는 regions입니다")
+        where.append("section = ?")
+        args.append(value["section"])
+    if "region" in value:
+        if not 1 <= len(value["region"]) <= 20:
+            raise QueryError("region은 1~20자입니다")
+        where.append("region = ?")
+        args.append(value["region"])
+    if "q" in value:
+        if not 1 <= len(value["q"]) <= 50:
+            raise QueryError("q는 1~50자입니다")
+        pattern = "%" + re.sub(r"([\\%_])", r"\\\1", value["q"]) + "%"
+        where.append("(title LIKE ? ESCAPE '\\' OR summary LIKE ? ESCAPE '\\' OR outlet LIKE ? ESCAPE '\\')")
+        args.extend([pattern] * 3)
+    limit = bounded_int(value.get("limit", "20"), "limit", 1, SEARCH_LIMIT)
+    offset = bounded_int(value.get("offset", "0"), "offset", 0, SEARCH_OFFSET)
+    clause = (" WHERE " + " AND ".join(where)) if where else ""
+    total = connection.execute("SELECT COUNT(*) FROM articles" + clause, args).fetchone()[0]
+    rows = connection.execute(
+        "SELECT * FROM articles" + clause + " ORDER BY edition_date DESC, section, position LIMIT ? OFFSET ?",
+        [*args, limit, offset])
+    return {"version": 1, "total": total, "limit": limit, "offset": offset,
+            "articles": [article_record(row) for row in rows]}
+
+
+def read_resource(connection, path, params=None):
+    if path == f"{API_ROOT}/articles":
+        return search_articles(connection, params or {})
     if path == f"{API_ROOT}/index.json":
         return catalog_index(connection)
     edition = re.fullmatch(API_ROOT + r"/editions/(\d{4}-\d{2}-\d{2})\.json", path)
