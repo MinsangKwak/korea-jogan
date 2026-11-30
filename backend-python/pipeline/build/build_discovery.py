@@ -469,7 +469,7 @@ def it_article(issue: dict, item: dict, slug: str, siblings: list[tuple[dict, di
                     for row, other, other_slug in siblings if row["date"] == date and other_slug != slug)
     if links:
         content += f'<section aria-labelledby="more"><h2 id="more">같은 날 IT 브리핑</h2><ul>{links}</ul></section>'
-    content += f'<p class="discovery-links"><a href="/it/">최근 IT 브리핑 모아보기</a> · <a href="/{date}">{date}호 전체 읽기</a> · <a href="#readerSubscribe">매일 아침 메일로 받기</a></p>'
+    content += f'<p class="discovery-links"><a href="/it/">최근 IT 브리핑 모아보기</a> · <a href="/{date}">{date}호 전체 읽기</a> · <a href="#readerSubscribe" data-reader-subscribe="it_page">매일 아침 메일로 받기</a></p>'
     return page(f"it/{slug}/index.html", f'{short_title(item["title"])} · IT 뉴스 요약', item["summary"], content, date, "it-article")
 
 

@@ -286,7 +286,7 @@ function renderReports(reports, periodLabel, questions) {
   } else {
     $('pilotActions').textContent = '질문 목록을 불러오지 못했습니다. 새로고침으로 다시 조회해 주세요.';
   }
-  const actionNames = { reader_law_open: '신문에서 법률면 열기 · 전체', reader_feed_copy: 'RSS 주소 복사', reader_feed_open: 'RSS 열기', reader_subscribe_open: '받아보기 안내 열기', reader_subscribe_link_it: 'IT 브리핑 끝에서 받아보기', reader_topic_open: '이슈 기록으로 이동', reader_indicator_open: '경제 지표로 이동', reader_share: '공유 실행' };
+  const actionNames = { reader_law_open: '신문에서 법률면 열기 · 전체', reader_feed_copy: 'RSS 주소 복사', reader_feed_open: 'RSS 열기', reader_subscribe_open: '받아보기 안내 열기', reader_subscribe_link_it: 'IT 브리핑 끝에서 받아보기', reader_subscribe_link_it_page: 'IT 기사 페이지에서 받아보기', reader_topic_open: '이슈 기록으로 이동', reader_indicator_open: '경제 지표로 이동', reader_share: '공유 실행' };
   const actions = rows(readerActions);
   renderLawEntry(readerActions, actions);
   const general = actions.filter((item) => item.label === 'reader_law_open' || !item.label.startsWith('reader_law_'));
