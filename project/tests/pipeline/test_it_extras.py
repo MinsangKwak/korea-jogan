@@ -102,6 +102,29 @@ class ItExtrasTest(unittest.TestCase):
             extras.write(public, ISSUES)
             self.assertEqual(json.loads((public / extras.INSIGHTS).read_text(encoding="utf-8"))["broken"], broken)
 
+    def test_link_state_retries_get_when_only_head_says_404(self):
+        # 일부 국내 매체 CMS는 HEAD에만 404를 돌려주므로 GET 첫 바이트 결과를 믿는다
+        import urllib.error
+        from unittest import mock
+        calls = []
+
+        class Ok:
+            status = 206
+            def __enter__(self):
+                return self
+            def __exit__(self, *args):
+                return False
+
+        def fake(request, timeout):
+            calls.append(request.get_method())
+            if request.get_method() == "HEAD":
+                raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, None)
+            return Ok()
+
+        with mock.patch.object(extras.urllib.request, "urlopen", fake):
+            self.assertEqual(extras.link_state("https://example.com/a"), 206)
+        self.assertEqual(calls, ["HEAD", "GET"])
+
     def test_it_pages_carry_news_article_markdown_and_related_links(self):
         import build_discovery
         import build_pages
