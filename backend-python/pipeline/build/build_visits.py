@@ -1,12 +1,13 @@
-"""GA4에서 지난 30일 방문 숫자를 받아 frontend-vanilla-js/visits.json을 만든다.
+"""GA4에서 지난 30일 방문 숫자를 받아 비공개 visits.json을 만든다.
 
 사용
-  python backend-python/pipeline/build/build_visits.py --reuse   # 공개 중인 파일이 어제까지면 그대로 다시 싣는다
+  python backend-python/pipeline/build/build_visits.py --reuse   # 직전 실행의 Actions 아티팩트가 어제까지면 그대로 쓴다
   GA4_ACCESS_TOKEN=... python backend-python/pipeline/build/build_visits.py --fetch
 
 원칙
-- GA4 조회는 하루 한 번만 한다. 배포는 평일 매시 돌지만, 공개 중인 visits.json이 이미 어제까지 담고 있으면 다시 묻지 않는다.
-- 저장소에는 올리지 않고 배포 파일에만 넣는다(live.json과 같은 방식).
+- 운영 지표라 공개 사이트에 싣지 않는다. 파일은 RUNNER_TEMP에 만들고 Actions 아티팩트(visits)로만 보관한다.
+- 매 실행의 작업 요약과 로그에 최근 7일 숫자를 남겨 저장소 권한이 있는 사람만 읽는다.
+- GA4 조회는 하루 한 번만 한다. 배포는 평일 매시 돌지만, 직전 아티팩트가 이미 어제까지 담고 있으면 다시 묻지 않는다.
 - 개인을 식별하는 값은 담지 않는다. 날짜별 합계와 어제 많이 본 주소 5개만 둔다.
 - 실패해도 조간 배포는 막지 않는다. 워크플로에서 continue-on-error로 돌린다.
 """
@@ -14,16 +15,19 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import io
 import json
 import os
 import sys
-import time
+import tempfile
+import urllib.error
 import urllib.request
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / "frontend-vanilla-js" / "visits.json"
-SITE = "https://korea-jogan.com/"
+OUT = Path(os.environ.get("RUNNER_TEMP") or tempfile.gettempdir()) / "visits.json"
+ARTIFACT = "visits"
 HOST = "korea-jogan.com"
 PROPERTY = "559927668"
 REPORT_URL = f"https://analyticsdata.googleapis.com/v1beta/properties/{PROPERTY}:batchRunReports"
@@ -73,13 +77,41 @@ def to_visits(data: dict, now: dt.datetime) -> dict:
     }
 
 
-def public_visits() -> dict | None:
+class _KeepRedirect(urllib.request.HTTPRedirectHandler):
+    """아티팩트 내려받기는 저장소 주소로 리디렉션된다. 토큰을 그쪽에 넘기지 않도록 직접 따라간다."""
+
+    def redirect_request(self, *args, **kwargs):
+        return None
+
+
+def previous_visits() -> dict | None:
+    """직전 실행이 남긴 visits 아티팩트를 읽는다. 없거나 만료됐으면 None."""
+    token, repo = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        print("GITHUB_TOKEN이 없어 직전 방문 숫자를 읽지 않습니다.")
+        return None
+    auth = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json"}
     try:
-        request = urllib.request.Request(SITE + "visits.json?v=" + str(time.time_ns()), headers={"Cache-Control": "no-cache"})
-        with urllib.request.urlopen(request, timeout=20) as response:
-            return json.load(response)
+        listing = urllib.request.Request(
+            f"https://api.github.com/repos/{repo}/actions/artifacts?name={ARTIFACT}&per_page=5", headers=auth)
+        with urllib.request.urlopen(listing, timeout=20) as response:
+            artifacts = [a for a in json.load(response).get("artifacts", []) if not a.get("expired")]
+        if not artifacts:
+            print("보관된 방문 숫자 아티팩트가 없습니다.")
+            return None
+        opener = urllib.request.build_opener(_KeepRedirect)
+        try:
+            opener.open(urllib.request.Request(artifacts[0]["archive_download_url"], headers=auth), timeout=20)
+            return None
+        except urllib.error.HTTPError as redirect:
+            location = redirect.headers.get("Location")
+            if redirect.code not in (301, 302, 303, 307, 308) or not location:
+                raise
+        with urllib.request.urlopen(location, timeout=30) as response:
+            archive = zipfile.ZipFile(io.BytesIO(response.read()))
+        return json.loads(archive.read("visits.json").decode("utf-8"))
     except Exception as error:
-        print("공개 중인 visits.json을 읽지 못했습니다:", type(error).__name__)
+        print("직전 방문 숫자를 읽지 못했습니다:", type(error).__name__)
         return None
 
 
@@ -94,11 +126,31 @@ def set_output(need: bool) -> None:
             handle.write(f"need={'true' if need else 'false'}\n")
 
 
-def reuse(now: dt.datetime, fetch_public=public_visits, out: Path = OUT) -> bool:
-    """공개 중인 파일을 다시 싣고, 오늘 GA4를 새로 물어야 하는지 돌려준다."""
-    previous = fetch_public()
+def summary(visits: dict) -> str:
+    """작업 요약(마크다운)에 남길 최근 7일 표와 어제 많이 본 주소."""
+    lines = [f"### 방문 숫자 · {visits['through']}까지", "", "| 날짜 | 조회 | 사용자 | 방문 |", "| --- | ---: | ---: | ---: |"]
+    for day in visits["days"][-7:]:
+        lines.append(f"| {day['date']} | {day['views']} | {day['users']} | {day['sessions']} |")
+    pages = ", ".join(f"`{p['path']}` {p['views']}" for p in visits.get("topPagesYesterday", []))
+    lines += ["", f"어제 많이 본 주소: {pages or '없음'}", ""]
+    return "\n".join(lines)
+
+
+def report(visits: dict) -> None:
+    last = visits["days"][-1]
+    print(f"방문 숫자 {visits['through']} · 조회 {last['views']} · 사용자 {last['users']} · 방문 {last['sessions']}")
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a", encoding="utf-8") as handle:
+            handle.write(summary(visits))
+
+
+def reuse(now: dt.datetime, fetch_previous=previous_visits, out: Path = OUT) -> bool:
+    """직전 아티팩트를 다시 쓰고, 오늘 GA4를 새로 물어야 하는지 돌려준다."""
+    previous = fetch_previous()
     if previous and isinstance(previous.get("days"), list):
         write(previous, out)
+        report(previous)
     fresh = bool(previous) and previous.get("through") == yesterday(now)
     print("어제까지 담긴 파일을 그대로 씁니다." if fresh else "GA4에서 새로 받아야 합니다.")
     return not fresh
@@ -128,8 +180,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     visits = to_visits(fetch(token), now)
     write(visits)
-    last = visits["days"][-1]
-    print(f"저장: visits.json · {visits['through']} 조회 {last['views']} · 사용자 {last['users']}")
+    report(visits)
     return 0
 
 
