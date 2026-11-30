@@ -25,6 +25,7 @@ import build_politics
 import build_case_edition
 import build_discovery
 import build_weather
+import build_it_extras
 import site_header
 import reader_panel
 
@@ -348,7 +349,8 @@ def with_discovery_links(page: str, issue: dict, index: dict) -> str:
              ('<a href="/regions/">시도별 지역 뉴스</a>'),
              ('<a href="/compare/">매체마다 갈린 숫자</a>'),
              ('<a href="/archive/">날짜별 뉴스 모아보기</a>'),
-             ('<a href="/law/">판례 자료실</a>')]
+             ('<a href="/law/">판례 자료실</a>'),
+             ('<a href="/about/how/">작동 원리</a>')]
     if position + 1 < len(dates):
         date = dates[position + 1]
         links.append(f'<a href="/{esc(date)}" rel="prev">이전 호 · {esc(long_date(date))}</a>')
@@ -393,8 +395,8 @@ def discovery_page(template: str, item: dict) -> str:
     graph = [node for node in graph if node.get("@type") in ("WebSite", "NewsMediaOrganization")]
     crumbs = [{"@type": "ListItem", "position": 1, "name": "대한민국 조간", "item": SITE}]
     parent = path.split("/")[0]
-    labels = {"politics": "정치 질문", "topics": "이슈 추적", "indicators": "경제 지표", "archive": "지난 호", "regions": "지역 뉴스", "compare": "보도 비교", "it": "IT 브리핑"}
-    if len(path.strip("/").split("/")) > 1:
+    labels = {"politics": "정치 질문", "topics": "이슈 추적", "indicators": "경제 지표", "archive": "지난 호", "regions": "지역 뉴스", "compare": "보도 비교", "it": "IT 브리핑", "about": "작동 원리"}
+    if len(path.strip("/").split("/")) > 1 and parent != "about":
         crumbs.append({"@type": "ListItem", "position": 2, "name": labels[parent], "item": SITE + parent + "/"})
     crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": item["title"].removesuffix(" | 대한민국 조간"), "item": url})
     graph += [{"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": crumbs},
@@ -403,10 +405,22 @@ def discovery_page(template: str, item: dict) -> str:
                "inLanguage": "ko-KR", "dateModified": item["modified"], "isAccessibleForFree": True,
                "isPartOf": {"@id": SITE + "#website"}, "breadcrumb": {"@id": url + "#breadcrumb"},
                "publisher": {"@id": SITE + "#org"}}]
+    article = item.get("article")
+    if article:
+        # 요약 기사임을 밝히고 원문(isBasedOn)과 보도일을 남겨 AI 답변이 출처를 함께 인용하게 한다
+        graph.append({"@type": "NewsArticle", "@id": url + "#article", "headline": article["headline"][:110],
+                      "description": item["description"], "articleBody": article["summary"], "articleSection": article["section"],
+                      "datePublished": article["datePublished"], "dateModified": article["issueDate"], "inLanguage": "ko-KR",
+                      "url": url, "mainEntityOfPage": {"@id": url + "#page"}, "isBasedOn": article["isBasedOn"],
+                      "citation": {"@type": "NewsArticle", "url": article["isBasedOn"], "publisher": {"@type": "Organization", "name": article["outlet"]}},
+                      "isAccessibleForFree": True, "license": "https://creativecommons.org/licenses/by/4.0/",
+                      "author": {"@id": SITE + "#org"}, "publisher": {"@id": SITE + "#org"},
+                      "image": SITE + OG_IMAGE})
     data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2).replace("<", "\\u003c")
     ga = re.search(r'<meta name="jg-ga4" content="([^"]*)">', template)
     goat = re.search(r'<meta name="jg-goatcounter" content="([^"]*)">', template)
-    verification = "\n".join(re.findall(r'<meta name="(?:google|naver)-site-verification" content="[^"]*">', template))
+    verification = "\n".join(re.findall(r'<meta name="(?:google-site-verification|naver-site-verification|msvalidate\.01)" content="[^"]*">', template))
+    alternate = f'<link rel="alternate" type="text/markdown" href="{esc(url + item["markdown"])}">' if item.get("markdown") else ""
     theme = next((script for script in re.findall(r'<script>.*?</script>', template, re.S) if "jogan-theme" in script), "")
     title, desc = esc(item["title"]), esc(item["description"])
     recall_assets = ""
@@ -449,6 +463,8 @@ def discovery_page(template: str, item: dict) -> str:
 <link rel="icon" href="/favicon.ico?v={ICON_VERSION}" sizes="any">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v={ICON_VERSION}">
 <link rel="alternate" type="application/rss+xml" title="대한민국 조간" href="/feed.xml">
+<link rel="alternate" type="application/feed+json" title="대한민국 조간 IT 브리핑" href="/feed.json">
+{alternate}
 {verification}
 {theme}
 <link rel="stylesheet" href="/src/styles/korean-fallback.css">
@@ -473,7 +489,7 @@ def discovery_page(template: str, item: dict) -> str:
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 {site_header.markup(section, label=labels[parent], subscribe_here=True)}
 {body}
-<footer class="discovery-footer"><p><a href="/">대한민국 조간</a> · 출처와 기준일을 함께 읽습니다.</p><nav aria-label="운영 안내"><a href="/#limitsH">수집 방법과 한계</a><a href="/#fixH">정정 기록</a><a href="/feed.xml">RSS 구독</a><a href="https://github.com/MinsangKwak/korea-jogan/issues/new?template=correction.yml" rel="noopener">오류 신고</a></nav><p>코드 MIT · 글 CC BY 4.0 · <a href="https://github.com/MinsangKwak/korea-jogan">GitHub 저장소</a></p></footer>
+<footer class="discovery-footer"><p><a href="/">대한민국 조간</a> · 출처와 기준일을 함께 읽습니다.</p><nav aria-label="운영 안내"><a href="/#limitsH">수집 방법과 한계</a><a href="/#fixH">정정 기록</a><a href="/feed.xml">RSS 구독</a><a href="https://github.com/MinsangKwak/korea-jogan/issues/new?template=correction.yml" rel="noopener">오류 신고</a><a href="/about/how/">작동 원리</a><a href="/llms.txt">AI 도구 안내</a></nav><p>코드 MIT · 글 CC BY 4.0 · <a href="https://github.com/MinsangKwak/korea-jogan">GitHub 저장소</a></p></footer>
 </body>
 </html>
 '''
@@ -582,6 +598,8 @@ def build() -> list[Path]:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(discovery_page(template, item), encoding="utf-8")
         written.append(out)
+    # AI 수집·위젯·독자 기능이 읽는 정적 파일(llms.txt, feed.json, it/today.json, 기사별 .md 등)
+    build_it_extras.write(PUBLIC, issues)
     admin = PUBLIC / "admin" / "index.html"
     if admin.exists():
         admin.write_text(secure_page(site_header.apply(admin.read_text(encoding="utf-8")), admin=True), encoding="utf-8")

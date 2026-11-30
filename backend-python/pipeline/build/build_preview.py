@@ -58,7 +58,7 @@ def disable_measurement(page: str) -> str:
         name = attrs.get("name", "").lower()
         if name in ("jg-ga4", "jg-goatcounter"):
             return f'<meta name="{name}" content="">'
-        if name in ("google-site-verification", "naver-site-verification"):
+        if name in ("google-site-verification", "naver-site-verification", "msvalidate.01"):
             return ""
         return match[0]
     return META.sub(replace, page)
