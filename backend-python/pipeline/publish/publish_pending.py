@@ -161,7 +161,8 @@ def main() -> int:
             path.write_text(json.dumps(recovered, ensure_ascii=False, indent=2) + '\n')
         run(sys.executable, 'backend-python/pipeline/publish/validate.py', '--deploy')
         run('git', 'add', '--', f'frontend-vanilla-js/data/issues/{target}.json', prepare_daily.INDEX, prepare_daily.TRACKERS)
-        run('git', 'commit', '-m', f'data(issue): {target}호 자동 복구 발행')
+        # 오늘 호는 정상 자동 발행, 지난 날짜만 복구 발행으로 남겨 기록에서 장애와 구분한다
+        run('git', 'commit', '-m', f'data(issue): {target}호 ' + ('자동 발행' if target == day else '자동 복구 발행'))
     candidate = run('git', 'rev-parse', 'HEAD')
     latest = json.loads((ROOT / prepare_daily.INDEX).read_text())['latest']
     if latest != day:
