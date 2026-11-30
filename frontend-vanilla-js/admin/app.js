@@ -29,6 +29,8 @@ const SECTION_NAMES = { home: '홈', media: '언론', national: '전국', region
 const LIST_IDS = ['devices', 'topPages', 'channels', 'sections', 'regions', 'sources', 'campaigns', 'landings', 'returning', 'readerActions', 'pilotActions', 'lawEntryActions', 'lawEditionRate'];
 // 오늘·최근 7일 칸의 기본 설명. 조회 뒤에는 '고유 사용자' 자리에 조회수가 들어간다
 const NOTES = { today: '오늘 0시부터 · 고유 사용자', week: '오늘 포함 7일 · 고유 사용자' };
+const GOAL_USERS = 100;
+const GOAL_HINT = '기간을 최근 28일로 고르면 첫 4주 목표(외부 방문자 100명) 진행률을 함께 보여 줍니다.';
 const STAT_IDS = ['todayUsers', 'todayTime', 'weekUsers', 'weekTime', 'reportUsers', 'reportViews', 'reportSessions', 'reportTimeAvg'];
 // GA4는 지역·도시 이름을 영어로 준다. 국내 시·도와 그 도시 이름만 한국어로 바꾸고 나머지는 그대로 둔다
 const PLACE_NAMES = {
@@ -249,6 +251,10 @@ function renderReports(reports, periodLabel, questions) {
   $('reportViews').textContent = number(totals[1] || 0);
   $('reportSessions').textContent = number(totals[2] || 0);
   $('reportTimeAvg').textContent = duration(perUser(totals[3], totals[0]));
+  // 첫 4주 목표(외부 방문자 100명, planning/growth.md). 이 브라우저 같은 내부 접속은 GA4에서 이미 빠진다
+  $('goalProgress').textContent = $('period').value === '28daysAgo'
+    ? '첫 4주 목표 · 외부 방문자 ' + number(totals[0] || 0) + '명 / ' + number(GOAL_USERS) + '명 (' + Math.min(100, Math.round((totals[0] || 0) / GOAL_USERS * 100)) + '%)'
+    : GOAL_HINT;
   for (const [key, report] of [['today', today], ['week', week]]) {
     const [users = 0, seconds = 0, views = 0] = values(report);
     $(key + 'Users').textContent = number(users);
@@ -280,7 +286,7 @@ function renderReports(reports, periodLabel, questions) {
   } else {
     $('pilotActions').textContent = '질문 목록을 불러오지 못했습니다. 새로고침으로 다시 조회해 주세요.';
   }
-  const actionNames = { reader_law_open: '신문에서 법률면 열기 · 전체', reader_feed_copy: 'RSS 주소 복사', reader_feed_open: 'RSS 열기', reader_subscribe_open: '받아보기 안내 열기', reader_topic_open: '이슈 기록으로 이동', reader_indicator_open: '경제 지표로 이동', reader_share: '공유 실행' };
+  const actionNames = { reader_law_open: '신문에서 법률면 열기 · 전체', reader_feed_copy: 'RSS 주소 복사', reader_feed_open: 'RSS 열기', reader_subscribe_open: '받아보기 안내 열기', reader_subscribe_link_it: 'IT 브리핑 끝에서 받아보기', reader_topic_open: '이슈 기록으로 이동', reader_indicator_open: '경제 지표로 이동', reader_share: '공유 실행' };
   const actions = rows(readerActions);
   renderLawEntry(readerActions, actions);
   const general = actions.filter((item) => item.label === 'reader_law_open' || !item.label.startsWith('reader_law_'));
@@ -455,6 +461,7 @@ $('period').addEventListener('change', () => {
   controller?.abort();
   busy = false;
   for (const id of ['reportUsers', 'reportViews', 'reportSessions', 'reportTimeAvg']) $(id).textContent = '—';
+  $('goalProgress').textContent = GOAL_HINT;
   for (const id of [...LIST_IDS, 'trendChart', 'trendAxis']) $(id).replaceChildren();
   $('trendChart').setAttribute('aria-label', '선택한 기간의 통계를 불러오는 중');
   $('reportTime').textContent = '선택한 기간의 통계를 불러오고 있습니다.';
@@ -522,6 +529,25 @@ async function loadCatalog() {
   }
 }
 
+// 오늘을 포함한 최근 7일(KST 날짜 문자열)
+function recentDays(today) {
+  const base = new Date(today + 'T00:00:00Z');
+  return Array.from({ length: 7 }, (_, offset) => new Date(base.getTime() - offset * 86400000).toISOString().slice(0, 10));
+}
+
+// 실제 공개본의 배포 시각. 없거나 실패해도 발행 현황 표시는 그대로 둔다
+async function loadDeployTime() {
+  $('deployTime').textContent = '확인 중';
+  try {
+    const info = await request('/build-info.json');
+    const date = new Date(info.builtAt);
+    if (Number.isNaN(date.getTime())) throw new Error('배포 시각 없음');
+    $('deployTime').textContent = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short' }).format(date) + ' KST';
+  } catch {
+    $('deployTime').textContent = '확인하지 못함';
+  }
+}
+
 async function loadPublishing() {
   publishedDate = '';
   compareCatalog();
@@ -540,8 +566,13 @@ async function loadPublishing() {
     $('reviewMode').textContent = review.auto === true ? '자동 발행' : review.by ? '편집자 확인 기록' : '확인 기록 없음';
     const date = new Date(review.at);
     $('reviewTime').textContent = Number.isNaN(date.getTime()) ? '기록 없음' : new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short' }).format(date) + ' KST';
-    $('publishData').hidden = false;
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    // 지난 날짜를 나중에 공개한 호만 복구 발행으로 본다. 오늘 호를 06시에 공개하면 정상 자동 발행
+    const recovery = issue.publicationRecovery;
+    $('publishRoute').textContent = recovery ? '복구 발행 · ' + String(recovery.at || '').slice(0, 10) : review.auto === true ? '06시 자동 발행' : '편집자 발행';
+    $('publishWeek').textContent = '7일 중 ' + recentDays(today).filter((day) => index.issues.includes(day)).length + '일';
+    $('publishData').hidden = false;
+    loadDeployTime();
     $('publishMessage').textContent = (today === index.latest ? '오늘 호가 공개되어 있습니다.' : '최신 공개 호는 ' + index.latest + '입니다. 오늘 호 발행 여부를 확인해 주세요.') + ' · ' + clock() + ' 확인';
   } catch {
     $('publishData').hidden = true;
