@@ -324,7 +324,7 @@ def write(public: Path, issues: list[dict]) -> list[Path]:
 
 
 def link_state(url: str) -> int | None:
-    """HEAD로 확인하고, HEAD를 받지 않는 곳은 GET 첫 바이트만 받는다. 연결 실패는 None."""
+    """HEAD로 확인하고, HEAD가 오류면 GET 첫 바이트로 다시 본다(HEAD에만 404를 주는 매체가 있다). 연결 실패는 None."""
     headers = {"User-Agent": "Mozilla/5.0 (compatible; korea-jogan-linkcheck/1.0; +https://korea-jogan.com/about/how/)"}
     for method in ("HEAD", "GET"):
         request = urllib.request.Request(url, method=method, headers={**headers, **({"Range": "bytes=0-0"} if method == "GET" else {})})
@@ -332,7 +332,7 @@ def link_state(url: str) -> int | None:
             with urllib.request.urlopen(request, timeout=LINK_TIMEOUT) as response:
                 return response.status
         except urllib.error.HTTPError as error:
-            if method == "HEAD" and error.code in (403, 405, 501):
+            if method == "HEAD":
                 continue
             return error.code
         except (urllib.error.URLError, TimeoutError, OSError, ValueError):
