@@ -24,7 +24,11 @@ REGIONS = (
     ("jeonbuk", "전북"), ("jeonnam", "전남"), ("gyeongbuk", "경북"), ("gyeongnam", "경남"), ("jeju", "제주"),
 )
 # build_pages.py가 지난 생성물을 정리하는 폴더
-FOLDERS = ("archive", "politics", "topics", "indicators", "regions", "compare")
+FOLDERS = ("archive", "politics", "topics", "indicators", "regions", "compare", "it")
+# IT 기사 모음에 싣는 최근 호의 수. 기사별 고정 주소는 모든 호에 만든다
+IT_HUB_ISSUES = 7
+# 검색 결과 제목이 잘리지 않게 <title>에 쓰는 주제명 길이
+TITLE_MAX = 60
 # 지역 페이지 하나에 싣는 호의 수. 오래된 기록은 지난 호에서 읽는다
 REGION_ISSUES = 14
 
@@ -334,6 +338,19 @@ def region(slug: str, name: str, rows: list[tuple[dict, list[dict]]]) -> dict:
     return page(f"regions/{slug}/index.html", f"{name} 뉴스 · 날짜별 주요 소식과 원문 링크", lead, content, latest["date"], "region")
 
 
+def short_title(value: str, limit: int = TITLE_MAX) -> str:
+    text = " ".join(str(value or "").split())
+    if len(text) <= limit:
+        return text
+    cut = text[: limit - 1]
+    # 말 중간에서 자르지 않게 마지막 띄어쓰기나 구분 기호에서 끊는다
+    for mark in (":", "…", "·", ",", " "):
+        position = cut.rfind(mark)
+        if position >= limit // 2:
+            return cut[:position].rstrip(" :·,") + "…"
+    return cut.rstrip() + "…"
+
+
 def theme_rows(issues: list[dict]) -> list[tuple[dict, dict, str]]:
     """공개 호의 언론 주제를 (호, 주제, 주소 조각)으로 최신 호부터 돌려준다. 주소는 발행일과 주제 ID로 만든다."""
     rows, seen = [], set()
@@ -343,6 +360,9 @@ def theme_rows(issues: list[dict]) -> list[tuple[dict, dict, str]]:
                 continue
             ident = theme.get("id")
             if not isinstance(ident, str) or not SLUG.fullmatch(ident):
+                continue
+            # RSS 보조 초안의 자동 목록은 매체 비교가 아니라 고정 주소를 만들지 않는다
+            if ident == "rss-national":
                 continue
             slug = f'{issue["date"]}-{ident}'
             if slug in seen:
@@ -420,7 +440,51 @@ def compare(issue: dict, theme: dict, slug: str) -> dict:
     if keywords:
         content += f'<p class="discovery-meta">관련 검색어: {esc(" · ".join(keywords))}</p>'
     content += f'<p class="discovery-links"><a href="/compare/">다른 보도 비교 읽기</a> · <a href="/{date}">{date}호 전체 읽기</a></p>'
-    return page(f"compare/{slug}/index.html", f'{theme["title"]} · {date} 보도 비교', lead, content, date, "theme")
+    return page(f"compare/{slug}/index.html", f'{short_title(theme["title"])} · {date} 보도 비교', lead, content, date, "theme")
+
+
+def it_rows(issues: list[dict]) -> list[tuple[dict, dict, str]]:
+    """공개 호의 IT 기사를 (호, 기사, 주소 조각)으로 최신 호부터 돌려준다. 주소는 발행일과 지면 순서로 만든다."""
+    rows = []
+    for issue in issues:
+        items = (issue.get("it") or {}).get("items") or []
+        for number, item in enumerate(items, 1):
+            if isinstance(item, dict) and item.get("title") and item.get("summary") and safe_url(item.get("url")):
+                rows.append((issue, item, f'{issue["date"]}-{number:02d}'))
+    return rows
+
+
+def it_article(issue: dict, item: dict, slug: str, siblings: list[tuple[dict, dict, str]]) -> dict:
+    date = issue["date"]
+    meta = (f'{esc(item.get("cat") or "IT")} · {esc(item.get("outlet") or "매체 미기록")} · 보도 {date_html(item.get("date"))}'
+            f' · <a href="/{date}">{date_html(date)}호</a> 수록 · {esc(review_text(issue))}')
+    content = heading("IT 브리핑", item["title"], item["summary"], meta)
+    figures = [str(text) for text in (item.get("figures") or []) if str(text).strip()]
+    if figures:
+        content += '<section aria-labelledby="figures"><h2 id="figures">숫자로 보기</h2><ul>' + "".join(f"<li>{esc(text)}</li>" for text in figures) + "</ul></section>"
+    read = "원문 본문을 읽고 요약했습니다." if item.get("body_read") else "원문 제목과 공개 요약만 확인했습니다."
+    content += (f'<section aria-labelledby="source"><h2 id="source">원문</h2><p>{source_link(item["url"], item["title"] + " · " + (item.get("outlet") or "원문"))}</p>'
+                f'<p class="discovery-meta">{esc(read)} 자세한 내용과 이후 달라진 사실은 원문에서 확인하세요.</p></section>')
+    links = "".join(f'<li><a href="/it/{other_slug}/">{esc(other["title"])}</a></li>'
+                    for row, other, other_slug in siblings if row["date"] == date and other_slug != slug)
+    if links:
+        content += f'<section aria-labelledby="more"><h2 id="more">같은 날 IT 브리핑</h2><ul>{links}</ul></section>'
+    content += f'<p class="discovery-links"><a href="/it/">최근 IT 브리핑 모아보기</a> · <a href="/{date}">{date}호 전체 읽기</a> · <a href="#readerSubscribe">매일 아침 메일로 받기</a></p>'
+    return page(f"it/{slug}/index.html", f'{short_title(item["title"])} · IT 뉴스 요약', item["summary"], content, date, "it-article")
+
+
+def it_hub(rows: list[tuple[dict, dict, str]]) -> dict:
+    dates = list(dict.fromkeys(issue["date"] for issue, _, _ in rows))[:IT_HUB_ISSUES]
+    lead = "AI·반도체·보안·통신 소식을 날짜별로 짧게 읽고, 기사마다 원문으로 이어 갑니다."
+    content = heading("IT 브리핑", "최근 IT 뉴스 요약", lead, f'최근 {len(dates)}개 호 · 최신 {date_html(dates[0])}')
+    for date in dates:
+        items = "".join(
+            f'<li class="discovery-card"><p class="discovery-meta">{esc(item.get("cat") or "IT")} · {esc(item.get("outlet") or "")}</p>'
+            f'<h3><a href="/it/{slug}/">{esc(item["title"])}</a></h3><p>{esc(description(item["summary"]))}</p></li>'
+            for issue, item, slug in rows if issue["date"] == date)
+        content += f'<section aria-labelledby="it-{date}"><h2 id="it-{date}">{date_html(date)}</h2><ol class="discovery-grid">{items}</ol></section>'
+    content += '<p class="discovery-links"><a href="/">오늘의 조간 읽기</a> · <a href="/archive/">지난 호 모아보기</a></p>'
+    return page("it/index.html", "최근 IT 뉴스 요약 · 날짜별 IT 브리핑", lead, content, dates[0], "it")
 
 
 def pages(issues: list[dict], trackers: dict) -> list[dict]:
@@ -471,4 +535,8 @@ def pages(issues: list[dict], trackers: dict) -> list[dict]:
     if themes:
         result.append(compare_cards(themes))
         result.extend(compare(issue, theme, slug) for issue, theme, slug in themes)
+    it = it_rows(published)
+    if it:
+        result.append(it_hub(it))
+        result.extend(it_article(issue, item, slug, it) for issue, item, slug in it)
     return result
