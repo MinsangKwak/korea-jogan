@@ -42,7 +42,9 @@ class PublishedDataTest(unittest.TestCase):
         for day in INDEX["issues"]:
             issue = json.loads((ISSUES / f"{day}.json").read_text(encoding="utf-8"))
             self.assertEqual(issue["date"], day)
-            self.assertNotEqual(issue.get("status"), "draft", day)
+            # 일일 브랜치는 런북대로 오늘 호를 draft로 색인 맨 앞에 올린다. 지난 호가 draft면 오류다
+            if day != INDEX["latest"]:
+                self.assertNotEqual(issue.get("status"), "draft", day)
 
     def test_no_published_file_is_missing_from_the_index(self):
         files = {path.stem for path in ISSUES.glob("????-??-??.json")}
