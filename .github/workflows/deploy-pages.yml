@@ -18,8 +18,8 @@ on:
         default: '0'
         type: string
   schedule:
-    # 한국 시간 평일 09:17~22:17 매시(UTC 00~13시)
-    - cron: "17 0-13 * * 1-5"
+    # 한국 시간 평일 17:17 하루 1회(UTC 08시). 장 마감 뒤 확정값을 한 번만 반영한다
+    - cron: "17 8 * * 1-5"
 
 permissions:
   contents: read

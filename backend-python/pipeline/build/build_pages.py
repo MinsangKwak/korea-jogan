@@ -257,8 +257,15 @@ def it_summary(issue: dict) -> str:
     items = it_items(issue)
     if not items:
         return '<p class="paper-width">이 호에는 IT 기사가 없습니다. <a href="#home">종합 뉴스 읽기</a></p>'
+    # 기사별 고정 페이지가 있는 기사는 그 주소로 잇고, 원문은 옆에 따로 둔다
+    pages = {id(item): slug for _, item, slug in build_discovery.it_rows([issue])}
     rows = []
     for item in items:
+        slug = pages.get(id(item))
+        if slug:
+            source = build_discovery.source_link(item["url"], "원문", new_window=False)
+            rows.append(f'<li><h3><a href="/it/{slug}/">{esc(item["title"])}</a></h3><small>{esc(item.get("cat"))} · {esc(item.get("outlet"))} · {source}</small><p>{esc(item.get("summary"))}</p></li>')
+            continue
         link = build_discovery.source_link(item["url"], item["title"], new_window=False)
         rows.append(f'<li><h3>{link}</h3><small>{esc(item.get("cat"))} · {esc(item.get("outlet"))}</small><p>{esc(item.get("summary"))}</p></li>')
     return (f'<section class="paper-width it-summary" aria-label="IT 브리핑"><h2>IT 브리핑</h2>'
@@ -295,12 +302,22 @@ def home_page(template: str, issue: dict, index: dict) -> str:
     return secure_page(embed_data(with_article(page, issue, SITE, desc), issue, index))
 
 
+def edition_heading(issue: dict) -> tuple[str, str]:
+    """호별 페이지의 제목과 설명. 첫 화면이 IT 브리핑이므로 IT 기사가 있으면 그 머리기사와 흐름을 쓴다."""
+    date = issue["date"]
+    items = it_items(issue)
+    if items:
+        flow = (issue.get("it") or {}).get("flow") or []
+        title = f"{build_discovery.short_title(items[0]['title'])} 외 IT 뉴스 | {long_date(date)} 대한민국 조간"
+        return title, clip(f"{long_date(date)} IT 뉴스 요약 {len(items)}건. " + (flow[0] if flow else items[0].get("summary", "")))
+    headline = (issue.get("lead") or {}).get("headline") or issue.get("headline", "")
+    return f"{headline} | {long_date(date)} 대한민국 조간", clip(f"{long_date(date)} 대한민국 조간. " + (issue.get("lead") or {}).get("standfirst", ""))
+
+
 def issue_page(template: str, issue: dict, index: dict) -> str:
     date = issue["date"]
     url = SITE + date
-    headline = (issue.get("lead") or {}).get("headline") or issue.get("headline", "")
-    title = f"{headline} | {long_date(date)} 대한민국 조간"
-    desc = clip(f"{long_date(date)} 대한민국 조간. " + (issue.get("lead") or {}).get("standfirst", ""))
+    title, desc = edition_heading(issue)
     page = re.sub(r"<title>.*?</title>", lambda _: f"<title>{esc(title)}</title>", template, count=1)
     page = set_attr(page, r'(<meta name="description" content=")[^"]*(">)', desc)
     page = set_attr(page, r'(<meta name="keywords" content=")[^"]*(">)', ", ".join(keywords(issue)))
@@ -324,7 +341,8 @@ def issue_page(template: str, issue: dict, index: dict) -> str:
 def with_discovery_links(page: str, issue: dict, index: dict) -> str:
     dates = index["issues"]
     position = dates.index(issue["date"])
-    links = [('<a href="/politics/">질문으로 읽는 정치 뉴스</a>'),
+    links = ['<a href="/it/">최근 IT 브리핑</a>'] if build_discovery.it_rows([issue]) else []
+    links += [('<a href="/politics/">질문으로 읽는 정치 뉴스</a>'),
              ('<a href="/topics/">이슈별 진행 상황</a>'),
              ('<a href="/indicators/">경제 지표와 지난 기록</a>'),
              ('<a href="/regions/">시도별 지역 뉴스</a>'),
@@ -375,12 +393,12 @@ def discovery_page(template: str, item: dict) -> str:
     graph = [node for node in graph if node.get("@type") in ("WebSite", "NewsMediaOrganization")]
     crumbs = [{"@type": "ListItem", "position": 1, "name": "대한민국 조간", "item": SITE}]
     parent = path.split("/")[0]
-    labels = {"politics": "정치 질문", "topics": "이슈 추적", "indicators": "경제 지표", "archive": "지난 호", "regions": "지역 뉴스", "compare": "보도 비교"}
+    labels = {"politics": "정치 질문", "topics": "이슈 추적", "indicators": "경제 지표", "archive": "지난 호", "regions": "지역 뉴스", "compare": "보도 비교", "it": "IT 브리핑"}
     if len(path.strip("/").split("/")) > 1:
         crumbs.append({"@type": "ListItem", "position": 2, "name": labels[parent], "item": SITE + parent + "/"})
     crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": item["title"].removesuffix(" | 대한민국 조간"), "item": url})
     graph += [{"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": crumbs},
-              {"@type": "CollectionPage" if item["kind"] in ("archive", "politics", "topics", "indicators", "regions", "compare") else "WebPage",
+              {"@type": "CollectionPage" if item["kind"] in ("archive", "politics", "topics", "indicators", "regions", "compare", "it") else "WebPage",
                "@id": url + "#page", "url": url, "name": item["title"], "description": item["description"],
                "inLanguage": "ko-KR", "dateModified": item["modified"], "isAccessibleForFree": True,
                "isPartOf": {"@id": SITE + "#website"}, "breadcrumb": {"@id": url + "#breadcrumb"},
