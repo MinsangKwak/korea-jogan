@@ -11,6 +11,7 @@
 | 모바일과 키보드에서 무엇이 달라지나? | [화면·접근성 가이드](design/guide.md) | 읽는 순서, 패널 닫기와 포커스 복귀, 큰 글자·테마 |
 | 호별 기사는 어떻게 저장하고 조회하나? | [기사 API](dev/article-api.md) | SQLite 동기화, 날짜별 검색과 Swagger UI에서 직접 실행하는 순서 |
 | 유입 개선을 어떻게 평가하나? | [검색·재방문 검증 계획](planning/growth.md) | 질문별 검색 노출과 클릭, 독자의 원문 열람을 집계하는 방법 |
+| AI 도구가 어떻게 찾아 인용하나? | [AI 수집과 검색 등록](planning/ai-discovery.md) | llms.txt·기사별 마크다운·JSON Feed·위젯, Google·네이버·Bing 등록 절차 |
 
 [오늘 정치 한 장](https://korea-jogan.com/) · [판례 검색](https://korea-jogan.com/law/) · [프로젝트 Notion](https://app.notion.com/p/3ffcbbdd109b8167a28dd65769e55676)
 
