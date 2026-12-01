@@ -109,7 +109,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ needs.plan.outputs.sha }}
           fetch-depth: 0
@@ -124,7 +124,7 @@ jobs:
       (needs.verify.result == 'success' || (needs.verify.result == 'skipped' && needs.plan.outputs.proven == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # actions: read는 직전 실행의 비공개 방문 숫자 아티팩트를 읽는 데만 쓴다
+    # actions: read는 직전 실행의 방문 숫자 아티팩트를 읽는 데만 쓴다
     permissions:
       contents: read
       pages: write
@@ -145,7 +145,7 @@ jobs:
               raise SystemExit("source_sha에는 40자리 소문자 커밋 SHA가 필요합니다")
           PY
       # 검사한 바로 그 SHA를 받는다
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ needs.plan.outputs.sha }}
           fetch-depth: 0
@@ -178,7 +178,7 @@ jobs:
             echo "run=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.gate.outputs.run == 'true'
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
       # 검사에 실패하면 배포하지 않는다
@@ -209,7 +209,7 @@ jobs:
         run: python3 backend-python/edition_api.py build --issues frontend-vanilla-js/data/issues --database "$RUNNER_TEMP/articles.sqlite3" --output frontend-vanilla-js/api/v1
       - name: 발행 커밋의 기사 데이터베이스 보관
         if: steps.gate.outputs.run == 'true' && github.event_name != 'schedule'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: articles-sqlite-${{ steps.source.outputs.sha }}
           path: ${{ runner.temp }}/articles.sqlite3
@@ -223,7 +223,8 @@ jobs:
         env:
           ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
         run: python backend-python/pipeline/build/build_live.py
-      # 방문 숫자(visits.json)는 운영 지표라 Pages와 실행 로그에 싣지 않고 Actions 아티팩트로만 남긴다
+      # 방문 숫자(visits.json)는 운영 지표라 Pages와 실행 로그에 싣지 않고 Actions 아티팩트(7일)로만 남긴다
+      # 공개 저장소의 아티팩트는 GitHub에 로그인한 사용자가 내려받을 수 있어 날짜별 합계만 담는다
       # GA4는 하루 한 번만 묻는다. 직전 아티팩트가 어제까지면 그대로 다시 쓴다
       - id: visits
         name: 방문 숫자 재사용 여부
@@ -239,7 +240,7 @@ jobs:
         name: GA4 읽기 토큰 받기
         if: steps.gate.outputs.run == 'true' && steps.visits.outputs.need == 'true' && steps.visits.outputs.key == 'present'
         continue-on-error: true
-        uses: google-github-actions/auth@v2
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed # v2.1.13
         with:
           credentials_json: ${{ secrets.GA4_SERVICE_ACCOUNT_KEY }}
           token_format: access_token
@@ -251,10 +252,10 @@ jobs:
         env:
           GA4_ACCESS_TOKEN: ${{ steps.ga4_auth.outputs.access_token }}
         run: python backend-python/pipeline/build/build_visits.py --fetch
-      - name: 방문 숫자 비공개 보관
+      - name: 방문 숫자 아티팩트 보관
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: visits
           path: ${{ runner.temp }}/visits.json
@@ -270,22 +271,22 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: python3 backend-python/pipeline/build/build_edition_assets.py frontend-vanilla-js "$RUNNER_TEMP/jogan-pages"
       - if: steps.gate.outputs.run == 'true'
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - if: steps.gate.outputs.run == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: ${{ runner.temp }}/jogan-pages
       # 업로드 직후 아티팩트 조회가 0건으로 실패하는 경우가 있어(2026.11.21 3회) 잠시 기다려 같은 실행에서 한 번 더 배포한다
       - id: deployment
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
       - name: 아티팩트 조회 지연 대기
         if: steps.gate.outputs.run == 'true' && steps.deployment.outcome == 'failure'
         run: sleep 30
       - id: deployment_retry
         if: steps.gate.outputs.run == 'true' && steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
       - name: 실제 공개 날짜·호 JSON·홈·빌드 SHA와 시각 확인
         if: steps.gate.outputs.run == 'true'
         run: python3 backend-python/pipeline/publish/verify_publication.py

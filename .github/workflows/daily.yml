@@ -14,13 +14,13 @@ jobs:
   rss:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
       - name: 언론사 RSS 수집
         run: python backend-python/pipeline/collect/fetch_rss.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ !cancelled() }}
         with:
           name: rss-${{ github.run_id }}
@@ -30,8 +30,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
       - name: 한국은행 ECOS 수집
@@ -44,7 +44,7 @@ jobs:
       - name: 데이터 검사
         run: python backend-python/pipeline/publish/validate.py
       # 지금은 원본만 아티팩트로 남기고, 발행 JSON 생성과 커밋은 다음 단계에서 붙인다
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: raw-${{ github.run_id }}
           path: backend-python/pipeline/collect/raw/
