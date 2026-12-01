@@ -90,6 +90,6 @@ cd project/tests/browser && npm ci && npx playwright install chromium && npm tes
 
 ## 문서
 
-[문서 안내](project/docs/README.md) · [기술 구조](project/docs/dev/architecture.md) · [화면·접근성](project/docs/design/guide.md) · [기사 API](project/docs/dev/article-api.md) · [보안](project/docs/dev/security.md) · [발행 런북](project/docs/planning/runbook.md) · [브랜치·배포](project/docs/dev/branches.md) · [업데이트 노트](project/docs/dev/updates.md) · [작업 지침](project/docs/CONTRIBUTING.md)
+[문서 안내](project/docs/README.md) · [기술 구조](project/docs/dev/architecture.md) · [화면·접근성](project/docs/design/guide.md) · [기사 API](project/docs/dev/article-api.md) · [보안](project/docs/dev/security.md) · [발행 런북](project/docs/planning/runbook.md) · [브랜치·배포](project/docs/dev/branches.md) · [업데이트 노트](project/docs/dev/updates.md) · [기여 안내](project/docs/CONTRIBUTING.md)
 
 코드는 [MIT](LICENSE), 직접 작성한 글은 CC BY 4.0입니다. 기사·통계 등 원자료의 이용 조건은 각 권리자·기관을 따릅니다.
