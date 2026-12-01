@@ -56,7 +56,7 @@ async function surface(options = {}) {
   await page.route('**/*', async (route) => {
     const url = new URL(route.request().url());
     if (url.origin !== origin) {
-      if (/googletagmanager|google-analytics|gc\.zgo\.at/.test(url.hostname)) telemetry.push(url.href);
+      if (/googletagmanager|google-analytics/.test(url.hostname)) telemetry.push(url.href);
       return route.fulfill({ status: 200, body: '', contentType: route.request().resourceType() === 'script' ? mime['.js'] : mime['.css'] });
     }
     let file = path.join(web, url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname);

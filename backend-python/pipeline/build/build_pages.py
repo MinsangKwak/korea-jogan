@@ -418,7 +418,6 @@ def discovery_page(template: str, item: dict) -> str:
                       "image": SITE + OG_IMAGE})
     data = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2).replace("<", "\\u003c")
     ga = re.search(r'<meta name="jg-ga4" content="([^"]*)">', template)
-    goat = re.search(r'<meta name="jg-goatcounter" content="([^"]*)">', template)
     verification = "\n".join(re.findall(r'<meta name="(?:google-site-verification|naver-site-verification|msvalidate\.01)" content="[^"]*">', template))
     alternate = f'<link rel="alternate" type="text/markdown" href="{esc(url + item["markdown"])}">' if item.get("markdown") else ""
     theme = next((script for script in re.findall(r'<script>.*?</script>', template, re.S) if "jogan-theme" in script), "")
@@ -439,7 +438,6 @@ def discovery_page(template: str, item: dict) -> str:
 <meta name="kj-page-kind" content="{esc(item['kind'])}">
 <meta name="kj-updated" content="{esc(item['modified'][:10])}">
 <meta name="jg-ga4" content="{esc(ga[1] if ga else '')}">
-<meta name="jg-goatcounter" content="{esc(goat[1] if goat else '')}">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f8fafb">
 <link rel="canonical" href="{esc(url)}">
