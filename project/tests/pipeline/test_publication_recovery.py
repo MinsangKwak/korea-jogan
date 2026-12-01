@@ -91,6 +91,26 @@ class RecoveryProofTest(unittest.TestCase):
     def test_recent_recovery_window_crosses_month_and_keeps_chronological_order(self):
         self.assertEqual(publish_pending.recent_days('2026-12-02'), ['2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01', '2026-12-02'])
 
+    def test_published_or_expired_daily_branches_are_pruned(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            issues = root / 'frontend-vanilla-js/data/issues'
+            issues.mkdir(parents=True)
+            (issues / '2026-11-30.json').write_text(json.dumps({'status': 'published'}))
+            (issues / '2026-12-01.json').write_text(json.dumps({'status': 'draft'}))
+            heads = ''.join(f'{"a" * 40}\trefs/heads/daily/{day}\n' for day in ('2026-11-20', '2026-11-30', '2026-12-01', '2026-12-02', 'notes'))
+            calls = []
+
+            def fake(command, **_):
+                calls.append(command)
+                return subprocess.CompletedProcess(command, 0, stdout=heads if 'ls-remote' in command else '')
+
+            with patch.object(publish_pending.subprocess, 'run', side_effect=fake):
+                removed = publish_pending.prune_daily(root, '2026-12-02')
+        # 공개된 호와 7일 복구 범위를 벗어난 날짜만 지우고, 아직 공개 전인 최근 초안은 남긴다
+        self.assertEqual(removed, ['2026-11-20', '2026-11-30'])
+        self.assertEqual([command[-1] for command in calls if '--delete' in command], ['refs/heads/daily/2026-11-20', 'refs/heads/daily/2026-11-30'])
+
     def test_source_verification_uses_the_suites_in_each_candidate_layout(self):
         with tempfile.TemporaryDirectory() as folder:
             candidate = Path(folder)
