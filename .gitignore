@@ -4,6 +4,5 @@ __pycache__/
 *.pyc
 .DS_Store
 node_modules/
-premium-audit.json
 backend-python/var/
 .hypothesis/
