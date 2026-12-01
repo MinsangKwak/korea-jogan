@@ -18,33 +18,21 @@
 
 ## 2026.11.30 (월) · IT 기사별 고정 페이지, AI 수집, 독자 도구, 통계 기반 개선
 
-- **GA4 숫자를 읽어 주는 관리자 화면과 "다음 기사" 연결을 더했습니다.** 30일 방문당 1.05페이지라는 숫자에서 출발해 IT 기사 원문 아래에 다음 기사 카드를 두고, 관리자에는 이전 기간 대비, 방문당 페이지·참여율, 자동 해석 문장, AI·검색 유입 갈래, 요일×시간 히트맵, 끝까지 읽음·원문 이동 비율, 성능 등급, 불러오기 실패율, 실시간 접속, CSV 저장을 넣었습니다. IT 첫 화면 체류가 측정되지 않던 빈틈도 메웠습니다. [통계 기반 개선 제안](../planning/stats-improvements.md) · [#171](https://github.com/MinsangKwak/korea-jogan/pull/171)
-
-- **AI 검색·답변 도구가 이 신문을 출처로 인용하게 했습니다.** 게시글 홍보 대신 `llms.txt`·`llms-full.txt`, 기사별 마크다운(`/it/…/index.md`), JSON Feed, 원문(`isBasedOn`)을 밝힌 `NewsArticle` 구조화 데이터를 배포 때 정적 파일로 만들고, robots.txt에서 주요 AI 학습 봇에 공개 본문을 열었습니다. 블로그·노션에 붙이는 "오늘의 IT 3줄" 위젯과 `it/today.json` 공개 API, 수집부터 공개까지를 한 장에 그린 [작동 원리](https://korea-jogan.com/about/how/) 페이지도 더했습니다. [AI 수집과 검색 등록](../planning/ai-discovery.md) · [#168](https://github.com/MinsangKwak/korea-jogan/pull/168)
-- **로그인 없이 쓰는 독자 도구를 붙였습니다.** 읽은 기사 표시와 새 기사만 보기, 관심 분야를 앞에 두는 순서, 기사 저장과 마크다운·JSON 내보내기, 같은 호로 돌아왔을 때 이어 읽기, 브라우저 음성으로 듣기, Ctrl+K 찾기 팔레트와 J·K·S·L 단축키입니다. 기록은 이 브라우저에만 남고, 마지막으로 연 호는 서비스 워커로 보관해 연결이 끊겨도 읽습니다. [#168](https://github.com/MinsangKwak/korea-jogan/pull/168)
-- IT 지면 아래에 오늘 기사의 매체 분포, 최근 호 키워드 흐름, 빈칸 복습 문제를, 기사마다 용어 풀이와 관련 지난 기사를 둡니다. 배포 때 최신 호 원문 링크를 한 번 확인해 404·410이면 안내합니다. [#168](https://github.com/MinsangKwak/korea-jogan/pull/168)
-- PR마다 axe 접근성 검사(첫 화면·IT 모음·작동 원리·위젯 위반 0)와 첫 화면 성능 예산(요청 21개·1,380KB·요소 2,800개 이내)을 돌리고, 실사용 LCP·CLS·INP를 GA4로 하루 측정에 더했습니다. Vercel 함수가 필요한 MCP 서버는 비용 원칙에 따라 만들지 않았습니다. [#168](https://github.com/MinsangKwak/korea-jogan/pull/168)
-- **Python 서버에 기사 검색 API를 더했습니다.** `GET /api/v1/articles`가 날짜·지면·지역·검색어로 기사를 고르고 `limit`·`offset`으로 나눠 돌려줍니다. 잘못된 조건은 고칠 항목을 적은 400으로 답하고, Swagger에 오류 스키마·400·503 응답·연락처·라이선스를 채웠습니다. 정적 파일뿐인 운영 지면에는 검색 경로를 뺀 명세를 싣습니다. [#165](https://github.com/MinsangKwak/korea-jogan/pull/165)
-- 방문 숫자를 공개 사이트와 실행 로그에서 빼고 Actions 아티팩트로만 보관합니다. 관리자 화면 위치 표시를 "편집국"으로 고치고 루트 `.gitignore`를 더했습니다. [#165](https://github.com/MinsangKwak/korea-jogan/pull/165)
-- **IT 브리핑 기사마다 검색에 걸리는 고정 페이지를 만들었습니다.** `/it/발행일-번호/`에 요약·숫자·원문 링크·같은 날 기사를 싣고, 최근 7개 호를 모은 `/it/`와 사이트맵에 넣었습니다. 호별 페이지 제목과 설명도 정치 머리기사 대신 그날의 IT 머리기사로 바꿨습니다. 새 서버나 수집 없이 배포 때 정적 HTML로만 만듭니다. [#166](https://github.com/MinsangKwak/korea-jogan/pull/166)
-- 매체 비교 페이지 제목을 60자 안에서 끊고, RSS 보조 초안의 "본문 미확인" 목록은 고정 주소를 만들지 않습니다. 기록 페이지의 위치 표시가 모두 "지난 호"로 나오던 헤더 버그를 고쳤습니다. [#166](https://github.com/MinsangKwak/korea-jogan/pull/166)
-- **읽다가 넘어가지 않게 IT 브리핑 자동 넘김을 기본으로 껐습니다.** 브리핑 끝에 "매일 아침 6시에 받아보기" 링크를 두고, 메일에는 IT 브리핑 5건(기사별 고정 페이지 링크)과 동료에게 전달해 달라는 한 줄을 더했습니다. [#166](https://github.com/MinsangKwak/korea-jogan/pull/166)
-- 관리자 맨 위로 발행 현황을 올리고 발행 경로(06시 자동·복구), 최근 7일 공개 일수, 마지막 배포 시각, 28일 기준 첫 4주 목표(외부 방문자 100명) 진행률을 보여 줍니다. 오늘 호 커밋이 "자동 복구 발행"으로 잘못 남던 이름을 "자동 발행"으로 바로잡았고, 지표 갱신 배포 예약은 평일 매시(14회)에서 하루 1회로 줄였습니다. [#166](https://github.com/MinsangKwak/korea-jogan/pull/166)
-- 기사 API(Vercel)는 그대로 두고 PR마다 돌던 미리보기 빌드를 꺼 `main` 배포만 남겼습니다.
-- **고친 버그를 속성 검사로 바꾸고 암묵적 불변 조건을 확인했습니다.** hypothesis·fast-check 무작위 입력이 원문 링크 규칙의 파이썬·자바스크립트 불일치, RSS 제어 문자, 검색 API의 전각 숫자 3건을 찾아 고쳤고, 발행 창처럼 정의역이 유한한 조건은 전수 확인으로 증명합니다. 병합 배포는 PR 검사와 파일 내용이 같으면 다시 검사하지 않아 약 5분에서 1분 안쪽으로, 브라우저 검사는 3분 13초에서 1분 52초로 줄였고, 쓰지 않던 Vercel 지면 미리보기를 지웠습니다. [속성 검사·검사 속도](testing.md)
+- **IT 브리핑 기사마다 검색에 걸리는 고정 페이지를 만들고, AI 도구가 출처로 인용하게 했습니다.** `/it/발행일-번호/`에 요약·원문 링크·같은 날 기사를 싣고, 게시글 홍보 대신 `llms.txt`·기사별 마크다운·JSON Feed·`NewsArticle` 구조화 데이터·"오늘의 IT 3줄" 위젯·[작동 원리](https://korea-jogan.com/about/how/) 페이지를 배포 때 정적 파일로 만듭니다. 호별 페이지 제목은 그날의 IT 머리기사로 바꿨습니다. [AI 수집과 검색 등록](../planning/ai-discovery.md) · [#166](https://github.com/MinsangKwak/korea-jogan/pull/166) · [#168](https://github.com/MinsangKwak/korea-jogan/pull/168)
+- **로그인 없이 쓰는 독자 도구를 붙였습니다.** 읽음 표시, 관심 분야 순서, 기사 저장, 이어 읽기, 음성 듣기, Ctrl+K 찾기, 오프라인 읽기를 브라우저에만 기록하고, IT 브리핑 자동 넘김은 기본으로 껐습니다. [#166](https://github.com/MinsangKwak/korea-jogan/pull/166) · [#168](https://github.com/MinsangKwak/korea-jogan/pull/168)
+- **GA4 숫자를 읽어 주는 관리자 화면과 Python 기사 검색 API를 더했습니다.** 방문당 1.05페이지에서 출발해 IT 기사 아래에 다음 기사를 두고, 관리자에 기간 비교·자동 해석·AI 유입·끝까지 읽음 비율과 28일 150명 목표를 넣었습니다. `GET /api/v1/articles`는 날짜·지면·지역·검색어로 기사를 고릅니다. 방문 숫자는 공개 사이트와 실행 로그에서 빼고 Actions 아티팩트로만 보관합니다. [통계 기반 개선](../planning/stats-improvements.md) · [#165](https://github.com/MinsangKwak/korea-jogan/pull/165) · [#171](https://github.com/MinsangKwak/korea-jogan/pull/171)
+- **고친 버그를 속성 검사로 바꾸고 배포를 줄였습니다.** 무작위 입력이 반례 3건을 찾아 고쳤고, 병합 배포는 PR 검사와 파일 내용이 같으면 재검사 없이 5분에서 1분 안쪽으로, 브라우저 검사는 1분 52초로 줄였습니다. Vercel 지면 미리보기를 지웠고 지표 갱신 배포 예약은 평일 매시에서 하루 1회로 줄였습니다. [속성 검사·검사 속도](testing.md) · [#170](https://github.com/MinsangKwak/korea-jogan/pull/170)
 
 ## 2026.11.28 (토) · 방문 숫자 자동 집계
 
-- **관리자 로그인 없이 방문 숫자를 자동으로 집계합니다.** 배포 때 GA4에서 지난 30일 날짜별 조회수·사용자·방문을 받아 `visits.json`을 만들고, GA4는 하루 한 번만 묻습니다. 11월 30일부터는 운영 지표를 공개 사이트와 실행 로그에서 빼고 Actions 아티팩트로만 보관합니다.
+- **관리자 로그인 없이 방문 숫자를 자동으로 집계합니다.** 배포 때 GA4에서 지난 30일 날짜별 조회수·사용자·방문을 받아 `visits.json`을 만들고, GA4는 하루 한 번만 묻습니다. 11월 30일부터는 운영 지표를 공개 사이트와 실행 로그에서 빼고 Actions 아티팩트로만 보관합니다. [#164](https://github.com/MinsangKwak/korea-jogan/pull/164)
 
 ## 2026.11.27 (금) · 이메일 구독
 
-- **아침 발행 메일 구독을 열었습니다.** 지면 하단 독자 안내에 구독 폼을 넣고, 새 호가 공개되면 아침 발행 마지막 단계에서 구독자에게 메일을 보냅니다. 발송은 외부 뉴스레터 서비스(Buttondown)에 맡겨 서버와 DB를 늘리지 않았습니다. [#154](https://github.com/MinsangKwak/korea-jogan/pull/154)
-- 구독 폼이 CSP에 막히던 문제를 고쳐 Buttondown 규칙대로 일반 폼 제출(새 창)로 보냅니다. [#156](https://github.com/MinsangKwak/korea-jogan/pull/156)
+- **아침 발행 메일 구독을 열었습니다.** 지면 하단 독자 안내에 구독 폼을 넣고, 새 호가 공개되면 아침 발행 마지막 단계에서 구독자에게 메일을 보냅니다. 발송은 외부 뉴스레터 서비스(Buttondown)에 맡겨 서버와 DB를 늘리지 않았고, CSP에 막히던 폼은 Buttondown 규칙대로 일반 폼 제출(새 창)로 고쳤습니다. [#154](https://github.com/MinsangKwak/korea-jogan/pull/154) · [#156](https://github.com/MinsangKwak/korea-jogan/pull/156)
 - **메일 템플릿을 한국어 지면에 맞게 새로 짰습니다.** 제목을 `11월 27일(금) · 헤드라인`으로 줄이고, 요약과 겹치는 숫자 항목은 빼고, 버튼·링크 색을 지면 색으로 맞췄습니다. 메일 앱이 `flex`를 지원하지 않아 표와 인라인 여백으로만 다시 배치하고 가장자리 여백 8px을 두었습니다. 공개된 호를 날짜로 골라 다시 보내는 수동 발송 워크플로도 더했습니다. [#159](https://github.com/MinsangKwak/korea-jogan/pull/159) · [#162](https://github.com/MinsangKwak/korea-jogan/pull/162)
 - 가입 폼을 "선착순 100명 무료" 안내로 바꾸고, 이메일을 아이디 @ 메일 서비스 선택(국내 주요 10곳 + 직접 입력)으로 받습니다. 100명이 차면 저장소 변수 하나로 폼을 마감 안내로 바꿉니다. [#162](https://github.com/MinsangKwak/korea-jogan/pull/162)
-- IT 분야 정렬 뒤 첫 기사를 기대하도록 배포 검사를 고쳐 Pages 배포를 복구했습니다. [#155](https://github.com/MinsangKwak/korea-jogan/pull/155)
-- 이슈 추적·경제 숫자·질문 상세 페이지의 안내 상자와 목록을 본문 폭에 맞춰 오른쪽 빈 공간을 없앴습니다. [#158](https://github.com/MinsangKwak/korea-jogan/pull/158)
+- 이슈 추적·경제 숫자·질문 상세 페이지의 안내 상자와 목록을 본문 폭에 맞추고, IT 분야 정렬 뒤 배포 검사를 고쳐 Pages 배포를 복구했습니다. [#155](https://github.com/MinsangKwak/korea-jogan/pull/155) · [#158](https://github.com/MinsangKwak/korea-jogan/pull/158)
 
 ## 2026.11.26 (목) · IT 브리핑 지면 디자인 통합
 
@@ -55,7 +43,7 @@
 ## 2026.11.25 (수) · IT 뉴스 첫 화면
 
 - **홈을 IT 브리핑으로 바꾸고 전국 뉴스·판례는 탭으로 옮겼습니다.** IT 전문 매체 피드 6곳을 수집하고 호 JSON에 `it` 항목과 검사를 더했습니다. [#148](https://github.com/MinsangKwak/korea-jogan/pull/148) · [#149](https://github.com/MinsangKwak/korea-jogan/pull/149)
-- Vercel 미리보기를 기본 절차에서 빼고, 화면 확인이 필요한 작업만 `dev/` 브랜치로 붙이게 했습니다. 병합 조건은 `verify-ci` 하나입니다. [#146](https://github.com/MinsangKwak/korea-jogan/pull/146)
+- Vercel 미리보기를 기본 절차에서 빼고 병합 조건을 `verify-ci` 하나로 줄였습니다(미리보기는 11월 30일에 삭제). [#146](https://github.com/MinsangKwak/korea-jogan/pull/146)
 
 ## 2026.11.23 (월) · 기사 API와 저장소 구조 개편
 
@@ -109,7 +97,7 @@
 
 ## 2026.11.04 (수) · 개발·운영 분리와 기사 중심 지면
 
-- **일일 발행을 안정 코드와 데이터 브랜치로 나누고, 개발 지면을 Vercel에 따로 띄웠습니다.**
+- **일일 발행을 안정 코드와 데이터 브랜치로 나누고, 개발 지면을 Vercel에 따로 띄웠습니다(11월 30일 삭제).**
 - 사안·지표에 고정 주소와 검색 본문을 만들고 IndexNow 알림에 포함했습니다.
 - 삽화 없이 기사부터 읽는 지면, 라이트 기본·검정 다크 화면, 새 심벌과 공유 이미지로 바꿨습니다.
 

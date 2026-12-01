@@ -10,11 +10,11 @@
 | UI를 어떤 단위로 나눴나? | [기술 구조와 설계 판단](dev/architecture.md) | 날짜별 HTML 생성, 지면 컴포넌트, 자료 일부를 불러오지 못했을 때의 처리 |
 | 모바일과 키보드에서 무엇이 달라지나? | [화면·접근성 가이드](design/guide.md) | 읽는 순서, 패널 닫기와 포커스 복귀, 큰 글자·테마 |
 | 호별 기사는 어떻게 저장하고 조회하나? | [기사 API](dev/article-api.md) | SQLite 동기화, 날짜별 검색과 Swagger UI에서 직접 실행하는 순서 |
-| 유입 개선을 어떻게 평가하나? | [검색·재방문 검증 계획](planning/growth.md) | 질문별 검색 노출과 클릭, 독자의 원문 열람을 집계하는 방법 |
+| 유입 개선을 어떻게 평가하나? | [독자 유입과 측정 계획](planning/growth.md) | 28일 외부 방문자 목표, 검색·AI 유입과 원문 열람을 집계하는 방법 |
 | AI 도구가 어떻게 찾아 인용하나? | [AI 수집과 검색 등록](planning/ai-discovery.md) | llms.txt·기사별 마크다운·JSON Feed·위젯, Google·네이버·Bing 등록 절차 |
 | 통계로 무엇을 바꿨나? | [통계 기반 개선 제안](planning/stats-improvements.md) | GA4 30일 숫자에서 읽은 과제와 공개·관리자 개선 24개 |
 
-[오늘 정치 한 장](https://korea-jogan.com/) · [판례 검색](https://korea-jogan.com/law/) · [프로젝트 Notion](https://app.notion.com/p/3ffcbbdd109b8167a28dd65769e55676)
+[IT 브리핑](https://korea-jogan.com/) · [오늘 정치 한 장](https://korea-jogan.com/#home) · [판례 검색](https://korea-jogan.com/law/) · [프로젝트 Notion](https://app.notion.com/p/3ffcbbdd109b8167a28dd65769e55676)
 
 ## 편집·데이터 기준
 

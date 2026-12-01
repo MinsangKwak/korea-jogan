@@ -1,6 +1,6 @@
 # 브랜치·환경·배포
 
-**장기 브랜치는 `main` 하나입니다. 기능은 작업 브랜치 → `main` 대상 PR(`verify-ci`) → `main` 병합 시 GitHub Pages 운영 배포 순서로 나갑니다. 화면 확인은 로컬에서 지면 폴더를 띄워서 합니다.** 일일 자료는 `main` 기반 `daily/YYYY-MM-DD`에서 데이터만 선별 반영합니다. 2026.11.21 `dev`·`deploy` 브랜치를 정리하면서 'dev'를 PR 미리보기 환경으로 바꿨고, 2026.11.25 PR마다 만들던 미리보기를 선택 실행으로 바꿨으며, 2026.11.30 쓰지 않게 된 Vercel 지면 미리보기(`dev/` 브랜치·`build_preview.py`)를 없앴습니다. 일일 발행 절차 자체는 [런북](../planning/runbook.md), 커밋 형식은 [커밋 기준](commits.md)에 있습니다.
+**장기 브랜치는 `main` 하나입니다. 기능은 작업 브랜치 → `main` 대상 PR(`verify-ci`) → `main` 병합 시 GitHub Pages 운영 배포 순서로 나갑니다. 화면 확인은 로컬에서 지면 폴더를 띄워서 합니다.** 일일 자료는 `main` 기반 `daily/YYYY-MM-DD`에서 데이터만 선별 반영합니다. 지면 미리보기 환경은 없습니다(2026.11.21 `dev`·`deploy` 브랜치 정리, 2026.11.30 Vercel 지면 미리보기 삭제). 일일 발행 절차 자체는 [런북](../planning/runbook.md), 커밋 형식은 [커밋 기준](commits.md)에 있습니다.
 
 [문서 안내](../README.md) · [공통 작업 지침](../AGENTS.md) · [기술 구조](architecture.md) · [변경 기록](changelog.md)
 
@@ -46,7 +46,7 @@ python3 -m http.server -d frontend-vanilla-js 8001
 | 파일 | 트리거 | 책임 |
 | --- | --- | --- |
 | [check.yml](../../../.github/workflows/check.yml) | `main` 대상 PR, `daily/**` push | 쓰기 권한 없이 [공통 검사 작업](../../../.github/actions/verify/action.yml) 실행 = `verify-ci` |
-| Vercel Git 연동(기사 API `korea-jogan-backend`) | `main` push만(2026.11.30부터 PR·작업 브랜치 미리보기 끔) | [backend-python/vercel.json](../../../backend-python/vercel.json)의 `git.deploymentEnabled`로 운영 기사 API·Swagger만 갱신 |
+| Vercel Git 연동(기사 API `korea-jogan-backend`) | `main` push만 | [backend-python/vercel.json](../../../backend-python/vercel.json)의 `git.deploymentEnabled`로 운영 기사 API·Swagger만 갱신. 지면은 Vercel을 쓰지 않으며 새 기능도 Vercel에 의존하지 않음 |
 | [deploy-pages.yml](../../../.github/workflows/deploy-pages.yml) | `main` push, 수동(고정 SHA), 평일 KST 17:17 하루 1회 | 배포 SHA 고정 → 같은 SHA 또는 같은 트리의 PR 전체 검사 성공 증거가 없으면 전체 검사 → `validate --deploy` → RSS·사이트맵·호별 HTML·`live.json`·`build-info.json` 생성, 비공개 `visits.json`(하루 1회)은 아티팩트로 보관 → Pages → 공개 확인. 실패 시 같은 소스로 최대 두 번 재시도 |
 | [publish.yml](../../../.github/workflows/publish.yml) | KST 06:00·06:07·06:37·07:17·08:17 (`main` 참조) | 오늘 `daily` SHA의 CI 확인 → 허용 데이터만 준비 → 자동 승인 → `main` 반영 → Pages 호출 → 공개 `build-info.json` 오늘 호·SHA 대조 |
 | [daily.yml](../../../.github/workflows/daily.yml) | 매일 04:30 KST·수동 | RSS 원자료·이슈 추적 편집 후보. ECOS는 수동 실행 시 수집 |
