@@ -485,3 +485,16 @@ html.big { --shell-unit: 20px; }
 .news-edition .kj-insights { padding-block: clamp(20px, 2.4vw, 36px); }
 .news-edition :is(.kj-insights__title, .kj-insights__grid) { box-sizing: border-box; width: min(100%, 1320px); padding-inline: var(--paper-gutter); }
 .news-edition .kj-insights__grid { align-items: stretch; }
+
+/* 따라오는 헤더: 자리를 그대로 차지하는 sticky라 붙는 순간 본문이 밀리지 않는다
+   넓은 화면은 제호 한 줄을, 좁은 화면은 제호를 올려 보내고 지면 메뉴만 남겨 화면을 덜 가린다
+   남는 높이(--paper-stuck-h)는 theme.js가 재고, 재기 전에는 화면 폭별 기본값을 쓴다 */
+:root { --paper-stuck-h: 48px; }
+@media (min-width: 1200px) { :root { --paper-stuck-h: 75px; } }
+@media (max-width: 740px) { :root { --paper-stuck-h: 90px; } }
+:root, .news-edition { --nav-h: var(--paper-stuck-h); }
+.paper-header { position: sticky; top: 0; z-index: 30; }
+@media (max-width: 1199px) { .paper-header { top: calc(-1 * var(--paper-mast-h, 80px)); } }
+:where([id]) { scroll-margin-top: calc(var(--paper-stuck-h) + 12px); }
+.reg .kj-tmap { top: calc(var(--paper-stuck-h) + var(--space-4)); }
+@media print { .paper-header { position: static; } }
