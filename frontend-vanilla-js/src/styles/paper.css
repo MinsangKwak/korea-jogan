@@ -252,7 +252,7 @@ html.big { --shell-unit: 20px; }
 .nat-reading .nat-outlet { color: var(--press-ink); font-weight: 650; }
 .news-edition #national .nat-reading h3 {
   margin: 0; max-width: 23em; color: var(--press-ink); font: 760 clamp(1.55rem, 2.65vw, 2.45rem)/1.32 var(--press-serif);
-  letter-spacing: -.055em; word-break: keep-all; overflow-wrap: anywhere; scroll-margin-block-start: 2rem;
+  letter-spacing: -.055em; word-break: keep-all; overflow-wrap: anywhere; scroll-margin-block-start: calc(var(--paper-stuck-h) + 12px);
 }
 .news-edition #national .nat-reading .kj-reading { max-width: 39em; color: var(--ink-2); line-height: 1.85; }
 .nat-reading .kj-reading__detail { margin-top: .55em; }
