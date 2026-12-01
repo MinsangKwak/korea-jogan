@@ -2,7 +2,7 @@
 
 **장기 브랜치는 `main` 하나입니다. 기능은 작업 브랜치 → `main` 대상 PR(`verify-ci`) → `main` 병합 시 GitHub Pages 운영 배포 순서로 나갑니다. 화면 확인은 로컬에서 지면 폴더를 띄워서 합니다.** 일일 자료는 `main` 기반 `daily/YYYY-MM-DD`에서 데이터만 선별 반영합니다. 지면 미리보기 환경은 없습니다(2026.11.21 `dev`·`deploy` 브랜치 정리, 2026.11.30 Vercel 지면 미리보기 삭제). 일일 발행 절차 자체는 [런북](../planning/runbook.md), 커밋 형식은 [커밋 기준](commits.md)에 있습니다.
 
-[문서 안내](../README.md) · [공통 작업 지침](../AGENTS.md) · [기술 구조](architecture.md) · [변경 기록](changelog.md)
+[문서 안내](../README.md) · [기여 안내](../CONTRIBUTING.md) · [기술 구조](architecture.md) · [변경 기록](changelog.md)
 
 ## 브랜치와 환경
 

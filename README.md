@@ -20,7 +20,7 @@
 | 화면 | HTML · CSS · JavaScript(ES 모듈). 프레임워크와 번들러 없음, 디자인 토큰 JSON → CSS 생성 |
 | 수집 · 발행 | Python 3.12(RSS·한국은행 ECOS 수집, 데이터 검사, 호별 HTML·RSS·사이트맵 생성) |
 | 기사 API | Python WSGI + SQLite(읽기 전용), OpenAPI 3.1 · Swagger UI, Vercel(API만) |
-| 자동화 · 배포 | GitHub Actions, GitHub Pages, 매일 00:20·05:55 Claude Code 예약 작업 |
+| 자동화 · 배포 | GitHub Actions, GitHub Pages, 매일 00:20·05:55 예약 작업 |
 | 측정 | GA4(관리자 화면에서 Google 읽기 권한으로 조회), 방문 수는 공개하지 않음 |
 | 테스트 | `unittest` · hypothesis, Node.js 22 · fast-check, Playwright · axe-core |
 
@@ -90,6 +90,6 @@ cd project/tests/browser && npm ci && npx playwright install chromium && npm tes
 
 ## 문서
 
-[문서 안내](project/docs/README.md) · [기술 구조](project/docs/dev/architecture.md) · [화면·접근성](project/docs/design/guide.md) · [기사 API](project/docs/dev/article-api.md) · [보안](project/docs/dev/security.md) · [발행 런북](project/docs/planning/runbook.md) · [브랜치·배포](project/docs/dev/branches.md) · [업데이트 노트](project/docs/dev/updates.md) · [작업 지침](project/docs/AGENTS.md)
+[문서 안내](project/docs/README.md) · [기술 구조](project/docs/dev/architecture.md) · [화면·접근성](project/docs/design/guide.md) · [기사 API](project/docs/dev/article-api.md) · [보안](project/docs/dev/security.md) · [발행 런북](project/docs/planning/runbook.md) · [브랜치·배포](project/docs/dev/branches.md) · [업데이트 노트](project/docs/dev/updates.md) · [기여 안내](project/docs/CONTRIBUTING.md)
 
 코드는 [MIT](LICENSE), 직접 작성한 글은 CC BY 4.0입니다. 기사·통계 등 원자료의 이용 조건은 각 권리자·기관을 따릅니다.
