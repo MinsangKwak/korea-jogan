@@ -517,10 +517,10 @@ async function check(name, options, run) {
     const goNext = page.getByRole('button', { name: '다음 기사', exact: true });
     if (items.length > 1) {
       assert.ok((await page.locator('#natHeadlines').boundingBox()).y >= bounds.y + bounds.height);
-      const deckHeight = await page.locator('.nat-deck').evaluate((node) => node.offsetHeight);
+      // 덱은 고른 기사 높이만 차지해 짧은 기사 아래에 큰 빈칸을 남기지 않는다
       for (let i = 1; i < items.length; i++) {
         await goNext.press('Enter');
-        assert.ok(Math.abs(await page.locator('.nat-deck').evaluate((node) => node.offsetHeight) - deckHeight) <= 1);
+        assert.ok(await page.locator('.nat-deck').evaluate((node) => Math.abs(node.offsetHeight - node.querySelector('#natArticle').offsetHeight)) <= 1);
       }
       assert.equal(await goNext.isDisabled(), false);
       const last = page.locator('#natHeadlines [aria-pressed="true"]');
@@ -826,7 +826,8 @@ async function check(name, options, run) {
     if (!await deck.count()) return;
     await page.locator('#bigBtn').click();
     const category = page.locator('#natCategory');
-    const measure = () => deck.evaluate((node) => [Math.round(node.getBoundingClientRect().top + scrollY), node.offsetHeight]);
+    // 본문 시작 위치는 그대로 두고, 덱 높이는 고른 기사와 같아야 한다
+    const measure = () => deck.evaluate((node) => [Math.round(node.getBoundingClientRect().top + scrollY), Math.abs(node.offsetHeight - node.querySelector('#natArticle').offsetHeight) <= 1]);
     const size = await measure();
     for (const option of await category.locator('option').all()) {
       await category.selectOption(await option.getAttribute('value'));
