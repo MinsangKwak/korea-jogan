@@ -28,7 +28,7 @@
 .kj-foot #limits, .kj-foot .fixes { margin: .2rem 0 .8rem; padding-inline-start: 1.3em; }
 .kj-foot #limits li, .kj-foot .fixes li { padding-block: .5rem; }
 .kj-foot .fixes .fw { color: var(--press-muted); font-size: .86rem; }
-.kj-foot h2[id] { scroll-margin-block-start: 20px; }
+.kj-foot h2[id] { scroll-margin-block-start: calc(var(--paper-stuck-h, 0px) + 20px); }
 .kj-foot__links, .kj-foot__meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.25rem; }
 .kj-foot__links { padding-block: .6rem; }
 .kj-foot__links a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; }
