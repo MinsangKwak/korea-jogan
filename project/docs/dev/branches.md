@@ -8,9 +8,9 @@
 
 | 브랜치 | 역할 | 반영 경로 | 공개·접근 |
 | --- | --- | --- | --- |
-| `feature/<기능명>` 등 작업 브랜치 | 기능 하나의 구현·검증 | 목적별 커밋, 기능 하나의 PR로 `main`에 제안 | 공개 없음 |
+| `feat/`·`fix/`·`docs/`·`chore/` + 영어 kebab-case 작업 브랜치(예: `chore/security-hardening`) | 기능 하나의 구현·검증. 병합하면 GitHub가 자동 삭제 | 목적별 커밋, 기능 하나의 PR로 `main`에 제안 | 공개 없음 |
 | `main` | 운영 코드 + 공개 데이터 | 검사를 통과한 PR 병합, 일일 데이터의 제한된 반영 | push마다 [korea-jogan.com](https://korea-jogan.com/) 배포 |
-| `daily/YYYY-MM-DD` | 그날의 조사·초안·색인·실제 추적 갱신 | `main`에서 생성, 허용 데이터만 가져오기 | 공개 없음 |
+| `daily/YYYY-MM-DD` | 그날의 조사·초안·색인·실제 추적 갱신 | `main`에서 생성, 허용 데이터만 가져오기. `main`에 공개됐거나 7일 복구 범위를 지나면 `publish.yml`이 삭제 | 공개 없음 |
 
 `frontend-vanilla-js/`는 브랜치가 아닌 디렉터리이며 모든 브랜치에서 같은 경로를 사용합니다. 미완성·배포 보류 기능은 작업 브랜치에 남기고 PR을 병합하지 않습니다. `main`에 병합하는 순간 운영에 나가므로 PR의 `verify-ci`가 마지막 확인 단계입니다. 자동 검사로 판단하기 어려운 화면 변경은 병합 전에 [로컬에서 띄워](#화면-확인) 확인합니다. 공개된 이력을 다시 쓰거나 강제 push하지 않습니다.
 
@@ -48,7 +48,7 @@ python3 -m http.server -d frontend-vanilla-js 8001
 | [check.yml](../../../.github/workflows/check.yml) | `main` 대상 PR, `daily/**` push | 쓰기 권한 없이 [공통 검사 작업](../../../.github/actions/verify/action.yml) 실행 = `verify-ci` |
 | Vercel Git 연동(기사 API `korea-jogan-backend`) | `main` push만 | [backend-python/vercel.json](../../../backend-python/vercel.json)의 `git.deploymentEnabled`로 운영 기사 API·Swagger만 갱신. 지면은 Vercel을 쓰지 않으며 새 기능도 Vercel에 의존하지 않음 |
 | [deploy-pages.yml](../../../.github/workflows/deploy-pages.yml) | `main` push, 수동(고정 SHA), 평일 KST 17:17 하루 1회 | 배포 SHA 고정 → 같은 SHA 또는 같은 트리의 PR 전체 검사 성공 증거가 없으면 전체 검사 → `validate --deploy` → RSS·사이트맵·호별 HTML·`live.json`·`build-info.json` 생성, 비공개 `visits.json`(하루 1회)은 아티팩트로 보관 → Pages → 공개 확인. 실패 시 같은 소스로 최대 두 번 재시도 |
-| [publish.yml](../../../.github/workflows/publish.yml) | KST 06:00·06:07·06:37·07:17·08:17 (`main` 참조) | 오늘 `daily` SHA의 CI 확인 → 허용 데이터만 준비 → 자동 승인 → `main` 반영 → Pages 호출 → 공개 `build-info.json` 오늘 호·SHA 대조 |
+| [publish.yml](../../../.github/workflows/publish.yml) | KST 06:00·06:07·06:37·07:17·08:17 (`main` 참조) | 오늘 `daily` SHA의 CI 확인 → 허용 데이터만 준비 → 자동 승인 → `main` 반영 → Pages 호출 → 공개 `build-info.json` 오늘 호·SHA 대조 → 반영을 마친 `daily/*` 삭제 |
 | [daily.yml](../../../.github/workflows/daily.yml) | 매일 04:30 KST·수동 | RSS 원자료·이슈 추적 편집 후보. ECOS는 수동 실행 시 수집 |
 
 공통 검사 작업은 데이터 검사·토큰 CSS 일치·Python 시험·PR 커밋 제목·브라우저 검사를 한 실행 환경에서 수행합니다. 검사를 삭제하거나 경로 필터로 건너뛰지 않습니다.
