@@ -1,96 +1,95 @@
 # 대한민국 조간
 
-**IT와 시사 뉴스를 읽고 보도·통계·판결문 원문을 확인하는 광고 없는 데이터 신문입니다.** IT 브리핑에서 분야별 기술 기사를 고르고, 종합 뉴스에서 전국·지역 소식과 정치·정책 질문을 읽습니다. 모든 지면에서 같은 메뉴로 이슈 추적, 경제 지표, 판례·입법, 지난 호를 열 수 있습니다.
+매일 아침 6시 **IT 뉴스 12건**을 분야별로 요약해 발행하고, 종합 뉴스·판례·입법 일정까지 **보도·통계·판결문 원문**으로 이어 주는 광고 없는 데이터 신문입니다. 조사·편집·검사·배포·공개 확인을 매일 자동으로 돌리는 1인 프로젝트입니다.
 
-**곽민상 · 1인 기획·UI 설계·프론트엔드 개발·운영**
+**[오늘 신문 보기](https://korea-jogan.com/)** · [IT 기사 모음](https://korea-jogan.com/it/) · [작동 원리](https://korea-jogan.com/about/how/) · [기사 API · Swagger](https://korea-jogan-backend.vercel.app/api/docs/) · [Notion 소개](https://app.notion.com/p/3ffcbbdd109b8167a28dd65769e55676)
 
-HTML·CSS·바닐라 JavaScript로 접근 가능한 지면을 만들고, Python·SQLite로 전국·지역 기사를 정제해 제공합니다.
+## 할 수 있는 일
 
-[운영 서비스](https://korea-jogan.com/) · [Python API 실습 · Swagger UI](https://korea-jogan-backend.vercel.app/api/docs/) · [파기환송 직접 읽기](https://korea-jogan.com/politics/reversal-and-remand/) · [Notion 프로젝트 소개](https://app.notion.com/p/3ffcbbdd109b8167a28dd65769e55676)
+- **IT 브리핑을 읽습니다.** AI·반도체·보안 등 6개 분야로 고르고, 기사마다 언론사·보도일·원문 링크와 `/it/발행일-번호/` 고정 주소가 있습니다.
+- **종합 뉴스와 이슈를 따라갑니다.** 전국·17개 시도 뉴스, 결론이 날 때까지 단계를 쌓는 이슈 추적, 기준일을 붙인 경제 지표를 한 메뉴에서 엽니다.
+- **질문의 답에서 판결문까지 갑니다.** ‘전세보증금’ 같은 생활어로 판례 18,000여 건을 찾고, 정치 질문은 한 줄 답·확인일·근거 원문을 함께 보여 줍니다. 입법 캘린더는 제안·공포·시행을 나눕니다.
+- **로그인 없이 독자 도구를 씁니다.** 읽음 표시, 관심 분야 순서, 기사 저장, 이어 읽기, 음성 듣기, Ctrl+K 찾기, 오프라인 읽기. 기록은 독자 브라우저에만 남습니다.
+- **새 호를 받아 봅니다.** 이메일(Buttondown), 텔레그램 채널, RSS·JSON Feed, 블로그에 붙이는 ‘오늘의 IT 3줄’ 위젯.
+- **AI 도구가 출처로 인용합니다.** `llms.txt`, 기사별 마크다운, `NewsArticle` 구조화 데이터를 배포 때 정적 파일로 만듭니다.
 
-## 폴더별 역할
+## 기술 스택
 
-| 위치 | 담당하는 일 | 먼저 볼 구현·문서 |
-| --- | --- | --- |
-| [frontend-vanilla-js/](frontend-vanilla-js/) | HTML·CSS·바닐라 JavaScript로 독자 지면과 관리자 화면을 구성합니다. | [키보드로 쓰는 판례 검색](frontend-vanilla-js/law/) · [날짜별 기사 찾기](frontend-vanilla-js/src/components/national/edition-search.js) |
-| [backend-python/](backend-python/) | Python으로 기사를 수집·정제·발행하고 SQLite에 저장한 기사를 조회·검색합니다. | [기사 API와 데이터 구조](project/docs/dev/article-api.md) · [기사 검색 API](https://korea-jogan-backend.vercel.app/api/v1/articles?q=AI&limit=5) · [Python API 배포 설정](backend-python/vercel.json) |
-| [.github/](.github/) | PR 검사와 일일 발행, 운영 지면의 GitHub Pages 배포를 자동화합니다. | [공통 검사](.github/actions/verify/action.yml) · [운영 배포](.github/workflows/deploy-pages.yml) |
-| [project/docs/](project/docs/README.md) | 기획·편집 기준, 설계 판단, 운영 절차와 화면 자료를 모읍니다. | [화면·접근성](project/docs/design/guide.md) · [기술 구조](project/docs/dev/architecture.md) · [저장소 작업 지침](project/docs/CONTRIBUTING.md) |
-| [project/tests/](project/tests/) | 수집·발행, 기사 API, 검색 규칙과 브라우저 동작을 검증합니다. | [파이프라인](project/tests/pipeline/) · [백엔드](project/tests/backend/) · [프런트엔드](project/tests/frontend/) · [브라우저](project/tests/browser/) |
-| [project/tools/](project/tools/) | Git 작업 환경, 검사 브라우저, 앱 아이콘 생성을 관리합니다. | [Git 설정](project/tools/setup_git.py) · [브라우저 준비](project/tools/install_browser.py) |
+| 구간 | 쓰는 것 |
+| --- | --- |
+| 화면 | HTML · CSS · JavaScript(ES 모듈). 프레임워크와 번들러 없음, 디자인 토큰 JSON → CSS 생성 |
+| 수집 · 발행 | Python 3.12(RSS·한국은행 ECOS 수집, 데이터 검사, 호별 HTML·RSS·사이트맵 생성) |
+| 기사 API | Python WSGI + SQLite(읽기 전용), OpenAPI 3.1 · Swagger UI, Vercel(API만) |
+| 자동화 · 배포 | GitHub Actions, GitHub Pages, 매일 00:20·05:55 예약 작업 |
+| 측정 | GA4(관리자 화면에서 Google 읽기 권한으로 조회), 방문 수는 공개하지 않음 |
+| 테스트 | `unittest` · hypothesis, Node.js 22 · fast-check, Playwright · axe-core |
 
-저장소 루트의 문서는 이 README와 [라이선스](LICENSE)입니다. 개발과 운영에 쓰는 문서는 [문서 안내](project/docs/README.md)에서 주제별로 찾을 수 있습니다.
+## 구조
 
-**기사 한 건이 독자에게 도달하는 과정**
+폴더 이름이 그 안에서 쓰는 기술입니다.
 
-발행 목록에 오른 [호별 지면 원본](frontend-vanilla-js/data/issues/)에서 전국·지역 기사를 뽑아 SQLite에 저장합니다. 같은 데이터로 날짜별·기사별 JSON을 만들어 지면과 함께 배포합니다. 독자가 ‘날짜별 기사 찾기’를 열면 선택한 날짜의 자료를 읽어 제목·언론사·지역으로 검색합니다. [기사 찾기](https://korea-jogan.com/#editionSearch) · [공개 API](https://korea-jogan.com/api/v1/index.json)
+| 폴더 | 내용 |
+| --- | --- |
+| `frontend-vanilla-js/` | 독자 지면(`src/`), 판례·입법(`law/`), 관리자(`admin/`), 호별 원본 데이터(`data/issues/`) |
+| `backend-python/` | 수집(`pipeline/collect`)·생성(`build`)·검사와 발행(`publish`), 판례 자료(`law`), 기사 API(`api/`) |
+| `project/` | `docs/`(문서), `tests/`(파이프라인·백엔드·프런트엔드·브라우저·속성 검사), `tools/`(커밋 훅·브라우저 준비) |
 
-## 대표 구현 세 가지
+```mermaid
+flowchart LR
+    R["00:20 조사·초안"] --> D["daily/날짜 브랜치 · verify-ci"]
+    D -->|"06:00 publish.yml · 오늘 데이터만"| M["main"]
+    F["작업 브랜치 · PR verify-ci"] -->|"병합"| M
+    M -->|"검사 증거 확인 → 생성"| P["GitHub Pages · korea-jogan.com"]
+    P --> V["build-info.json으로 날짜·커밋 대조"]
+    V --> N["이메일·텔레그램 알림"]
+```
 
-| 독자가 겪는 상황 | 설계·구현한 내용 | 확인할 자료 |
-| --- | --- | --- |
-| 판례의 정식 명칭을 몰라 같은 내용을 다시 검색해야 합니다. | ‘전세금’과 ‘임대차보증금’처럼 생활어와 법률 용어를 연결했습니다. 결과에 사건번호·선고일을 표시하고 해당 판결문을 바로 엽니다. | [전세보증금 사례](https://korea-jogan.com/law/?issue=rental-deposit) · [검색 규칙](frontend-vanilla-js/law/search-core.js) |
-| 키보드로 판결문 문제를 풀 때 어떤 답을 선택했고 다음에 무엇을 할 수 있는지 알아야 합니다. | 라디오 버튼으로 답을 선택하고, 선택 없이 확인하면 첫 선택지로 포커스를 보냅니다. 결과는 보조기기에 알리고, 자바스크립트를 꺼도 해설과 원문을 열 수 있게 했습니다. | [문제 컴포넌트](frontend-vanilla-js/src/components/question-recall/recall.js) · [키보드 회귀 검사](project/tests/browser/question-recall.cjs) |
-| 나중에 갱신한 내용을 오래된 기사에 붙이면 당시 독자가 알았던 사실이 달라집니다. | 질문의 마지막 확인일과 사건의 실제 변경일을 분리했습니다. 날짜별 호를 생성할 때 그날까지 확인한 질문만 싣고, 각 질문의 고정 주소에 답과 출처를 함께 넣었습니다. | [호별 페이지 생성](backend-python/pipeline/build/build_politics.py) · [날짜 경계 검사](project/tests/pipeline/test_politics_build.py) |
+![12월 1일호 PC 첫 화면. 상단 메뉴 아래 IT 브리핑 제목과 6개 분야 필터가 있고, 왼쪽에 AI 분야 머리기사 제목과 요약, 오른쪽에 신문지와 붉은 반도체 칩 삽화가 있다](project/docs/assets/it-briefing-desktop.webp)
 
-검색 규칙, 질문 본문, 답을 확인하는 동작을 분리해 편집 데이터와 UI를 독립적으로 바꿀 수 있습니다. 대표 질문과 답 옆에 새벽 삽화를 두고, 모바일에서는 답과 근거 링크를 읽은 뒤 풍경과 관련 질문으로 넘어갑니다. [기술 구조](project/docs/dev/architecture.md) · [화면·접근성 설계](project/docs/design/guide.md) · [Figma](https://www.figma.com/design/Eep2qLjiPT9jhDUyLU8Zjx)
+## 설계에서 지킨 것
 
-[IT 브리핑](https://korea-jogan.com/#itBriefing) · [종합 뉴스 1면](https://korea-jogan.com/#home) · [이슈 추적 카드 보기](https://korea-jogan.com/#track)
+- **서버와 비용을 늘리지 않습니다.** 지면은 GitHub Pages 정적 파일이고, 수집은 하루 1회, 지표 갱신 배포도 평일 하루 1회입니다. 새 기능은 배포 때 만드는 정적 파일로 해결합니다.
+- **검사를 통과한 커밋만 공개합니다.** 배포할 `main` 커밋에 전체 검사 성공 증거(같은 커밋, 또는 파일 트리가 같은 PR 검사)가 없으면 다시 검사한 뒤 배포합니다.
+- **일일 발행은 데이터만 옮깁니다.** `daily/날짜` 브랜치에서 오늘 호 JSON·색인·추적 자료만 가져오고, 코드·과거 호가 섞이면 멈춥니다. 공개 뒤 `build-info.json`의 날짜와 커밋을 대조해야 완료로 봅니다.
+- **사람 확인과 자동 발행을 구분합니다.** 06시까지 원문 대조가 없으면 `review.auto`로 표시해 공개하고, 확인자 이름을 만들지 않습니다. 공개 뒤 오류는 정정 기록에 전후 값과 이유를 남깁니다.
+- **화면은 자바스크립트 없이도 읽힙니다.** 호별 HTML에 제목·요약·원문 링크를 미리 넣고, 기사 문자열은 `textContent`로만 그립니다. CSP는 인라인 스크립트 해시로 생성합니다.
+- **기록은 독자 브라우저에 둡니다.** 테마·읽음·저장 기사는 localStorage에만 두고, 측정은 경로와 형식이 맞는 UTM만 보냅니다.
 
-<details>
-<summary>11월 23일 운영 1면 캡처 보기</summary>
+## 검증
 
-![11월 23일 PC 1면. 재판 기일에 관한 질문과 답 옆에 새벽 삽화가 있고 그 아래에 생활 정책과 시사용어가 이어진다](project/docs/assets/current-home-desktop.webp)
+- **데이터**는 `validate.py`가 호별 필수값·상태·링크 형식·수치 일관성을 검사하고, 배포 검사에서는 초안을 걸러냅니다.
+- **속성 테스트**가 고친 버그를 무작위 입력으로 다시 보고, 발행 창처럼 정의역이 유한한 조건은 전수 확인합니다. 도입 때 반례 3건을 찾아 고쳤습니다. [속성 검사](project/docs/dev/testing.md)
+- **브라우저 검사**는 Playwright로 판례 검색·키보드 조작·로딩 실패 복구·관리자 권한별 상태를 조작하고, axe 위반 0과 첫 화면 성능 예산을 확인합니다.
+- **기사 API**는 SQLite 저장소와 JSON 응답, 오류 코드(400·404·405·503)를 임시 DB로 확인합니다.
+- **공개본**은 배포 뒤 색인·호 JSON·홈·`build-info.json`이 오늘 호와 배포 커밋인지 대조합니다.
 
-</details>
+## 로컬 실행
 
-## 기획부터 운영까지
+Python 3.12와 Node.js 22가 필요합니다. 지면 폴더를 그대로 띄우면 `http://localhost:8001`에서 열립니다.
 
-- **기사와 판례를 어떻게 연결했나.** 같은 쟁점을 다룬 보도와 과거 판결을 한 지면에 놓고 각각의 날짜·사건번호·원문을 표시했습니다. 입법 캘린더는 제안·공포·시행을 나눠 보여 줍니다. [기사와 판례](https://korea-jogan.com/#caseEdition) · [입법 캘린더](https://korea-jogan.com/law/calendar/) · [수록 범위](project/docs/planning/law-data.md)
-- **AI를 어디에 사용했나.** 조사·초안·삽화 제작에 활용했습니다. 자동 검사를 통과한 호와 사람이 원문을 대조한 호를 지면에서 구별하고, 공개 뒤 발견한 오류는 변경 전후와 이유를 기록합니다. [편집 기준](project/docs/planning/editorial.md) · [정정 기록](https://korea-jogan.com/#fixH)
-- **발행 성공을 어떻게 확인하나.** 운영 도메인에서 해당 호가 열리고, 공개된 빌드의 커밋이 배포 대상으로 지정한 커밋과 일치하는지 확인합니다. [공개 빌드 기록](https://korea-jogan.com/build-info.json) · [발행·복구 절차](project/docs/planning/runbook.md)
-- **독자에게 어떻게 다시 알리나.** 새 호가 공개되면 텔레그램 채널과 이메일 구독자에게 그날 요약을 보냅니다. 이메일은 외부 뉴스레터 서비스에 맡겨 서버를 늘리지 않았습니다. [발송 절차](project/docs/planning/runbook.md#5-반영과-배포-확인) · [날짜별 업데이트 노트](project/docs/dev/updates.md)
-- **첫 독자를 어떻게 찾을 것인가.** 최근 28일 외부 방문자 150명을 목표로 삼았습니다(2026년 11월 30일, 직전 30일 약 100명의 1.5배). 커뮤니티 게시글로 홍보하지 않고 검색·AI 도구 유입과 기사별 원문 열람을 살펴봅니다. 방문자와 반복 가능한 클릭 횟수는 별도로 집계합니다. [독자 유입 검증 계획](project/docs/planning/growth.md) · [통계 기반 개선](project/docs/planning/stats-improvements.md)
-- **AI 도구가 어떻게 찾아 인용하나.** 게시글로 홍보하지 않고 `llms.txt`, 기사별 마크다운, JSON Feed, 원문을 밝힌 `NewsArticle` 구조화 데이터를 배포 때 정적 파일로 만듭니다. 블로그에 붙이는 오늘의 IT 위젯과 수집부터 공개까지를 그린 작동 원리 페이지를 함께 둡니다. [AI 수집과 검색 등록](project/docs/planning/ai-discovery.md) · [작동 원리](https://korea-jogan.com/about/how/) · [llms.txt](https://korea-jogan.com/llms.txt) · [관리자 화면](https://korea-jogan.com/admin/)
-
-## 프런트엔드와 백엔드 보안
-
-기사 제목·요약은 화면에 텍스트로 넣고, 관리자 통계는 Google 읽기 권한으로 분리했습니다. 기사 API는 공개 호의 지정 필드만 제공하며 SQLite를 읽기 전용으로 조회합니다. 화면·API·발행 단계별로 적용한 조치와 회귀 검사를 확인할 수 있습니다. [보안 설계와 검증](project/docs/dev/security.md)
-
-## 로컬 실행과 검증
-
-Python 3.12와 Node.js 22를 사용합니다. 새로 복제한 저장소나 기존 로컬 작업본에서 첫 명령을 한 번 실행해 커밋 훅을 설정합니다. 이어서 지면 폴더를 그대로 띄운 뒤 `http://localhost:8001`을 엽니다. 묶음 CSS·JS 대신 원본 파일을 읽고 호 데이터는 `data/issues/`에서 받습니다.
-
-```bash
+```sh
 python3 project/tools/setup_git.py
 python3 -m http.server -d frontend-vanilla-js 8001
 ```
 
-<details>
-<summary>데이터·디자인 토큰·브라우저 검사 명령</summary>
+전체 검증은 아래 명령입니다. PR에서는 같은 검사가 `verify-ci`로 돕니다.
 
-```bash
+```sh
 python3 backend-python/pipeline/publish/validate.py
 python3 backend-python/pipeline/build/build_tokens.py --check
 python3 -m pip install -r project/tests/requirements.txt
 python3 project/tests/run_python.py
-cd project/tests/browser
-npm ci
-npx playwright install chromium
-npm test
+cd project/tests/browser && npm ci && npx playwright install chromium && npm test
 ```
 
-ECOS 키는 GitHub Secrets에서 관리합니다. GA4·Search Console 실적 조회에는 해당 속성의 읽기 권한이 필요합니다. [관리자 연결 안내](project/docs/dev/ga4-admin.md)
+## 만든 사람
 
-</details>
+**곽민상** · 서비스 기획, 반응형 UI 설계·퍼블리싱, 프론트엔드 구현, 발행 자동화와 배포
 
-<details>
-<summary>자료의 수록 범위</summary>
+[포트폴리오](https://kwakminsang.notion.site/overview) · [GitHub](https://github.com/MinsangKwak) · minsangwork0821@gmail.com
 
-일부 지표는 수동으로 조사합니다. 2026년 9월 24일 이후 보완한 법률안은 의원발의 자료여서 일부 정부·위원장 제안이 빠질 수 있습니다. 판례 보관함은 이용 중인 브라우저에 저장됩니다. GitHub Pages에서는 응답 헤더로만 설정할 수 있는 보안 기능에 제약이 있습니다. [데이터 규격](project/docs/planning/data-spec.md) · [기술 구조](project/docs/dev/architecture.md)
+## 문서
 
-</details>
-
-[전체 문서 안내](project/docs/README.md) · [통합 기획·편집 기준](https://app.notion.com/p/3decbbdd109b812e8a90f88de1c66a33) · [검증·운영 기록](https://app.notion.com/p/40ecbbdd109b8192be79d2ad87e1b95d)
+[문서 안내](project/docs/README.md) · [기술 구조](project/docs/dev/architecture.md) · [화면·접근성](project/docs/design/guide.md) · [기사 API](project/docs/dev/article-api.md) · [보안](project/docs/dev/security.md) · [발행 런북](project/docs/planning/runbook.md) · [브랜치·배포](project/docs/dev/branches.md) · [업데이트 노트](project/docs/dev/updates.md) · [작업 지침](project/docs/CONTRIBUTING.md)
 
 코드는 [MIT](LICENSE), 직접 작성한 글은 CC BY 4.0입니다. 기사·통계 등 원자료의 이용 조건은 각 권리자·기관을 따릅니다.
