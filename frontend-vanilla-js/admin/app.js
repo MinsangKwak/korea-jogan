@@ -323,7 +323,7 @@ function renderReports(reports, periodLabel, questions, titleOf = () => '') {
     $(id).textContent = change.text;
     $(id).dataset.direction = String(change.direction);
   });
-  // 첫 4주 목표(외부 방문자 100명, planning/growth.md). 이 브라우저 같은 내부 접속은 GA4에서 이미 빠진다
+  // 28일 목표(외부 방문자 CONFIG.goalUsers28명, planning/growth.md). 이 브라우저 같은 내부 접속은 GA4에서 이미 빠진다
   $('goalProgress').textContent = $('period').value === '28daysAgo'
     ? '4주 목표 · 외부 방문자 ' + number(totals[0] || 0) + '명 / ' + number(GOAL_USERS) + '명 (' + Math.min(100, Math.round((totals[0] || 0) / GOAL_USERS * 100)) + '%)'
     : GOAL_HINT;

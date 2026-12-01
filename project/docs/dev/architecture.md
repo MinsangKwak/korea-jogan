@@ -1,6 +1,6 @@
 # 기술 구조와 설계 판단
 
-Python이 발행 전에 신문과 정치 질문을 HTML로 만듭니다. 독자는 페이지가 열리자마자 본문과 출처를 읽고, 바닐라 JavaScript로 판례를 검색하거나 판결문 읽기 문제를 풀 수 있습니다. 공개 지면은 GitHub Pages에서 제공합니다.
+Python이 발행 전에 IT 브리핑·종합 뉴스·정치 질문과 IT 기사별 고정 페이지를 HTML로 만듭니다. 독자는 페이지가 열리자마자 본문과 출처를 읽고, 바닐라 JavaScript로 판례를 검색하거나 판결문 읽기 문제를 풀 수 있습니다. 공개 지면은 GitHub Pages에서 제공합니다.
 
 ## 전체 구조
 
@@ -76,7 +76,7 @@ Python이 발행 전에 신문과 정치 질문을 HTML로 만듭니다. 독자�
 | --- | --- |
 | `index.html`·`admin/index.html`의 인라인 스크립트 | `build_security.py`가 배포 시 CSP 해시 재계산(수동 해시 유지 금지). `security.cjs` 통과 확인 |
 | `trackers.json` 구조 | `validate.py check_trackers()`, `track.js`, `build_discovery.py`, `prepare_daily.py`의 `updated` 규칙 |
-| 발행 시각·cron | `publish.yml` cron 5개, `validate.py` `COLLECT_DEADLINE`(06:00), 런북·AGENTS.md의 시각 서술, Codex 예약 |
+| 발행 시각·cron | `publish.yml` cron 5개, `validate.py` `COLLECT_DEADLINE`(06:00), 런북·AGENTS.md의 시각 서술, Claude 예약 작업(00:20 초안·05:55 감독) |
 | `frontend-vanilla-js/src/styles/tokens.json` | `build_tokens.py`로 CSS 재생성. CI `--check`가 불일치를 막음 |
 | 허용 데이터 경로 | `prepare_daily.py`의 `permitted`와 `publish.yml`의 `git add` 목록 |
 | 관리자 외부 연결(로그인·API) | `build_security.py` 허용 목록과 관리자 브라우저 검사 |
@@ -90,6 +90,7 @@ Python이 발행 전에 신문과 정치 질문을 HTML로 만듭니다. 독자�
 
 | 자원 | 실패·지연 시 |
 | --- | --- |
+| 첫 로딩 화면 | `index.html` 인라인 CSS의 `.kj-boot`가 지면 렌더링과 글꼴 준비(최대 1.2초 더)까지 로고·진행 막대를 보여 줌. 스크립트가 멈춰도 4초 뒤 CSS로 걷히고, 스크립트를 끈 독자에게는 보이지 않음 |
 | 호 본문 | 요청 12초 제한, 요약 보존·오류·재시도 |
 | 메인 스크립트 | 20초 타이머가 지연 안내·정적 요약·재시도 표시 |
 | 추적 데이터 | 상세 추적 영역은 숨김. 최신 호 HTML에 담긴 최근 변화 카드와 나머지 본문은 유지 |
@@ -107,7 +108,7 @@ Python이 발행 전에 신문과 정치 질문을 HTML로 만듭니다. 독자�
 ## 공개 본문·최신 숫자·관리자·검색의 구분
 
 - 날짜별 조간은 발행 당시의 기록이고, `live.json`은 별도로 생성하는 ECOS 최신 일별 확정값입니다. 장중 시세가 아니며 수집 실패가 조간 배포를 막지 않습니다. 지난 호에서는 현재의 추적 상태와 숫자 띠를 숨깁니다. 갱신 시각과 배포 방식은 [워크플로 표](branches.md#워크플로와-실행-환경)를 따릅니다.
-- `/admin/`에서 공개 발행 상태와 법률 수록 파일을 확인할 수 있습니다. GA4·검색 실적은 권한 있는 계정이 별도로 연결합니다. OAuth 토큰은 메모리에서만 쓰며 브라우저가 Google API를 직접 호출합니다. 인증·조회 실패 처리는 [관리자 문서](ga4-admin.md), 개발 환경의 읽기 전용 범위는 [개발 미리보기](branches.md#개발-미리보기-vercel)에 있습니다.
+- `/admin/`에서 공개 발행 상태와 법률 수록 파일을 확인할 수 있습니다. GA4·검색 실적은 권한 있는 계정이 별도로 연결합니다. OAuth 토큰은 메모리에서만 쓰며 브라우저가 Google API를 직접 호출합니다. 인증·조회 실패 처리는 [관리자 문서](ga4-admin.md)에 있습니다.
 - [build_pages.py](../../../backend-python/pipeline/build/build_pages.py)는 최신 호와 `/YYYY-MM-DD`에 제목·설명·canonical·요약·구조화 데이터를 만들고, [index.html](../../../frontend-vanilla-js/index.html)의 날짜 탐색은 호별 주소를 사용합니다. [build_security.py](../../../backend-python/pipeline/build/build_security.py)는 실제 인라인 실행 코드의 해시로 메타 CSP를 생성합니다. [IndexNow 알림](../../../backend-python/pipeline/publish/indexnow.py)의 실패는 배포를 중단하지 않습니다. 검색 도착 페이지·RSS·사이트맵의 운영 기준은 [검색·재방문 문서](../planning/growth.md)에 있습니다.
 - 이메일 구독은 서버나 DB 없이 외부 뉴스레터 서비스(Buttondown)에 맡깁니다. 지면에는 일반 폼 제출만 두고, 발송은 아침 발행의 마지막 단계에서 새로 공개한 호에 한해 실행합니다. 켜는 변수와 실패 처리는 [운영 런북](../planning/runbook.md#5-반영과-배포-확인)에 있습니다.
 
