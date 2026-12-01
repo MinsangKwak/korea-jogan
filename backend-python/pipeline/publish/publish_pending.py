@@ -121,6 +121,30 @@ def prepare_fallback(day: str, main_sha: str) -> str:
     return sha
 
 
+def prune_daily(root: Path, day: str) -> list[str]:
+    """main에 공개된 호와 복구 범위(7일)를 벗어난 daily/* 브랜치를 지운다. 실패해도 발행은 막지 않는다."""
+    listed = subprocess.run(['git', 'ls-remote', '--heads', 'origin', 'refs/heads/daily/*'], cwd=root, text=True, capture_output=True, timeout=45)
+    if listed.returncode:
+        print('일일 브랜치 목록을 읽지 못해 정리를 건너뜁니다')
+        return []
+    oldest = recent_days(day)[0]
+    removed = []
+    for line in listed.stdout.splitlines():
+        ref = line.split()[-1]
+        target = ref.removeprefix('refs/heads/daily/')
+        try:
+            dt.date.fromisoformat(target)
+        except ValueError:
+            continue
+        path = root / f'frontend-vanilla-js/data/issues/{target}.json'
+        published = path.is_file() and not path.is_symlink() and json.loads(path.read_text()).get('status') == 'published'
+        if not published and target >= oldest:
+            continue
+        if subprocess.run(['git', 'push', 'origin', '--delete', ref], cwd=root, capture_output=True, timeout=45).returncode == 0:
+            removed.append(target)
+    return removed
+
+
 def main() -> int:
     if os.environ.get('GITHUB_REPOSITORY') != auto_release.REPOSITORY or os.environ.get('GITHUB_REF') != 'refs/heads/main':
         raise ValueError('안정 main의 발행 작업에서만 실행합니다')
@@ -181,7 +205,9 @@ def main() -> int:
     if candidate != refs['main']:
         run('git', 'push', 'origin', candidate + ':refs/heads/main')
     auto_release.ensure_deployment(candidate)
-    print(json.dumps({'action': '검증한 누락 호 반영·배포 요청', 'dates': sorted(sources), 'latest': latest, 'sha': candidate}, ensure_ascii=False))
+    # 반영을 마친 일일 브랜치는 복구에 다시 쓰지 않으므로 지워 브랜치 목록을 main 하나로 유지한다
+    pruned = prune_daily(ROOT, day)
+    print(json.dumps({'action': '검증한 누락 호 반영·배포 요청', 'dates': sorted(sources), 'latest': latest, 'sha': candidate, 'prunedDaily': pruned}, ensure_ascii=False))
     return 0
 
 
