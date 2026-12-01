@@ -151,8 +151,26 @@ window.kjLoadTimer = setTimeout(() => {
 <link rel="stylesheet" href="src/styles/edition-rhythm.css" media="screen">
 <link rel="stylesheet" href="src/styles/weather-spread.css">
 <link rel="stylesheet" href="src/styles/paper.css">
+<style>
+/* 첫 화면 가림막: 지면 렌더링과 글꼴 준비가 끝날 때까지 덮고, 스크립트가 멈춰도 4초 뒤 스스로 걷힌다 */
+.kj-boot { display: none; }
+.js:not([data-boot]) .kj-boot {
+  position: fixed; inset: 0; z-index: 2147483000; display: grid; place-content: center; justify-items: center; gap: 14px;
+  background: var(--press-paper, #f7f4ed); color: var(--press-ink, #1b1b19); pointer-events: none;
+  animation: kj-boot-off 0s linear 4s forwards;
+}
+.kj-boot img { width: 48px; height: 48px; }
+.kj-boot b { font: 800 1.05rem/1.2 system-ui, sans-serif; letter-spacing: -.04em; }
+.kj-boot i { display: block; width: 120px; height: 2px; overflow: hidden; background: var(--press-rule, #d8d2c4); }
+.kj-boot i::after { content: ""; display: block; width: 40%; height: 100%; background: var(--press-accent, #a92e1d); animation: kj-boot-bar 1s ease-in-out infinite alternate; }
+@keyframes kj-boot-bar { to { transform: translateX(150%); } }
+@keyframes kj-boot-off { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .kj-boot i::after { animation: none; width: 100%; } }
+@media print { .kj-boot { display: none !important; } }
+</style>
 </head>
 <body class="has-tabbar news-edition">
+<div class="kj-boot" aria-hidden="true"><img src="/assets/images/jogan-symbol.svg" width="48" height="48" alt=""><b>대한민국 조간</b><i></i></div>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 
 <!-- site-header -->

@@ -174,11 +174,10 @@ async function axe(page, label, exclude = []) {
         await quiz.getByRole('button', { name: '정답 확인' }).click();
         assert.match(await quiz.locator('[role="status"]').innerText(), /^정답입니다/);
       }
-      // 용어 풀이는 지면 격자 아래에 따로 그려 기사 덱 높이를 바꾸지 않는다
-      const deck = await page.locator('.nat-deck').evaluate((node) => node.offsetHeight);
+      // 용어 풀이는 지면 격자 아래에 따로 그리고, 기사 덱은 고른 기사 높이만 차지해 아래에 빈칸을 남기지 않는다
       for (let i = 0; i < latest.items.length; i++) {
         await page.locator('body').press('j');
-        assert.ok(Math.abs(await page.locator('.nat-deck').evaluate((node) => node.offsetHeight) - deck) <= 1);
+        assert.ok(await page.locator('.nat-deck').evaluate((node) => Math.abs(node.offsetHeight - node.querySelector('#natArticle').offsetHeight)) <= 1);
       }
     });
 
