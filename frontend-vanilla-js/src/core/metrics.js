@@ -1,8 +1,6 @@
 'use strict';
-// 방문·행동 측정(GoatCounter·GA4)
-
-// 방문·행동 측정. jg-goatcounter·jg-ga4가 비어 있으면 그 도구로는 아무것도 보내지 않는다
-// GoatCounter는 쿠키를 쓰지 않고 개인을 식별하지 않는다. GA4는 쿠키(_ga)를 쓴다
+// 방문·행동 측정(GA4). jg-ga4가 비어 있으면 아무것도 보내지 않는다
+// GA4는 쿠키(_ga)를 쓴다
 const metaContent = (name) => (document.querySelector('meta[name="' + name + '"]') || {}).content || '';
 // 자동화 브라우저(배포 검증·CI)와 운영자 브라우저는 방문으로 세지 않는다
 // ?kj-internal=1 로 열면 그 브라우저를 내부로 표시하고, =0 이면 푼다. 관리자 화면을 연 브라우저도 내부로 표시한다
@@ -17,7 +15,6 @@ function isInternal() {
   } catch { return flag === '1'; }
 }
 const INTERNAL = isInternal();
-const GC = INTERNAL ? '' : metaContent('jg-goatcounter');
 const GA = !INTERNAL && /^G-[A-Z0-9]+$/.test(metaContent('jg-ga4')) ? metaContent('jg-ga4') : '';
 function addScript(src, data) {
   const sc = document.createElement('script');
@@ -44,7 +41,6 @@ function analyticsPage() {
 }
 
 function setupMetrics() {
-  if (GC) addScript('https://gc.zgo.at/count.js', { goatcounter: GC });
   if (GA) {
     window.dataLayer = window.dataLayer || [];
     // gtag.js는 arguments 객체 그대로를 받는다
@@ -62,7 +58,6 @@ function trackView(date, past) {
 }
 // GA4 이벤트 이름은 영문·숫자·밑줄만 받는다. menu-open → menu_open
 function track(name, title) {
-  if (GC && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: title || name, event: true });
   if (GA) window.gtag('event', name.replace(/[^A-Za-z0-9_]/g, '_'), { label: title || '' });
 }
 
