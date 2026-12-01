@@ -16,7 +16,7 @@
 
 - **조간 지면 · GitHub Pages**　기사 HTML에 메타 CSP를 넣고, 판례면에는 외부 사이트로 이동할 때 참조 주소를 전달하지 않는 정책을 적용합니다. 메타 CSP가 지원하는 지시문에는 한계가 있습니다. `frame-ancestors`처럼 서버 응답 헤더가 필요한 정책은 환경별로 따로 확인해야 합니다. [지면 정책](../../../backend-python/pipeline/build/build_security.py) · [MDN의 CSP 적용 범위](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP)
 - **기사 조회 · Python**　GET·HEAD만 처리하고 SQLite는 읽기 전용으로 엽니다. 쓰기 메서드는 405, 형식이 틀린 검색 조건은 400, 없는 기사는 404, 저장소 오류는 503을 반환합니다. 검색어의 `%`·`_`는 이스케이프해 글자 그대로 비교합니다. JSON 응답에 정확한 콘텐츠 형식과 `nosniff`를 지정하고, 오류 응답에는 `no-store`와 일반화한 메시지를 씁니다. [요청 처리·응답 헤더](../../../backend-python/article_http.py) · [OWASP의 매개변수 바인딩 설명](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html)
-- **Swagger UI**　같은 사이트의 명세와 기사 조회 경로를 사용합니다. 문서에서 실행할 수 있는 메서드는 GET이며, 쿼리 문자열은 검색 경로에만 허용합니다. 다른 출처 요청과 리디렉션을 차단하고 Swagger의 인증정보 저장·외부 명세 검증·URL 쿼리를 통한 설정 변경을 끕니다. 보호된 미리보기에서는 같은 출처의 로그인 세션을 사용합니다. 배포에 포함한 Swagger UI 배포본의 JS·CSS에는 무결성 해시를 지정합니다. [문서 실행 설정](../../../backend-python/public/api/docs/initialize.js) · [API 문서](https://korea-jogan.com/api/docs/) · [Swagger UI 설정 기준](https://swagger.io/docs/open-source-tools/swagger-ui/usage/configuration/)
+- **Swagger UI**　같은 사이트의 명세와 기사 조회 경로를 사용합니다. 문서에서 실행할 수 있는 메서드는 GET이며, 쿼리 문자열은 검색 경로에만 허용합니다. 다른 출처 요청과 리디렉션을 차단하고 Swagger의 인증정보 저장·외부 명세 검증·URL 쿼리를 통한 설정 변경을 끕니다. 배포에 포함한 Swagger UI 배포본의 JS·CSS에는 무결성 해시를 지정합니다. [문서 실행 설정](../../../backend-python/public/api/docs/initialize.js) · [API 문서](https://korea-jogan.com/api/docs/) · [Swagger UI 설정 기준](https://swagger.io/docs/open-source-tools/swagger-ui/usage/configuration/)
 
 공개 기사 API는 키 없이 읽을 수 있습니다. 앱에는 사용자별 호출 횟수 제한이 없습니다. 공개 데이터는 제3자도 읽고 복사할 수 있습니다. 이 문서에서 확인한 범위는 애플리케이션 코드, 배포 설정, 정상 응답과 로컬 회귀 검사입니다.
 
