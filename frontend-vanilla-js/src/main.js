@@ -7,6 +7,18 @@ function finishLoading(ok) {
   $('pageLoading').hidden = true;
   $('main').setAttribute('aria-busy', 'false');
   document.documentElement.dataset.loadState = ok ? 'ready' : 'error';
+  releaseBootCover();
+}
+
+// 첫 화면 가림막은 글꼴이 준비되거나 1.2초가 지나면 걷는다
+// 글꼴이 늦어도 지면을 오래 가리지 않고, 실패해도 CSS가 4초 뒤 스스로 걷는다
+function releaseBootCover() {
+  const root = document.documentElement;
+  if (root.dataset.boot) return;
+  const done = () => { root.dataset.boot = 'done'; };
+  const fonts = document.fonts && document.fonts.ready;
+  if (!fonts) { done(); return; }
+  Promise.race([fonts, new Promise((resolve) => setTimeout(resolve, 1200))]).then(done, done);
 }
 
 function renderLoadError() {
