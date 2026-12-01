@@ -446,7 +446,9 @@ html.big { --shell-unit: 20px; }
 .issue-deck, .news-edition #changeList.issue-deck { overflow: clip; touch-action: pan-y pinch-zoom; }
 .issue-deck > *, .nat-deck > * { grid-area: 1 / 1; min-width: 0; }
 .issue-deck > [inert], .nat-deck > [inert] { visibility: hidden; pointer-events: none; }
-.nat-deck { touch-action: pan-y pinch-zoom; }
+/* IT 기사 묶음은 고른 기사 높이만 차지한다. 가장 긴 기사에 맞추면 짧은 기사 아래에 큰 빈칸이 생긴다 */
+.nat-deck { position: relative; touch-action: pan-y pinch-zoom; }
+.nat-deck > [inert] { position: absolute; inset: 0; overflow: hidden; }
 .nat-deck .nat-reading, .nat-deck .kj-newscard { height: 100%; }
 .news-edition #national:has(.nat-deck) #natList { grid-template-columns: minmax(0, 1fr); }
 .news-edition[data-view="it"] #natMeta { min-height: 44px; }
@@ -474,3 +476,12 @@ html.big { --shell-unit: 20px; }
 }
 
 .nat-reading[data-selected] .nat-cover-size { display: none; }
+
+/* IT 지면 세로 간격: 기사 묶음, 받아보기 링크, 오늘의 흐름, 더 보기 카드 사이를 같은 박자로 맞춘다 */
+.news-edition[data-view="it"] #national #natList { gap: clamp(20px, 2.4vw, 36px); }
+.news-edition[data-view="it"] #national .nat-subscribe { margin-block-start: 0; }
+.news-edition[data-view="it"] #national.kj-sec { padding-block-end: 0; }
+.news-edition[data-view="it"] #national details.nat-flow { margin-block-end: 0; }
+.news-edition .kj-insights { padding-block: clamp(20px, 2.4vw, 36px); }
+.news-edition :is(.kj-insights__title, .kj-insights__grid) { box-sizing: border-box; width: min(100%, 1320px); padding-inline: var(--paper-gutter); }
+.news-edition .kj-insights__grid { align-items: stretch; }
