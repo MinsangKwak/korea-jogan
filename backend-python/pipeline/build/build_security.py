@@ -12,7 +12,6 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
 
 PUBLIC = Path(__file__).resolve().parents[3] / "frontend-vanilla-js"
 CSP_META = re.compile(r'\s*<meta\b(?=[^>]*http-equiv=["\']Content-Security-Policy["\'])[^>]*>', re.I)
@@ -26,7 +25,6 @@ class Scripts(HTMLParser):
         super().__init__(convert_charrefs=False)
         self.hashes: list[str] = []
         self.script: list[str] | None = None
-        self.goatcounter = ""
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
@@ -34,10 +32,6 @@ class Scripts(HTMLParser):
             kind = (attributes.get("type") or "").lower()
             if "src" not in attributes and kind in ("", "module", "text/javascript", "application/javascript"):
                 self.script = []
-        if tag == "meta" and attributes.get("name") == "jg-goatcounter":
-            endpoint = urlsplit(attributes.get("content") or "")
-            if endpoint.scheme == "https" and endpoint.hostname and re.fullmatch(r"[A-Za-z0-9.-]+", endpoint.hostname) and not endpoint.username and not endpoint.password:
-                self.goatcounter = endpoint.scheme + "://" + endpoint.netloc
 
     def handle_data(self, data):
         if self.script is not None:
@@ -71,13 +65,10 @@ def policy(page: str, admin: bool = False, *, law: bool = False) -> str:
     elif law:
         frames = ["https://korea-jogan.com/src/core/law-pageview.html"]
     else:
-        script_sources += ["https://www.googletagmanager.com", "https://gc.zgo.at"]
+        script_sources += ["https://www.googletagmanager.com"]
         images += ["https://*.google-analytics.com", "https://*.googletagmanager.com", "https://*.google.com", "https://*.google.co.kr", "https://*.g.doubleclick.net"]
         connections += ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com", "https://*.google.com", "https://*.google.co.kr", "https://*.g.doubleclick.net", "https://pagead2.googlesyndication.com"]
         frames = ["https://www.googletagmanager.com"]
-        if scripts.goatcounter:
-            connections.append(scripts.goatcounter)
-            images.append(scripts.goatcounter)
     # 이메일 구독 폼이 있는 페이지만 Buttondown으로 폼 제출을 허용한다(reader_panel.py)
     if NEWSLETTER in page:
         forms.append(NEWSLETTER_ORIGIN)
