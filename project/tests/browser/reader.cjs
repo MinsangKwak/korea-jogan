@@ -104,7 +104,9 @@ async function axe(page, label, exclude = []) {
       // 전체 검사는 원격 연결이라 path()를 쓸 수 없어 임시 폴더에 저장해 읽는다
       const file = path.join(temp, 'saved.md');
       await (await download).saveAs(file);
-      assert.match(fs.readFileSync(file, 'utf8'), new RegExp('^# 대한민국 조간 · 저장한 기사[\\s\\S]*' + title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+      // 마크다운 링크가 깨지지 않게 내보낼 때 제목의 대괄호를 뺀다. [현장] 같은 말머리가 붙은 제목도 같은 기준으로 견준다
+      const exported = title.replace(/[[\]]/g, '');
+      assert.match(fs.readFileSync(file, 'utf8'), new RegExp('^# 대한민국 조간 · 저장한 기사[\\s\\S]*' + exported.replace(/[.*+?^${}()|\\]/g, '\\$&')));
       await page.keyboard.press('Escape');
       // 다시 열면 같은 호에서 읽던 기사로 돌아갈 수 있다
       await page.reload();
