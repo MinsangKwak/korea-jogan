@@ -44,7 +44,7 @@ class SecurityTest(unittest.TestCase):
     def test_policy_precedes_scripts_and_separates_admin_endpoints(self):
         page = '<html><head><meta charset="utf-8"><script src="main.js"></script></head></html>'
         public = build_security.secure_page(page)
-        admin = build_security.secure_page(page, admin=True)
+        admin = build_security.secure_page(page, "admin")
         self.assertLess(public.index("Content-Security-Policy"), public.index("<script"))
         self.assertIn("script-src-attr 'none'", csp(public))
         self.assertIn("object-src 'none'", csp(public))
