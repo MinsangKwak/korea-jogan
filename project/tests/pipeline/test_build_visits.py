@@ -43,6 +43,23 @@ class BuildVisitsTest(unittest.TestCase):
         self.assertEqual(visits["days"][-3], {"date": "2026-11-25", "views": 0, "users": 0, "sessions": 0})
         self.assertEqual(visits["topPagesYesterday"][0], {"path": "/", "views": 70})
 
+    def test_traffic_sources_compare_last_and_previous_week(self):
+        response = {"reports": RESPONSE["reports"] + [
+            {"rows": [row(["Organic Search"], 12, 9), row(["Direct"], 8, 7)]},
+            {"rows": [row(["Direct"], 10, 9)]},
+            {"rows": [row(["google"], 9), row(["(direct)"], 8)]},
+        ]}
+        sources = build_visits.to_visits(response, NOW)["sources"]
+        self.assertEqual(sources["last7"][0], {"channel": "Organic Search", "sessions": 12, "users": 9})
+        self.assertEqual(sources["prev7"], [{"channel": "Direct", "sessions": 10, "users": 9}])
+        self.assertEqual(sources["topSourcesLast7"][0], {"source": "google", "sessions": 9})
+
+    def test_old_two_report_response_still_builds(self):
+        self.assertEqual(build_visits.to_visits(RESPONSE, NOW)["sources"], {})
+
+    def test_batch_stays_within_ga4_limit_of_five_requests(self):
+        self.assertLessEqual(len(build_visits.report_body()["requests"]), 5)
+
     def test_reports_filter_production_host(self):
         for request in build_visits.report_body()["requests"]:
             self.assertEqual(request["dimensionFilter"]["filter"]["stringFilter"]["value"], "korea-jogan.com")

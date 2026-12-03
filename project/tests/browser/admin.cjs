@@ -348,6 +348,9 @@ async function check(name, options, fn) {
     assert.equal(searchRequests.length, 0);
   });
   await check('로그인 없이 주제별 소개와 채널별 추적 링크 생성', { noConfig: true, width: 320 }, async ({ page, requests }) => {
+    // 추적 링크 도구는 접혀 있다가 제목을 누르면 펼쳐진다
+    assert.equal(await page.locator('#campaignUrl').isVisible(), false);
+    await page.locator('#campaignToolsTitle').click();
     await page.locator('#campaignUrl').waitFor();
     await page.waitForFunction(() => document.getElementById('campaignUrl').value.includes('utm_source='));
     assert.equal(await page.locator('#privateData').isVisible(), false);
@@ -370,6 +373,7 @@ async function check(name, options, fn) {
   });
   await check('잘못된 캠페인 입력을 차단하고 첫 오류에 포커스', {}, async ({ page }) => {
     await page.waitForFunction(() => !!document.getElementById('campaignUrl').value);
+    await page.locator('#campaignToolsTitle').click();
     await page.locator('#campaignName').fill('<img src=x onerror=alert(1)>');
     await page.locator('#campaignForm button').click();
     assert.equal(await page.locator('#campaignName').getAttribute('aria-invalid'), 'true');
@@ -383,6 +387,7 @@ async function check(name, options, fn) {
   });
   await check('홍보 글 복사 성공과 제한 환경의 직접 복사 안내', {}, async ({ page, requests }) => {
     await page.waitForFunction(() => !!document.getElementById('campaignUrl').value);
+    await page.locator('#campaignToolsTitle').click();
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (value) => { window.testCopiedText = value; } } }));
     await page.locator('#copyCampaignDraft').click();
     await page.waitForFunction(() => document.getElementById('campaignStatus').textContent.includes('복사했습니다'));

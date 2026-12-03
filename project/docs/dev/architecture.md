@@ -36,7 +36,7 @@ Python이 발행 전에 IT 브리핑·종합 뉴스·정치 질문과 IT 기사�
 | `news-case-pairs.json` | 보도와 관련 선례의 출처·사건번호·연결 설명 | 편집자가 [선정 기준](../planning/law-data.md#기사와-판례-선정-기록)에 따라 기록 | 호별 정적 지면 생성기·1면 컴포넌트 |
 | `corrections.json` | 전체 호의 정정 이력 | 운영자 | `footer.js`, `validate.py` |
 | `live.json` | ECOS 최신 일별 확정값. Git에 없음 | `build_live.py`(배포 시) | `economy.js` 숫자 띠 |
-| `visits.json`(Actions 아티팩트) | GA4 지난 30일 날짜별 조회수·사용자·방문과 어제 많이 본 주소 5개. Git과 공개 사이트에 없음 | `build_visits.py`(배포 시, 하루 1회만 조회) | Actions 아티팩트 `visits`(GitHub 로그인 사용자만 내려받기). 실행 로그에는 기준일만 남김 |
+| `visits.json`(Actions 아티팩트) | GA4 지난 30일 날짜별 조회수·사용자·방문, 어제 많이 본 주소 5개, 최근·직전 7일 유입 경로별 방문. Git과 공개 사이트에 없음 | `build_visits.py`(배포 시, 하루 1회만 조회) | Actions 아티팩트 `visits`(GitHub 로그인 사용자만 내려받기). 실행 로그에는 기준일만 남김 |
 | `it-glossary.json` | IT 용어 풀이. 편집자가 직접 씀 | 편집자 | `insights.js`(기사별 용어 풀이) |
 | `it-insights.json` | 키워드 흐름·관련 지난 기사·복습 문제·끊긴 원문 주소. Git에 없음 | `build_it_extras.py`(배포 시, 링크 확인은 `--check-links`로 한 번) | `insights.js` |
 | `llms.txt`·`llms-full.txt`·`feed.json`·`it/today.json`·`it/*/index.md`·`embed/it/` | AI 도구·피드·위젯용 정적 파일. Git에 없음 | `build_it_extras.py`(배포 시) | AI 검색·답변 도구, 블로그·노션 위젯. [AI 수집](../planning/ai-discovery.md) |
