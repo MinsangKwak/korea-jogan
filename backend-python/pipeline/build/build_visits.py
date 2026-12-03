@@ -8,7 +8,7 @@
 - 운영 지표라 공개 사이트에 싣지 않는다. 파일은 RUNNER_TEMP에 만들고 Actions 아티팩트(visits)로만 보관한다.
 - 공개 저장소의 실행 로그·작업 요약에는 숫자를 쓰지 않는다. 공개 저장소의 아티팩트는 GitHub에 로그인한 사용자면 내려받을 수 있다. 그래서 날짜별 합계만 담는다.
 - GA4 조회는 하루 한 번만 한다. 배포는 평일 매시 돌지만, 직전 아티팩트가 이미 어제까지 담고 있으면 다시 묻지 않는다.
-- 개인을 식별하는 값은 담지 않는다. 날짜별 합계와 어제 많이 본 주소 5개만 둔다.
+- 개인을 식별하는 값은 담지 않는다. 날짜별 합계, 어제 많이 본 주소 5개, 최근·직전 7일 유입 경로별 합계만 둔다.
 - 실패해도 조간 배포는 막지 않는다. 워크플로에서 continue-on-error로 돌린다.
 """
 from __future__ import annotations
@@ -49,12 +49,30 @@ def report_body() -> dict:
         {"dateRanges": [{"startDate": "yesterday", "endDate": "yesterday"}], "dimensionFilter": host,
          "dimensions": [{"name": "pagePath"}], "metrics": [{"name": "screenPageViews"}],
          "orderBys": [{"metric": {"metricName": "screenPageViews"}, "desc": True}], "limit": "5"},
+        channels("7daysAgo", "yesterday"),
+        channels("14daysAgo", "8daysAgo"),
+        {"dateRanges": [{"startDate": "7daysAgo", "endDate": "yesterday"}], "dimensionFilter": host,
+         "dimensions": [{"name": "sessionSource"}], "metrics": [{"name": "sessions"}],
+         "orderBys": [{"metric": {"metricName": "sessions"}, "desc": True}], "limit": "10"},
     ]}
+
+
+# 유입 경로는 GA4 기본 채널 그룹(Organic Search·Direct·Referral·Organic Social 등)으로 묶는다
+def channels(start: str, end: str) -> dict:
+    host = {"filter": {"fieldName": "hostName", "stringFilter": {"matchType": "EXACT", "value": HOST}}}
+    return {"dateRanges": [{"startDate": start, "endDate": end}], "dimensionFilter": host,
+            "dimensions": [{"name": "sessionDefaultChannelGroup"}], "metrics": [{"name": "sessions"}, {"name": "activeUsers"}],
+            "orderBys": [{"metric": {"metricName": "sessions"}, "desc": True}], "limit": "20"}
+
+
+def channel_rows(report: dict) -> list[dict]:
+    return [{"channel": row["dimensionValues"][0]["value"], "sessions": int(row["metricValues"][0]["value"]),
+             "users": int(row["metricValues"][1]["value"])} for row in report.get("rows", [])]
 
 
 def to_visits(data: dict, now: dt.datetime) -> dict:
     """batchRunReports 응답을 visits.json 꼴로 바꾼다. 응답에 빠진 날은 0으로 채운다."""
-    daily_report, pages_report = data["reports"]
+    daily_report, pages_report, *source_reports = data["reports"]
     found = {}
     for row in daily_report.get("rows", []):
         raw = row["dimensionValues"][0]["value"]
@@ -67,13 +85,23 @@ def to_visits(data: dict, now: dt.datetime) -> dict:
         days.append({"date": day, **found.get(day, {"views": 0, "users": 0, "sessions": 0})})
     pages = [{"path": row["dimensionValues"][0]["value"], "views": int(row["metricValues"][0]["value"])}
              for row in pages_report.get("rows", [])]
+    sources = {}
+    if len(source_reports) == 3:
+        last, previous, by_source = source_reports
+        sources = {
+            "last7": channel_rows(last),
+            "prev7": channel_rows(previous),
+            "topSourcesLast7": [{"source": row["dimensionValues"][0]["value"], "sessions": int(row["metricValues"][0]["value"])}
+                                for row in by_source.get("rows", [])],
+        }
     return {
         "updatedAt": now.astimezone(KST).isoformat(timespec="minutes"),
         "through": end.isoformat(),
         "source": "Google Analytics 4 · korea-jogan.com · 하루 1회 집계",
-        "note": "views는 페이지 조회수, users는 활성 사용자, sessions는 방문(세션) 수. 자동화·운영자 브라우저는 세지 않는다.",
+        "note": "views는 페이지 조회수, users는 활성 사용자, sessions는 방문(세션) 수. sources.last7·prev7은 어제까지 7일과 그 앞 7일의 유입 경로(GA4 기본 채널 그룹)별 방문. 자동화·운영자 브라우저는 세지 않는다.",
         "days": days,
         "topPagesYesterday": pages,
+        "sources": sources,
     }
 
 
@@ -137,7 +165,8 @@ def reuse(now: dt.datetime, fetch_previous=previous_visits, out: Path = OUT) -> 
     if previous and isinstance(previous.get("days"), list):
         write(previous, out)
         report(previous)
-    fresh = bool(previous) and previous.get("through") == yesterday(now)
+    # 유입 경로(sources)가 없는 옛 파일이면 같은 날이라도 한 번 더 받는다
+    fresh = bool(previous) and previous.get("through") == yesterday(now) and "sources" in previous
     print("어제까지 담긴 파일을 그대로 씁니다." if fresh else "GA4에서 새로 받아야 합니다.")
     return not fresh
 
