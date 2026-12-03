@@ -35,7 +35,7 @@
 
 ## 호의 최상위 항목
 
-`REQUIRED` 목록은 `date`, `lead`, `briefs`, `nums`, `themes`, `items`, `industries`, `trade`, `debt`, `fiscal`, `nps`, `agenda`, `limits`의 13개입니다. 이 목록과 별도로 `check_structure()`가 `agendaSrc`와 중첩 필드의 구조를, `check_status()`가 상태·공개 호 기록을 검사합니다. 모든 작성 기준이 자동 검사되는 것은 아닙니다.
+필수 항목은 `check_structure()` 한 곳에서 봅니다. `date`, `lead`, `briefs`, `nums`, `themes`, `items`, `industries`, `trade`, `debt`, `fiscal`, `nps`, `agenda`, `agendaSrc`, `limits`와 중첩 필드의 형식(비어 있지 않은 글자, 날짜, 최소 개수)을 검사하고, `check_issue()`는 https 링크·시도 이름·금액 범위 같은 의미 규칙만, `check_status()`는 상태·공개 호 기록을 봅니다. 모든 작성 기준이 자동 검사되는 것은 아닙니다.
 
 | 키 | 형식 | 역할·작성 기준 |
 | --- | --- | --- |
