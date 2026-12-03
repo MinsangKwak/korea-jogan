@@ -20,9 +20,13 @@ def modules():
     return sorted(found, key=lambda name: (name not in SLOW_FIRST, SLOW_FIRST.index(name) if name in SLOW_FIRST else 0, name))
 
 
+# 임시 저장소에 커밋하는 검사가 개발자 전역 git 설정(서명·훅)에 따라 느려지거나 멈추지 않게 막는다
+ISOLATED_GIT = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
+
+
 def run(name):
     started = time.perf_counter()
-    result = subprocess.run([sys.executable, "-m", "unittest", "-q", name], cwd=ROOT, capture_output=True, text=True)
+    result = subprocess.run([sys.executable, "-m", "unittest", "-q", name], cwd=ROOT, capture_output=True, text=True, env=ISOLATED_GIT)
     ran = re.search(r"^Ran (\d+) tests?", result.stderr, re.M)
     return name, result.returncode, int(ran.group(1)) if ran else 0, result.stdout + result.stderr, time.perf_counter() - started
 
