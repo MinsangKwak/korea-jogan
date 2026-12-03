@@ -45,7 +45,7 @@ class HeaderLabelTest(unittest.TestCase):
         self.assertEqual(index.count('aria-current="page"'), 1 if section in SECTION_KEYS else 0)
 
 
-class _Response:
+class FakeStatusResponse:
     def __init__(self, status):
         self.status = status
 
@@ -68,7 +68,7 @@ def fake_urlopen(head, get, calls):
             raise urllib.error.URLError("down")
         if outcome >= 400:
             raise urllib.error.HTTPError(request.full_url, outcome, "error", {}, None)
-        return _Response(outcome)
+        return FakeStatusResponse(outcome)
     return opener
 
 
@@ -138,7 +138,7 @@ class AutoPublishLabelTest(unittest.TestCase):
             self.assertEqual(message.endswith(" 자동 발행"), target == today)
 
 
-class _Mail:
+class FakeButtondownResponse:
     def __init__(self, payload):
         self.status = 200 if payload is not None else 500
         self.payload = payload
@@ -169,7 +169,7 @@ class ManualMailResultTest(unittest.TestCase):
                 raise urllib.error.HTTPError(request.full_url, 503, "busy", {}, None)
             if outcome == "network":
                 raise urllib.error.URLError("down")
-            return _Mail({"id": "e1"} if outcome == "ok" else {})
+            return FakeButtondownResponse({"id": "e1"} if outcome == "ok" else {})
 
         # main()과 같은 순서로 결과를 마지막 줄에 찍는다. opener는 기본 인자라 직접 넘겨야 실제 API에 닿지 않는다
         out = io.StringIO()

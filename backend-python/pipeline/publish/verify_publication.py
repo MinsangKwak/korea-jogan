@@ -12,7 +12,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "backend-python/pipeline/build"))
-from build_info import EmbeddedData, valid_date
+from build_info import IssueDataParser, valid_date
 from check_release import SHA
 
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -31,7 +31,7 @@ def snapshot_matches(index, info, issue, html: str, sha: str, date: str, built_a
     if built_at is not None and info.get("builtAt") != built_at:
         return False
     try:
-        parser = EmbeddedData()
+        parser = IssueDataParser()
         parser.feed(html)
         return json.loads(parser.values["issue-index"]) == index and json.loads(parser.values["issue-data"]) == issue
     except (KeyError, TypeError, ValueError):

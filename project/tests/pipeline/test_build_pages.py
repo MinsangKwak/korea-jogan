@@ -265,7 +265,7 @@ class IndexNowTest(unittest.TestCase):
     def test_hub_notification_names_only_our_feed_and_never_raises(self):
         seen = []
 
-        class Response:
+        class FakeHttpResponse:
             status = 204
 
             def __enter__(self):
@@ -276,7 +276,7 @@ class IndexNowTest(unittest.TestCase):
 
         def opener(request, timeout=0):
             seen.append(request)
-            return Response()
+            return FakeHttpResponse()
 
         self.assertEqual(indexnow.notify_hub(opener), "WebSub 204: https://korea-jogan.com/feed.xml")
         self.assertEqual(seen[0].full_url, indexnow.build_feed.HUB)

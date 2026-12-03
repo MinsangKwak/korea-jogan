@@ -35,7 +35,7 @@ def issue(status="published", auto=True):
     return data
 
 
-class Response:
+class FakeHttpResponse:
     def __init__(self, status=200, payload=b""):
         self.status = status
         self.payload = payload
@@ -78,8 +78,8 @@ class NotifyEmailTest(unittest.TestCase):
     def opener(self, request, timeout=0):
         self.requests.append(request)
         if request.get_method() == "POST":
-            return Response(201, b'{"id": "em_1"}')
-        return Response()
+            return FakeHttpResponse(201, b'{"id": "em_1"}')
+        return FakeHttpResponse()
 
     def run_once(self, before, after, env=ENV, opener=None):
         return notify_email.run(before, after, root=self.root, env=env, opener=opener or self.opener, pause=lambda _: None, wait=0)
@@ -185,7 +185,7 @@ class NotifyEmailTest(unittest.TestCase):
         def broken(request, timeout=0):
             self.requests.append(request)
             if request.get_method() == "HEAD":
-                return Response()
+                return FakeHttpResponse()
             raise urllib.error.HTTPError(request.full_url, 401, "Unauthorized", {}, io.BytesIO())
 
         out = io.StringIO()

@@ -108,7 +108,7 @@ class ItExtrasTest(unittest.TestCase):
         from unittest import mock
         calls = []
 
-        class Ok:
+        class FakeOkResponse:
             status = 206
             def __enter__(self):
                 return self
@@ -119,7 +119,7 @@ class ItExtrasTest(unittest.TestCase):
             calls.append(request.get_method())
             if request.get_method() == "HEAD":
                 raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, None)
-            return Ok()
+            return FakeOkResponse()
 
         with mock.patch.object(extras.urllib.request, "urlopen", fake):
             self.assertEqual(extras.link_state("https://example.com/a"), 206)

@@ -20,7 +20,7 @@ SHA = re.compile(r"[0-9a-fA-F]{40}\Z")
 DATE = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
 
 
-class EmbeddedData(HTMLParser):
+class IssueDataParser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=False)
         self.values: dict[str, str] = {}
@@ -64,7 +64,7 @@ def valid_date(value) -> bool:
 def build(public: Path, source_sha: str, now: dt.datetime | None = None) -> dict:
     if not isinstance(source_sha, str) or not SHA.fullmatch(source_sha):
         raise ValueError("배포 소스에는 고정된 40자리 커밋 SHA가 필요합니다")
-    parser = EmbeddedData()
+    parser = IssueDataParser()
     parser.feed((public / "index.html").read_text(encoding="utf-8"))
     if set(parser.values) != {"issue-index", "issue-data"} or parser.current:
         raise ValueError("먼저 운영 HTML에 발행 자료를 생성해야 합니다")

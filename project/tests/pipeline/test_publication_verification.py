@@ -1,7 +1,6 @@
 """같은 SHA의 이전 시간대 배포나 서로 다른 공개 자료를 성공으로 보지 않는다."""
 from __future__ import annotations
 
-import copy
 import datetime as dt
 import json
 from pathlib import Path

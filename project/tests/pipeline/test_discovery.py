@@ -25,7 +25,7 @@ DRAFT = "2026-11-04"
 SITE = "https://korea-jogan.com"
 
 
-class Document(HTMLParser):
+class PageOutline(HTMLParser):
     def __init__(self, source: str):
         super().__init__(convert_charrefs=True)
         self.text = []
@@ -120,7 +120,7 @@ class DiscoveryTest(unittest.TestCase):
         for spec in self.page_specs():
             with self.subTest(page=spec["path"]):
                 source = (self.public / spec["path"]).read_text()
-                doc = Document(source)
+                doc = PageOutline(source)
                 self.assertEqual(doc.canonical, [self.canonical_for(spec["path"])])
                 self.assertEqual(len(doc.h1), 1)
                 self.assertTrue(doc.h1[0].strip())
@@ -143,14 +143,14 @@ class DiscoveryTest(unittest.TestCase):
             with self.subTest(url=url):
                 path = self.local_path(url)
                 self.assertTrue(path.exists(), f"사이트맵 주소에 HTML이 없음: {url}")
-                self.assertEqual(Document(path.read_text()).canonical, [url])
+                self.assertEqual(PageOutline(path.read_text()).canonical, [url])
 
     def test_main_links_survive_digest_removal_and_reach_archive_and_topics(self):
         build_pages.build()
         for path in (self.public / "index.html", self.public / f"{DATES[-1]}.html"):
             with self.subTest(page=path.name):
                 source = build_pages.DIGEST.sub("", path.read_text())
-                paths = {urlsplit(href).path for href in Document(source).links}
+                paths = {urlsplit(href).path for href in PageOutline(source).links}
                 self.assertIn("/archive/", paths)
                 self.assertIn("/topics/", paths)
                 self.assertIn("/indicators/", paths)
@@ -167,7 +167,7 @@ class DiscoveryTest(unittest.TestCase):
             visited.add(url)
             path = self.local_path(url)
             source = build_pages.DIGEST.sub("", path.read_text())
-            for href in Document(source).links:
+            for href in PageOutline(source).links:
                 parts = urlsplit(href)
                 if parts.netloc and parts.netloc != "korea-jogan.com":
                     continue
@@ -182,7 +182,7 @@ class DiscoveryTest(unittest.TestCase):
         pages = {spec["path"]: spec for spec in self.page_specs()}
         for tracker in self.trackers["items"]:
             with self.subTest(topic=tracker["id"]):
-                doc = Document(pages[f"topics/{tracker['id']}/index.html"]["body"])
+                doc = PageOutline(pages[f"topics/{tracker['id']}/index.html"]["body"])
                 self.assertIn(tracker["summary"], doc.visible)
                 self.assertIn(tracker["next"], doc.visible)
                 self.assertIn(tracker["note"], doc.visible)
@@ -201,7 +201,7 @@ class DiscoveryTest(unittest.TestCase):
 
     def test_indicator_history_keeps_basis_and_source_distinct_from_edition_date(self):
         pages = {spec["path"]: spec for spec in self.page_specs()}
-        doc = Document(pages["indicators/usd-krw/index.html"]["body"])
+        doc = PageOutline(pages["indicators/usd-krw/index.html"]["body"])
         for issue in self.issues:
             item = next(item for item in issue["nums"] if item["k"] == "원·달러 환율")
             for text in (issue["date"], item["v"], item["d"], item["ref"], item["src"]["base"], item["src"]["pub"]):
@@ -217,8 +217,8 @@ class DiscoveryTest(unittest.TestCase):
                 self.assertNotIn(f"regions/{slug}/index.html", pages)
                 continue
             with self.subTest(region=name):
-                doc = Document(pages[f"regions/{slug}/index.html"]["body"])
-                self.assertIn(f"/regions/{slug}/", Document(pages["regions/index.html"]["body"]).links)
+                doc = PageOutline(pages[f"regions/{slug}/index.html"]["body"])
+                self.assertIn(f"/regions/{slug}/", PageOutline(pages["regions/index.html"]["body"]).links)
                 for issue, item in items:
                     self.assertIn(item["title"], doc.visible)
                     self.assertIn(item["summary"], doc.visible)
@@ -241,7 +241,7 @@ class DiscoveryTest(unittest.TestCase):
                 item["title"] = f"OLD_{day:02d}_" + item["title"]
             old.append(extra)
         pages = {spec["path"]: spec for spec in build_discovery.pages(issues + old, self.trackers)}
-        doc = Document(pages[f"regions/{slug}/index.html"]["body"])
+        doc = PageOutline(pages[f"regions/{slug}/index.html"]["body"])
         self.assertIn("제목·링크만 확인", doc.visible)
         self.assertIn("본문 확인", doc.visible)
         self.assertNotIn("OLD_01_", doc.visible)
@@ -249,13 +249,13 @@ class DiscoveryTest(unittest.TestCase):
 
     def test_compare_pages_keep_summary_tables_and_article_scope(self):
         pages = {spec["path"]: spec for spec in self.page_specs()}
-        index = Document(pages["compare/index.html"]["body"])
+        index = PageOutline(pages["compare/index.html"]["body"])
         for issue in self.issues:
             for theme in issue["themes"]:
                 path = f"compare/{issue['date']}-{theme['id']}/index.html"
                 with self.subTest(page=path):
                     self.assertIn("/" + path.removesuffix("index.html"), index.links)
-                    doc = Document(pages[path]["body"])
+                    doc = PageOutline(pages[path]["body"])
                     self.assertEqual(doc.h1, [theme["title"]])
                     for text in theme["summary"]:
                         self.assertIn(text, doc.visible)
@@ -284,7 +284,7 @@ class DiscoveryTest(unittest.TestCase):
         self.assertIn(first, pages)
         self.assertIn(third, pages)
         self.assertNotIn(f"it/{date}-02/index.html", pages, "안전하지 않은 원문 주소는 고정 페이지를 만들지 않음")
-        doc = Document(pages[first]["body"])
+        doc = PageOutline(pages[first]["body"])
         self.assertEqual(doc.h1, ["반도체 수출 늘어"])
         self.assertIn("https://it.example/a", doc.links)
         self.assertIn("수출 10% 증가", doc.visible)
@@ -293,7 +293,7 @@ class DiscoveryTest(unittest.TestCase):
         # 받아보기 링크는 닫힌 안내를 펼치는 공통 처리(data-reader-subscribe)를 쓴다
         self.assertIn('href="#readerSubscribe" data-reader-subscribe="it_page"', pages[first]["body"])
         self.assertTrue(pages[first]["title"].startswith("반도체 수출 늘어 · IT 뉴스 요약"))
-        hub = Document(pages["it/index.html"]["body"])
+        hub = PageOutline(pages["it/index.html"]["body"])
         self.assertIn(f"/it/{date}-01/", hub.links)
         # 방문당 1페이지를 넘기도록 원문 아래에 다음 기사를 한 건 크게 둔다. 호의 마지막 기사에는 다음 기사가 없을 수 있다
         self.assertIn(f'<nav class="discovery-next" aria-label="다음 기사"><a href="/it/{date}-03/" data-next-article><span>다음 IT 기사 →</span>', pages[first]["body"])
@@ -308,7 +308,7 @@ class DiscoveryTest(unittest.TestCase):
         pages = {spec["path"]: spec for spec in build_discovery.pages(issues, self.trackers)}
         spec = pages[f"compare/{issues[0]['date']}-{issues[0]['themes'][0]['id']}/index.html"]
         self.assertLessEqual(len(spec["title"].split(" · ")[0]), build_discovery.TITLE_MAX)
-        self.assertEqual(len(Document(spec["body"]).h1), 1)
+        self.assertEqual(len(PageOutline(spec["body"]).h1), 1)
         self.assertNotIn(f"compare/{issues[1]['date']}-rss-national/index.html", pages)
 
     def test_compare_pages_skip_unsafe_ids_and_separate_repeated_ids_by_date(self):
@@ -338,7 +338,7 @@ class DiscoveryTest(unittest.TestCase):
         for spec in build_discovery.pages(issues, self.trackers):
             self.assertNotIn("<script>window.bad", spec["body"])
             self.assertNotIn('<img src=x onerror=', spec["body"])
-            self.assertNotIn("javascript:alert(1)", Document(spec["body"]).links)
+            self.assertNotIn("javascript:alert(1)", PageOutline(spec["body"]).links)
             if spec["path"].startswith(("compare/", "regions/")):
                 # 제목은 원문 그대로 넘기고, 페이지를 조립할 때 head와 구조화 데이터에서 이스케이프한다
                 html_page = build_pages.discovery_page((self.public / "index.html").read_text(), spec)
@@ -361,7 +361,7 @@ class DiscoveryTest(unittest.TestCase):
         self.assertFalse((self.public / f"{DRAFT}.html").exists())
         self.assertFalse(list((self.public / "compare").glob(f"{DRAFT}-*")))
         self.assertNotIn(SITE + "/" + DRAFT, build_feed.build_sitemap())
-        home = Document(build_pages.DIGEST.sub("", (self.public / "index.html").read_text()))
+        home = PageOutline(build_pages.DIGEST.sub("", (self.public / "index.html").read_text()))
         self.assertNotIn("/" + DRAFT, home.links)
 
     def test_data_text_cannot_inject_markup(self):
@@ -374,7 +374,7 @@ class DiscoveryTest(unittest.TestCase):
             self.assertNotIn("<script>window.bad", spec["body"])
             self.assertNotIn('<img src=x onerror=', spec["body"])
         topic = next(spec for spec in build_discovery.pages(issues, trackers) if spec["path"] == f"topics/{trackers['items'][0]['id']}/index.html")
-        self.assertIn(attack, Document(topic["body"]).visible)
+        self.assertIn(attack, PageOutline(topic["body"]).visible)
 
     def test_unsafe_source_urls_are_never_clickable(self):
         unsafe = ("javascript:alert(1)", "data:text/html,bad", "https://example.com/\nbad", "https:///missing-host")
@@ -385,7 +385,7 @@ class DiscoveryTest(unittest.TestCase):
                 issues = copy.deepcopy(self.issues)
                 issues[0]["nums"][0]["src"]["url"] = url
                 for spec in build_discovery.pages(issues, trackers):
-                    self.assertNotIn(url, Document(spec["body"]).links)
+                    self.assertNotIn(url, PageOutline(spec["body"]).links)
 
     def test_rebuild_removes_obsolete_generated_topics_but_preserves_handwritten_files(self):
         build_pages.build()
@@ -412,7 +412,7 @@ class DiscoveryTest(unittest.TestCase):
         for date in DATES:
             self.assertFalse((self.public / (date + ".html")).exists())
         home_source = (self.public / "index.html").read_text()
-        home = Document(home_source)
+        home = PageOutline(home_source)
         self.assertNotIn(self.issues[-1]["lead"]["headline"], home.visible)
         for date in DATES:
             self.assertNotIn("/" + date, home.links)
