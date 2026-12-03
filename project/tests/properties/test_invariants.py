@@ -10,9 +10,7 @@ import re
 import sqlite3
 import unittest
 import xml.etree.ElementTree as ET
-from contextlib import closing
-from datetime import date, datetime, timedelta, timezone
-from pathlib import Path
+from datetime import date, datetime, timezone
 
 from properties.support import REPO
 from hypothesis import example, given, strategies as st
@@ -22,7 +20,7 @@ import build_feed
 import build_info
 import build_it_extras
 import build_pages
-from edition_api import SCHEMA, QueryError, bounded_int, search_articles
+from edition_api import SCHEMA, QueryError, bounded_int, parse_article_query, search_articles
 
 ISSUES = REPO / "frontend-vanilla-js/data/issues"
 INDEX = json.loads((ISSUES / "index.json").read_text(encoding="utf-8"))
@@ -79,7 +77,7 @@ class FeedTest(unittest.TestCase):
         value <= datetime.now(timezone.utc)
 
 
-class EmbeddedDataTest(unittest.TestCase):
+class IssueDataParserTest(unittest.TestCase):
     """첫 화면 HTML에 실은 호 JSON은 어떤 문자열이 와도 스크립트를 닫지 않고 그대로 되읽혀야 한다."""
 
     @given(payload=st.dictionaries(st.text(max_size=8), TEXT, max_size=5), headline=TEXT)
@@ -92,7 +90,7 @@ class EmbeddedDataTest(unittest.TestCase):
                 '<script type="application/json" id="issue-data">null</script>'
                 '<script type="application/json" id="issue-index">null</script>')
         built = build_pages.embed_data(page, issue, index)
-        parser = build_info.EmbeddedData()
+        parser = build_info.IssueDataParser()
         parser.feed(built)
         self.assertEqual(json.loads(parser.values["issue-data"]), issue)
         self.assertEqual(json.loads(parser.values["issue-index"]), index)
@@ -159,9 +157,9 @@ class QueryContractTest(unittest.TestCase):
         stripped = query.strip()
         if not stripped:
             with self.assertRaises(QueryError):
-                search_articles(self.connection, params)
+                parse_article_query(params)
             return
-        result = search_articles(self.connection, params)
+        result = search_articles(self.connection, parse_article_query(params))
         # SQLite LIKE는 ASCII 대소문자만 무시한다
         fold = lambda text: text.translate(str.maketrans("ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz"))
         expected = sorted(f"{position:032x}" for position, (title, summary, kind) in enumerate(rows)
