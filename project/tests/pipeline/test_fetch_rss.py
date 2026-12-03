@@ -48,7 +48,7 @@ def fake_fetch(url):
     return {"https://a.example/rss": RSS.encode(), "https://b.example/atom": ATOM.encode()}[url]
 
 
-class ParseTest(unittest.TestCase):
+class FeedParseTest(unittest.TestCase):
     def test_rss_keeps_only_title_link_date(self):
         items = fetch_rss.parse_feed(RSS.encode())
         self.assertEqual(items[0]["title"], "코스피 & 환율 급락")
@@ -68,7 +68,7 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(items[0]["published"].isoformat(), "2026-10-18T12:00:00+09:00")
 
 
-class RunTest(unittest.TestCase):
+class CollectionRunTest(unittest.TestCase):
     def run_feeds(self, feeds=FEEDS, allowed=lambda url: True, fetch=fake_fetch, keep_all=False):
         return fetch_rss.run(feeds, ISSUE, keep_all, fetch=fetch, allowed=allowed)
 

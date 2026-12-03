@@ -15,7 +15,7 @@ SOURCE = "https://gwanbo.go.kr/user/pblicteNoti/tomorrowOfctt.do"
 OUTPUT = Path(__file__).resolve().parents[3] / "frontend-vanilla-js/law/data/gazette-preview.json"
 
 
-class PageText(HTMLParser):
+class VisibleTextParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.fragments = []
@@ -35,7 +35,7 @@ class PageText(HTMLParser):
 
 
 def parse_preview(html, checked):
-    parser = PageText()
+    parser = VisibleTextParser()
     parser.feed(html)
     text = " ".join(" ".join(parser.fragments).split())
     issue = re.search(r"다음호\s*\(\s*(\d+)\s*호\s*\)\s*는\s*(\d{4})\s*\.\s*(\d{1,2})\s*\.\s*(\d{1,2})\s*\.", text)

@@ -156,18 +156,21 @@ function setupNav() {
   let current = '';
   let ticking = false;
   const toTop = $('toTop');
+  const narrow = window.matchMedia('(max-width: 860px)');
   const update = () => {
     ticking = false;
-    // 한 화면 넘게 내려가면 맨 위로 단추를 보인다. 숨었을 때는 키보드 순서에서도 뺀다
+    // 위치를 모두 읽은 뒤에 클래스를 바꾼다. 쓰고 읽으면 스크롤 프레임마다 레이아웃을 강제로 다시 계산한다
     const far = window.scrollY > window.innerHeight;
+    const stuck = cats.getBoundingClientRect().top <= 0 && window.scrollY > 0;
+    // 화면 위쪽 기준선을 지난 섹션 중 마지막 것을 지금 읽는 분야로 본다
+    const line = narrow.matches ? 80 : 140;
+    let cur = 'home';
+    targets.forEach((t) => { if (!t.hidden && t.getBoundingClientRect().top <= line) cur = t.id; });
+    // 한 화면 넘게 내려가면 맨 위로 단추를 보인다. 숨었을 때는 키보드 순서에서도 뺀다
     toTop.classList.toggle('is-shown', far);
     toTop.tabIndex = far ? 0 : -1;
     // 분야 메뉴가 화면 위에 붙으면 그림자로 본문과 나눈다
-    cats.classList.toggle('is-stuck', cats.getBoundingClientRect().top <= 0 && window.scrollY > 0);
-    // 화면 위쪽 기준선을 지난 섹션 중 마지막 것을 지금 읽는 분야로 본다
-    const line = window.matchMedia('(max-width: 860px)').matches ? 80 : 140;
-    let cur = 'home';
-    targets.forEach((t) => { if (!t.hidden && t.getBoundingClientRect().top <= line) cur = t.id; });
+    cats.classList.toggle('is-stuck', stuck);
     if (cur === current) return;
     current = cur;
     // 탭바는 묶은 섹션 중 하나만 읽어도 현재 칸으로 표시한다
@@ -179,6 +182,6 @@ function setupNav() {
   window.addEventListener('scroll', () => {
     if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
   }, { passive: true });
+  // 처음 관찰할 때도 레이아웃이 끝난 뒤 한 번 불리므로 여기서 바로 부르지 않는다(부팅 중 강제 레이아웃 방지)
   new ResizeObserver(update).observe($('main'));
-  update();
 }

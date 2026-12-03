@@ -41,7 +41,7 @@ def fake_fetch(stat, cycle, item, start, end):
     return ecos(VALUES[BY_ITEM[item]])
 
 
-class BuildTest(unittest.TestCase):
+class LiveSeriesBuildTest(unittest.TestCase):
     def test_items_in_order_with_live_labels(self):
         live = build_live.build(fake_fetch, NOW)
         self.assertEqual([i["id"] for i in live["items"]], ["kospi", "kosdaq", "usdkrw", "base_rate"])
@@ -71,7 +71,7 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(live["missing"], ["kosdaq: OSError", "base_rate: INFO-200"])
 
 
-class MainTest(unittest.TestCase):
+class LiveCommandTest(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.out = self.tmp / "live.json"

@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import closing
+from dataclasses import dataclass
 from datetime import date
 from hashlib import sha256
 from socketserver import ThreadingMixIn
@@ -233,51 +234,64 @@ def bounded_int(value, name, low, high):
     return int(value)
 
 
-def search_articles(connection, params):
-    """공개 기사를 날짜·지면·지역·검색어로 고르고 최신 호부터 limit·offset 단위로 돌려준다."""
+@dataclass(frozen=True)
+class ArticleQuery:
+    """기사 검색 조건. HTTP 매개변수는 parse_article_query에서 한 번만 검사해 이 값으로 바꾼다."""
+    date: str | None = None
+    section: str | None = None
+    region: str | None = None
+    q: str | None = None
+    limit: int = 20
+    offset: int = 0
+
+
+def parse_article_query(params: dict[str, list[str]]) -> ArticleQuery:
     unknown = set(params) - SEARCH_FIELDS
     if unknown:
         raise QueryError("지원하지 않는 매개변수입니다: " + ", ".join(sorted(unknown)))
     if any(len(values) != 1 for values in params.values()):
         raise QueryError("같은 매개변수를 두 번 보낼 수 없습니다")
     value = {key: values[0].strip() for key, values in params.items()}
-    where, args = [], []
     if "date" in value:
         try:
-            where.append("edition_date = ?")
-            args.append(iso_date(value["date"]))
+            iso_date(value["date"])
         except ValueError:
             raise QueryError("date는 YYYY-MM-DD 형식이어야 합니다") from None
-    if "section" in value:
-        if value["section"] not in ("national", "regions"):
-            raise QueryError("section은 national 또는 regions입니다")
-        where.append("section = ?")
-        args.append(value["section"])
-    if "region" in value:
-        if not 1 <= len(value["region"]) <= 20:
-            raise QueryError("region은 1~20자입니다")
-        where.append("region = ?")
-        args.append(value["region"])
-    if "q" in value:
-        if not 1 <= len(value["q"]) <= 50:
-            raise QueryError("q는 1~50자입니다")
-        pattern = "%" + re.sub(r"([\\%_])", r"\\\1", value["q"]) + "%"
+    if "section" in value and value["section"] not in ("national", "regions"):
+        raise QueryError("section은 national 또는 regions입니다")
+    if "region" in value and not 1 <= len(value["region"]) <= 20:
+        raise QueryError("region은 1~20자입니다")
+    if "q" in value and not 1 <= len(value["q"]) <= 50:
+        raise QueryError("q는 1~50자입니다")
+    return ArticleQuery(
+        date=value.get("date"), section=value.get("section"), region=value.get("region"), q=value.get("q"),
+        limit=bounded_int(value.get("limit", "20"), "limit", 1, SEARCH_LIMIT),
+        offset=bounded_int(value.get("offset", "0"), "offset", 0, SEARCH_OFFSET))
+
+
+def search_articles(connection, query: ArticleQuery) -> dict:
+    """공개 기사를 날짜·지면·지역·검색어로 고르고 최신 호부터 limit·offset 단위로 돌려준다."""
+    where, args = [], []
+    for column, value in (("edition_date", query.date), ("section", query.section), ("region", query.region)):
+        if value is not None:
+            where.append(column + " = ?")
+            args.append(value)
+    if query.q is not None:
+        pattern = "%" + re.sub(r"([\\%_])", r"\\\1", query.q) + "%"
         where.append("(title LIKE ? ESCAPE '\\' OR summary LIKE ? ESCAPE '\\' OR outlet LIKE ? ESCAPE '\\')")
         args.extend([pattern] * 3)
-    limit = bounded_int(value.get("limit", "20"), "limit", 1, SEARCH_LIMIT)
-    offset = bounded_int(value.get("offset", "0"), "offset", 0, SEARCH_OFFSET)
     clause = (" WHERE " + " AND ".join(where)) if where else ""
     total = connection.execute("SELECT COUNT(*) FROM articles" + clause, args).fetchone()[0]
     rows = connection.execute(
         "SELECT * FROM articles" + clause + " ORDER BY edition_date DESC, section, position LIMIT ? OFFSET ?",
-        [*args, limit, offset])
-    return {"version": 1, "total": total, "limit": limit, "offset": offset,
+        [*args, query.limit, query.offset])
+    return {"version": 1, "total": total, "limit": query.limit, "offset": query.offset,
             "articles": [article_record(row) for row in rows]}
 
 
 def read_resource(connection, path, params=None):
     if path == f"{API_ROOT}/articles":
-        return search_articles(connection, params or {})
+        return search_articles(connection, parse_article_query(params or {}))
     if path == f"{API_ROOT}/index.json":
         return catalog_index(connection)
     edition = re.fullmatch(API_ROOT + r"/editions/(\d{4}-\d{2}-\d{2})\.json", path)

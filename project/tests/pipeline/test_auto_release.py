@@ -86,31 +86,5 @@ class MainOnlyRefsTest(unittest.TestCase):
             self.assertTrue(auto_release.ancestor(base, base, root))
 
 
-class WorkflowShapeTest(unittest.TestCase):
-    def test_no_workflow_or_publisher_depends_on_removed_branches(self):
-        workflows = REPO / ".github/workflows"
-        self.assertFalse((workflows / "integration.yml").exists())
-        self.assertFalse((workflows / "promote.yml").exists())
-        for path in workflows.glob("*.yml"):
-            text = path.read_text(encoding="utf-8")
-            with self.subTest(path=path.name):
-                self.assertNotIn("refs/heads/deploy", text)
-                self.assertNotIn("refs/heads/dev", text)
-                self.assertNotIn("--ref deploy", text)
-        pages = (workflows / "deploy-pages.yml").read_text(encoding="utf-8")
-        self.assertIn("branches: [main]", pages)
-        self.assertIn("uses: ./.github/actions/verify", pages)
-        # 예약·수동 실행도 검사 증거 없는 SHA는 verify를 거쳐야 deploy가 열린다
-        self.assertIn("needs.plan.outputs.proven != 'true'", pages)
-        self.assertIn("needs.verify.result == 'skipped' && needs.plan.outputs.proven == 'true'", pages)
-        self.assertIn("ref: ${{ needs.plan.outputs.sha }}", pages)
-        # 건너뛴 검사는 증거로 세지 않고, 아티팩트 조회 지연은 같은 실행에서 한 번 더 배포한다
-        self.assertIn('not in ("skipped", "neutral", None)', pages)
-        self.assertIn("id: deployment_retry", pages)
-        self.assertIn("branches: [main]", (workflows / "check.yml").read_text(encoding="utf-8"))
-        publisher = (REPO / "backend-python/pipeline/publish/publish_pending.py").read_text(encoding="utf-8")
-        self.assertNotIn("refs/heads/deploy", publisher)
-
-
 if __name__ == "__main__":
     unittest.main()

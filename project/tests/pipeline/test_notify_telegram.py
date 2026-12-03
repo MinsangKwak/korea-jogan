@@ -32,7 +32,7 @@ def issue(status="published", auto=True):
     return data
 
 
-class Response:
+class FakeHttpResponse:
     def __init__(self, status=200):
         self.status = status
 
@@ -70,7 +70,7 @@ class NotifyTest(unittest.TestCase):
 
     def opener(self, request, timeout=0):
         self.requests.append(request)
-        return Response()
+        return FakeHttpResponse()
 
     def run_once(self, before, after, env=ENV, opener=None):
         return notify_telegram.run(before, after, root=self.root, env=env, opener=opener or self.opener, pause=lambda _: None, wait=0)
@@ -142,7 +142,7 @@ class NotifyTest(unittest.TestCase):
             self.requests.append(request)
             if request.get_method() == "HEAD":
                 raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, io.BytesIO())
-            return Response()
+            return FakeHttpResponse()
 
         self.assertIn("보내지 않음", self.run_once(before, after, opener=closed))
         self.assertEqual(self.sent(), [])
@@ -153,7 +153,7 @@ class NotifyTest(unittest.TestCase):
 
         def broken(request, timeout=0):
             if request.get_method() == "HEAD":
-                return Response()
+                return FakeHttpResponse()
             raise urllib.error.HTTPError(request.full_url, 403, "Forbidden", {}, io.BytesIO())
 
         out = io.StringIO()

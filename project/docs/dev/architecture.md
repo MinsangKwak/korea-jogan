@@ -49,7 +49,7 @@ Python이 발행 전에 IT 브리핑·종합 뉴스·정치 질문과 IT 기사�
 | 선택 | 선택 이유 | 유지 비용과 한계 |
 | --- | --- | --- |
 | GitHub Pages의 정적 HTML과 JSON | 지면에 올린 각 호의 내용과 공개 버전을 Git 이력으로 대조할 수 있습니다. | Pages에서 사용자 지정 응답 헤더를 설정할 수 없어 CSP는 HTML 메타 태그에 둡니다. |
-| 호별 JSON을 배포 전에 검사 | 필수값이나 공개 상태에 오류가 있으면 해당 호와 필드를 식별할 수 있습니다. | 필드를 바꾸면 Python 검사와 브라우저의 `assertIssue()`를 함께 갱신하고 발행된 모든 호를 검사합니다. |
+| 호별 JSON을 배포 전에 검사 | 필수값이나 공개 상태에 오류가 있으면 해당 호와 필드를 식별할 수 있습니다. | 필드를 바꾸면 `validate.py`를 갱신하고 발행된 모든 호를 검사합니다. 브라우저는 형식을 다시 검사하지 않고, 깨진 자료는 렌더링 오류 화면으로 처리합니다. |
 | 바닐라 JS와 지면별 컴포넌트 | 판례 검색·보관·렌더링은 ES 모듈로 나눠 각각 검사합니다. | 신문 쪽 공통 스크립트의 실행 순서와 전역 의존성은 직접 관리합니다. |
 | PR 검사와 운영 배포 | PR에서 `verify-ci`를 확인하고 `main`에 병합합니다. Pages는 배포할 커밋의 검사(같은 SHA, 또는 같은 트리를 검사한 PR)와 공개본 확인을 거칩니다. 화면 확인은 로컬에서 지면 폴더를 띄워서 합니다. | 병합 배포는 같은 내용을 두 번 검사하지 않습니다. [현재 배포 절차](branches.md) |
 | 06시 자동 발행 | 매일 같은 시각에 발행을 시작하고 호마다 자동 발행 또는 편집자 확인 상태를 표시합니다. | 자동 호는 발행 뒤 원문 대조와 정정이 필요합니다. [운영 런북](../planning/runbook.md) |
@@ -61,9 +61,9 @@ Python이 발행 전에 IT 브리핑·종합 뉴스·정치 질문과 IT 기사�
 
 | 지점 | 파일 | 무엇이 깨지나 |
 | --- | --- | --- |
-| 구조 검사 | `validate.py` `check_structure()`·`REQUIRED` | 필수값 누락을 검사하고, 필드명 변경 시 전체 공개 자료의 호환성을 확인 |
+| 구조 검사 | `validate.py` `check_structure()` | 필수값 누락과 형식을 한 곳에서 검사하고, 필드명 변경 시 전체 공개 자료의 호환성을 확인 |
 | 시험 | `project/tests/pipeline/test_scripts.py`(호별 JSON을 복제한 시험 자료) | 기준 호에 필드가 없으면 시험 자체가 깨짐 |
-| 브라우저 방어 | `core/data.js` `assertIssue()` | `themes[].id/articles/keywords/summary`·`date`를 바꾸면 전체 로딩 실패 화면 |
+| 브라우저 방어 | `main.js` `boot()` 오류 경계 | 받은 호의 날짜가 다르거나 렌더링 중 오류가 나면 전체 로딩 실패 화면 |
 | 화면 | `lead.js`(`lead`,`briefs`,`themes`), `economy.js`(`nums`), `splits.js`·`media.js`(`themes`), `national.js`(`national`, `it`. 같은 목록 화면에 지면 탭으로 자료만 바꿔 그림), `regions.js`, `politics.js`(`agenda`,`agendaSrc`), `industry.js`(`industries`,`items`,`trade`), `fiscal.js`(`debt`,`fiscal`,`nps`), `header.js`(`status`,`review`,`collectedAt`,`late`), `footer.js`(`limits`) | 해당 섹션만 깨지지만 `main.js`는 한 `try/catch`라 예외가 나면 **전체** 오류 화면 |
 | 검색·RSS | `build_pages.py`(`lead`, `nums`, `themes[].diffs[].q`, `national.items[].cat`, `review`), `build_feed.py`(`lead`, `diffs.q`, `status`), `build_discovery.py`(`nums`, `review.scope`, `status`) | `/YYYY-MM-DD`, `feed.xml`, `/archive/`·`/topics/`·`/indicators/` |
 | 관리자 | `admin/app.js`(`index.latest`, `status`, `review.by/at/auto`) | 공개 상태 표시 |
@@ -121,7 +121,7 @@ Python이 발행 전에 IT 브리핑·종합 뉴스·정치 질문과 IT 기사�
 | 발행 자료 | 호별 필수값, 상태, 링크 형식과 수치의 일관성. 배포 검사에서는 초안도 걸러냅니다. | `python3 backend-python/pipeline/publish/validate.py --deploy` |
 | 디자인 토큰 | 원본 JSON과 생성된 CSS의 일치 | `python3 backend-python/pipeline/build/build_tokens.py --check` |
 | 생성기·발행기 | 질문별 페이지, 호별 HTML, 발행 자료 선별과 공개본 검증. 모듈별로 코어 수만큼 동시에 실행합니다. | `python3 project/tests/run_python.py` |
-| 속성·전수 검사 | 고친 버그를 무작위 입력(hypothesis·fast-check)으로 재확인하고, 발행 창·검색 숫자처럼 정의역이 유한한 불변 조건은 전부 훑어 증명합니다. [속성 검사](testing.md) | `pip install -r project/tests/requirements.txt` 뒤 위 명령에 포함 |
+| 속성 검사 | 고친 버그를 무작위 입력(hypothesis·fast-check)으로 재확인합니다. [속성 검사](testing.md) | `pip install -r project/tests/requirements.txt` 뒤 위 명령에 포함 |
 | 독자·관리자 화면 | Chromium에서 판례 검색, 키보드 조작, 지면 로딩·오류, 관리자 권한별 상태와 미리보기, 독자 도구·오프라인 읽기, axe 접근성 위반 0, 첫 화면 [성능 예산](../../tests/browser/budget.json) 확인 | `cd project/tests/browser && npm ci && npx playwright install chromium && npm test`(smoke는 세 조각, 파일은 코어 수만큼 동시 실행) |
 | PR 커밋 제목 | 종류·범위·길이·문장부호 | `node project/tools/check_commit_msg.mjs --range origin/main..HEAD` |
 

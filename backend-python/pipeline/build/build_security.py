@@ -10,7 +10,6 @@ import hashlib
 import html
 import re
 import sys
-from html.parser import HTMLParser
 from pathlib import Path
 
 PUBLIC = Path(__file__).resolve().parents[3] / "frontend-vanilla-js"
@@ -19,37 +18,35 @@ NEWSLETTER_ORIGIN = "https://buttondown.com"
 NEWSLETTER = NEWSLETTER_ORIGIN + "/api/emails/embed-subscribe/"
 REFERRER_META = re.compile(r'\s*<meta\b(?=[^>]*name=["\']referrer["\'])[^>]*>', re.I)
 
-
-class Scripts(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=False)
-        self.hashes: list[str] = []
-        self.script: list[str] | None = None
-
-    def handle_starttag(self, tag, attrs):
-        attributes = dict(attrs)
-        if tag == "script":
-            kind = (attributes.get("type") or "").lower()
-            if "src" not in attributes and kind in ("", "module", "text/javascript", "application/javascript"):
-                self.script = []
-
-    def handle_data(self, data):
-        if self.script is not None:
-            self.script.append(data)
-
-    def handle_endtag(self, tag):
-        if tag == "script" and self.script is not None:
-            value = base64.b64encode(hashlib.sha256("".join(self.script).encode("utf-8")).digest()).decode("ascii")
-            token = f"'sha256-{value}'"
-            if token not in self.hashes:
-                self.hashes.append(token)
-            self.script = None
+# 주석은 건너뛰고 스크립트는 본문째 잡는다. 스크립트 본문 안의 "<!--"는 앞선 스크립트 일치에 먼저 먹힌다
+INLINE_SCRIPT = re.compile(r"<!--.*?-->|<script\b(?P<attrs>[^>]*)>(?P<body>.*?)</script\s*>", re.I | re.S)
+ATTRIBUTE = re.compile(r"""([^\s=/>]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?""")
+EXECUTABLE_TYPES = ("", "module", "text/javascript", "application/javascript")
+PAGE_KINDS = ("reader", "admin", "law")
 
 
-def policy(page: str, admin: bool = False, *, law: bool = False) -> str:
-    scripts = Scripts()
-    scripts.feed(page)
-    script_sources = ["'self'", *scripts.hashes]
+def inline_script_hashes(page: str) -> list[str]:
+    """실행되는 인라인 스크립트(src 없음, JS 타입)의 CSP sha256 토큰을 처음 나온 순서대로 돌려준다."""
+    hashes: list[str] = []
+    for match in INLINE_SCRIPT.finditer(page):
+        if match["attrs"] is None:
+            continue
+        attributes = {name.lower(): value.strip("\"'") if value else "" for name, value in ATTRIBUTE.findall(match["attrs"])}
+        if "src" in attributes or attributes.get("type", "").lower() not in EXECUTABLE_TYPES:
+            continue
+        digest = base64.b64encode(hashlib.sha256(match["body"].encode("utf-8")).digest()).decode("ascii")
+        token = f"'sha256-{digest}'"
+        if token not in hashes:
+            hashes.append(token)
+    return hashes
+
+
+def policy(page: str, kind: str = "reader") -> str:
+    """kind는 지면 종류다. reader(독자 지면·GA4), admin(관리자·Google API), law(법률 지면·측정 프레임)."""
+    if kind not in PAGE_KINDS:
+        raise ValueError(f"알 수 없는 지면 종류: {kind}")
+    admin, law = kind == "admin", kind == "law"
+    script_sources = ["'self'", *inline_script_hashes(page)]
     styles = ["'self'", "'unsafe-inline'"]
     images = ["'self'", "data:"]
     connections = ["'self'"]
@@ -91,11 +88,11 @@ def policy(page: str, admin: bool = False, *, law: bool = False) -> str:
     return "; ".join(name + " " + " ".join(values) for name, values in directives.items())
 
 
-def secure_page(page: str, admin: bool = False, *, law: bool = False) -> str:
+def secure_page(page: str, kind: str = "reader") -> str:
     page = CSP_META.sub("", page)
     page = REFERRER_META.sub("", page)
-    referrer = "no-referrer" if law else "strict-origin-when-cross-origin"
-    tags = ('\n<meta http-equiv="Content-Security-Policy" content="' + html.escape(policy(page, admin, law=law), quote=True) + '">'
+    referrer = "no-referrer" if kind == "law" else "strict-origin-when-cross-origin"
+    tags = ('\n<meta http-equiv="Content-Security-Policy" content="' + html.escape(policy(page, kind), quote=True) + '">'
             '\n<meta name="referrer" content="' + referrer + '">')
     charset = re.search(r'<meta\s+charset=["\']utf-8["\']\s*/?>', page, re.I)
     if not charset:
@@ -111,7 +108,8 @@ def build(public: Path = PUBLIC) -> list[Path]:
         if parts == ("src", "core", "law-pageview.html"):
             continue
         page = path.read_text(encoding="utf-8")
-        path.write_text(secure_page(page, "admin" in parts, law=parts[0] == "law"), encoding="utf-8")
+        kind = "admin" if "admin" in parts else "law" if parts[0] == "law" else "reader"
+        path.write_text(secure_page(page, kind), encoding="utf-8")
         written.append(path)
     return written
 

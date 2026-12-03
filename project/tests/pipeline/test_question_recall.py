@@ -10,7 +10,7 @@ sys.path.insert(0, str(BUILD))
 from question_recall import render_recall
 
 
-class RecallTags(HTMLParser):
+class RecallMarkupParser(HTMLParser):
     def __init__(self, markup):
         super().__init__()
         self.tags = []
@@ -26,7 +26,7 @@ class QuestionRecallTest(unittest.TestCase):
         self.assertEqual(render_recall(""), "")
 
     def test_standalone_controls_and_primary_source(self):
-        tags = RecallTags(render_recall("reversal-and-remand")).tags
+        tags = RecallMarkupParser(render_recall("reversal-and-remand")).tags
         self.assertIn(("fieldset", {}), tags)
         self.assertIn(("legend", {}), tags)
         self.assertIn(("summary", {}), tags)

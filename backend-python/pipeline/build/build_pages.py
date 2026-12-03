@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[3]
 PUBLIC = ROOT / "frontend-vanilla-js"
 ISSUES = PUBLIC / "data" / "issues"
 SITE = "https://korea-jogan.com/"
-OG_IMAGE = "assets/images/og-first-light.png"
+OG_IMAGE = "assets/images/og-first-light.jpg"
 OG_IMAGE_ALT = "대한민국 조간 · 신문 지면 뒤로 떠오르는 해"
 ICON_VERSION = "first-light-20261104"
 DIGEST = re.compile(r"<!-- kj:digest -->.*?<!-- /kj:digest -->", re.S)
@@ -450,7 +450,7 @@ def discovery_page(template: str, item: dict) -> str:
 <meta property="og:image" content="{SITE}{OG_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="{esc(OG_IMAGE_ALT)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
@@ -558,7 +558,7 @@ def build() -> list[Path]:
             stale.unlink()
     written = []
     for law_page in (PUBLIC / "law").rglob("index.html"):
-        law_page.write_text(secure_page(site_header.apply(law_page.read_text(encoding="utf-8"), "law", label="입법 캘린더" if law_page.parent.name == "calendar" else "판례·입법"), law=True), encoding="utf-8")
+        law_page.write_text(secure_page(site_header.apply(law_page.read_text(encoding="utf-8"), "law", label="입법 캘린더" if law_page.parent.name == "calendar" else "판례·입법"), "law"), encoding="utf-8")
     if not issues:
         template = build_weather.with_spread(template, "", None)
         template = build_politics.with_front(template, {}, [], "")
@@ -600,7 +600,7 @@ def build() -> list[Path]:
     build_it_extras.write(PUBLIC, issues)
     admin = PUBLIC / "admin" / "index.html"
     if admin.exists():
-        admin.write_text(secure_page(site_header.apply(admin.read_text(encoding="utf-8")), admin=True), encoding="utf-8")
+        admin.write_text(secure_page(site_header.apply(admin.read_text(encoding="utf-8")), "admin"), encoding="utf-8")
     return written
 
 

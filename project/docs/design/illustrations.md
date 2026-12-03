@@ -7,7 +7,7 @@
 | 사용하는 곳 | 파일 | 표시 기준 |
 | --- | --- | --- |
 | 1면 정치 질문 | [politics-first-light.webp](../../../frontend-vanilla-js/assets/images/politics-first-light.webp) | 412×474px. [지면 CSS](../../../frontend-vanilla-js/src/styles/politics-front.css)에서 장식용 배경으로 적용합니다. 질문과 답은 HTML 본문입니다. |
-| 링크 공유 | [og-first-light.png](../../../frontend-vanilla-js/assets/images/og-first-light.png) | 1,200×630px. OG·Twitter 미리보기와 기사의 구조화 데이터에서 사용합니다. |
+| 링크 공유 | [og-first-light.jpg](../../../frontend-vanilla-js/assets/images/og-first-light.jpg) | 1,200×630px. OG·Twitter 미리보기와 기사의 구조화 데이터에서 사용합니다. |
 | 제호·브라우저 탭 | [심벌 SVG](../../../frontend-vanilla-js/assets/images/jogan-symbol.svg) · [파비콘 SVG](../../../frontend-vanilla-js/assets/images/favicon.svg) · [favicon.ico](../../../frontend-vanilla-js/favicon.ico) | 벡터 심벌을 사용하고 ICO에는 16·32·48px 크기를 담습니다. |
 | 앱과 홈 화면 | [512px](../../../frontend-vanilla-js/assets/images/icon-512.png) · [192px](../../../frontend-vanilla-js/assets/images/icon-192.png) · [Apple 180px](../../../frontend-vanilla-js/assets/images/apple-touch-icon.png) | 웹 앱 매니페스트와 홈 화면 아이콘 선언에 연결합니다. |
 

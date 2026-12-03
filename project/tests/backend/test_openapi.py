@@ -12,7 +12,7 @@ import unittest
 API = Path(__file__).resolve().parents[3] / "backend-python" / "public/api"
 
 
-class Tags(HTMLParser):
+class DocsAssetParser(HTMLParser):
     def __init__(self, content):
         super().__init__()
         self.assets = {}
@@ -62,7 +62,7 @@ class ApiDocumentationTest(unittest.TestCase):
         self.assertEqual([tag["name"] for tag in spec["tags"]], ["기사 조회"])
 
     def test_vendor_assets_are_local_and_match_integrity_in_the_html(self):
-        tags = Tags((API / "docs/index.html").read_text(encoding="utf-8"))
+        tags = DocsAssetParser((API / "docs/index.html").read_text(encoding="utf-8"))
         for path, integrity in tags.assets.items():
             self.assertTrue(path.startswith("/api/docs/"), path)
             file = API / path.removeprefix("/api/")

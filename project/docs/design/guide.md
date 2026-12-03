@@ -168,7 +168,7 @@ python3 backend-python/pipeline/build/build_tokens.py --check
 
 관리자도 같은 토큰과 버튼·배지를 사용합니다. 연결 전에는 비공개 통계를 숨기고 공개 발행 현황과 설정 안내만 표시합니다. 0건과 조회 실패를 구분하고, 인증 만료·권한 오류·연결 해제 시 수치를 제거합니다. 760px 이하에서 그래프·목록을 아래로 흘리고 긴 표 제목을 줄바꿈합니다. 실제 계정 연결 조건과 검증 범위는 [관리자 문서](../dev/ga4-admin.md)를 따릅니다.
 
-공유 미리보기에는 신문 지면 뒤로 해가 떠오르는 ‘첫 빛’ 이미지를 사용합니다. 제호·파비콘·앱 아이콘에는 같은 `ㅈ` 심벌을 적용합니다. [공유 이미지](../../../frontend-vanilla-js/assets/images/og-first-light.png) · [제호 심벌](../../../frontend-vanilla-js/assets/images/jogan-symbol.svg)
+공유 미리보기에는 신문 지면 뒤로 해가 떠오르는 ‘첫 빛’ 이미지를 사용합니다. 제호·파비콘·앱 아이콘에는 같은 `ㅈ` 심벌을 적용합니다. [공유 이미지](../../../frontend-vanilla-js/assets/images/og-first-light.jpg) · [제호 심벌](../../../frontend-vanilla-js/assets/images/jogan-symbol.svg)
 
 ## 관리자의 입력과 독자의 복사 동작
 
