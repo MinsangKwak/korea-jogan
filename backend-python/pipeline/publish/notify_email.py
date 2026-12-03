@@ -211,6 +211,21 @@ def send(issue: dict, key: str, opener=urllib.request.urlopen) -> bool:
     return sent is not None
 
 
+def deliver(issue: dict, dry_run: bool, env, opener, ready=lambda: True) -> str:
+    """자동·수동 발송이 함께 쓰는 마지막 단계. 결과 문장의 마지막 줄을 newsletter.yml이 성공 판정에 쓴다."""
+    date = issue["date"]
+    if dry_run:
+        print(subject(issue))
+        print(body(issue))
+        return f"{date}호 미리보기"
+    key = env.get("BUTTONDOWN_API_KEY", "").strip()
+    if not key:
+        return "이메일 구독 설정이 없어 건너뜀"
+    if not ready():
+        return f"{date}호 주소가 아직 열리지 않아 보내지 않음"
+    return f"{date}호 이메일 " + ("발송" if send(issue, key, opener) else "실패")
+
+
 def run(before: str, after: str, dry_run: bool = False, wait: int = 240, root: Path = ROOT, env=None,
         opener=urllib.request.urlopen, pause=time.sleep) -> str:
     env = os.environ if env is None else env
@@ -222,16 +237,7 @@ def run(before: str, after: str, dry_run: bool = False, wait: int = 240, root: P
     previous = show(before, f"{frontend_at(root, before)}/data/issues/{date}.json", root)
     if not should_send(previous, issue):
         return f"{date}호는 새로 공개한 호가 아니어서 건너뜀"
-    if dry_run:
-        print(subject(issue))
-        print(body(issue))
-        return f"{date}호 미리보기"
-    key = env.get("BUTTONDOWN_API_KEY", "").strip()
-    if not key:
-        return "이메일 구독 설정이 없어 건너뜀"
-    if not wait_until_live(date, wait, opener, pause):
-        return f"{date}호 주소가 아직 열리지 않아 보내지 않음"
-    return f"{date}호 이메일 " + ("발송" if send(issue, key, opener) else "실패")
+    return deliver(issue, dry_run, env, opener, ready=lambda: wait_until_live(date, wait, opener, pause))
 
 
 def run_date(date: str, after: str = "origin/main", dry_run: bool = False, root: Path = ROOT, env=None,
@@ -245,14 +251,7 @@ def run_date(date: str, after: str = "origin/main", dry_run: bool = False, root:
     issue = show(after, f"{ISSUES}/{date}.json", root)
     if not isinstance(issue, dict) or issue.get("status") in (None, "draft"):
         return f"{date}호는 공개된 호가 아니어서 건너뜀"
-    if dry_run:
-        print(subject(issue))
-        print(body(issue))
-        return f"{date}호 미리보기"
-    key = env.get("BUTTONDOWN_API_KEY", "").strip()
-    if not key:
-        return "이메일 구독 설정이 없어 건너뜀"
-    return f"{date}호 이메일 " + ("발송" if send(issue, key, opener) else "실패")
+    return deliver(issue, dry_run, env, opener)
 
 
 def main(argv: list[str] | None = None) -> int:

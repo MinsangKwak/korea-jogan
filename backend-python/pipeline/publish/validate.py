@@ -26,7 +26,6 @@ STATUSES = ("prototype", "draft", "published")
 COLLECT_DEADLINE = dt.time(6, 0)
 CORRECTION_KEYS = ("date", "issue", "section", "before", "after", "reason")
 TRACKER_KEYS = ("id", "title", "status", "summary", "label", "sinceLabel", "next", "note")
-REQUIRED = ("date", "lead", "briefs", "nums", "themes", "items", "industries", "trade", "debt", "fiscal", "nps", "agenda", "limits")
 
 
 def check_structure(issue: object, name: str) -> list[str]:
@@ -140,42 +139,32 @@ def check_issue(path: Path) -> list[str]:
         issue = json.loads(path.read_text(encoding="utf-8"))
     except (ValueError, OSError) as exc:
         return [f"{name}: JSON 읽기 실패 ({type(exc).__name__})"]
+    # 필수 항목·형식(비어 있지 않은 글자, 날짜, 최소 개수)은 check_structure 한 곳에서 본다. 아래는 그 밖의 의미 규칙만 본다
     errors.extend(check_structure(issue, name))
     if errors:
         return errors
 
-    for key in REQUIRED:
-        if key not in issue:
-            errors.append(f"{name}: 필수 항목 '{key}' 없음")
-    if errors:
-        return errors
-
-    if not DATE_RE.match(issue["date"]) or f"{issue['date']}.json" != name:
+    if f"{issue['date']}.json" != name:
         errors.append(f"{name}: date 값과 파일 이름이 맞지 않음")
         return errors
 
     errors.extend(check_status(name, issue))
 
-    # 핵심 숫자는 모두 출처 기관과 원문 링크가 있어야 한다. src.name·src.url이 비어 있지 않은 문자열인지는 check_structure가 먼저 본다
-    # 실패 메시지는 고칠 필드와 현재 값을 바로 가리킨다. '출처 누락' 한마디로는 무엇을 고쳐야 하는지 알 수 없다
+    # 실패 메시지는 고칠 필드와 현재 값을 바로 가리킨다
     for i, m in enumerate(issue["nums"]):
-        where = f"{name}: nums[{i}] '{m.get('k')}'"
-        url = str(m["src"].get("url", ""))
-        if not url.startswith("https://"):
-            errors.append(f"{where} src.url은 https:// 원문 링크여야 함 (현재 '{url}')")
-        if m.get("dir") not in ("up", "down", "flat"):
-            errors.append(f"{where} dir 값은 up/down/flat만 허용 (현재 '{m.get('dir')}')")
+        where = f"{name}: nums[{i}] '{m['k']}'"
+        if not m["src"]["url"].startswith("https://"):
+            errors.append(f"{where} src.url은 https:// 원문 링크여야 함 (현재 '{m['src']['url']}')")
+        if m["dir"] not in ("up", "down", "flat"):
+            errors.append(f"{where} dir 값은 up/down/flat만 허용 (현재 '{m['dir']}')")
 
-    # 주제마다 AI 요약과 기사 링크가 있어야 한다
     for t in issue["themes"]:
-        if not t.get("summary") or not t.get("articles") or not t.get("keywords"):
-            errors.append(f"{name}: 주제 '{t.get('title')}' 요약·기사·키워드 누락")
-        for j, a in enumerate(t.get("articles", [])):
-            if not str(a.get("url", "")).startswith("https://"):
+        for j, a in enumerate(t["articles"]):
+            if not a["url"].startswith("https://"):
                 errors.append(f"{name}: 주제 '{t.get('title')}' 기사[{j}] 링크 누락")
 
     for i, it in enumerate(issue["items"]):
-        if not isinstance(it.get("v"), (int, float)) or it["v"] <= 0:
+        if it["v"] <= 0:
             errors.append(f"{name}: items[{i}] '{it.get('k')}' 금액 오류")
 
     # 국가채무는 연도 오름차순, 금액·비율은 상식 범위 안이어야 한다
@@ -187,21 +176,15 @@ def check_issue(path: Path) -> list[str]:
         if not (100 <= amount <= 5000) or not (10 <= ratio <= 150):
             errors.append(f"{name}: debt {year} 값이 정상 범위를 벗어남")
 
-    # 전국·지역 뉴스는 기사 링크와 요약이 있어야 하고, 지역은 17개 시도 이름만 쓴다
-    for i, it in enumerate(issue.get("national", {}).get("items", [])):
-        if not str(it.get("url", "")).startswith("https://") or not it.get("summary"):
-            errors.append(f"{name}: national[{i}] 링크·요약 누락")
-    # IT 지면은 선택 항목이다. 있으면 전국 뉴스와 같은 기준에 분야 이름까지 본다
-    for i, it in enumerate(issue.get("it", {}).get("items", [])):
-        if it.get("cat") not in IT_CATS:
-            errors.append(f"{name}: it[{i}] 분야 이름 오류 '{it.get('cat')}'")
-        if not str(it.get("url", "")).startswith("https://") or not it.get("summary"):
-            errors.append(f"{name}: it[{i}] 링크·요약 누락")
-    for i, it in enumerate(issue.get("regions", {}).get("items", [])):
-        if it.get("region") not in REGIONS:
-            errors.append(f"{name}: regions[{i}] 시도 이름 오류 '{it.get('region')}'")
-        if not str(it.get("url", "")).startswith("https://") or not it.get("summary"):
-            errors.append(f"{name}: regions[{i}] 링크·요약 누락")
+    # 전국·IT·지역 뉴스는 https 원문 링크만 싣는다. IT는 분야 이름, 지역은 17개 시도 이름까지 본다
+    for section in ("national", "it", "regions"):
+        for i, it in enumerate(issue.get(section, {}).get("items", [])):
+            if section == "it" and it["cat"] not in IT_CATS:
+                errors.append(f"{name}: it[{i}] 분야 이름 오류 '{it['cat']}'")
+            if section == "regions" and it.get("region") not in REGIONS:
+                errors.append(f"{name}: regions[{i}] 시도 이름 오류 '{it.get('region')}'")
+            if not it["url"].startswith("https://"):
+                errors.append(f"{name}: {section}[{i}] 링크 누락")
 
     return errors
 

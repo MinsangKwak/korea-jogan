@@ -30,7 +30,7 @@ import validate  # noqa: E402
 DATE = "2026-10-19"
 
 
-class Site(unittest.TestCase):
+class CopiedSiteTestCase(unittest.TestCase):
     """지금 호를 임시 폴더로 복사하고 스크립트들이 그 폴더를 보게 한다."""
 
     def setUp(self):
@@ -76,7 +76,7 @@ class Site(unittest.TestCase):
         return code, buf.getvalue()
 
 
-class ValidateTest(Site):
+class ValidateTest(CopiedSiteTestCase):
     def test_tracker_rejects_incomplete_or_empty_keyword_groups(self):
         path = self.tmp / "frontend-vanilla-js/data/trackers.json"
         data = json.loads(path.read_text())
@@ -239,7 +239,7 @@ class ValidateTest(Site):
         self.assertEqual(code, 1)
         self.assertIn("regions[0] 시도 이름 오류 '수도권'", out)
 
-    def test_optional_it_page_checks_category_link_and_summary(self):
+    def test_optional_it_page_checks_category_and_link(self):
         article = {"title": "기사", "outlet": "매체", "url": "https://example.org/a", "date": DATE, "summary": "요약", "cat": "AI"}
         self.edit(lambda i: i.update(it={"flow": ["흐름"], "items": [article]}))
         self.assertEqual(self.run_validate()[0], 0)
@@ -247,10 +247,10 @@ class ValidateTest(Site):
         code, out = self.run_validate()
         self.assertEqual(code, 1)
         self.assertIn("it[1] 분야 이름 오류 '과학·IT'", out)
-        self.assertIn("it[1] 링크·요약 누락", out)
+        self.assertIn("it[1] 링크 누락", out)
 
 
-class ApproveTest(Site):
+class ApproveTest(CopiedSiteTestCase):
     def test_draft_becomes_published_and_passes_deploy(self):
         self.edit(lambda i: i.update(status="draft", collectedAt="2026-10-19T00:20:00+09:00"))
         now = dt.datetime(2026, 10, 19, 7, 40, tzinfo=approve.KST)
@@ -274,7 +274,7 @@ class ApproveTest(Site):
             approve.approve(DATE, "검토자")
 
 
-class FeedTest(Site):
+class FeedTest(CopiedSiteTestCase):
     def test_feed_is_valid_and_skips_drafts(self):
         doc = xml.dom.minidom.parseString(build_feed.build().encode("utf-8"))
         items = doc.getElementsByTagName("item")
