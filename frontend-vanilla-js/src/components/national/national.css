@@ -16,7 +16,9 @@
   align-items: start;
   gap: var(--reading-gap);
 }
-.news-edition #national #natList.nat-board--single { grid-template-columns: minmax(0, 46rem); }
+/* 기사 목록이 없는 한 건짜리 분야는 오른쪽을 비우지 않고 본문이 지면 너비를 다 쓴다 */
+.news-edition #national #natList.nat-board--single { grid-template-columns: minmax(0, 1fr); }
+.news-edition #national #natList.nat-board--single .nat-reading .kj-reading { max-width: none; }
 .nat-reading { min-width: 0; scroll-margin-top: var(--anchor-clearance, 120px); }
 .news-edition #national .nat-reading .kj-newscard {
   gap: var(--space-3);
