@@ -14,6 +14,7 @@ from unittest import mock
 from urllib.parse import urlencode
 
 from properties.support import REPO  # noqa: F401  경로 등록과 hypothesis 설정을 먼저 한다
+from fakes import FakeResponse
 from hypothesis import assume, given, strategies as st
 
 import article_http
@@ -45,17 +46,6 @@ class HeaderLabelTest(unittest.TestCase):
         self.assertEqual(index.count('aria-current="page"'), 1 if section in SECTION_KEYS else 0)
 
 
-class FakeStatusResponse:
-    def __init__(self, status):
-        self.status = status
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *_args):
-        return False
-
-
 # 응답 하나: 상태 코드(정수)나 연결 실패(None)
 OUTCOME = st.one_of(st.none(), st.integers(min_value=200, max_value=599))
 
@@ -68,7 +58,7 @@ def fake_urlopen(head, get, calls):
             raise urllib.error.URLError("down")
         if outcome >= 400:
             raise urllib.error.HTTPError(request.full_url, outcome, "error", {}, None)
-        return FakeStatusResponse(outcome)
+        return FakeResponse(outcome)
     return opener
 
 
@@ -138,21 +128,6 @@ class AutoPublishLabelTest(unittest.TestCase):
             self.assertEqual(message.endswith(" 자동 발행"), target == today)
 
 
-class FakeButtondownResponse:
-    def __init__(self, payload):
-        self.status = 200 if payload is not None else 500
-        self.payload = payload
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *_args):
-        return False
-
-    def read(self):
-        return json.dumps(self.payload).encode()
-
-
 class ManualMailResultTest(unittest.TestCase):
     """29a0c3d: 실패 안내에도 '이메일 발송'이 들어가 수동 발송 실패를 성공으로 통과시켰다."""
 
@@ -169,7 +144,7 @@ class ManualMailResultTest(unittest.TestCase):
                 raise urllib.error.HTTPError(request.full_url, 503, "busy", {}, None)
             if outcome == "network":
                 raise urllib.error.URLError("down")
-            return FakeButtondownResponse({"id": "e1"} if outcome == "ok" else {})
+            return FakeResponse(200, json.dumps({"id": "e1"} if outcome == "ok" else {}).encode())
 
         # main()과 같은 순서로 결과를 마지막 줄에 찍는다. opener는 기본 인자라 직접 넘겨야 실제 API에 닿지 않는다
         out = io.StringIO()

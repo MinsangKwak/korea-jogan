@@ -1,14 +1,14 @@
 """Refresh the next-issue law count from the Republic of Korea's official gazette."""
 
 import argparse
-import json
 import re
-import tempfile
 from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.request import urlopen
 from zoneinfo import ZoneInfo
+
+from json_file import write_json
 
 
 SOURCE = "https://gwanbo.go.kr/user/pblicteNoti/tomorrowOfctt.do"
@@ -67,17 +67,7 @@ def main():
         html = response.read().decode(response.headers.get_content_charset() or "utf-8")
     checked = datetime.now(ZoneInfo("Asia/Seoul")).date()
     preview = parse_preview(html, checked)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=args.output.parent, delete=False) as temp:
-        temporary = Path(temp.name)
-        try:
-            json.dump(preview, temp, ensure_ascii=False, indent=2)
-            temp.write("\n")
-            temp.close()
-            temporary.chmod(0o644)
-            temporary.replace(args.output)
-        finally:
-            temporary.unlink(missing_ok=True)
+    write_json(args.output, preview, indent=2)
 
 
 if __name__ == "__main__":

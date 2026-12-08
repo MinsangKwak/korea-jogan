@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from xml.etree import ElementTree
 
-from build_discovery import safe_url
+from build_security import safe_url
 
 START = "<!-- kj:case-edition -->"
 END = "<!-- /kj:case-edition -->"

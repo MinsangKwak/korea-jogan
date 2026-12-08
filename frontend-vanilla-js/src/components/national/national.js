@@ -26,7 +26,7 @@ function setupNewsView() {
   function destination(hash) {
     if (hash === '#itBriefing') return initial;
     if (/^#issue-[a-z0-9-]+$/.test(hash)) return 'national';
-    const target = document.getElementById(hash.slice(1));
+    const target = $(hash.slice(1));
     if (hash === '#natChooserTitle' || hash === '#natArticleTitle') return null;
     if (target?.closest('main > section, main > aside:not([data-reader-tools]), main > .tracking-bar')) return 'national';
     return null;
@@ -269,7 +269,7 @@ function renderNational() {
       toggle.addEventListener('click', () => { itAutoplayPreference = toggle.getAttribute('aria-pressed') === 'true'; });
     }
     // 브리핑을 다 읽은 자리에서 바로 받아보기로 이어 준다(받아보기 안내가 있는 지면만)
-    if (document.getElementById('readerSubscribe')) {
+    if ($('readerSubscribe')) {
       box.append(el('a', { class: 'nat-subscribe', href: '#readerSubscribe', 'data-reader-subscribe': 'it' }, '이 IT 브리핑을 매일 아침 6시에 받아보기'));
     }
   } else box.append(reading);

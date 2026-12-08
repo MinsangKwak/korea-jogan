@@ -3,13 +3,10 @@ from __future__ import annotations
 
 import datetime as dt
 import json
-from pathlib import Path
 import subprocess
-import sys
 import unittest
 from unittest import mock
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "backend-python/pipeline/publish"))
 import verify_publication
 
 SHA = "a" * 40

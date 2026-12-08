@@ -10,7 +10,7 @@ const kjListen = (() => {
   let button = null;
 
   function articleText() {
-    const article = document.getElementById('natArticle');
+    const article = $('natArticle');
     if (!article) return '';
     const title = article.querySelector('h3')?.textContent || '';
     const summary = article.querySelector('.kj-reading')?.textContent || '';
@@ -21,7 +21,7 @@ const kjListen = (() => {
     if (!button) return;
     button.setAttribute('aria-pressed', String(playing));
     button.textContent = playing ? '듣기 멈춤' : '듣기';
-    document.getElementById('natArticle')?.classList.toggle('is-speaking', playing);
+    $('natArticle')?.classList.toggle('is-speaking', playing);
   }
 
   function speakCurrent() {

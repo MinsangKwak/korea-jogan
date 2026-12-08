@@ -3,13 +3,9 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const os = require('node:os');
 const { execFileSync } = require('node:child_process');
-const { openBrowser } = require('./browser.cjs');
-const repo = path.resolve(__dirname, '../../..');
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'jogan-security-'));
-const web = path.join(temp, 'web');
-fs.cpSync(path.join(repo, 'frontend-vanilla-js'), web, { recursive: true });
+const { BUILD, MIME, contentType, copySite, openBrowser, siteFile } = require('./browser.cjs');
+const { temp, web } = copySite('jogan-security-');
 const buildPublicFixture = `
 import json
 import sys
@@ -25,9 +21,8 @@ public_issues = pages.published()
 pages.build()
 `;
 // 관리자가 직접 읽는 JSON 색인도 공개용 HTML과 같은 호를 가리킨다
-execFileSync('python3', ['-c', buildPublicFixture, path.join(repo, 'backend-python/pipeline/build'), web]);
+execFileSync('python3', ['-c', buildPublicFixture, BUILD, web]);
 const publicIndex = JSON.parse(fs.readFileSync(path.join(web, 'data/issues/index.json'), 'utf8'));
-const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 const requiredDirectives = ['script-src-elem', 'script-src-attr', 'script-src', 'connect-src', 'object-src'];
 const probe = `
 (async () => {
@@ -70,17 +65,16 @@ const probe = `
         if ((route.request().resourceType() === 'font' && url.origin !== 'http://jogan.test') || ['fonts.googleapis.com', 'fonts.gstatic.com'].includes(url.hostname)) {
           fontRequests.push(url.href);
         }
-        if (url.pathname === '/security-probe.js' && url.hostname === 'jogan.test') return route.fulfill({ body: probe, contentType: mime['.js'] });
-        if (url.hostname === 'accounts.google.com') return route.fulfill({ body: 'window.google={accounts:{oauth2:{}}};window.gsiSecurityLoaded=true;', contentType: mime['.js'] });
+        if (url.pathname === '/security-probe.js' && url.hostname === 'jogan.test') return route.fulfill({ body: probe, contentType: MIME['.js'] });
+        if (url.hostname === 'accounts.google.com') return route.fulfill({ body: 'window.google={accounts:{oauth2:{}}};window.gsiSecurityLoaded=true;', contentType: MIME['.js'] });
         if (url.hostname !== 'jogan.test') {
           if (route.request().resourceType() === 'image') return route.fulfill({ body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a85EAAAAASUVORK5CYII=', 'base64'), contentType: 'image/png' });
           if (route.request().resourceType() === 'document') return route.fulfill({ body: '<!doctype html><meta charset="utf-8"><title>Google frame mock</title>', contentType: 'text/html' });
-          if (url.pathname.endsWith('.js') || url.hostname === 'www.googletagmanager.com') return route.fulfill({ body: 'window.allowedGoogleScript=true;', contentType: mime['.js'] });
-          return route.fulfill({ status: 200, body: '', contentType: mime['.css'] });
+          if (url.pathname.endsWith('.js') || url.hostname === 'www.googletagmanager.com') return route.fulfill({ body: 'window.allowedGoogleScript=true;', contentType: MIME['.js'] });
+          return route.fulfill({ status: 200, body: '', contentType: MIME['.css'] });
         }
-        let file = path.join(web, url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname);
-        if (!path.extname(file)) file += '.html';
-        try { return route.fulfill({ body: fs.readFileSync(file), contentType: mime[path.extname(file)] || 'application/octet-stream' }); }
+        const file = siteFile(web, url.pathname);
+        try { return route.fulfill({ body: fs.readFileSync(file), contentType: contentType(file) }); }
         catch { return route.fulfill({ status: 404, body: '' }); }
       });
       try {

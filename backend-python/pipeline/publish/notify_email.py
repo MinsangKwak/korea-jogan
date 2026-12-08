@@ -24,8 +24,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from history_paths import frontend_at
-from notify_telegram import ISSUES, ROOT, SITE, WEEKDAYS, first_paragraph, should_send, show, wait_until_live
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "build"))
+from build_it_extras import it_rows  # noqa: E402
+from notify_telegram import ISSUES, ROOT, SITE, WEEKDAYS, first_paragraph, is_public, newly_published, show, wait_until_live
 
 API = "https://api.buttondown.com/v1/emails"
 BRIEFS = 5
@@ -39,15 +40,6 @@ def link(date: str, path: str = "") -> str:
     query = urllib.parse.urlencode({"utm_source": "newsletter", "utm_medium": "email",
                                     "utm_campaign": date[:4] + date[5:7] + "_readership"})
     return f"{SITE}{path or date}?{query}"
-
-
-def it_links(issue: dict) -> list[tuple[dict, str]]:
-    """IT 기사와 사이트의 기사별 고정 주소. 번호는 build_discovery.it_rows와 같게 지면 순서로 매긴다."""
-    rows = []
-    for number, item in enumerate((issue.get("it") or {}).get("items") or [], 1):
-        if isinstance(item, dict) and item.get("title") and item.get("summary") and str(item.get("url") or "").startswith(("https://", "http://")):
-            rows.append((item, link(issue["date"], f'it/{issue["date"]}-{number:02d}/')))
-    return rows[:IT]
 
 
 # 사이트 tokens.css와 같은 색을 쓴다. 메일 앱은 CSS 변수를 못 읽어 값을 그대로 적는다
@@ -133,7 +125,8 @@ def body(issue: dict) -> str:
             cell(f'<strong>{e(str(b["k"]))}</strong>' + (f'<br><span style="color:{MUTED}">{e(str(b["m"]))}</span>' if b.get("m") else ""),
                  f"padding:0 0 14px;font-size:15px;line-height:1.6;color:{INK}")
             for b in briefs]))
-    tech = it_links(issue)
+    # 사이트가 기사별 고정 주소를 만든 IT 기사만 같은 번호로 잇는다
+    tech = [(item, link(issue["date"], f"it/{slug}/")) for _, item, slug in it_rows([issue])][:IT]
     if tech:
         rows.append(section("IT 브리핑", [
             cell(f'<a href="{e(href, quote=True)}" style="color:{INK};text-decoration:none"><span style="color:{INK}">{e(str(item["title"]))}</span></a>'
@@ -229,15 +222,10 @@ def deliver(issue: dict, dry_run: bool, env, opener, ready=lambda: True) -> str:
 def run(before: str, after: str, dry_run: bool = False, wait: int = 240, root: Path = ROOT, env=None,
         opener=urllib.request.urlopen, pause=time.sleep) -> str:
     env = os.environ if env is None else env
-    index = show(after, f"{ISSUES}/index.json", root)
-    date = index.get("latest") if isinstance(index, dict) else None
-    if not isinstance(date, str):
-        return "최신 호를 찾지 못해 건너뜀"
-    issue = show(after, f"{ISSUES}/{date}.json", root)
-    previous = show(before, f"{frontend_at(root, before)}/data/issues/{date}.json", root)
-    if not should_send(previous, issue):
-        return f"{date}호는 새로 공개한 호가 아니어서 건너뜀"
-    return deliver(issue, dry_run, env, opener, ready=lambda: wait_until_live(date, wait, opener, pause))
+    issue, skipped = newly_published(before, after, root)
+    if issue is None:
+        return skipped
+    return deliver(issue, dry_run, env, opener, ready=lambda: wait_until_live(issue["date"], wait, opener, pause))
 
 
 def run_date(date: str, after: str = "origin/main", dry_run: bool = False, root: Path = ROOT, env=None,
@@ -249,7 +237,7 @@ def run_date(date: str, after: str = "origin/main", dry_run: bool = False, root:
     except ValueError:
         return f"날짜 형식이 아니어서 건너뜀: {date}"
     issue = show(after, f"{ISSUES}/{date}.json", root)
-    if not isinstance(issue, dict) or issue.get("status") in (None, "draft"):
+    if not is_public(issue):
         return f"{date}호는 공개된 호가 아니어서 건너뜀"
     return deliver(issue, dry_run, env, opener)
 

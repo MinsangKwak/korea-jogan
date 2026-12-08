@@ -1,18 +1,17 @@
 'use strict';
 
 window.newsCaseEdition = (() => {
-  const byId = (id) => document.getElementById(id);
-  const form = byId('frontCaseSearch');
-  const input = byId('frontCaseQuery');
-  const error = byId('frontCaseError');
-  const story = byId('casePair');
-  const empty = byId('casePairEmpty');
-  const choices = byId('caseEditionChoices');
-  const list = byId('caseEditionList');
+  const form = $('frontCaseSearch');
+  const input = $('frontCaseQuery');
+  const error = $('frontCaseError');
+  const story = $('casePair');
+  const empty = $('casePairEmpty');
+  const choices = $('caseEditionChoices');
+  const list = $('caseEditionList');
   const dateText = (iso) => iso.replaceAll('-', '.');
   let embedded = null;
   try {
-    embedded = JSON.parse(byId('news-case-data').textContent);
+    embedded = JSON.parse($('news-case-data').textContent);
   } catch {
     // 인라인 자료가 비었으면 발행 호를 확인한 뒤 같은 출처의 공개 자료를 읽는다.
   }
@@ -65,13 +64,13 @@ window.newsCaseEdition = (() => {
   function select(id) {
     const entry = visible.find((item) => item.id === id);
     if (!entry) return false;
-    const article = byId('casePairArticle');
-    const ruling = byId('casePairRuling');
-    const search = byId('casePairSearch');
+    const article = $('casePairArticle');
+    const ruling = $('casePairRuling');
+    const search = $('casePairSearch');
     story.dataset.issueDate = entry.issueDate;
-    byId('casePairDate').textContent = dateText(entry.issueDate) + ' 기사와 함께 읽는 판례';
-    byId('casePairQuestion').textContent = entry.question;
-    byId('casePairContext').textContent = entry.context;
+    $('casePairDate').textContent = dateText(entry.issueDate) + ' 기사와 함께 읽는 판례';
+    $('casePairQuestion').textContent = entry.question;
+    $('casePairContext').textContent = entry.context;
     const href = safeSourceHref(entry.articleUrl);
     if (href) article.href = href;
     else article.removeAttribute('href');
@@ -105,7 +104,7 @@ window.newsCaseEdition = (() => {
       button.addEventListener('click', () => {
         select(entry.id);
         choices.open = false;
-        byId('casePairQuestion').focus();
+        $('casePairQuestion').focus();
       });
       item.append(button);
       return item;

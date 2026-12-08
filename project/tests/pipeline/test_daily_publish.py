@@ -5,12 +5,9 @@ import copy
 import json
 from pathlib import Path
 import subprocess
-import sys
 import tempfile
 import unittest
 
-REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "backend-python/pipeline/publish"))
 import prepare_daily
 
 PREVIOUS = "2026-11-04"

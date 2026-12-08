@@ -38,7 +38,7 @@ test('원문 링크는 http(s) 절대 주소이고 자격 증명이 없을 때�
 test('파이썬 정적 페이지와 지면 스크립트가 같은 원문 주소를 링크로 인정한다', () => {
   // 같은 기사 주소가 정적 페이지에서는 링크이고 지면에서는 글자만 나오는 불일치를 막는다
   const samples = fc.sample(candidate, { ...runs, numRuns: runs.numRuns * 5 });
-  const script = 'import json,sys;sys.path.insert(0,sys.argv[1]);import build_discovery as b;print(json.dumps([bool(b.safe_url(v)) for v in json.load(sys.stdin)]))';
+  const script = 'import json,sys;sys.path.insert(0,sys.argv[1]);import build_security as b;print(json.dumps([bool(b.safe_url(v)) for v in json.load(sys.stdin)]))';
   const python = JSON.parse(execFileSync('python3', ['-c', script, new URL('../../../backend-python/pipeline/build', import.meta.url).pathname], { input: JSON.stringify(samples), encoding: 'utf8' }));
   const mismatches = samples.filter((value, index) => python[index] !== Boolean(ui.safeSourceHref(value)));
   assert.deepEqual(mismatches, []);

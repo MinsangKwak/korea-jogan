@@ -275,8 +275,7 @@ async function renderLive() {
   });
   const at = new Date(L.updatedAt);
   const hours = (Date.now() - at.getTime()) / 3600000;
-  const sameDay = new Date(at.getTime() + 9 * 3600000).toISOString().slice(0, 10) === todayKST();
-  const when = at.toLocaleString('ko-KR', sameDay ? { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' } : { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' });
+  const when = kstTime(at, todayKST());
   // 평일 낮에는 1시간마다 갱신한다. 반나절 넘게 멈췄으면 그 사실을 함께 적는다
   // 안내 줄은 한 줄에 들어가게 출처를 줄여 쓰고, 전체 이름은 마우스를 올리면 보인다
   $('liveMeta').textContent = (oneDay ? oneDay + ' 기준 · ' : '') + when + ' 갱신' + (hours > 12 ? ' · 갱신이 늦어지고 있습니다' : '') + ' · 출처 ECOS';

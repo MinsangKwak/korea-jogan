@@ -6,12 +6,10 @@ import io
 import json
 from pathlib import Path
 import subprocess
-import sys
 from tempfile import TemporaryDirectory
 import unittest
 
 REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "backend-python/pipeline/law"))
 import bills
 import build_law_calendar
 import build_precedents

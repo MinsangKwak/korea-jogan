@@ -1,10 +1,8 @@
 """사건 자체의 최근 변화만 최신 지면에 싣고 재빌드 때 과거 호에 남기지 않는다."""
 from pathlib import Path
-import sys
 import unittest
 
 REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "backend-python/pipeline/build"))
 
 from build_change_strip import STRIP, inject_change_strip, latest_changes
 

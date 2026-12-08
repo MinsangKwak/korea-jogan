@@ -7,10 +7,11 @@ from html import unescape
 import json
 from pathlib import Path
 import re
-import tempfile
 from time import sleep
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
+
+from json_file import write_json
 
 START = date(2025, 1, 1)
 BOUNDARY = date(2026, 9, 23)
@@ -145,17 +146,7 @@ def main():
         "sources": ["https://open.assembly.go.kr", f"https://github.com/kyusik-yang/kna/tree/{REVISION}", RECENT],
         "bills": bills,
     }
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    file = tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=args.output.parent, delete=False)
-    temp_path = Path(file.name)
-    try:
-        with file:
-            json.dump(result, file, ensure_ascii=False, separators=(",", ":"))
-            file.write("\n")
-        temp_path.chmod(0o644)
-        temp_path.replace(args.output)
-    finally:
-        temp_path.unlink(missing_ok=True)
+    write_json(args.output, result, separators=(",", ":"))
     print(f"{len(bills):,} bill proposals, {bills[0]['proposed']} through {bills[-1]['proposed']}")
 
 

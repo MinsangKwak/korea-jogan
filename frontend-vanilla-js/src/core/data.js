@@ -18,9 +18,9 @@ async function fetchJSON(path) {
 // 발행 데이터는 페이지 안에 실려 있으면 그것을, 없으면 data/issues/에서 읽는다
 // 주소에 ?d=YYYY-MM-DD가 있고 발행 목록에 있는 날이면 그 호를, 아니면 최신 호를 연다
 async function loadIssue() {
-  const inline = document.getElementById('issue-data');
+  const inline = $('issue-data');
   const inlineIssue = inline ? JSON.parse(inline.textContent) : null;
-  const embeddedIndex = document.getElementById('issue-index');
+  const embeddedIndex = $('issue-index');
   INDEX = embeddedIndex && JSON.parse(embeddedIndex.textContent);
   if (!INDEX) INDEX = await fetchJSON('data/issues/index.json');
   // 호별 페이지(/YYYY-MM-DD)는 kj-date로, 예전 주소는 ?d=로 날짜를 받는다

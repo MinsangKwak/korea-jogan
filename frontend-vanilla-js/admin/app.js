@@ -7,6 +7,8 @@ import { initSearch } from './search.js';
 const $ = (id) => document.getElementById(id);
 const number = (value) => new Intl.NumberFormat('ko-KR').format(value);
 const clock = (value = new Date()) => new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).format(value) + ' KST';
+const stamp = (value) => new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short' }).format(value) + ' KST';
+const kstToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
 const scope = 'https://www.googleapis.com/auth/analytics.readonly';
 const storageKey = 'jogan.admin.oauth-client-id';
 // 이 브라우저로 신문을 열어도 방문자로 세지 않게 표시한다. 운영자 접속이 통계에 섞이지 않는다
@@ -159,14 +161,18 @@ function googleLibrary() {
   return googleLoading;
 }
 
+function showEmpty(target) {
+  const empty = document.createElement('p');
+  empty.className = 'admin-empty';
+  empty.textContent = '이 기간에 집계된 데이터가 없습니다.';
+  target.append(empty);
+}
+
 // 목록 표. columns는 숫자 열 이름들, 각 항목의 cells가 그 열에 들어갈 글자다(없으면 value)
 function table(target, data, heading, columns) {
   target.replaceChildren();
   if (!data.length) {
-    const empty = document.createElement('p');
-    empty.className = 'admin-empty';
-    empty.textContent = '이 기간에 집계된 데이터가 없습니다.';
-    target.append(empty);
+    showEmpty(target);
     return;
   }
   const labels = [].concat(columns);
@@ -228,10 +234,7 @@ function trend(data, hourly) {
   box.replaceChildren();
   $('trendAxis').replaceChildren();
   if (!points.length) {
-    const empty = document.createElement('p');
-    empty.className = 'admin-empty';
-    empty.textContent = '이 기간에 집계된 데이터가 없습니다.';
-    box.append(empty);
+    showEmpty(box);
     box.setAttribute('aria-label', '이 기간에 집계된 데이터가 없습니다');
     return;
   }
@@ -273,10 +276,7 @@ function renderHeatmap(data) {
   const target = $('heatmap');
   target.replaceChildren();
   if (!data.rows.some((row) => row.cells.some(Boolean))) {
-    const empty = document.createElement('p');
-    empty.className = 'admin-empty';
-    empty.textContent = '이 기간에 집계된 데이터가 없습니다.';
-    target.append(empty);
+    showEmpty(target);
     return;
   }
   const element = document.createElement('table');
@@ -406,7 +406,7 @@ function exportCsv() {
   const link = document.createElement('a');
   const url = URL.createObjectURL(new Blob([csv(lastExport)], { type: 'text/csv;charset=utf-8' }));
   link.href = url;
-  link.download = 'korea-jogan-stats-' + $('period').value + '-' + new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date()) + '.csv';
+  link.download = 'korea-jogan-stats-' + $('period').value + '-' + kstToday() + '.csv';
   document.body.append(link);
   link.click();
   link.remove();
@@ -669,7 +669,7 @@ async function loadDeployTime() {
     const info = await request('/build-info.json');
     const date = new Date(info.builtAt);
     if (Number.isNaN(date.getTime())) throw new Error('배포 시각 없음');
-    $('deployTime').textContent = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short' }).format(date) + ' KST';
+    $('deployTime').textContent = stamp(date);
   } catch {
     $('deployTime').textContent = '확인하지 못함';
   }
@@ -704,8 +704,8 @@ async function loadPublishing() {
     const review = issue.review || {};
     $('reviewMode').textContent = review.auto === true ? '자동 발행' : review.by ? '편집자 확인 기록' : '확인 기록 없음';
     const date = new Date(review.at);
-    $('reviewTime').textContent = Number.isNaN(date.getTime()) ? '기록 없음' : new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'medium', timeStyle: 'short' }).format(date) + ' KST';
-    const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    $('reviewTime').textContent = Number.isNaN(date.getTime()) ? '기록 없음' : stamp(date);
+    const today = kstToday();
     // 지난 날짜를 나중에 공개한 호만 복구 발행으로 본다. 오늘 호를 06시에 공개하면 정상 자동 발행
     const recovery = issue.publicationRecovery;
     $('publishRoute').textContent = recovery ? '복구 발행 · ' + String(recovery.at || '').slice(0, 10) : review.auto === true ? '06시 자동 발행' : '편집자 발행';

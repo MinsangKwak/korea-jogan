@@ -24,7 +24,7 @@ const kjPalette = (() => {
     if (news?.view === 'it') news.list.forEach((item, index) => add('오늘 IT 기사', item.title, () => news.select(index), item.cat + ' ' + item.outlet));
     document.querySelectorAll('#catNav a').forEach((link) => add('지면', link.textContent.trim(), () => link.click(), link.getAttribute('href')));
     SECTIONS.forEach(([id, name, hint]) => {
-      if (document.getElementById(id) && !document.getElementById(id).hidden) add('종합 뉴스 섹션', name, () => { location.hash = id; }, hint);
+      if ($(id) && !$(id).hidden) add('종합 뉴스 섹션', name, () => { location.hash = id; }, hint);
     });
     add('도구', '저장한 기사 보기', () => window.kjReader?.openSaved(), '북마크 내보내기');
     if (news?.view === 'it') {
@@ -32,9 +32,9 @@ const kjPalette = (() => {
       add('도구', '새 기사만 보기 켜고 끄기', () => document.querySelector('[data-kit="unread"]')?.click(), '읽음');
       if (window.kjListen?.supported()) add('도구', '듣기 시작 · 멈춤', () => window.kjListen.toggle(), '음성 읽기');
     }
-    const theme = document.getElementById('themeToggle');
+    const theme = $('themeToggle');
     if (theme && !theme.disabled) add('도구', '어두운 화면 켜고 끄기', () => theme.click(), '다크 모드 테마');
-    const big = document.getElementById('bigBtn');
+    const big = $('bigBtn');
     if (big && !big.disabled) add('도구', '글자 크게 켜고 끄기', () => big.click(), '글자 크기');
     add('안내', '작동 원리 보기', () => location.assign('/about/how/'), '구조 파이프라인');
     (typeof INDEX !== 'undefined' && INDEX?.issues ? INDEX.issues : []).slice(0, 30).forEach((date) =>
@@ -43,7 +43,7 @@ const kjPalette = (() => {
   }
 
   function dialog() {
-    let box = document.getElementById('kjPalette');
+    let box = $('kjPalette');
     if (box) return box;
     box = el('dialog', { class: 'kj-dialog kj-palette', id: 'kjPalette', 'aria-labelledby': 'kjPaletteTitle' });
     const head = el('form', { method: 'dialog', class: 'kj-dialog__head' });

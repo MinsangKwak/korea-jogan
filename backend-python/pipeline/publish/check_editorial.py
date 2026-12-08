@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-import datetime as dt
 import json
 from pathlib import Path
 import re
@@ -16,10 +15,9 @@ import subprocess
 import sys
 
 from history_paths import FRONTEND, frontend_at
+from prepare_daily import today_kst, valid_date
 
 ROOT = Path(__file__).resolve().parents[3]
-KST = dt.timezone(dt.timedelta(hours=9))
-DATE = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
 COMMIT = re.compile(r"[0-9a-fA-F]{40}\Z")
 QUALIFIERS = ("혐의", "추정", "전망", "잠정", "예정", "계획", "주장", "미확정", "미확인", "확인되지", "정부안", "확정안")
 UNITS = (
@@ -32,20 +30,6 @@ NUMBER = re.compile(
     + r"(?:\s*(?:" + "|".join(re.escape(unit) for unit in sorted(UNITS, key=len, reverse=True)) + r"))?"
 )
 URL = re.compile(r"https?://[^\s<>\"']+")
-
-
-def today_kst() -> str:
-    return dt.datetime.now(KST).date().isoformat()
-
-
-def valid_date(value: object) -> bool:
-    if not isinstance(value, str) or not DATE.fullmatch(value):
-        return False
-    try:
-        dt.date.fromisoformat(value)
-    except ValueError:
-        return False
-    return True
 
 
 def field_name(path: tuple) -> str:

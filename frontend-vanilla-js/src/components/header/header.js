@@ -34,10 +34,7 @@ function renderAsOf() {
   if (!D.collectedAt) return;
   const t = new Date(D.collectedAt);
   if (Number.isNaN(t.getTime())) return;
-  // 발행일과 같은 날 모았으면 날짜는 이미 옆에 있으니 시각만 적는다
-  const kst = new Date(t.getTime() + 9 * 3600000).toISOString();
-  const opts = kst.slice(0, 10) === D.date ? { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' } : { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' };
-  $('asOf').textContent = t.toLocaleString('ko-KR', opts) + ' 수집';
+  $('asOf').textContent = kstTime(t, D.date) + ' 수집';
 }
 
 // 호 상태(시안·초안·공개)에 따라 맨 위 안내 문구를 바꾼다. 자세한 한계는 바닥글로 잇는다
