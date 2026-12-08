@@ -73,7 +73,7 @@ const kjReader = (() => {
     const on = kjStore.get(KJ_KEYS.unread, false) === true;
     const toggle = bar.querySelector('[data-kit="unread"]');
     if (toggle) toggle.setAttribute('aria-pressed', String(on));
-    document.getElementById('natHeadlines')?.toggleAttribute('data-unread-only', on && news?.view === 'it');
+    $('natHeadlines')?.toggleAttribute('data-unread-only', on && news?.view === 'it');
   }
 
   function toolButton(kind, label, onClick, extra = {}) {
@@ -99,7 +99,7 @@ const kjReader = (() => {
     bar.append(saved);
     document.dispatchEvent(new CustomEvent('kj:readerbar', { detail: { bar, news } }));
     // 기사 목록 칸 안, 목록 바로 위에 둔다. 읽음 표시와 새 기사만 보기가 그 목록에 적용되고 지면 격자는 그대로 둔다
-    const list = document.getElementById('natList');
+    const list = $('natList');
     const headlines = list?.querySelector('#natHeadlines');
     if (headlines) headlines.before(bar);
     else list?.after(bar);
@@ -150,7 +150,7 @@ const kjReader = (() => {
 
   // 대화상자 틀. 제목과 닫기 단추를 같은 형식으로 쓴다
   function dialogFrame(id, title) {
-    let dialog = document.getElementById(id);
+    let dialog = $(id);
     if (!dialog) {
       dialog = el('dialog', { class: 'kj-dialog', id, 'aria-labelledby': id + 'Title' });
       const head = el('form', { method: 'dialog', class: 'kj-dialog__head' });
