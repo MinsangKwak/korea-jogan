@@ -1,6 +1,6 @@
 /* 지역 */
 .reg { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: var(--space-10); align-items: start; }
-.reg .kj-tmap { position: sticky; top: calc(var(--nav-h) + var(--space-4)); }
+.reg .kj-tmap { position: sticky; }
 .rlist h3 { margin: 0 0 var(--space-1); font-size: 1.25rem; font-weight: 900; }
 .rlist .rsum { margin: 0 0 var(--space-3); color: var(--ink-2); }
 .digest { list-style: none; margin: 0; padding: 0; }

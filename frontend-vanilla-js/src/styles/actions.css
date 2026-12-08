@@ -9,8 +9,6 @@
   min-block-size: var(--tap-min);
   max-inline-size: 100%;
   padding-inline: var(--space-3);
-  border-color: var(--line-strong);
-  color: var(--ink);
   text-align: start;
 }
 
