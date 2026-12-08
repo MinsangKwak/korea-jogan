@@ -1,12 +1,9 @@
 """발행 지면의 리소스 순서·주소·캐시 버전을 검사한다."""
 import re
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "backend-python/pipeline/build"))
 from build_edition_assets import package_editions
 
 MODULE = '<script type="module" src="src/reader.js"></script>'

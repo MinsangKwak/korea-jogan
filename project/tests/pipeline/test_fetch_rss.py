@@ -6,17 +6,12 @@ from __future__ import annotations
 
 import datetime as dt
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
-# 스크립트는 역할별 폴더(backend-python/pipeline/collect·build·publish)에 있다
-for _d in ("collect", "build", "publish"):
-    sys.path.insert(0, str(REPO / "backend-python/pipeline" / _d))
 
-import fetch_rss  # noqa: E402
+import fetch_rss
 
 RSS = """<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">

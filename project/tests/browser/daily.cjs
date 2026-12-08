@@ -3,13 +3,8 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const os = require('node:os');
-const { execFileSync } = require('node:child_process');
-const { openBrowser } = require('./browser.cjs');
-const repo = path.resolve(__dirname, '../../..');
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'jogan-daily-browser-'));
-const web = path.join(temp, 'web');
-fs.cpSync(path.join(repo, 'frontend-vanilla-js'), web, { recursive: true });
+const { MIME, buildPages, contentType, copySite, openBrowser, siteFile } = require('./browser.cjs');
+const { temp, web } = copySite('jogan-daily-browser-');
 const issues = path.join(web, 'data/issues');
 const sourceIndex = JSON.parse(fs.readFileSync(path.join(issues, 'index.json'), 'utf8'));
 const sourceIssue = JSON.parse(fs.readFileSync(path.join(issues, sourceIndex.latest + '.json'), 'utf8'));
@@ -30,14 +25,13 @@ if (!actualDraft) {
 candidate.status = 'prototype';
 fs.writeFileSync(path.join(issues, candidate.date + '.json'), JSON.stringify(candidate));
 fs.writeFileSync(path.join(issues, 'index.json'), JSON.stringify(sourceIndex));
-execFileSync('python3', ['-c', 'import sys;from pathlib import Path;sys.path.insert(0,sys.argv[1]);import build_pages as b;b.PUBLIC=Path(sys.argv[2]);b.ISSUES=b.PUBLIC/"data/issues";b.build()', path.join(repo, 'backend-python/pipeline/build'), web]);
+buildPages(web);
 const builtHome = fs.readFileSync(path.join(web, 'index.html'), 'utf8');
 const builtIndex = JSON.parse(builtHome.match(/<script type="application\/json" id="issue-index">(.*?)<\/script>/s)[1]);
 assert.equal(builtIndex.latest, candidate.date, '후보 대신 이전 공개 호를 빌드함');
 const builtIssue = JSON.parse(builtHome.match(/<script type="application\/json" id="issue-data">(.*?)<\/script>/s)[1]);
 assert.deepEqual(builtIssue, candidate, '빌드에 실제 후보 내용이 실리지 않음');
 const origin = 'http://jogan.test';
-const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon' };
 const sections = ['national', 'track', 'home', 'regions', 'media', 'politics', 'economy', 'industry', 'fiscal'];
 let browser;
 let checks = 0;
@@ -57,10 +51,9 @@ async function surface(options = {}) {
     const url = new URL(route.request().url());
     if (url.origin !== origin) {
       if (/googletagmanager|google-analytics/.test(url.hostname)) telemetry.push(url.href);
-      return route.fulfill({ status: 200, body: '', contentType: route.request().resourceType() === 'script' ? mime['.js'] : mime['.css'] });
+      return route.fulfill({ status: 200, body: '', contentType: route.request().resourceType() === 'script' ? MIME['.js'] : MIME['.css'] });
     }
-    let file = path.join(web, url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname);
-    if (!path.extname(file)) file += '.html';
+    const file = siteFile(web, url.pathname);
     try {
       let body = fs.readFileSync(file);
       if (options.brokenRender && path.extname(file) === '.html') {
@@ -70,7 +63,7 @@ async function surface(options = {}) {
           return start + JSON.stringify(broken).replace(/</g, '\\u003c') + end;
         });
       }
-      return route.fulfill({ body, contentType: mime[path.extname(file)] || 'application/octet-stream' });
+      return route.fulfill({ body, contentType: contentType(file) });
     } catch {
       if (url.pathname !== '/data/live.json') missing.push(url.pathname);
       return route.fulfill({ status: 404, body: '' });

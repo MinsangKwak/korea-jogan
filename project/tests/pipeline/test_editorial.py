@@ -7,13 +7,10 @@ import io
 import json
 from pathlib import Path
 import subprocess
-import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
-REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "backend-python/pipeline/publish"))
 import check_editorial
 
 DATE = "2026-11-04"

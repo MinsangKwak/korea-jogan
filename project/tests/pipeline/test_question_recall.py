@@ -1,11 +1,7 @@
 """복습 문제의 공개 범위와 자바스크립트 없이 제공되는 자료를 확인한다."""
-import sys
 import unittest
 from html.parser import HTMLParser
-from pathlib import Path
 
-BUILD = Path(__file__).resolve().parents[3] / "backend-python/pipeline/build"
-sys.path.insert(0, str(BUILD))
 
 from question_recall import render_recall
 

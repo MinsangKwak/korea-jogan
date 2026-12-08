@@ -2,15 +2,13 @@
 from __future__ import annotations
 
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2].parent
-sys.path.insert(0, str(ROOT / "backend-python/pipeline/build"))
 
-import build_it_extras as extras  # noqa: E402
+from fakes import FakeResponse
+import build_it_extras as extras
 
 
 def item(title, summary, url, cat="AI", outlet="테스트일보", date="2026-11-29"):
@@ -108,18 +106,11 @@ class ItExtrasTest(unittest.TestCase):
         from unittest import mock
         calls = []
 
-        class FakeOkResponse:
-            status = 206
-            def __enter__(self):
-                return self
-            def __exit__(self, *args):
-                return False
-
         def fake(request, timeout):
             calls.append(request.get_method())
             if request.get_method() == "HEAD":
                 raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, None)
-            return FakeOkResponse()
+            return FakeResponse(206)
 
         with mock.patch.object(extras.urllib.request, "urlopen", fake):
             self.assertEqual(extras.link_state("https://example.com/a"), 206)

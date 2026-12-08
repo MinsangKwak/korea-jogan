@@ -2,14 +2,9 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const os = require('node:os');
-const { execFileSync } = require('node:child_process');
-const { openBrowser } = require('./browser.cjs');
-const repo = path.resolve(__dirname, '../../..');
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'jogan-browser-'));
-const web = path.join(temp, 'web');
-fs.cpSync(path.join(repo, 'frontend-vanilla-js'), web, { recursive: true });
-execFileSync('python3', ['-c', 'import sys;from pathlib import Path;sys.path.insert(0,sys.argv[1]);import build_pages as b;b.PUBLIC=Path(sys.argv[2]);b.ISSUES=b.PUBLIC/"data/issues";b.build()', path.join(repo, 'backend-python/pipeline/build'), web]);
+const { MIME, buildPages, contentType, copySite, openBrowser, siteFile } = require('./browser.cjs');
+const { temp, web } = copySite('jogan-browser-');
+buildPages(web);
 // 화면이 실제로 쓰는 목록은 생성한 index.html에 실린 것이다.
 // data/issues/index.json에는 공개 전 초안도 들어 있어 그대로 쓰면 아침마다 결과가 달라진다
 const embedded = (id) => JSON.parse(fs.readFileSync(path.join(web, 'index.html'), 'utf8')
@@ -20,7 +15,6 @@ const latest = JSON.parse(fs.readFileSync(path.join(web, latestPath)));
 // 발행일의 지표 수와 무관하게 PC 순환·자동 넘김을 계속 검사할 6개 모의 지표
 const carouselMetrics = Array.from({ length: 6 }, (_, index) => ({ ...structuredClone(latest.nums[index % latest.nums.length]), k: '검사 지표 ' + (index + 1) }));
 const trackers = JSON.parse(fs.readFileSync(path.join(web, 'data/trackers.json'), 'utf8'));
-const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon' };
 let browser;
 let checks = 0;
 async function pageFor(options = {}) {
@@ -51,8 +45,7 @@ async function pageFor(options = {}) {
     }
     if (options.badLive && url.pathname === '/data/live.json') return route.fulfill({ json: { updatedAt: 'bad', items: [{}] } });
     if (options.slowExtras && url.pathname === '/data/corrections.json') await new Promise((resolve) => setTimeout(resolve, 2500));
-    let file = path.join(web, url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname);
-    if (!path.extname(file)) file += '.html';
+    const file = siteFile(web, url.pathname);
     try {
       let body = fs.readFileSync(file);
       if (path.extname(file) === '.html') {
@@ -64,7 +57,7 @@ async function pageFor(options = {}) {
           return open + JSON.stringify(data).replace(/</g, '\\u003c') + close;
         });
       }
-      return await route.fulfill({ body, contentType: mime[path.extname(file)] || 'application/octet-stream' });
+      return await route.fulfill({ body, contentType: contentType(file) });
     }
     catch { return route.fulfill({ status: 404, body: '' }); }
   });

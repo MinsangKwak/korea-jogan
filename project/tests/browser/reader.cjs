@@ -4,22 +4,16 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
-const os = require('node:os');
 const { execFileSync } = require('node:child_process');
-const { openBrowser } = require('./browser.cjs');
+const { BUILD, buildPages, contentType, copySite, openBrowser } = require('./browser.cjs');
 const budget = require('./budget.json');
 
-const repo = path.resolve(__dirname, '../../..');
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'jogan-reader-'));
-const web = path.join(temp, 'web');
-fs.cpSync(path.join(repo, 'frontend-vanilla-js'), web, { recursive: true });
+const { temp, web } = copySite('jogan-reader-');
 // 운영 배포와 같은 순서로 지면을 만들고 CSS·JS를 묶는다(성능 예산은 묶은 결과로 잰다)
-const build = path.join(repo, 'backend-python/pipeline/build');
-execFileSync('python3', ['-c', 'import sys;from pathlib import Path;sys.path.insert(0,sys.argv[1]);import build_pages as b;b.PUBLIC=Path(sys.argv[2]);b.ISSUES=b.PUBLIC/"data/issues";b.build()', build, web]);
+buildPages(web);
 const packed = path.join(temp, 'packed');
-execFileSync('python3', [path.join(build, 'build_edition_assets.py'), web, packed]);
+execFileSync('python3', [path.join(BUILD, 'build_edition_assets.py'), web, packed]);
 const axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8', '.xml': 'application/xml' };
 
 // 서비스 워커는 보안 맥락(localhost)의 실제 HTTP 응답에서만 동작하므로 작은 정적 서버를 띄운다
 let offline = false;
@@ -30,7 +24,7 @@ const server = http.createServer((request, response) => {
   if (url.pathname.endsWith('/')) file = path.join(file, 'index.html');
   else if (!path.extname(file)) file += '.html';
   if (!file.startsWith(packed) || !fs.existsSync(file)) { response.writeHead(404); response.end(); return; }
-  response.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' });
+  response.writeHead(200, { 'Content-Type': contentType(file) });
   response.end(fs.readFileSync(file));
 });
 

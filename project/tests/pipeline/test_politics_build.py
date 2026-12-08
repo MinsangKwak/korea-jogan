@@ -3,14 +3,12 @@ from __future__ import annotations
 
 import copy
 import json
-import sys
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
 HERE = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(HERE / "backend-python/pipeline/build"))
 
 import build_feed
 import build_pages

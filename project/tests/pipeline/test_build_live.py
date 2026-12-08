@@ -7,20 +7,15 @@ from __future__ import annotations
 import datetime as dt
 import io
 import os
-import sys
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
 
-REPO = Path(__file__).resolve().parents[3]
-# 스크립트는 역할별 폴더(backend-python/pipeline/collect·build·publish)에 있다
-for _d in ("collect", "build", "publish"):
-    sys.path.insert(0, str(REPO / "backend-python/pipeline" / _d))
 
-import build_live  # noqa: E402
-import fetch_ecos  # noqa: E402
+import build_live
+import fetch_ecos
 
 NOW = dt.datetime(2026, 10, 20, 16, 17, tzinfo=build_live.KST)
 # 통계표 코드로 어떤 원본인지 고른다

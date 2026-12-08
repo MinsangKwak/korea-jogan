@@ -1,13 +1,11 @@
 """기사·판례 지면의 정적 링크, 발행일 경계와 재빌드를 검증한다."""
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(ROOT / "backend-python/pipeline/build"))
 
 import build_case_edition as edition
 

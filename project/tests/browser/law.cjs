@@ -2,11 +2,8 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const os = require('node:os');
-const { execFileSync } = require('node:child_process');
-const { openBrowser } = require('./browser.cjs');
+const { buildPages, copySite, openBrowser } = require('./browser.cjs');
 
-const repo = path.resolve(__dirname, '../../..');
 const origin = 'https://jogan.test';
 const production = 'https://korea-jogan.com';
 const dataPath = '/law/data/';
@@ -372,16 +369,10 @@ async function adminIntegrity(browser, web) {
 }
 
 (async () => {
-  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'jogan-law-'));
+  const { temp, web } = copySite('jogan-law-');
   let browser;
   try {
-    const web = path.join(temp, 'web');
-    fs.cpSync(path.join(repo, 'frontend-vanilla-js'), web, { recursive: true });
-    const build = [
-      'import sys', 'from pathlib import Path', 'sys.path.insert(0, sys.argv[1])', 'import build_pages as pages',
-      'pages.PUBLIC = Path(sys.argv[2])', 'pages.ISSUES = pages.PUBLIC / "data/issues"', 'pages.build()',
-    ].join('\n');
-    execFileSync('python3', ['-c', build, path.join(repo, 'backend-python/pipeline/build'), web]);
+    buildPages(web);
     browser = await openBrowser();
     await coverFlow(browser, web);
     await staticCover(browser, web);

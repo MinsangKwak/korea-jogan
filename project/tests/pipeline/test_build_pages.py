@@ -7,18 +7,15 @@ from __future__ import annotations
 import json
 import re
 import shutil
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
-# 스크립트는 역할별 폴더(backend-python/pipeline/collect·build·publish)에 있다
-for _d in ("collect", "build", "publish"):
-    sys.path.insert(0, str(REPO / "backend-python/pipeline" / _d))
 
-import build_pages  # noqa: E402
-import indexnow  # noqa: E402
+from fakes import FakeResponse
+import build_pages
+import indexnow
 
 DATE = "2026-10-19"
 
@@ -265,18 +262,9 @@ class IndexNowTest(unittest.TestCase):
     def test_hub_notification_names_only_our_feed_and_never_raises(self):
         seen = []
 
-        class FakeHttpResponse:
-            status = 204
-
-            def __enter__(self):
-                return self
-
-            def __exit__(self, *args):
-                return False
-
         def opener(request, timeout=0):
             seen.append(request)
-            return FakeHttpResponse()
+            return FakeResponse(204)
 
         self.assertEqual(indexnow.notify_hub(opener), "WebSub 204: https://korea-jogan.com/feed.xml")
         self.assertEqual(seen[0].full_url, indexnow.build_feed.HUB)

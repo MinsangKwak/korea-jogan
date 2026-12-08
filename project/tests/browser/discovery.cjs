@@ -2,17 +2,10 @@
 // 검색 도착 페이지는 스크립트 없이 읽히고 모바일과 측정 제외 기준도 유지해야 한다
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
-const path = require('node:path');
-const os = require('node:os');
-const { execFileSync } = require('node:child_process');
-const { openBrowser } = require('./browser.cjs');
+const { MIME, buildPages, contentType, copySite, openBrowser, siteFile } = require('./browser.cjs');
 const { checkQuestionRecall } = require('./question-recall.cjs');
-const repo = path.resolve(__dirname, '../../..');
-const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'jogan-discovery-'));
-const web = path.join(temp, 'web');
-fs.cpSync(path.join(repo, 'frontend-vanilla-js'), web, { recursive: true });
-const pages = JSON.parse(execFileSync('python3', ['-c', 'import json,sys;from pathlib import Path;sys.path.insert(0,sys.argv[1]);import build_pages as b;b.PUBLIC=Path(sys.argv[2]);b.ISSUES=b.PUBLIC/"data/issues";written=b.build();print(json.dumps(["/"+str(p.relative_to(b.PUBLIC)).removesuffix("index.html") for p in written if p.parent!=b.PUBLIC]))', path.join(repo, 'backend-python/pipeline/build'), web], { encoding: 'utf8' }));
-const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon' };
+const { temp, web } = copySite('jogan-discovery-');
+const pages = buildPages(web);
 const origin = 'http://jogan.test';
 let browser;
 let checks = 0;
@@ -32,11 +25,10 @@ async function surface(options = {}) {
     const url = new URL(route.request().url());
     if (url.origin !== origin) {
       external.push(url.href);
-      return route.fulfill({ status: 200, body: '', contentType: route.request().resourceType() === 'script' ? mime['.js'] : mime['.css'] });
+      return route.fulfill({ status: 200, body: '', contentType: route.request().resourceType() === 'script' ? MIME['.js'] : MIME['.css'] });
     }
-    let file = path.join(web, url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname);
-    if (!path.extname(file)) file += '.html';
-    try { return route.fulfill({ body: fs.readFileSync(file), contentType: mime[path.extname(file)] || 'application/octet-stream' }); }
+    const file = siteFile(web, url.pathname);
+    try { return route.fulfill({ body: fs.readFileSync(file), contentType: contentType(file) }); }
     catch { missing.push(url.pathname); return route.fulfill({ status: 404, body: '' }); }
   });
   return { page, context, errors, missing, external };

@@ -6,14 +6,11 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
-import sys
 import tempfile
 import unittest
 from unittest.mock import Mock, patch
 
 REPO = Path(__file__).resolve().parents[3]
-for folder in ('backend-python/pipeline/collect', 'backend-python/pipeline/publish', 'project/tools'):
-    sys.path.insert(0, str(REPO / folder))
 import compose_issue
 import install_browser
 import publish_pending

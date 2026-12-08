@@ -2,7 +2,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { openBrowser } = require('./browser.cjs');
+const { MIME, contentType, openBrowser, siteFile } = require('./browser.cjs');
 const web = path.resolve(__dirname, '../../../frontend-vanilla-js');
 
 function publishedIndex() {
@@ -21,7 +21,6 @@ const gis = `window.google={accounts:{oauth2:{initTokenClient(options){return {r
   window.testDeny=()=>options.callback({error:'access_denied'});
   window.testPopup=()=>options.error_callback({type:'popup_closed'});
 }}},hasGrantedAllScopes:(result,...scopes)=>scopes.every(scope=>(result.scope||'').split(' ').includes(scope)),revoke:()=>{window.testRevoked=true}}}};`;
-const mime = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json' };
 let browser;
 let count = 0;
 const row = (metrics, dimension) => ({ metricValues: metrics.map((value) => ({ value: String(value) })), dimensionValues: dimension === undefined ? [] : [].concat(dimension).map((value) => ({ value })) });
@@ -130,9 +129,9 @@ async function fixture(options = {}) {
     // 배포용 기본 클라이언트 ID와 상관없이 미설정 상태부터 검사한다
     // 배포본에는 공개된 호만 올라가므로, 아침 발행 전 dev의 초안은 색인에서 뺀다
     if (url.pathname === '/data/issues/index.json') return route.fulfill({ json: publishedIndex() });
-    if (url.pathname === '/admin/config.js') return route.fulfill({ body: fs.readFileSync(path.join(web, 'admin/config.js'), 'utf8').replace(/clientId: '[^']*'/, "clientId: ''"), contentType: mime['.js'] });
-    let file = path.join(web, url.pathname.endsWith('/') ? url.pathname + 'index.html' : url.pathname);
-    try { return await route.fulfill({ body: fs.readFileSync(file), contentType: mime[path.extname(file)] || 'application/octet-stream' }); }
+    if (url.pathname === '/admin/config.js') return route.fulfill({ body: fs.readFileSync(path.join(web, 'admin/config.js'), 'utf8').replace(/clientId: '[^']*'/, "clientId: ''"), contentType: MIME['.js'] });
+    const file = siteFile(web, url.pathname);
+    try { return await route.fulfill({ body: fs.readFileSync(file), contentType: contentType(file) }); }
     catch { return route.fulfill({ status: 404, body: '' }); }
   });
   await page.goto('http://jogan.test/admin/');

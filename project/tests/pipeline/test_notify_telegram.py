@@ -2,19 +2,13 @@
 from __future__ import annotations
 
 import io
-import json
-import subprocess
 import sys
-import tempfile
 import unittest
 import urllib.error
 import urllib.parse
-from pathlib import Path
 
-REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "backend-python/pipeline" / "publish"))
-
-import notify_telegram  # noqa: E402
+from fakes import FakeResponse, IssueRepoCase
+import notify_telegram
 
 DATE = "2026-11-17"
 ENV = {"TELEGRAM_BOT_TOKEN": "123:SECRET", "TELEGRAM_CHAT_ID": "@jogan"}
@@ -32,45 +26,10 @@ def issue(status="published", auto=True):
     return data
 
 
-class FakeHttpResponse:
-    def __init__(self, status=200):
-        self.status = status
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *args):
-        return False
-
-
-class NotifyTest(unittest.TestCase):
-    def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        self.root = Path(self.tmp.name)
-        self.git("init", "-q", "-b", "main")
-        self.git("config", "user.email", "test@example.com")
-        self.git("config", "user.name", "test")
-        self.requests = []
-
-    def tearDown(self):
-        self.tmp.cleanup()
-
-    def git(self, *args):
-        return subprocess.run(["git", *args], cwd=self.root, check=True, capture_output=True, text=True).stdout.strip()
-
-    def commit(self, data, latest=DATE):
-        folder = self.root / notify_telegram.ISSUES
-        folder.mkdir(parents=True, exist_ok=True)
-        if data is not None:
-            (folder / f"{data['date']}.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-        (folder / "index.json").write_text(json.dumps({"latest": latest, "issues": [latest]}), encoding="utf-8")
-        self.git("add", "-A")
-        self.git("commit", "-q", "--allow-empty", "-m", "c")
-        return self.git("rev-parse", "HEAD")
-
+class NotifyTest(IssueRepoCase):
     def opener(self, request, timeout=0):
         self.requests.append(request)
-        return FakeHttpResponse()
+        return FakeResponse()
 
     def run_once(self, before, after, env=ENV, opener=None):
         return notify_telegram.run(before, after, root=self.root, env=env, opener=opener or self.opener, pause=lambda _: None, wait=0)
@@ -142,7 +101,7 @@ class NotifyTest(unittest.TestCase):
             self.requests.append(request)
             if request.get_method() == "HEAD":
                 raise urllib.error.HTTPError(request.full_url, 404, "Not Found", {}, io.BytesIO())
-            return FakeHttpResponse()
+            return FakeResponse()
 
         self.assertIn("보내지 않음", self.run_once(before, after, opener=closed))
         self.assertEqual(self.sent(), [])
@@ -153,7 +112,7 @@ class NotifyTest(unittest.TestCase):
 
         def broken(request, timeout=0):
             if request.get_method() == "HEAD":
-                return FakeHttpResponse()
+                return FakeResponse()
             raise urllib.error.HTTPError(request.full_url, 403, "Forbidden", {}, io.BytesIO())
 
         out = io.StringIO()

@@ -7,7 +7,6 @@ from __future__ import annotations
 import datetime as dt
 import io
 import json
-import sys
 import tempfile
 import unittest
 import unittest.mock
@@ -15,9 +14,8 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "backend-python/pipeline/build"))
 
-import build_visits  # noqa: E402
+import build_visits
 
 # KST 2026-11-28 06:05에 돌면 어제(11-27)까지 담는다
 NOW = dt.datetime(2026, 11, 28, 6, 5, tzinfo=build_visits.KST)
@@ -97,7 +95,7 @@ class BuildVisitsTest(unittest.TestCase):
             self.assertNotIn(number, out.getvalue())
 
     def test_reuse_without_token_asks_ga4(self):
-        with tempfile.TemporaryDirectory() as tmp, unittest.mock.patch.dict("os.environ", {}, clear=True):
+        with unittest.mock.patch.dict("os.environ", {}, clear=True):
             with redirect_stdout(io.StringIO()):
                 self.assertIsNone(build_visits.previous_visits())
 

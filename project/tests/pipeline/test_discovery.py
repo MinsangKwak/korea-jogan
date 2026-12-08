@@ -5,7 +5,6 @@ import copy
 import json
 import re
 import shutil
-import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
@@ -14,7 +13,6 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 REPO = Path(__file__).resolve().parents[3]
-sys.path.insert(0, str(REPO / "backend-python/pipeline/build"))
 
 import build_discovery
 import build_feed

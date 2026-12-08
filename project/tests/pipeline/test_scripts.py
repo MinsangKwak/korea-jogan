@@ -9,7 +9,6 @@ import io
 import json
 import shutil
 import struct
-import sys
 import tempfile
 import unittest
 import xml.dom.minidom
@@ -17,15 +16,12 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[3]
-# 스크립트는 역할별 폴더(backend-python/pipeline/collect·build·publish)에 있다
-for _d in ("collect", "build", "publish"):
-    sys.path.insert(0, str(REPO / "backend-python/pipeline" / _d))
 
-import approve  # noqa: E402
-import build_feed  # noqa: E402
-import build_tokens  # noqa: E402
-import ecos_nums  # noqa: E402
-import validate  # noqa: E402
+import approve
+import build_feed
+import build_tokens
+import ecos_nums
+import validate
 
 DATE = "2026-10-19"
 
