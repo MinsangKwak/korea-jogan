@@ -5,7 +5,8 @@ import re
 import subprocess
 from datetime import date
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+
+from json_file import write_json
 
 
 START = "2025-01-01"
@@ -114,13 +115,7 @@ def main():
              "원자료에서 확인한 단계별 시행일도 포함합니다. 개별 조문과 미수록 판본의 일정은 원문에서 확인하세요.")
     output = dict(asOf=cutoff, coverage=scope, source=SOURCE, revision=revision,
                   archiveDate=archive_date, officialSource=SOURCE_LIST, laws=laws)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=args.output.parent, delete=False) as out:
-        json.dump(output, out, ensure_ascii=False, separators=(",", ":"))
-        out.write("\n")
-        name = out.name
-    Path(name).chmod(0o644)
-    Path(name).replace(args.output)
+    write_json(args.output, output, separators=(",", ":"))
     print(f"{len(laws):,} law versions and effective dates written to {args.output}")
 
 

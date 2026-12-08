@@ -11,7 +11,6 @@
 from __future__ import annotations
 
 import datetime as dt
-import html
 import json
 import re
 import shutil
@@ -19,7 +18,9 @@ import sys
 from pathlib import Path
 from urllib.parse import quote, urlencode
 
+from build_it_extras import esc
 from build_security import secure_page
+from build_weather import month_day
 import build_change_strip
 import build_politics
 import build_case_edition
@@ -44,10 +45,6 @@ LEAD_H1 = re.compile(r'(<h1 id="leadH">).*?(</h1>)', re.S)
 NEWS_MAX = 12
 REGION_MAX = 17
 DESC_MAX = 150
-
-
-def esc(s) -> str:
-    return html.escape(str(s or ""), quote=True)
 
 
 def clip(s: str, n: int = DESC_MAX) -> str:
@@ -225,11 +222,6 @@ def with_article(page: str, issue: dict, url: str, desc: str) -> str:
     return page[: m.start()] + block + page[m.end():]
 
 
-def month_day(date: str) -> str:
-    day = dt.date.fromisoformat(date)
-    return f"{day.month}월 {day.day}일"
-
-
 def with_today_line(page: str, text: str) -> str:
     """머리기사 위의 한 줄. 화면 스크립트가 같은 문구로 다시 채운다."""
     if not LEAD_TODAY.search(page):
@@ -259,7 +251,7 @@ def it_summary(issue: dict) -> str:
     if not items:
         return '<p class="paper-width">이 호에는 IT 기사가 없습니다. <a href="#home">종합 뉴스 읽기</a></p>'
     # 기사별 고정 페이지가 있는 기사는 그 주소로 잇고, 원문은 옆에 따로 둔다
-    pages = {id(item): slug for _, item, slug in build_discovery.it_rows([issue])}
+    pages = {id(item): slug for _, item, slug in build_it_extras.it_rows([issue])}
     rows = []
     for item in items:
         slug = pages.get(id(item))
@@ -342,7 +334,7 @@ def issue_page(template: str, issue: dict, index: dict) -> str:
 def with_discovery_links(page: str, issue: dict, index: dict) -> str:
     dates = index["issues"]
     position = dates.index(issue["date"])
-    links = ['<a href="/it/">최근 IT 브리핑</a>'] if build_discovery.it_rows([issue]) else []
+    links = ['<a href="/it/">최근 IT 브리핑</a>'] if build_it_extras.it_rows([issue]) else []
     links += [('<a href="/politics/">질문으로 읽는 정치 뉴스</a>'),
              ('<a href="/topics/">이슈별 진행 상황</a>'),
              ('<a href="/indicators/">경제 지표와 지난 기록</a>'),

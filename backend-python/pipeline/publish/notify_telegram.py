@@ -114,18 +114,25 @@ def send(text: str, token: str, chat: str, opener=urllib.request.urlopen) -> boo
     return False
 
 
-def run(before: str, after: str, dry_run: bool = False, wait: int = 240, root: Path = ROOT, env=None,
-        opener=urllib.request.urlopen, pause=time.sleep) -> str:
-    env = os.environ if env is None else env
+def newly_published(before: str, after: str, root: Path = ROOT) -> tuple[dict | None, str]:
+    """발행으로 새로 공개된 최신 호. 보낼 호가 없으면 (None, 건너뛴 이유)."""
     index = show(after, f"{ISSUES}/index.json", root)
     date = index.get("latest") if isinstance(index, dict) else None
     if not isinstance(date, str):
-        return "최신 호를 찾지 못해 건너뜀"
-    path = f"{ISSUES}/{date}.json"
-    issue = show(after, path, root)
-    previous_path = f"{frontend_at(root, before)}/data/issues/{date}.json"
-    if not should_send(show(before, previous_path, root), issue):
-        return f"{date}호는 새로 공개한 호가 아니어서 건너뜀"
+        return None, "최신 호를 찾지 못해 건너뜀"
+    issue = show(after, f"{ISSUES}/{date}.json", root)
+    if not should_send(show(before, f"{frontend_at(root, before)}/data/issues/{date}.json", root), issue):
+        return None, f"{date}호는 새로 공개한 호가 아니어서 건너뜀"
+    return issue, ""
+
+
+def run(before: str, after: str, dry_run: bool = False, wait: int = 240, root: Path = ROOT, env=None,
+        opener=urllib.request.urlopen, pause=time.sleep) -> str:
+    env = os.environ if env is None else env
+    issue, skipped = newly_published(before, after, root)
+    if issue is None:
+        return skipped
+    date = issue["date"]
     text = message(issue)
     if dry_run:
         print(text)

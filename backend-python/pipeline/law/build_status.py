@@ -4,7 +4,8 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+
+from json_file import write_json
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[2] / "frontend-vanilla-js/law/data"
@@ -73,16 +74,7 @@ def main():
         if not output.exists() or json.loads(output.read_bytes()) != status:
             parser.exit(1, "법률 자료와 검수 목록이 다릅니다. build_status.py로 다시 생성하세요.\n")
         return
-    with NamedTemporaryFile("w", encoding="utf-8", dir=args.data, delete=False) as handle:
-        temporary = Path(handle.name)
-        try:
-            json.dump(status, handle, ensure_ascii=False, indent=2)
-            handle.write("\n")
-            handle.close()
-            temporary.chmod(0o644)
-            temporary.replace(output)
-        finally:
-            temporary.unlink(missing_ok=True)
+    write_json(output, status, indent=2)
 
 
 if __name__ == "__main__":

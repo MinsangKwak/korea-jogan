@@ -10,7 +10,9 @@ import hashlib
 import html
 import re
 import sys
+import unicodedata
 from pathlib import Path
+from urllib.parse import urlsplit
 
 PUBLIC = Path(__file__).resolve().parents[3] / "frontend-vanilla-js"
 CSP_META = re.compile(r'\s*<meta\b(?=[^>]*http-equiv=["\']Content-Security-Policy["\'])[^>]*>', re.I)
@@ -23,6 +25,26 @@ INLINE_SCRIPT = re.compile(r"<!--.*?-->|<script\b(?P<attrs>[^>]*)>(?P<body>.*?)<
 ATTRIBUTE = re.compile(r"""([^\s=/>]+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>]+))?""")
 EXECUTABLE_TYPES = ("", "module", "text/javascript", "application/javascript")
 PAGE_KINDS = ("reader", "admin", "law")
+
+
+ASCII_UNSAFE = re.compile(r"[\x00-\x20\x7f\\]")
+
+
+def safe_url(value) -> str:
+    # 지면 스크립트(ui.js safeSourceHref)와 같은 규칙: 유니코드 공백·제어·서식 문자(NBSP, U+202E 등)와 호스트의 %는 받지 않는다
+    if not isinstance(value, str) or ASCII_UNSAFE.search(value):
+        return ""
+    # ASCII 밖의 글자가 있을 때만 유니코드 범주를 본다(공개 주소 대부분은 ASCII라 글자별 조회를 건너뛴다)
+    if not value.isascii() and any(unicodedata.category(char)[0] in "ZC" for char in value):
+        return ""
+    try:
+        parsed = urlsplit(value)
+        if parsed.scheme.lower() not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password or "%" in parsed.netloc:
+            return ""
+        parsed.port
+    except ValueError:
+        return ""
+    return value
 
 
 def inline_script_hashes(page: str) -> list[str]:

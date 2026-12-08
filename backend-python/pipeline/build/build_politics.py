@@ -8,7 +8,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import build_discovery as discovery
-from build_discovery import date_html, date_value, esc, heading, safe_url
+from build_discovery import date_html, date_value, esc, heading
+from build_security import safe_url
 from question_recall import render_recall
 
 

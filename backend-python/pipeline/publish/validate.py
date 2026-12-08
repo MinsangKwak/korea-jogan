@@ -243,16 +243,22 @@ def check_late(name: str, issue: dict, day: dt.date, collected: dt.datetime) -> 
     return errors
 
 
+def read_items(path: Path) -> dict | None:
+    """items 배열을 가진 JSON 객체. 읽지 못하거나 꼴이 다르면 None."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, OSError):
+        return None
+    return data if isinstance(data, dict) and isinstance(data.get("items"), list) else None
+
+
 def check_trackers() -> list[str]:
     """추적 사안은 제목·상태·기간·단계가 있어야 하고, 날짜와 링크 꼴이 맞아야 한다."""
     path = ROOT / "frontend-vanilla-js" / "data" / "trackers.json"
     if not path.exists():
         return []
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(data, dict) or not isinstance(data.get("items"), list):
-            raise ValueError("items 배열 없음")
-    except (ValueError, OSError):
+    data = read_items(path)
+    if data is None:
         return ["trackers.json 형식 오류"]
     errors: list[str] = []
     if not DATE_RE.match(str(data.get("updated", ""))):
@@ -308,13 +314,10 @@ def check_corrections(dates: list[str]) -> list[str]:
     path = ROOT / "frontend-vanilla-js" / "data" / "corrections.json"
     if not path.exists():
         return ["corrections.json 파일 없음"]
-    errors: list[str] = []
-    try:
-        data = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(data, dict) or not isinstance(data.get("items"), list):
-            raise ValueError("items 배열 없음")
-    except (ValueError, OSError):
+    data = read_items(path)
+    if data is None:
         return ["corrections.json 형식 오류"]
+    errors: list[str] = []
     for i, c in enumerate(data["items"]):
         if not isinstance(c, dict):
             errors.append(f"corrections.json: items[{i}] 객체가 아님")

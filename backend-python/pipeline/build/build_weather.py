@@ -5,7 +5,8 @@ import datetime as dt
 import re
 import xml.etree.ElementTree as ET
 
-from build_discovery import REGIONS, date_value, safe_url
+from build_discovery import REGIONS, date_value
+from build_security import safe_url
 
 
 SPREAD = re.compile(r'<aside id="weatherSpread"[^>]*>.*?</aside>', re.S)

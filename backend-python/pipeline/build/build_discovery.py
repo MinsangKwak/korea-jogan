@@ -4,10 +4,9 @@ from __future__ import annotations
 import datetime as dt
 import html
 import re
-import unicodedata
-from urllib.parse import urlsplit
-
 import build_it_extras
+from build_it_extras import it_rows
+from build_security import safe_url
 
 
 INDICATORS = (
@@ -45,26 +44,6 @@ def date_value(value) -> str:
         return ""
     try:
         dt.date.fromisoformat(value)
-    except ValueError:
-        return ""
-    return value
-
-
-ASCII_UNSAFE = re.compile(r"[\x00-\x20\x7f\\]")
-
-
-def safe_url(value) -> str:
-    # 지면 스크립트(ui.js safeSourceHref)와 같은 규칙: 유니코드 공백·제어·서식 문자(NBSP, U+202E 등)와 호스트의 %는 받지 않는다
-    if not isinstance(value, str) or ASCII_UNSAFE.search(value):
-        return ""
-    # ASCII 밖의 글자가 있을 때만 유니코드 범주를 본다(공개 주소 대부분은 ASCII라 글자별 조회를 건너뛴다)
-    if not value.isascii() and any(unicodedata.category(char)[0] in "ZC" for char in value):
-        return ""
-    try:
-        parsed = urlsplit(value)
-        if parsed.scheme.lower() not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password or "%" in parsed.netloc:
-            return ""
-        parsed.port
     except ValueError:
         return ""
     return value
@@ -453,17 +432,6 @@ def compare(issue: dict, theme: dict, slug: str) -> dict:
     return page(f"compare/{slug}/index.html", f'{short_title(theme["title"])} · {date} 보도 비교', lead, content, date, "theme")
 
 
-def it_rows(issues: list[dict]) -> list[tuple[dict, dict, str]]:
-    """공개 호의 IT 기사를 (호, 기사, 주소 조각)으로 최신 호부터 돌려준다. 주소는 발행일과 지면 순서로 만든다."""
-    rows = []
-    for issue in issues:
-        items = (issue.get("it") or {}).get("items") or []
-        for number, item in enumerate(items, 1):
-            if isinstance(item, dict) and item.get("title") and item.get("summary") and safe_url(item.get("url")):
-                rows.append((issue, item, f'{issue["date"]}-{number:02d}'))
-    return rows
-
-
 def it_article(issue: dict, item: dict, slug: str, siblings: list[tuple[dict, dict, str]], related: list[dict] | None = None) -> dict:
     date = issue["date"]
     meta = (f'{esc(item.get("cat") or "IT")} · {esc(item.get("outlet") or "매체 미기록")} · 보도 {date_html(item.get("date"))}'
@@ -609,7 +577,7 @@ def how_diagram() -> str:
 
 def how(issues: list[dict]) -> dict:
     """채용 담당자와 AI 도구가 3분 안에 구조를 파악하도록 수집에서 공개까지를 한 장에 정리한다."""
-    rows = build_it_extras.it_rows(issues)
+    rows = it_rows(issues)
     latest = issues[0]["date"] if issues else ""
     first = issues[-1]["date"] if issues else ""
     lead = "서버·DB 없이 GitHub Actions와 Pages만으로 매일 06시 신문을 만들고 확인하는 과정입니다."

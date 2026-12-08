@@ -82,13 +82,12 @@ def first_sentence(text: str, limit: int = 120) -> str:
 
 
 def it_rows(issues: list[dict]) -> list[tuple[dict, dict, str]]:
-    """공개 호의 IT 기사를 (호, 기사, 주소 조각)으로 최신 호부터 돌려준다. build_discovery.it_rows와 같은 규칙이다."""
+    """공개 호의 IT 기사를 (호, 기사, 주소 조각)으로 최신 호부터 돌려준다. 주소는 발행일과 지면 순서로 만든다."""
     rows = []
     for issue in issues:
         items = (issue.get("it") or {}).get("items") or []
         for number, item in enumerate(items, 1):
-            url = item.get("url") if isinstance(item, dict) else None
-            if isinstance(item, dict) and item.get("title") and item.get("summary") and isinstance(url, str) and url.startswith(("https://", "http://")):
+            if isinstance(item, dict) and item.get("title") and item.get("summary") and build_security.safe_url(item.get("url")):
                 rows.append((issue, item, f'{issue["date"]}-{number:02d}'))
     return rows
 
