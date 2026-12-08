@@ -76,7 +76,6 @@
 .news-edition .kj-sec, .news-edition #national.kj-sec { padding-block: var(--edition-space); }
 .news-edition .kj-sechead { margin-bottom: clamp(1.6rem, 3vw, 2.8rem); }
 .news-edition .kj-sechead .kj-label { padding: 0; background: none; }
-.news-edition #national .nat-reading .kj-reading { max-width: 36em; line-height: 1.9; }
 .news-edition .kj-lead__stand { max-width: 36em; line-height: 1.85; }
 
 @media (max-width: 52rem) {

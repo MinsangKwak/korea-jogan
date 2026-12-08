@@ -4,13 +4,9 @@
   --surface: var(--press-tint);
   --surface-raised: var(--press-panel);
   --ink: var(--press-ink);
-  --ink-2: #49483f;
   --ink-3: var(--press-muted);
   --line: var(--press-rule);
-  --line-strong: #817f72;
   --brand: var(--press-accent);
-  --brand-strong: #66271f;
-  --brand-soft: #f0e3da;
   --on-brand: var(--press-on-accent);
   --focus: var(--press-focus);
   --font-serif: var(--press-serif);
@@ -18,16 +14,12 @@
   --gutter: clamp(16px, 3.5vw, 52px);
 }
 :root[data-theme="dark"] .news-edition {
-  --ink-2: #dedace;
   --line-strong: #93958a;
-  --brand-strong: #ffd3c8;
-  --brand-soft: #442d2a;
 }
 .news-edition .kj-mast {
   border-bottom: 0;
   background: var(--bg);
 }
-.news-edition .kj-mast__in { padding-block: clamp(.65rem, 1.5vw, 1.1rem); }
 .news-edition .kj-mast .kj-mast__logo { letter-spacing: -.075em; }
 .news-edition .kj-mast .kj-mast__logo small { letter-spacing: .02em; }
 .news-edition .kj-cats {
@@ -233,7 +225,6 @@
   .case-edition__shortcuts { margin-top: .45rem; }
 }
 @media (max-width: 480px) {
-  .news-edition #home { padding-top: 1rem; }
   .case-edition__lookup { padding: .75rem .85rem .25rem; }
   .case-edition__mast { padding-bottom: .25rem; }
   .case-edition__spread { margin-top: .55rem; }

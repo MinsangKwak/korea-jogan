@@ -14,29 +14,21 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: var(--reading-gap);
 }
 /* 기사 목록이 없는 한 건짜리 분야는 오른쪽을 비우지 않고 본문이 지면 너비를 다 쓴다 */
 .news-edition #national #natList.nat-board--single { grid-template-columns: minmax(0, 1fr); }
 .news-edition #national #natList.nat-board--single .nat-reading .kj-reading { max-width: none; }
 .nat-reading { min-width: 0; scroll-margin-top: var(--anchor-clearance, 120px); }
 .news-edition #national .nat-reading .kj-newscard {
-  gap: var(--space-3);
-  border: 0;
   border-block-start: 3px solid var(--brand);
   border-radius: 0;
-  background: transparent;
-  padding: var(--space-4) 0 0;
 }
 .news-edition #national .nat-reading h3 {
-  max-width: 27em;
   font-size: clamp(1.25rem, 1.1rem + 1vw, 1.85rem);
   line-height: 1.44;
 }
 .news-edition #national .nat-reading .kj-reading {
-  max-width: 39em;
   font-size: 1rem;
-  line-height: 1.8;
 }
 .nat-original {
   display: inline-flex;
@@ -93,9 +85,6 @@
 .nat-headline[aria-pressed="true"] .nat-headline__state { display: inline; }
 @media (min-width: 1000px) {
   .news-edition #national .nat-heading { grid-template-columns: minmax(0, 1fr) auto; }
-  .news-edition #national #natList:not(.nat-board--single) {
-    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  }
 }
 
 .edition-search {

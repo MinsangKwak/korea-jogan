@@ -1,10 +1,7 @@
 /* 뉴스 지면: 본문을 먼저 읽고 비교할 수 있는 여백과 문장 폭 */
 .news-edition {
-  --wrap: 1360px;
-  --gutter: clamp(16px, 3.2vw, 44px);
   --reading-gap: clamp(20px, 2.5vw, 36px);
   --reading-inset: clamp(20px, 2vw, 28px);
-  --anchor-clearance: calc(var(--nav-h) + 56px);
   --radius-md: 8px;
   --radius-sm: 4px;
   line-height: 1.8;
@@ -42,13 +39,9 @@
 .news-edition .kj-sechead > p > strong { font-weight: 700; }
 .news-edition .kj-sechead__meta { font-size: .85rem; }
 
-/* 이동 메뉴는 선택 표시와 링크 이름으로 구분한다 */
-.news-edition .news-sticky { box-shadow: var(--shadow-sticky); }
-.news-edition .kj-cats { background: var(--surface-raised); }
 .news-edition .kj-cats ul { gap: 4px; }
-.news-edition .kj-cats a { padding-inline: clamp(10px, 1.4vw, 22px); font-size: .9rem; }
+.news-edition .kj-cats a { font-size: .9rem; }
 .news-edition .kj-cats a:hover { background: var(--surface); }
-.news-edition .kj-cats a[aria-current="true"] { background: var(--brand-soft); }
 .news-edition .kj-cats a:focus-visible { outline-offset: -3px; }
 .news-edition .tracking-bar { background: var(--bg); }
 .news-edition .tracking-bar > div { min-height: 44px; }
@@ -119,31 +112,26 @@
 .news-edition .kj-reading__lead { font-weight: 700; }
 .news-edition .kj-figs li { padding: 4px 8px; font-size: .83rem; }
 .news-edition .kj-newscard__src { padding-top: 9px; border-top: 1px solid var(--line); font-size: .83rem; }
-.news-edition .kj-more .kj-btn { min-height: 44px; padding-block: 8px; background: var(--surface-raised); color: var(--brand); border-color: var(--brand); }
+.news-edition .kj-more .kj-btn { min-height: 44px; padding-block: 8px; }
 .news-edition .kj-more .kj-btn:hover { background: var(--brand-soft); }
 
 /* 대표 기사와 오늘의 숫자 */
-.news-edition #home { border-block: 1px solid var(--line); background: var(--surface); }
+.news-edition #home { border-block: 1px solid var(--line); }
 .news-edition .hero { padding-block: clamp(34px, 4vw, 62px); }
 .news-edition .kj-lead h1 {
   font-size: clamp(1.65rem, calc(1.4rem + 1.3vw), 2.5rem);
   line-height: 1.41;
-  max-width: 34rem;
 }
-.news-edition .kj-lead__stand { max-width: 36rem; font-size: 1.03rem; }
-.news-edition .kj-facts { gap: 14px; border: 0; padding-block: 14px; }
-.news-edition .kj-facts li { padding: 12px 14px; border-top: 2px solid var(--line-strong); background: var(--surface-raised); }
-.news-edition .kj-facts .v { color: var(--brand); }
+.news-edition .kj-lead__stand { font-size: 1.03rem; }
+.news-edition .kj-facts { border: 0; padding-block: 14px; }
+.news-edition .kj-facts li { border-top: 2px solid var(--line-strong); }
 .news-edition .news-quick {
-  background: var(--surface-raised);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
   margin-bottom: 0;
 }
 .news-edition .news-quick a { align-content: start; border-color: var(--line); }
 .news-edition .news-quick a:hover { color: var(--brand); background: var(--brand-soft); }
 .news-edition .news-quick a:focus-visible { outline-offset: -3px; }
-.news-edition .news-quick b { font-size: 1.45rem; color: var(--brand); }
+.news-edition .news-quick b { font-size: 1.45rem; }
 .news-edition .news-quick span, .news-edition .news-quick small { font-size: .85rem; }
 .news-edition .news-quick .news-quick__change { color: var(--ink); font-weight: 700; }
 .news-edition .news-quick .news-quick__base { overflow-wrap: anywhere; }
@@ -178,7 +166,6 @@
 .news-edition .kj-tmap__label { font-size: .85rem; }
 .news-edition .kj-foot { border-top-color: var(--brand); }
 
-
 @media (min-width: 1080px) {
   .news-edition .nat-flow > ol {
     display: grid;
@@ -188,11 +175,9 @@
   .news-edition .nat-flow:not([open]) > ol { display: none; }
 }
 
-
-
 @media (max-width: 900px) {
   .news-edition .kj-cats ul { gap: 0; }
-  .news-edition .kj-cats a { justify-content: center; padding-inline: 4px; font-size: .8rem; }
+  .news-edition .kj-cats a { justify-content: center; font-size: .8rem; }
   .news-edition .kj-live__list { grid-template-columns: minmax(0, 1fr); }
   .news-edition .kj-live__list li { padding-block: 2px; }
   .news-edition .discovery-links { gap: 0 16px; }

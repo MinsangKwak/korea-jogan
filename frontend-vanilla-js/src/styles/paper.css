@@ -41,7 +41,6 @@ html.big { --shell-unit: 20px; }
   color: var(--mast-text);
   text-decoration: none;
   font: 800 clamp(calc(1.35 * var(--shell-unit)), 2.4vw, calc(2 * var(--shell-unit)))/1.2 var(--press-serif, Georgia, serif);
-  letter-spacing: -.065em;
 }
 .paper-brand img { width: 1.28em; height: 1.28em; }
 .paper-settings { display: flex; flex-wrap: wrap; gap: 0 calc(.55 * var(--shell-unit)); }
@@ -191,7 +190,6 @@ html.big { --shell-unit: 20px; }
 .discovery-main .discovery-head, .law-paper :is(.cal-intro,.desk-lead) { border-bottom: 2px solid var(--press-ink); }
 .discovery-main .discovery-grid { gap: 0 clamp(1.4rem, 4vw, 3rem); }
 .discovery-main .discovery-card { background: transparent; padding: 1.45rem 0; border: 0; border-top: 1px solid var(--press-rule); }
-.discovery-main .discovery-kicker, .law-paper .cal-kicker { color: var(--press-accent); }
 .news-edition .edition-dateline .kj-mast__meta { column-gap: .6rem; color: var(--press-muted); }
 .edition-dateline #issueDate { color: var(--press-ink); }
 .news-edition .edition-dateline .kj-status {
@@ -403,7 +401,7 @@ html.big { --shell-unit: 20px; }
 @media (max-width: 740px) {
   .news-edition #national #natCtrl { display: none; }
   .news-edition .nat-mobile-tools {
-    display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+    display: flex; justify-content: space-between; gap: .5rem;
     flex-wrap: wrap; padding: .5rem 0; margin: 0 0 1rem; border-bottom: 1px solid var(--press-rule); font-size: .9rem;
   }
   .nat-mobile-tools label { display: flex; align-items: center; gap: .6rem; font-weight: 700; }
