@@ -125,15 +125,19 @@
   position: sticky; top: var(--topic-tabs-top, 7.5rem); z-index: 20; margin: 0 0 var(--space-8); padding: 0; border: 0;
   background: var(--color-bg); box-shadow: 0 0 0 100vmax var(--color-bg); clip-path: inset(0 -100vmax);
 }
-.discovery-main .topic-tabs__list { display: flex; width: 100%; max-width: none; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--color-border); }
+.discovery-main .topic-tabs__list { display: flex; gap: var(--space-2); width: 100%; max-width: none; padding: var(--space-3) 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--color-border); padding-inline: 4px; scroll-padding-inline: var(--space-4); }
 .topic-tabs__list::-webkit-scrollbar { display: none; }
+/* 구역 이동: 알약 모양 칩. 지금 읽는 구역은 보라 테두리와 옅은 보라 바탕 */
 .discovery-main .topic-tabs a {
-  flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-width: max-content; min-height: var(--tap); padding: 0 var(--space-4);
-  margin-bottom: -1px; font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent;
+  flex: none; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 40px; padding: 0 var(--space-4);
+  font-size: var(--text-sm); font-weight: 700; color: var(--color-text-muted); text-decoration: none; white-space: nowrap;
+  background: color-mix(in srgb, var(--color-surface) 70%, transparent); border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+  transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
-.discovery-main .topic-tabs a:hover { color: var(--color-text); background: var(--color-sunken); }
-.discovery-main .topic-tabs a[aria-current] { color: var(--color-brand-text); border-bottom-color: var(--color-brand-text); font-weight: 800; }
+.discovery-main .topic-tabs a:hover { color: var(--color-text); border-color: var(--color-edge); background: var(--color-sunken); }
+.discovery-main .topic-tabs a[aria-current] { color: var(--color-brand-text); background: var(--color-brand-subtle); border-color: var(--color-brand-text); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-brand) 18%, transparent); }
 .topic-tabs small { padding: 0 6px; border-radius: var(--radius-pill); background: var(--color-sunken); font-size: var(--text-xs); color: var(--color-text-subtle); }
+.topic-tabs a[aria-current] small { background: color-mix(in srgb, var(--color-brand) 25%, transparent); color: var(--color-brand-text); }
 
 /* 구역 머리: 작은 머리말 + 육각 표식 제목 + 안내 한 줄 */
 .topic-section { margin-top: var(--space-16, 4rem); scroll-margin-top: calc(var(--topic-tabs-top, 7.5rem) + 4rem); }
@@ -266,7 +270,17 @@
 @keyframes step-pulse { 50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-brand) 10%, transparent); } }
 .topic-more-box[open] > :not(summary) { animation: more-in .3s ease both; }
 @keyframes more-in { from { opacity: 0; transform: translateY(-6px); } }
+/* 사진 불러오는 동안: 빛 띠와 도는 고리. 사진은 흐려졌다 선명해지며 나타난다 */
+.topic-photo__img { opacity: 0; filter: blur(8px); transition: opacity .45s ease, filter .6s ease; }
+.topic-photo.has-photo .topic-photo__img { opacity: 1; filter: none; }
+.topic-photo.is-waiting::after { content: ""; position: absolute; z-index: 2; inset-block-start: calc(50% - 14px); inset-inline-start: calc(50% - 14px); width: 28px; height: 28px; border: 3px solid color-mix(in srgb, #fff 25%, transparent); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+.topic-photo.is-waiting .topic-photo__mark { opacity: 0; }
+.topic-photo.is-waiting { animation: wait-glow 1.4s ease-in-out infinite; }
+@keyframes wait-glow { 50% { filter: brightness(1.25); } }
+@keyframes spin { to { transform: rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) {
+  .topic-photo.is-waiting, .topic-photo.is-waiting::after { animation: none; }
+  .topic-photo__img { transition: none; filter: none; }
   .discovery-page .kms-to-top, .topic-card, .discovery-main .topic-records .topic-sources > li { transition: none; }
   .topic-hero__photo .topic-photo__img, .discovery-main .topic-step--now .topic-step__marker, .topic-more-box[open] > :not(summary) { animation: none; }
 }

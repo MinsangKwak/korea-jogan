@@ -88,15 +88,21 @@
     return `<span class="photo">${art(a.title, colorOf(a.cat), width, height)}${src ? photoImg(src, width, height) : ''}</span>`;
   }
   // 사진이 깨지면(삭제·핫링크 차단) 그 사진만 지워 아래 패턴 그림을 보인다
+  // 사진이 오면 부드럽게 나타나고, 오는 동안은 칸 가운데 도는 고리와 빛 띠가 "곧 사진이 나온다"를 알린다
   document.addEventListener('error', (event) => {
     if (event.target.classList?.contains('photo-img')) event.target.remove();
   }, true);
+  document.addEventListener('load', (event) => {
+    if (event.target.classList?.contains('photo-img')) event.target.classList.add('is-loaded');
+  }, true);
+  const markLoaded = () => { for (const img of document.querySelectorAll('.photo-img:not(.is-loaded)')) if (img.complete && img.naturalWidth) img.classList.add('is-loaded'); };
   async function loadPhotos(date) {
     try {
       const data = await fetchJSON('/data/images.json');
-      if (data.date !== date) return;
+      if (data.date !== date) { document.documentElement.classList.remove('photos-wait'); return; }
       for (const [url, src] of Object.entries(data.images || {})) if (safeHref(src).startsWith('https:')) photos.set(url, src);
-    } catch { return; }
+    } catch { document.documentElement.classList.remove('photos-wait'); return; }
+    document.documentElement.classList.remove('photos-wait');
     for (const box of document.querySelectorAll('.kms-card[data-n]')) {
       const a = ALL[Number(box.dataset.n)];
       const photo = box.querySelector('.photo');
@@ -104,6 +110,7 @@
     }
     const lead = ALL[Number($('leadOpen')?.dataset.n)];
     if (lead && photos.has(lead.url) && !$('leadArt').querySelector('.photo-img')) $('leadArt').firstElementChild.insertAdjacentHTML('beforeend', photoImg(photos.get(lead.url), 1200, 525));
+    markLoaded();
   }
 
   const dateLabel = (iso) => {
@@ -115,6 +122,23 @@
     const [, m, d] = String(iso || '').split('-').map(Number);
     if (!m) return '';
     return EN ? `${MONTHS[m - 1].slice(0, 3)} ${d}` : `${m}월 ${d}일`;
+  };
+  // 추천 키워드: 오늘 기사 제목에 두 번 넘게 나온 짧은 낱말(조사·숫자·흔한 말 제외)을 많이 나온 차례로
+  const STOP = new Set(['단독', '속보', '종합', '오늘', '내일', '정부', '관련', '이번', '위해', '대한', '통해', '것으로', '있는', '없는', '발표', '공개', '추진', '확대', '기자', '사진', '영상', '내년', '올해', '반영', '전망', '가능', '이후', '최대', '역대']);
+  const keywords = (items, en) => {
+    if (en) return [...new Set(items.map((a) => tr(a.cat)))].slice(0, 8);
+    const count = new Map();
+    for (const a of items) {
+      const seen = new Set();
+      for (let w of String(a.title || '').split(/[\s,·…"'“”‘’()[\]<>!?:;/|~-]+/)) {
+        w = w.replace(/(으로|에서|에게|까지|부터|이다|했다|한다|하고|하는|하며|의|에|을|를|이|가|은|는|과|와|도|로)$/u, '');
+        if (w.length < 2 || w.length > 8 || /^\d/.test(w) || STOP.has(w) || seen.has(w)) continue;
+        seen.add(w);
+        count.set(w, (count.get(w) || 0) + 1);
+      }
+    }
+    const top = [...count].filter(([, n]) => n >= 2).sort((x, y) => y[1] - x[1]).map(([w]) => w);
+    return [...new Set([...top.slice(0, 8), ...items.map((a) => tr(a.cat))])].slice(0, 10);
   };
   const sentences = (text) => String(text || '').match(/.+?[.!?]["”’)]*(?:\s+|$)|.+$/g) || [String(text || '')];
 
@@ -280,6 +304,22 @@
     show('');
   }
 
+  // 창 열고 닫기: 열 때 뒤 페이지 스크롤을 막고, 닫을 때는 가라앉는 움직임 뒤에 닫는다
+  const calmMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const lockPage = () => document.documentElement.classList.toggle('dlg-open', !!document.querySelector('dialog[open]:not(.is-closing)'));
+  const openDlg = (d) => { d.classList.remove('is-closing'); if (!d.open) d.showModal(); lockPage(); };
+  const closeDlg = (d) => {
+    if (!d.open || d.classList.contains('is-closing')) return;
+    if (calmMotion.matches) { d.close(); return; }
+    d.classList.add('is-closing');
+    lockPage();
+    setTimeout(() => { if (d.classList.contains('is-closing')) { d.classList.remove('is-closing'); d.close(); } }, 200);
+  };
+  for (const d of document.querySelectorAll('#artDlg, #searchDlg')) {
+    d.addEventListener('cancel', (event) => { event.preventDefault(); closeDlg(d); });
+    d.addEventListener('close', () => { d.classList.remove('is-closing'); lockPage(); });
+  }
+
   // 기사 창
   const dialog = $('artDlg');
   let opener = null;
@@ -304,8 +344,9 @@
     const i = list.indexOf(a);
     $('artPrev').disabled = i <= 0;
     $('artNext').disabled = i < 0 || i >= list.length - 1;
-    if (!dialog.open) dialog.showModal();
+    openDlg(dialog);
     dialog.scrollTop = 0;
+    dialog.querySelector('.article__main').scrollTop = 0;
     $('artTitle').focus();
     read.add(a.url);
     store.set('yz-read', JSON.stringify([...read].slice(-300)));
@@ -319,9 +360,9 @@
   };
   $('artPrev').addEventListener('click', () => step(-1));
   $('artNext').addEventListener('click', () => step(1));
-  $('artClose').addEventListener('click', () => dialog.close());
+  $('artClose').addEventListener('click', () => closeDlg(dialog));
   $('artLink').addEventListener('click', () => track('source_open', current?.group));
-  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  dialog.addEventListener('click', (event) => { if (event.target === dialog) closeDlg(dialog); });
   dialog.addEventListener('close', () => opener?.focus());
   dialog.addEventListener('keydown', (event) => {
     if (event.target.closest('a, button') && event.key.startsWith('Arrow')) return;
@@ -350,15 +391,15 @@
   const openSearch = () => {
     if (searchDialog.open || !ALL.length) return;
     dialog.open && dialog.close();
-    searchDialog.showModal();
+    openDlg(searchDialog);
     q.select();
     search();
     track('search_open');
   };
   searchBtn?.addEventListener('click', openSearch);
-  $('searchClose').addEventListener('click', () => searchDialog.close());
+  $('searchClose').addEventListener('click', () => closeDlg(searchDialog));
   searchDialog.addEventListener('close', () => searchBtn?.focus());
-  searchDialog.addEventListener('click', (event) => { if (event.target === searchDialog) searchDialog.close(); });
+  searchDialog.addEventListener('click', (event) => { if (event.target === searchDialog) closeDlg(searchDialog); });
   $('searchForm').addEventListener('submit', (event) => { event.preventDefault(); searchDialog.querySelector('.kms-search__option')?.focus(); });
   q.addEventListener('input', search);
   $('searchChips').addEventListener('click', (event) => { const b = event.target.closest('button'); if (b) { q.value = b.textContent; search(); q.focus(); } });
@@ -586,9 +627,13 @@
     $('notes').textContent = d.notes || '';
     $('footEdition').textContent = L(`대한민국 조간 · ${dateLabel(d.date)}호`, `Korea Jogan · ${dateLabel(d.date)} issue`);
 
-    const cats = [...new Set(ALL.map((a) => tr(a.cat)))].slice(0, 6);
-    const words = EN ? [] : (d.themes || []).flatMap((t) => (t.keywords || []).slice(0, 1)).slice(0, 2);
-    $('searchChips').innerHTML = [...new Set([...words, ...cats])].slice(0, 6).map((c) => `<li><button type="button" class="chip">${esc(c)}</button></li>`).join('');
+    // 찾기 창: 이슈 추적을 먼저 보이고, 그 아래 오늘 기사 제목에 여러 번 나온 짧은 낱말을 추천 키워드로 보인다
+    $('searchThemes').innerHTML = [...$('themes').children].map((li) => {
+      const link = li.querySelector('a');
+      return link ? `<li><a href="${esc(link.getAttribute('href'))}">${esc(link.querySelector('b')?.textContent || link.textContent)}<span>${esc(link.querySelector('.themes__status')?.textContent || '')}</span></a></li>` : '';
+    }).join('');
+    $('searchThemes').hidden = $('searchThTitle').hidden = !$('searchThemes').children.length;
+    $('searchChips').innerHTML = keywords(ALL, EN).map((c) => `<li><button type="button" class="chip">${esc(c)}</button></li>`).join('');
     if (searchBtn) searchBtn.disabled = false;
     // 스크립트 없이 읽는 요약은 화면이 그려지면 지운다
     $('seoDigest')?.remove();
@@ -623,7 +668,7 @@
     }
     trackLoad(ok, Math.round(performance.now() - started));
     trackView(ok ? D.date : '', ok && VIEWING_PAST);
-    if (ok) { trackSections(); loadPhotos(D.date); }
+    if (ok) { trackSections(); document.documentElement.classList.add('photos-wait'); loadPhotos(D.date); }
   }
   // 최근에 연 호와 화면 자원만 보관하는 서비스 워커(sw.js). 자동화 브라우저는 검사용 표시가 있을 때만 등록한다
   function registerOffline() {
