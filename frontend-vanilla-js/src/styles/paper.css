@@ -562,7 +562,7 @@ html.big { --shell-unit: 20px; }
 }
 @media print { .fold-hint, .read-progress { display: none; } }
 
-/* 고정 머리 아래 가는 읽기 진행 막대. 메뉴 밑줄과 겹치지 않게 머리 경계선 바로 밑에 붙인다 */
-.read-progress { position: absolute; inset: calc(100% + 1px) 0 auto; height: 3px; background: var(--line); pointer-events: none; }
+/* 화면 맨 아래에 붙는 가는 읽기 진행 막대. 머리 메뉴 밑줄과 떨어져 있고, 위로 20px 띄운 "더 보기" 단추와도 겹치지 않는다 */
+.read-progress { position: fixed; z-index: 26; inset: auto 0 0; height: 3px; background: var(--line); pointer-events: none; }
 .read-progress span { display: block; height: 100%; background: var(--brand); transform: scaleX(var(--read, 0)); transform-origin: 0 50%; }
 @media (forced-colors: active) { .read-progress span { background: Highlight; } }

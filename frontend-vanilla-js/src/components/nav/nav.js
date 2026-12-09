@@ -192,10 +192,10 @@ function setupNav() {
   let current = '';
   let ticking = false;
   const toTop = $('toTop');
-  // 고정 머리 아래 가는 읽기 진행 막대. 지면 전체 중 어디쯤인지 보여 준다
+  // 화면 맨 아래에 붙는 가는 읽기 진행 막대. 지면 전체 중 어디쯤인지 보여 준다
   const progress = el('div', { class: 'read-progress', 'aria-hidden': 'true' });
   progress.append(el('span'));
-  document.querySelector('.paper-header')?.append(progress);
+  document.body.append(progress);
   const narrow = window.matchMedia('(max-width: 860px)');
   const update = () => {
     ticking = false;
