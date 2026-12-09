@@ -30,15 +30,15 @@
 <meta name="twitter:image:alt" content="대한민국 조간 korea-jogan · 태극 색 한반도 심벌과 IT 브리핑·이슈 추적·판례·입법">
 <link rel="alternate" type="application/rss+xml" title="대한민국 조간" href="feed.xml">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0a1a2b">
+<meta name="theme-color" content="#fafaf8">
 <script>
 'use strict';
 // 모드 값만 먼저 적용하고 조작 스크립트는 본문을 차단하지 않는다
 (function () {
   const root = document.documentElement;
-  let mode = 'dark';
+  let mode = 'light';
   try {
-    if (localStorage.getItem('jogan-theme') === 'light') mode = 'light';
+    if (localStorage.getItem('jogan-theme') === 'dark') mode = 'dark';
     if (localStorage.getItem('jg_big') === '1') root.classList.add('big');
     // 영어를 고른 독자는 그리기 전에 짝 영어 지면으로 옮긴다(짝이 없으면 그대로)
     if (root.lang === 'ko' && localStorage.getItem('kj-lang') === 'en' && !/[?&]lang=ko\b/.test(location.search)) {
@@ -207,12 +207,6 @@ window.kjLoadTimer = setTimeout(() => {
         <div class="static-summary" id="itStatic"><!-- it-summary --><!-- /it-summary --></div>
       </section>
 
-      <a class="next-desk" href="#general" id="nextDesk">
-        <span class="next-desk__k">다음 지면 <b class="next-desk__t">종합뉴스</b></span>
-        <span class="next-desk__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
-        <span class="next-desk__m" id="nextDeskM"></span>
-      </a>
-
       <section class="band" id="agendaBand" aria-labelledby="agTitle">
         <div class="band__head"><h2 class="band__title" id="agTitle">이번 주 일정</h2></div>
         <ul class="kms-entries band__row" id="agenda"></ul>
@@ -303,6 +297,10 @@ window.kjLoadTimer = setTimeout(() => {
   </div>
 </footer>
 
+<a class="next-desk" href="#general" id="nextDesk" hidden>
+  <span class="next-desk__k">다음 지면 <b class="next-desk__t" id="nextDeskT">종합뉴스</b></span>
+  <span class="next-desk__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
+</a>
 <div class="read-progress" id="readProg" aria-hidden="true"><div class="read-progress__track"><span id="readBar"></span><div class="read-progress__marks" id="readMarks"></div></div><p class="read-progress__tip" id="readTip" hidden></p></div>
 <button class="kms-to-top kms-quick-btn" id="quickBtn" type="button" aria-label="빠른 메뉴" aria-expanded="false" aria-controls="quickPanel">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>

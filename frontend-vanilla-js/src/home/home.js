@@ -479,6 +479,34 @@
     const max = document.documentElement.scrollHeight - innerHeight;
     scrollTo({ top: ((event.clientX - box.left) / box.width) * max, behavior: calm.matches ? 'auto' : 'smooth' });
   });
+  // 화면 아래 가운데 고정 화살표: 지금 읽는 구역의 다음 구역 이름을 보이고, 누르면 그 구역으로 내려간다
+  const STOPS = ['it', 'agendaBand', 'general', 'issues', 'regions'];
+  const nextDesk = $('nextDesk');
+  let nextTimer = 0;
+  const updateNext = () => {
+    nextTimer = 0;
+    const stops = STOPS.map((id) => $(id)).filter((el) => el && !el.hidden && el.getClientRects().length);
+    const line = innerHeight * 0.4;
+    const foot = document.querySelector('.kms-footer');
+    const nearEnd = foot && foot.getBoundingClientRect().top < innerHeight;
+    const next = stops.find((el) => el.getBoundingClientRect().top > line);
+    if (!next || nearEnd || document.documentElement.classList.contains('dlg-open')) { nextDesk.hidden = true; return; }
+    nextDesk.hidden = false;
+    nextDesk.href = '#' + next.id;
+    const title = next.querySelector('h2');
+    $('nextDeskT').textContent = (title?.childNodes[0]?.textContent || title?.textContent || '').trim();
+  };
+  const queueNext = () => { if (!nextTimer) nextTimer = requestAnimationFrame(updateNext); };
+  addEventListener('scroll', queueNext, { passive: true });
+  addEventListener('resize', queueNext);
+  addEventListener('load', queueNext);
+  nextDesk.addEventListener('click', (event) => {
+    const target = document.querySelector(nextDesk.getAttribute('href'));
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(history.state, '', nextDesk.getAttribute('href'));
+  });
   addEventListener('resize', layoutChapters);
   addEventListener('load', layoutChapters);
   if ('ResizeObserver' in window) new ResizeObserver(() => layoutChapters()).observe(document.body);
@@ -634,11 +662,9 @@
     $('itFlow').textContent = sentences((d.it?.flow || [])[0])[0];
     $('natFlow').textContent = sentences((d.national?.flow || [])[0])[0];
     $('it').hidden = !it.length;
-    $('nextDesk').hidden = !it.length || !nat.length;
     renderDesk('it', $('itChips'), $('itCards'), it);
     renderDesk('national', $('natChips'), $('natCards'), nat);
     $('general').hidden = !nat.length;
-    if (nat.length) $('nextDeskM').textContent = L(`${nat[0].title} 외 ${nat.length - 1}건`, `${nat[0].title} and ${nat.length - 1} more`);
     renderRegions(d.regions?.summary, regionItems);
 
     $('nums').innerHTML = (d.nums || []).map((x) => `<div class="kms-facts__item"><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd><dd class="dir dir--${x.dir === 'down' ? 'down' : x.dir === 'up' ? 'up' : 'flat'}">${esc(x.d)}</dd></div>`).join('');
@@ -704,6 +730,7 @@
       setupMetrics();
       D = await loadIssue();
       render(D);
+      queueNext();
       if (EN) englishLeftovers(D);
       ok = true;
     } catch (error) {

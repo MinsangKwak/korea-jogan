@@ -1,6 +1,6 @@
 /* 2026-12-09 매거진형 개편. 디자인 가이드(design-guide.minsangkwak.com) 컴포넌트 모양을 지면에 입힌다 */
 /* 다른 스타일 파일 뒤에 읽어 같은 선택자를 덮는다. 색은 press.css·tokens.css 변수만 쓴다 */
-:root { --paper-font: var(--press-serif); --mag-radius: 12px; --mag-control: 6px; }
+:root { --paper-font: var(--press-serif); --mag-radius: 0; --mag-control: 4px; }
 
 /* 머리 막대: 흰 판, 육각 표시 제호, 알약 메뉴 */
 .paper-header { border-top: 0; background: var(--press-panel); }
