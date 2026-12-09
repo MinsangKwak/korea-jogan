@@ -8,7 +8,7 @@
 - 운영 지표라 공개 사이트에 싣지 않는다. 파일은 RUNNER_TEMP에 만들고 Actions 아티팩트(visits)로만 보관한다.
 - 공개 저장소의 실행 로그·작업 요약에는 숫자를 쓰지 않는다. 공개 저장소의 아티팩트는 GitHub에 로그인한 사용자면 내려받을 수 있다. 그래서 날짜별 합계만 담는다.
 - GA4 조회는 하루 한 번만 한다. 배포는 평일 매시 돌지만, 직전 아티팩트가 이미 어제까지 담고 있으면 다시 묻지 않는다.
-- 개인을 식별하는 값은 담지 않는다. 날짜별 합계, 어제 많이 본 주소 5개, 최근·직전 7일 유입 경로별 합계만 둔다.
+- 개인을 식별하는 값은 담지 않는다. 날짜별 합계, 어제 많이 본 주소 5개, 최근 14일 많이 본 주소 20개, 최근·직전 7일 유입 경로별 합계만 둔다.
 - 실패해도 조간 배포는 막지 않는다. 워크플로에서 continue-on-error로 돌린다.
 """
 from __future__ import annotations
@@ -23,6 +23,7 @@ import tempfile
 import urllib.error
 import urllib.request
 import zipfile
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -33,6 +34,7 @@ PROPERTY = "559927668"
 REPORT_URL = f"https://analyticsdata.googleapis.com/v1beta/properties/{PROPERTY}:batchRunReports"
 KST = dt.timezone(dt.timedelta(hours=9))
 DAYS = 30
+PAGE_DAYS = 14
 
 
 def yesterday(now: dt.datetime) -> str:
@@ -46,9 +48,10 @@ def report_body() -> dict:
         {"dateRanges": [{"startDate": f"{DAYS}daysAgo", "endDate": "yesterday"}], "dimensionFilter": host,
          "dimensions": [{"name": "date"}], "metrics": metrics,
          "orderBys": [{"dimension": {"dimensionName": "date"}}], "keepEmptyRows": True, "limit": "100"},
-        {"dateRanges": [{"startDate": "yesterday", "endDate": "yesterday"}], "dimensionFilter": host,
-         "dimensions": [{"name": "pagePath"}], "metrics": [{"name": "screenPageViews"}],
-         "orderBys": [{"metric": {"metricName": "screenPageViews"}, "desc": True}], "limit": "5"},
+        # 주소·날짜별 조회수 한 번으로 어제 상위 5개와 최근 14일 상위 20개를 함께 만든다
+        {"dateRanges": [{"startDate": f"{PAGE_DAYS}daysAgo", "endDate": "yesterday"}], "dimensionFilter": host,
+         "dimensions": [{"name": "pagePath"}, {"name": "date"}], "metrics": [{"name": "screenPageViews"}],
+         "orderBys": [{"metric": {"metricName": "screenPageViews"}, "desc": True}], "limit": "10000"},
         channels("7daysAgo", "yesterday"),
         channels("14daysAgo", "8daysAgo"),
         {"dateRanges": [{"startDate": "7daysAgo", "endDate": "yesterday"}], "dimensionFilter": host,
@@ -83,8 +86,18 @@ def to_visits(data: dict, now: dt.datetime) -> dict:
     for back in range(DAYS - 1, -1, -1):
         day = (end - dt.timedelta(days=back)).isoformat()
         days.append({"date": day, **found.get(day, {"views": 0, "users": 0, "sessions": 0})})
-    pages = [{"path": row["dimensionValues"][0]["value"], "views": int(row["metricValues"][0]["value"])}
-             for row in pages_report.get("rows", [])]
+    last = end.strftime("%Y%m%d")
+    yesterday_views, period_views = Counter(), Counter()
+    for row in pages_report.get("rows", []):
+        path = row["dimensionValues"][0]["value"]
+        views = int(row["metricValues"][0]["value"])
+        period_views[path] += views
+        # 옛 응답(주소만, 어제 하루)은 날짜 차원이 없어 모두 어제로 본다
+        if len(row["dimensionValues"]) < 2 or row["dimensionValues"][1]["value"] == last:
+            yesterday_views[path] += views
+    rank = lambda counter, n: [{"path": path, "views": views} for path, views in
+                               sorted(counter.items(), key=lambda item: (-item[1], item[0]))[:n]]
+    pages = rank(yesterday_views, 5)
     sources = {}
     if len(source_reports) == 3:
         last, previous, by_source = source_reports
@@ -98,9 +111,10 @@ def to_visits(data: dict, now: dt.datetime) -> dict:
         "updatedAt": now.astimezone(KST).isoformat(timespec="minutes"),
         "through": end.isoformat(),
         "source": "Google Analytics 4 · korea-jogan.com · 하루 1회 집계",
-        "note": "views는 페이지 조회수, users는 활성 사용자, sessions는 방문(세션) 수. sources.last7·prev7은 어제까지 7일과 그 앞 7일의 유입 경로(GA4 기본 채널 그룹)별 방문. 자동화·운영자 브라우저는 세지 않는다.",
+        "note": "views는 페이지 조회수, topPages14d는 어제까지 14일 동안 많이 본 주소 20개, users는 활성 사용자, sessions는 방문(세션) 수. sources.last7·prev7은 어제까지 7일과 그 앞 7일의 유입 경로(GA4 기본 채널 그룹)별 방문. 자동화·운영자 브라우저는 세지 않는다.",
         "days": days,
         "topPagesYesterday": pages,
+        "topPages14d": rank(period_views, 20),
         "sources": sources,
     }
 
@@ -165,8 +179,8 @@ def reuse(now: dt.datetime, fetch_previous=previous_visits, out: Path = OUT) -> 
     if previous and isinstance(previous.get("days"), list):
         write(previous, out)
         report(previous)
-    # 유입 경로(sources)가 없는 옛 파일이면 같은 날이라도 한 번 더 받는다
-    fresh = bool(previous) and previous.get("through") == yesterday(now) and "sources" in previous
+    # 최근 14일 인기 주소(topPages14d)가 없는 옛 파일이면 같은 날이라도 한 번 더 받는다
+    fresh = bool(previous) and previous.get("through") == yesterday(now) and "topPages14d" in previous
     print("어제까지 담긴 파일을 그대로 씁니다." if fresh else "GA4에서 새로 받아야 합니다.")
     return not fresh
 

@@ -58,6 +58,17 @@ class BuildVisitsTest(unittest.TestCase):
     def test_batch_stays_within_ga4_limit_of_five_requests(self):
         self.assertLessEqual(len(build_visits.report_body()["requests"]), 5)
 
+    def test_top_pages_cover_yesterday_and_14_days_from_one_request(self):
+        response = {"reports": [RESPONSE["reports"][0], {"rows": [
+            row(["/", "20261127"], 5), row(["/", "20261120"], 9),
+            row(["/it/a/", "20261127"], 2), row(["/it/b/", "20261115"], 4),
+        ]}]}
+        visits = build_visits.to_visits(response, NOW)
+        self.assertEqual(visits["topPagesYesterday"], [{"path": "/", "views": 5}, {"path": "/it/a/", "views": 2}])
+        self.assertEqual(visits["topPages14d"][:2], [{"path": "/", "views": 14}, {"path": "/it/b/", "views": 4}])
+        request = build_visits.report_body()["requests"][1]
+        self.assertEqual(request["dateRanges"][0]["startDate"], "14daysAgo")
+
     def test_reports_filter_production_host(self):
         for request in build_visits.report_body()["requests"]:
             self.assertEqual(request["dimensionFilter"]["filter"]["stringFilter"]["value"], "korea-jogan.com")
