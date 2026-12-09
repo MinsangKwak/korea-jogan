@@ -126,7 +126,7 @@ const kjInsights = (() => {
     grid.append(...cards);
     section.append(grid);
     section.hidden = !cards.length;
-    const national = $('national');
+    const national = $('itNews');
     if (national && section.previousElementSibling !== national) national.after(section);
   }
 
@@ -135,10 +135,10 @@ const kjInsights = (() => {
     return glossary.filter((row) => [row.term, ...(row.aliases || [])].some((word) => word && text.includes(String(word).toLowerCase()))).slice(0, 4);
   }
 
-  // 기사 덱(.nat-deck)은 모든 카드의 높이를 맞춰 두므로, 기사별 덧붙임은 지면 격자(#natList) 바로 아래에 따로 그린다
+  // 기사 덱(.nat-deck)은 모든 카드의 높이를 맞춰 두므로, 기사별 덧붙임은 지면 격자(#itList) 바로 아래에 따로 그린다
   const extras = el('div', { class: 'kj-article-extras', id: 'kjArticleExtras', 'aria-label': '지금 기사 더 보기', role: 'region' });
   function decorate(article, item) {
-    const board = $('natList');
+    const board = $('itList');
     if (!board?.querySelector('.nat-deck') || !item) return;
     if (extras.dataset.url === item.url && extras.isConnected) { extras.hidden = !extras.childElementCount; return; }
     extras.dataset.url = item.url;
@@ -174,11 +174,12 @@ const kjInsights = (() => {
   }
 
   document.addEventListener('kj:news', (event) => {
+    if (event.detail.view !== 'it') return;
     news = event.detail;
     renderSection();
     if (news.view === 'it') load().then(() => {
       renderSection();
-      const article = $('natArticle');
+      const article = $('itArticle');
       const item = window.kjReader?.current();
       if (article && item) decorate(article, item);
     });

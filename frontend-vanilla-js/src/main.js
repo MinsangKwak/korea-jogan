@@ -22,7 +22,7 @@ function releaseBootCover() {
 }
 
 function renderLoadError() {
-  delete document.body.dataset.view;
+  delete document.body.dataset.reading;
   document.documentElement.classList.remove('js');
   document.title = '호를 불러오지 못했습니다 | 대한민국 조간';
   $('noticeBox').hidden = false;

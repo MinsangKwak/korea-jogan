@@ -55,7 +55,7 @@ class PagesTest(unittest.TestCase):
             header = re.search(r'<nav id="cats".*?</nav>', page, re.S)
             self.assertIsNotNone(header, path)
             self.assertEqual(re.findall(r"<a [^>]+>([^<]+)</a>", header[0]),
-                             ["IT 브리핑", "종합 뉴스", "이슈 추적", "경제 지표", "판례·입법", "지난 호"])
+                             ["IT 브리핑", "종합뉴스", "이슈 추적", "경제 지표", "판례·입법", "지난 호"])
         story = {"url": "https://example.org/story", "title": "기술 & 정책", "summary": "공개 자료", "cat": "과학·IT"}
         issue = {"date": DATE, "national": {"items": [story]}}
         self.assertIn("기술 &amp; 정책", build_pages.it_summary(issue))

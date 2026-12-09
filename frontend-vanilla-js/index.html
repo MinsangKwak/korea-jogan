@@ -178,7 +178,7 @@ window.kjLoadTimer = setTimeout(() => {
     <div class="paper-settings" role="group" aria-label="읽기 설정"><button type="button" id="bigBtn" role="switch" aria-checked="false" data-big-toggle disabled><span class="paper-switch" aria-hidden="true"></span><span>글자 크게</span><span class="paper-state" data-big-state aria-hidden="true">끔</span></button><button type="button" id="themeToggle" role="switch" aria-checked="false" data-theme-toggle disabled><span class="paper-switch" aria-hidden="true"></span><span>어두운 화면</span><span class="paper-state" data-theme-state aria-hidden="true">끔</span></button></div>
   </div>
   <nav id="cats" class="paper-index" aria-label="주요 지면"><ul id="catNav" class="paper-width">
-    <li><a href="#itBriefing" data-view-tab="it">IT 브리핑</a></li><li><a href="#home" data-view-tab="national">종합 뉴스</a></li><li><a href="/topics/">이슈 추적</a></li><li><a href="/indicators/">경제 지표</a></li><li><a href="/law/">판례·입법</a></li><li><a href="/archive/">지난 호</a></li>
+    <li><a href="#itBriefing" data-view-tab="it">IT 브리핑</a></li><li><a href="#home" data-view-tab="national">종합뉴스</a></li><li><a href="/topics/">이슈 추적</a></li><li><a href="/indicators/">경제 지표</a></li><li><a href="/law/">판례·입법</a></li><li><a href="/archive/">지난 호</a></li>
   </ul></nav>
 </header>
 <div class="paper-tools paper-width">
@@ -212,7 +212,23 @@ window.kjLoadTimer = setTimeout(() => {
         <a class="kj-status" id="statusChip" href="#limitsH" hidden></a>
       </p><button id="trackingReopen" type="button" hidden aria-haspopup="dialog" aria-controls="trackingDialog">추적</button></div>
   <div id="itBriefing" tabindex="-1"><!-- it-summary --><!-- /it-summary --></div>
+  <section class="kj-sec" id="itNews" data-view="it" aria-labelledby="itH">
+    <div class="kj-wrap">
+      <header class="kj-sechead nat-heading">
+        <h2 id="itH">IT 브리핑</h2>
+        <p class="kj-sechead__meta" id="itMeta"></p>
+      </header>
+      <div class="kj-chips kj-chips--scroll nat-chips" id="itCtrl" role="group" aria-label="IT 분야 선택"></div>
+      <div class="nat-mobile-tools">
+        <label for="itCategory">분야 <select id="itCategory"></select></label>
+        <a id="itJump" href="#itChooserTitle">기사 목록 ↓</a>
+      </div>
+      <div class="nat-board" id="itList"></div>
+      <details class="kj-callout nat-flow" id="itFlow"></details>
+    </div>
+  </section>
   <section class="hero" id="home" aria-labelledby="leadH">
+    <p class="edition-divide paper-width" id="generalStart">종합뉴스</p>
     <div class="kj-wrap" id="loadError" hidden></div>
     <!-- politics-front:start -->
     <section id="politicsFront" class="politics-front kj-wrap" aria-labelledby="frontTitle" data-issue-date="" hidden>

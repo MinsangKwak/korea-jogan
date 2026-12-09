@@ -47,7 +47,7 @@ function renderDrawerSubs() {
     items.forEach(([label, go]) => {
       const li = el('li');
       const b = el('button', { type: 'button' }, label);
-      b.addEventListener('click', () => { closeDrawer(false); setNewsView('national'); go(); track('menu-sub', sid + ' · ' + label); });
+      b.addEventListener('click', () => { closeDrawer(false); go(); track('menu-sub', sid + ' · ' + label); });
       li.append(b);
       ul.append(li);
     });
@@ -163,9 +163,12 @@ function setupNav() {
     const far = window.scrollY > window.innerHeight;
     const stuck = cats.getBoundingClientRect().top <= 0 && window.scrollY > 0;
     // 화면 위쪽 기준선을 지난 섹션 중 마지막 것을 지금 읽는 분야로 본다
-    const line = narrow.matches ? 80 : 140;
-    let cur = 'home';
-    targets.forEach((t) => { if (!t.hidden && t.getBoundingClientRect().top <= line) cur = t.id; });
+    // 고정 머리 높이(theme.js가 인라인으로 적어 둠)보다 아래로 기준선을 내려, 메뉴로 옮긴 구역이 바로 지금 위치가 되게 한다
+    const stuckHeight = parseFloat(document.documentElement.style.getPropertyValue('--paper-stuck-h')) || 0;
+    const line = Math.max(narrow.matches ? 80 : 140, stuckHeight + 48);
+    const shown = targets.filter((t) => !t.hidden);
+    let cur = shown[0]?.id || 'home';
+    shown.forEach((t) => { if (t.getBoundingClientRect().top <= line) cur = t.id; });
     // 한 화면 넘게 내려가면 맨 위로 단추를 보인다. 숨었을 때는 키보드 순서에서도 뺀다
     toTop.classList.toggle('is-shown', far);
     toTop.tabIndex = far ? 0 : -1;
@@ -173,6 +176,8 @@ function setupNav() {
     cats.classList.toggle('is-stuck', stuck);
     if (cur === current) return;
     current = cur;
+    // 머리 메뉴(IT 브리핑 / 종합뉴스)는 IT 구역을 지나면 종합뉴스를 지금 위치로 표시한다
+    if (typeof markNewsView === 'function') markNewsView(cur === 'itNews' ? 'it' : 'national');
     // 탭바는 묶은 섹션 중 하나만 읽어도 현재 칸으로 표시한다
     links.forEach((a) => {
       if (a.dataset.group.split(' ').includes(cur)) a.setAttribute('aria-current', 'true');

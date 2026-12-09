@@ -78,16 +78,16 @@ async function axe(page, label, exclude = []) {
       await page.goto(origin + '/');
       await ready(page);
       if (!hasIt) return;
-      const headlines = page.locator('#natHeadlines .nat-headline');
+      const headlines = page.locator('#itHeadlines .nat-headline');
       await headlines.nth(1).click();
       assert.equal(await headlines.nth(1).getAttribute('data-read'), '');
       assert.equal(await page.locator('#kjReaderBar [data-kit="unread"] .kj-count').innerText(), String(latest.items.length - 1));
       await page.locator('#kjReaderBar [data-kit="unread"]').click();
       assert.equal(await page.locator('#kjReaderBar [data-kit="unread"]').getAttribute('aria-pressed'), 'true');
-      assert.equal(await page.locator('#natHeadlines li').nth(1).isVisible(), false);
-      const title = await page.locator('#natArticleTitle').innerText();
-      await page.locator('#natArticle [data-kit-save]').click();
-      assert.equal(await page.locator('#natArticle [data-kit-save]').getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('#itHeadlines li').nth(1).isVisible(), false);
+      const title = await page.locator('#itArticleTitle').innerText();
+      await page.locator('#itArticle [data-kit-save]').click();
+      assert.equal(await page.locator('#itArticle [data-kit-save]').getAttribute('aria-pressed'), 'true');
       assert.equal(await page.locator('#kjReaderBar [data-kit="saved"] .kj-count').innerText(), '1');
       await page.locator('#kjReaderBar [data-kit="saved"]').click();
       const dialog = page.locator('#kjSaved');
@@ -108,8 +108,8 @@ async function axe(page, label, exclude = []) {
       const resume = page.locator('#kjReaderBar [data-kit="resume"]');
       assert.equal(await resume.count(), 1);
       await resume.click();
-      assert.equal(await page.locator('#natArticleTitle').innerText(), title);
-      assert.equal(await page.locator('#natHeadlines li').nth(1).isVisible(), false, '새 기사만 보기 설정 유지');
+      assert.equal(await page.locator('#itArticleTitle').innerText(), title);
+      assert.equal(await page.locator('#itHeadlines li').nth(1).isVisible(), false, '새 기사만 보기 설정 유지');
     });
 
     await check('관심 분야를 고르면 그 분야 기사가 먼저', {}, async (page) => {
@@ -122,7 +122,7 @@ async function axe(page, label, exclude = []) {
       await page.locator('#kjInterests').getByLabel(pick, { exact: true }).check();
       await page.locator('#kjInterests').getByRole('button', { name: '저장' }).click();
       assert.equal(await page.locator('#kjInterests').isVisible(), false);
-      assert.match(await page.locator('#natHeadlines .nat-headline').first().locator('.nat-headline__meta').innerText(), new RegExp('^' + pick));
+      assert.match(await page.locator('#itHeadlines .nat-headline').first().locator('.nat-headline__meta').innerText(), new RegExp('^' + pick));
       assert.match(await page.locator('#kjReaderStatus').innerText(), new RegExp(pick));
     });
 
@@ -142,13 +142,13 @@ async function axe(page, label, exclude = []) {
       await page.goBack();
       await ready(page);
       if (!hasIt) return;
-      const first = await page.locator('#natArticleTitle').innerText();
+      const first = await page.locator('#itArticleTitle').innerText();
       await page.locator('body').press('j');
-      assert.notEqual(await page.locator('#natArticleTitle').innerText(), first);
+      assert.notEqual(await page.locator('#itArticleTitle').innerText(), first);
       await page.locator('body').press('k');
-      assert.equal(await page.locator('#natArticleTitle').innerText(), first);
+      assert.equal(await page.locator('#itArticleTitle').innerText(), first);
       await page.locator('body').press('s');
-      assert.equal(await page.locator('#natArticle [data-kit-save]').getAttribute('aria-pressed'), 'true');
+      assert.equal(await page.locator('#itArticle [data-kit-save]').getAttribute('aria-pressed'), 'true');
       await page.locator('body').press('?');
       assert.equal(await page.locator('#kjPaletteKeys').isVisible(), true);
     });
@@ -173,7 +173,7 @@ async function axe(page, label, exclude = []) {
       // 용어 풀이는 지면 격자 아래에 따로 그리고, 기사 덱은 고른 기사 높이만 차지해 아래에 빈칸을 남기지 않는다
       for (let i = 0; i < latest.items.length; i++) {
         await page.locator('body').press('j');
-        assert.ok(await page.locator('.nat-deck').evaluate((node) => Math.abs(node.offsetHeight - node.querySelector('#natArticle').offsetHeight)) <= 1);
+        assert.ok(await page.locator('.nat-deck').evaluate((node) => Math.abs(node.offsetHeight - node.querySelector('#itArticle').offsetHeight)) <= 1);
       }
     });
 
@@ -188,7 +188,7 @@ async function axe(page, label, exclude = []) {
       try {
         await page.reload();
         await ready(page);
-        assert.ok((await page.locator('#natH').innerText()).length > 0);
+        assert.ok((await page.locator('#itH').innerText()).length > 0);
       } finally { offline = false; }
     });
 

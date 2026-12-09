@@ -22,8 +22,6 @@ async function pageFor(options = {}) {
   const context = await browser.newContext({ viewport: { width: options.width || 390, height: options.height || 844 }, reducedMotion: 'reduce', colorScheme: options.dark ? 'dark' : 'light' });
   // 측정은 자동화 브라우저에서 꺼지므로, 사람 브라우저처럼 보이게 한 뒤 시험한다. automation 옵션이면 그대로 둔다
   if (!options.automation) await context.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
-  // 기존 검사는 전국 지면을 고른 독자의 화면을 본다. IT 첫 화면은 smoke.cjs가 따로 검사한다
-  if (options.view !== 'it') await context.addInitScript(() => { try { history.replaceState({ joganView: 'national', ...history.state }, ''); } catch {} });
   if (options.blockStorage) await context.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } }));
   const page = await context.newPage();
   const errors = [];
@@ -63,10 +61,8 @@ async function pageFor(options = {}) {
   });
   return { page, context, errors };
 }
-async function ready(page, state = 'ready', view = 'national') {
+async function ready(page, state = 'ready') {
   await page.waitForFunction((expected) => document.documentElement.dataset.loadState === expected, state);
-  // 기존 검사는 전국 지면을 본다. 첫 화면인 IT 지면은 view를 비워 따로 검사한다
-  if (state === 'ready' && view) await page.evaluate((view) => { if (typeof setNewsView === 'function') setNewsView(view); }, view);
 }
 async function setScreenDark(page, on) {
   const toggle = page.locator('#themeToggle:enabled');
@@ -446,8 +442,8 @@ async function check(name, options, run) {
         await page.locator('#track:not([hidden])').waitFor();
         const panel = page.locator('#trackList .issue-preview:visible');
         assert.ok(await panel.evaluate((p) => parseFloat(getComputedStyle(p).paddingLeft)) >= 20);
-        const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].map((s) => s.id));
-        assert.deepEqual(order, ['home', 'national', 'track', 'regions', 'media', 'politics', 'economy', 'industry', 'fiscal']);
+        const order = await page.evaluate(() => [...document.querySelectorAll('main > section:not(#itInsights)')].map((s) => s.id));
+        assert.deepEqual(order, ['itNews', 'home', 'national', 'track', 'regions', 'media', 'politics', 'economy', 'industry', 'fiscal']);
         await page.evaluate(() => window.scrollTo(0, 1200));
         await page.waitForFunction(() => getComputedStyle(document.getElementById('toTop')).opacity === '1');
         const top = page.getByRole('button', { name: '맨 위로', exact: true });
@@ -482,72 +478,76 @@ async function check(name, options, run) {
       assert.equal(await article.locator('.article-law-link').count(), 0);
     }
   });
-  await check('IT 첫 화면과 지면 탭', { width: 1280, view: 'it' }, async (page) => {
-    await page.addInitScript(() => localStorage.setItem('kj-view', 'national'));
+  await check('IT 브리핑 아래 종합뉴스를 잇는 첫 화면과 머리 메뉴', { width: 1280 }, async (page) => {
     await page.goto('http://jogan.test/');
-    await ready(page, 'ready', '');
+    await ready(page);
     const items = latest.it?.items.length ? latest.it.items : latest.national.items.filter((item) => item.cat === '과학·IT');
-    const view = () => page.evaluate(() => document.body.dataset.view);
+    const menu = (view) => page.locator('#catNav a[data-view-tab="' + view + '"]');
+    // IT 브리핑과 종합뉴스는 탭이 아니라 한 화면에 위아래로 이어진다
+    assert.equal(await page.locator('#home').isVisible(), true);
+    assert.equal(await page.locator('#national').isVisible(), true);
+    assert.equal(await page.locator('#natH').innerText(), '오늘의 전국 뉴스');
+    assert.equal(await menu('national').innerText(), '종합뉴스');
     if (!items.length) {
-      assert.equal(await view(), 'national');
-      assert.equal(await page.locator('#catNav').isVisible(), true);
+      assert.equal(await page.locator('#itNews').isVisible(), false);
       return;
     }
-    assert.equal(await view(), 'it');
-    assert.equal(await page.locator('h1#natH').innerText(), 'IT 브리핑');
-    assert.ok((await page.locator('#natMeta').innerText()).startsWith(items.length + '건'));
+    assert.equal(await menu('it').innerText(), 'IT 브리핑');
+    assert.equal(await menu('it').getAttribute('aria-current'), 'location');
+    assert.equal(await page.locator('#paperSection').innerText(), 'IT 브리핑');
+    assert.ok((await page.locator('#itNews').boundingBox()).y < (await page.locator('#home').boundingBox()).y, 'IT 브리핑이 종합뉴스보다 위');
+    assert.equal(await page.locator('h2#itH').innerText(), 'IT 브리핑');
+    assert.ok((await page.locator('#itMeta').innerText()).startsWith(items.length + '건'));
     // 지면은 분야 순서(config.js IT_CATS)로 안정 정렬하므로 JSON 첫 기사가 아니라 정렬 뒤 첫 기사를 기대한다
     const itOrder = ['AI', '반도체·기기', '플랫폼·서비스', '보안·개인정보', '통신·정책', '개발·오픈소스', '과학·IT'];
     const shown = items.slice().sort((a, b) => itOrder.indexOf(a.cat) - itOrder.indexOf(b.cat));
-    assert.equal(await page.locator('#natArticleTitle').innerText(), shown[0].title);
-    for (const hidden of ['#home', '#regions', '#fiscal', '#editionSearch']) assert.equal(await page.locator(hidden).isVisible(), false, hidden);
+    assert.equal(await page.locator('#itArticleTitle').innerText(), shown[0].title);
     assert.equal(await page.locator('#catNav a[href="/law/"]').isVisible(), true);
-    const cover = page.locator('#natArticle .nat-cover-art img');
+    const cover = page.locator('#itArticle .nat-cover-art img');
     await cover.evaluate((image) => image.decode());
     const bounds = await cover.boundingBox();
-    const titleBounds = await page.locator('#natArticleTitle').boundingBox();
+    const titleBounds = await page.locator('#itArticleTitle').boundingBox();
     assert.ok(bounds.x >= titleBounds.x + titleBounds.width);
-    const goNext = page.getByRole('button', { name: '다음 기사', exact: true });
+    const goNext = page.locator('#itNews').getByRole('button', { name: '다음 기사', exact: true });
     if (items.length > 1) {
-      assert.ok((await page.locator('#natHeadlines').boundingBox()).y >= bounds.y + bounds.height);
+      assert.ok((await page.locator('#itHeadlines').boundingBox()).y >= bounds.y + bounds.height);
       // 덱은 고른 기사 높이만 차지해 짧은 기사 아래에 큰 빈칸을 남기지 않는다
       for (let i = 1; i < items.length; i++) {
         await goNext.press('Enter');
-        assert.ok(await page.locator('.nat-deck').evaluate((node) => Math.abs(node.offsetHeight - node.querySelector('#natArticle').offsetHeight)) <= 1);
+        assert.ok(await page.locator('.nat-deck').evaluate((node) => Math.abs(node.offsetHeight - node.querySelector('#itArticle').offsetHeight)) <= 1);
       }
       assert.equal(await goNext.isDisabled(), false);
-      const last = page.locator('#natHeadlines [aria-pressed="true"]');
+      const last = page.locator('#itHeadlines [aria-pressed="true"]');
       assert.equal(await last.isVisible(), true);
-      assert.equal(await last.locator('strong').innerText(), await page.locator('#natArticleTitle').innerText());
-      assert.equal(await page.locator('.nat-position > [aria-hidden]').innerText(), items.length + ' / ' + items.length);
+      assert.equal(await last.locator('strong').innerText(), await page.locator('#itArticleTitle').innerText());
+      assert.equal(await page.locator('#itNews .nat-position > [aria-hidden]').innerText(), items.length + ' / ' + items.length);
     }
-    await noDetailScroll(page.locator('#natList'));
+    // 두 구역은 분야 선택을 따로 기억한다
+    if (await page.locator('#itCtrl button').count() > 1) {
+      await page.locator('#itCtrl button').nth(1).click();
+      assert.equal(await page.locator('#natCtrl [aria-pressed="true"]').getAttribute('data-category'), '전체');
+      await page.locator('#itCtrl button').first().click();
+    }
+    await noDetailScroll(page.locator('#itList'));
+    // 종합뉴스 메뉴는 종합뉴스 첫머리로 옮기고, 고정 머리 아래에서 지금 위치로 표시한다
+    await menu('national').click();
+    await page.waitForFunction(() => document.querySelector('#catNav a[data-view-tab="national"]').getAttribute('aria-current') === 'location');
+    assert.equal(await page.locator('#paperSection').innerText(), '종합뉴스');
+    const home = await page.locator('#home').boundingBox();
+    const header = await page.locator('.paper-header').boundingBox();
+    assert.ok(home.y >= header.y + header.height - 1 && home.y < 400, '종합뉴스 첫머리가 고정 머리 바로 아래');
+    assert.equal(await page.locator('#frontQuestion').isVisible(), true);
+    await menu('it').click();
+    await page.waitForFunction(() => scrollY === 0);
+    await page.waitForFunction(() => document.querySelector('#catNav a[data-view-tab="it"]').getAttribute('aria-current') === 'location');
     await page.setViewportSize({ width: 390, height: 844 });
     await page.waitForFunction(() => document.querySelector('.nat-cover-art img').currentSrc.endsWith('/tech-press-small.webp'));
-    assert.ok((await cover.boundingBox()).y >= (await page.locator('#natArticleTitle').boundingBox()).y);
-    if (await page.locator('#natCategory option').count() > 1) {
-      await page.locator('#natCategory').selectOption({ index: 1 });
-      assert.equal(await page.locator('#natCategory').inputValue(), await page.locator('#natCtrl [aria-pressed="true"]').getAttribute('data-category'));
-      await page.locator('#natCategory').selectOption({ index: 0 });
+    assert.ok((await cover.boundingBox()).y >= (await page.locator('#itArticleTitle').boundingBox()).y);
+    if (await page.locator('#itCategory option').count() > 1) {
+      await page.locator('#itCategory').selectOption({ index: 1 });
+      assert.equal(await page.locator('#itCategory').inputValue(), await page.locator('#itCtrl [aria-pressed="true"]').getAttribute('data-category'));
+      await page.locator('#itCategory').selectOption({ index: 0 });
     }
-    await page.locator('[data-view-tab="national"]').click();
-    assert.equal(await view(), 'national');
-    assert.equal(await page.locator('#natH').innerText(), '오늘의 전국 뉴스');
-    assert.equal(await page.locator('#home').isVisible(), true);
-    assert.equal(await page.locator('[data-view-tab="national"]').getAttribute('aria-current'), 'page');
-    await page.goBack();
-    assert.equal(await view(), 'it');
-    await page.goForward();
-    assert.equal(await view(), 'national');
-    await page.locator('[data-view-tab="it"]').click();
-    await page.locator('#tabNav a[data-sec="media"]').evaluate((link) => link.click());
-    assert.equal(await view(), 'national');
-    await page.goto('http://jogan.test/#editionSearch');
-    await ready(page, 'ready', '');
-    assert.equal(await view(), 'national');
-    await page.goto('http://jogan.test/#media');
-    await ready(page, 'ready', '');
-    assert.equal(await view(), 'national');
   });
   await check('조간 1면·판례 자료실·전국 뉴스·진행 막대', { width: 1280 }, async (page) => {
     await page.goto('http://jogan.test/');
@@ -558,14 +558,13 @@ async function check(name, options, run) {
     assert.ok(Math.abs(lead.x - front.x) <= 1, '전국 뉴스와 머리기사의 읽기 시작점 정렬');
     const destinations = await page.locator('#catNav a').evaluateAll(links => links.map(link => link.getAttribute('href')));
     assert.deepEqual(destinations, ['#itBriefing', '#home', '/topics/', '/indicators/', '/law/', '/archive/']);
-    await page.waitForFunction(() => document.querySelector('#catNav a[data-view-tab="national"]').getAttribute('aria-current') === 'page');
     assert.equal(await page.locator('#natFlow').getAttribute('open'), '');
     await page.locator('#natFlow > summary').click();
     assert.equal(await page.locator('#natFlow').getAttribute('open'), null);
     await page.locator('#natFlow > summary').click();
     assert.equal(await page.locator('#natFlow > ol > li').count(), latest.national.flow.length);
-    const order = await page.evaluate(() => [...document.querySelectorAll('main > section')].map((s) => s.id));
-    assert.deepEqual(order.slice(0, 4), ['home', 'national', 'track', 'regions']);
+    const order = await page.evaluate(() => [...document.querySelectorAll('main > section:not(#itInsights)')].map((s) => s.id));
+    assert.deepEqual(order.slice(0, 5), ['itNews', 'home', 'national', 'track', 'regions']);
     // 진행 막대는 progress를 적은 주제에만 그린다
     const withProgress = latest.themes.find((t) => t.progress);
     if (withProgress) {
@@ -619,15 +618,15 @@ async function check(name, options, run) {
     assert.deepEqual(await events('section_'), [['section_fiscal', undefined]]);
     await page.waitForTimeout(1600);
     await page.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, value: true }); document.dispatchEvent(new Event('visibilitychange')); });
-    // 첫 화면(home)에 1초 넘게 머문 느린 실행은 dwell_home도 정상으로 남으므로 메뉴로 옮긴 뒤의 기록만 본다
-    const dwell = (await events('dwell_')).filter(([name]) => name !== 'dwell_home');
+    // 첫 화면(IT 브리핑·home)에 1초 넘게 머문 느린 실행은 그 체류도 정상으로 남으므로 메뉴로 옮긴 뒤의 기록만 본다
+    const dwell = (await events('dwell_')).filter(([name]) => !['dwell_home', 'dwell_itNews'].includes(name));
     assert.equal(dwell.length, 1, JSON.stringify(dwell));
     assert.equal(dwell[0][0], 'dwell_fiscal');
     assert.ok(dwell[0][1] >= 1 && dwell[0][1] <= 3, JSON.stringify(dwell));
     // 숨긴 동안은 시간을 더하지 않아 다시 숨겨도 보낼 것이 없다
     await page.waitForTimeout(1200);
     await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
-    assert.equal((await events('dwell_')).filter(([name]) => name !== 'dwell_home').length, 1);
+    assert.equal((await events('dwell_')).filter(([name]) => !['dwell_home', 'dwell_itNews'].includes(name)).length, 1);
   });
   await check('보조 숫자 오류가 본문에 영향 없음', { badLive: true }, async (page) => {
     await page.goto('http://jogan.test/');
@@ -667,7 +666,7 @@ async function check(name, options, run) {
       assert.equal(grid.columns, width < 1000 ? 1 : 2);
       assert.equal(grid.align, 'start');
       const articleBox = await page.locator('#natArticle').boundingBox();
-      const chooserBox = await page.locator('.nat-chooser').boundingBox();
+      const chooserBox = await page.locator('#national .nat-chooser').boundingBox();
       if (width < 1000) {
         assert.ok(chooserBox.y >= articleBox.y + articleBox.height);
         assert.equal(await page.locator('#natList[data-paired-reading]').count(), 0);
@@ -692,9 +691,9 @@ async function check(name, options, run) {
       assert.equal(await page.locator('#natArticle .nat-original').getAttribute('target'), '_blank');
       assert.equal(await page.locator('#natArticle time').getAttribute('datetime'), selected.date);
       assert.equal(await page.locator('#natArticle .nat-outlet').innerText(), selected.outlet);
-      await page.getByRole('button', { name: '이전 기사', exact: true }).press('Enter');
-      assert.equal(await page.getByRole('button', { name: '이전 기사', exact: true }).isDisabled(), true);
-      await page.getByRole('button', { name: '다음 기사', exact: true }).press('Enter');
+      await page.locator('#national').getByRole('button', { name: '이전 기사', exact: true }).press('Enter');
+      assert.equal(await page.locator('#national').getByRole('button', { name: '이전 기사', exact: true }).isDisabled(), true);
+      await page.locator('#national').getByRole('button', { name: '다음 기사', exact: true }).press('Enter');
       assert.equal(await choice.getAttribute('aria-pressed'), 'true');
       assert.equal(await page.locator('#natArticleTitle').innerText(), selectedTitle);
       if (width >= 1600) {
@@ -810,24 +809,24 @@ async function check(name, options, run) {
       assert.equal(await card.locator('h3').innerText(), last.title);
     });
   }
-  await check('IT 분야 전환 때 큰 글자 본문 위치 유지와 켰을 때만 기사 자동 순환', { width: 320, view: 'it' }, async (page) => {
+  await check('IT 분야 전환 때 큰 글자 본문 위치 유지와 켰을 때만 기사 자동 순환', { width: 320 }, async (page) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
     await page.clock.install();
     await page.goto('http://jogan.test/');
-    await ready(page, 'ready', '');
+    await ready(page);
     const deck = page.locator('.nat-deck');
     if (!await deck.count()) return;
     await page.locator('#bigBtn').click();
-    const category = page.locator('#natCategory');
+    const category = page.locator('#itCategory');
     // 본문 시작 위치는 그대로 두고, 덱 높이는 고른 기사와 같아야 한다
-    const measure = () => deck.evaluate((node) => [Math.round(node.getBoundingClientRect().top + scrollY), Math.abs(node.offsetHeight - node.querySelector('#natArticle').offsetHeight) <= 1]);
+    const measure = () => deck.evaluate((node) => [Math.round(node.getBoundingClientRect().top + scrollY), Math.abs(node.offsetHeight - node.querySelector('#itArticle').offsetHeight) <= 1]);
     const size = await measure();
     for (const option of await category.locator('option').all()) {
       await category.selectOption(await option.getAttribute('value'));
       assert.deepEqual(await measure(), size);
     }
     await page.setViewportSize({ width: 768, height: 960 });
-    const buttons = await page.locator('#natCtrl button').all();
+    const buttons = await page.locator('#itCtrl button').all();
     await buttons[0].click();
     const tabletSize = await measure();
     for (const button of buttons) {
@@ -847,7 +846,7 @@ async function check(name, options, run) {
     await page.locator('.nat-playback').blur();
     await page.mouse.move(-20, -20);
     await page.waitForFunction(() => document.querySelector('.nat-deck').dataset.autoplay === 'running');
-    const title = page.locator('#natArticleTitle');
+    const title = page.locator('#itArticleTitle');
     const first = await title.innerText();
     await page.clock.fastForward(8100);
     assert.notEqual(await title.innerText(), first);

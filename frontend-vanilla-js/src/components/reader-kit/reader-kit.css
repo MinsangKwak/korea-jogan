@@ -5,10 +5,10 @@
 @media (max-width: 600px) { .kj-readerbar kbd { display: none; } }
 .kj-read-mark { color: var(--ink-3); font-size: .78em; font-weight: 500; }
 .nat-headline[data-read] strong { color: var(--ink-3); font-weight: 500; }
-.news-edition #national #natHeadlines[data-unread-only] > li[data-read] { display: none; }
+.news-edition #itNews #itHeadlines[data-unread-only] > li[data-read] { display: none; }
 .nat-save { min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--ink); font: inherit; font-size: .85rem; cursor: pointer; }
 .nat-save[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
-#natArticle.is-speaking .kj-newscard { outline: 3px solid var(--brand); outline-offset: 6px; }
+:is(#natArticle, #itArticle).is-speaking .kj-newscard { outline: 3px solid var(--brand); outline-offset: 6px; }
 
 .kj-dialog { width: min(34rem, calc(100% - 2rem)); max-height: calc(100dvh - 2rem); padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-raised); color: var(--ink); }
 .kj-dialog::backdrop { background: rgb(0 0 0 / .5); }
