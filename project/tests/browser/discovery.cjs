@@ -213,7 +213,7 @@ async function sweep(state, visit) {
       })),
     ]);
 
-    await check('밝은 화면 기본·화면과 글자 크기 저장·정적 본문 유지', { dark: true }, async ({ page }) => {
+    await check('어두운 화면 기본·화면과 글자 크기 저장·정적 본문 유지', { dark: true }, async ({ page }) => {
       await page.goto(origin + '/indicators/');
       await page.locator('#discoveryTheme:enabled').waitFor({ state: 'attached' });
       const heading = await page.locator('main h1').textContent();
@@ -224,24 +224,25 @@ async function sweep(state, visit) {
       const normal = await headingSize();
       await page.locator('#settingsBtn').click();
       assert.equal(await page.getByRole('switch', { name: '어두운 화면', exact: true }).getAttribute('id'), 'discoveryTheme');
-      assert.equal(await page.locator('html').getAttribute('data-color-mode'), 'light');
-      assert.equal(await theme.getAttribute('aria-checked'), 'false');
+      assert.equal(await page.locator('html').getAttribute('data-color-mode'), 'dark');
+      assert.equal(await theme.getAttribute('aria-checked'), 'true');
       await theme.press('Space');
       await size.press('Enter');
       assert.ok(await headingSize() > normal);
-      assert.equal(await page.locator('html').getAttribute('data-color-mode'), 'dark');
+      assert.equal(await page.locator('html').getAttribute('data-color-mode'), 'light');
+      assert.equal(await page.evaluate(() => localStorage.getItem('jogan-theme')), 'light');
       await page.reload();
       await page.locator('#discoveryTheme:enabled').waitFor({ state: 'attached' });
-      assert.equal(await theme.getAttribute('aria-checked'), 'true');
+      assert.equal(await theme.getAttribute('aria-checked'), 'false');
       assert.equal(await size.getAttribute('aria-checked'), 'true');
       await page.locator('#settingsBtn').click();
       await theme.click();
-      assert.equal(await page.locator('html').getAttribute('data-color-mode'), 'light');
+      assert.equal(await page.locator('html').getAttribute('data-color-mode'), 'dark');
       assert.equal(await page.evaluate(() => localStorage.getItem('jogan-theme')), null);
       await page.reload();
       await page.locator('#discoveryTheme:enabled').waitFor({ state: 'attached' });
-      assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
-      assert.equal(await theme.getAttribute('aria-checked'), 'false');
+      assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+      assert.equal(await theme.getAttribute('aria-checked'), 'true');
       assert.equal(await page.locator('main h1').textContent(), heading);
     });
 

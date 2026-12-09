@@ -4,7 +4,8 @@
   const themeKey = 'jogan-theme';
   const bigKey = 'jg_big';
   const root = document.documentElement;
-  const valid = (value) => value === 'dark' ? 'dark' : 'light';
+  // 2026-12-09부터 기본은 어두운 화면. 밝은 화면을 고른 경우만 저장한다
+  const valid = (value) => value === 'light' ? 'light' : 'dark';
   const read = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
   const write = (key, value) => {
     try {
@@ -42,7 +43,7 @@
   };
   const setMode = (value) => {
     mode = valid(value);
-    write(themeKey, mode === 'dark' ? 'dark' : null);
+    write(themeKey, mode === 'light' ? 'light' : null);
     applyTheme();
   };
   const connect = (selector, event, handler) => {

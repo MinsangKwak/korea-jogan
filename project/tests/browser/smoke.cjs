@@ -120,31 +120,33 @@ async function check(name, options, run) {
       }
     });
   }
-  await check('밝은 화면 기본·설정 창 키보드 전환·저장', { dark: true }, async (page) => {
+  await check('어두운 화면 기본·설정 창 키보드 전환·저장', {}, async (page) => {
     await page.goto('http://jogan.test/');
     await ready(page);
     const root = page.locator('html');
-    assert.equal(await page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches), true);
-    assert.equal(await root.getAttribute('data-theme'), 'light');
+    // 기기 설정이 밝은 화면이어도 처음에는 어두운 화면이다
+    assert.equal(await page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches), false);
+    assert.equal(await root.getAttribute('data-theme'), 'dark');
     assert.equal(await page.locator('#settings').isHidden(), true);
     await page.locator('#settingsBtn').focus();
     await page.keyboard.press('Enter');
     assert.equal(await page.locator('#settingsBtn').getAttribute('aria-expanded'), 'true');
     const theme = page.getByRole('switch', { name: '어두운 화면', exact: true });
     await page.locator('#themeToggle:enabled').waitFor();
-    await theme.press('Space');
     assert.equal(await theme.getAttribute('aria-checked'), 'true');
-    assert.equal(await root.getAttribute('data-theme'), 'dark');
-    assert.equal(await page.evaluate(() => localStorage.getItem('jogan-theme')), 'dark');
+    await theme.press('Space');
+    assert.equal(await theme.getAttribute('aria-checked'), 'false');
+    assert.equal(await root.getAttribute('data-theme'), 'light');
+    assert.equal(await page.evaluate(() => localStorage.getItem('jogan-theme')), 'light');
     // Esc는 설정 창을 닫고 여는 단추로 돌아간다
     await page.keyboard.press('Escape');
     assert.equal(await page.locator('#settings').isHidden(), true);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'settingsBtn');
     await page.reload();
     await ready(page);
-    assert.equal(await root.getAttribute('data-theme'), 'dark');
-    await setSwitch(page, 'themeToggle', false);
     assert.equal(await root.getAttribute('data-theme'), 'light');
+    await setSwitch(page, 'themeToggle', true);
+    assert.equal(await root.getAttribute('data-theme'), 'dark');
     assert.equal(await page.evaluate(() => localStorage.getItem('jogan-theme')), null);
     // 바깥을 누르면 설정 창이 닫힌다
     await openSettings(page);
