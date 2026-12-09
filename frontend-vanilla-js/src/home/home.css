@@ -322,3 +322,15 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .layout__side .reader-tools .kj-btn--secondary { color: var(--color-text); background: transparent; border: 1px solid var(--color-edge); }
 .kms-to-top, .read-progress { print-color-adjust: exact; }
 @media print { .kms-header-bar, .read-progress, .kms-to-top, .filter, .layout__side { display: none !important; } }
+
+/* 이번 주 일정: 날짜·분야를 위 한 줄에, 내용은 아래 전체 폭으로. 세 줄 넘으면 줄이고 누르면 원문 */
+.layout__side .agenda__item { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+.agenda__item .kms-entry__date { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
+.agenda__item .kms-entry__date span { padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--color-brand-subtle); color: var(--color-brand-text); }
+.agenda__item h3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.agenda__link { color: var(--color-text); text-decoration: none; }
+.agenda__link::after { content: ""; position: absolute; inset: 0; }
+.agenda__item { position: relative; }
+.agenda__item:hover .agenda__link { color: var(--color-brand-text); text-decoration: underline; text-underline-offset: .2em; }
+.agenda__item:has(.agenda__link:focus-visible) { outline: var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-box); }
+.agenda__link:focus-visible { outline: none; }

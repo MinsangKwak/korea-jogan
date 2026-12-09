@@ -294,6 +294,28 @@
   toTop.addEventListener('click', () => { scrollTo({ top: 0 }); $('main').focus({ preventScroll: true }); });
 
   // 호 데이터: 페이지에 실린 것을 먼저 쓰고, 없으면 발행 목록에서 고른다
+  // 일정에는 기사 주소가 따로 없어 확인 기록(agendaSrc)의 문장과 주소를 묶어 둔다
+  // 문장마다 [낱말 목록, 첫 주소]로 돌려준다
+  function agendaSources(text) {
+    const rows = [];
+    String(text || '').replace(/([^]*?)((?:https?:\/\/\S+\s*)+)/g, (_, words, urls) => {
+      const href = safeHref(urls.trim().split(/\s+/)[0]);
+      if (href) rows.push([words.match(/[가-힣A-Za-z0-9]{2,}/g) || [], href]);
+      return '';
+    });
+    return rows;
+  }
+  // 일정 문장과 낱말이 가장 많이 겹치는 확인 기록의 주소. 두 낱말 이상 겹쳐야 링크로 쓴다
+  function agendaHref(text, rows) {
+    const words = new Set(String(text || '').match(/[가-힣A-Za-z0-9]{2,}/g) || []);
+    let best = null, score = 1;
+    for (const [list, href] of rows) {
+      const hit = new Set(list.filter((word) => words.has(word))).size;
+      if (hit > score) { best = href; score = hit; }
+    }
+    return best;
+  }
+
   async function fetchJSON(path) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 12000);
@@ -354,7 +376,12 @@
     renderRegions(d.regions?.summary, regionItems);
 
     $('nums').innerHTML = (d.nums || []).map((x) => `<div class="kms-facts__item"><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd><dd class="dir dir--${x.dir === 'down' ? 'down' : x.dir === 'up' ? 'up' : 'flat'}">${esc(x.d)}</dd></div>`).join('');
-    $('agenda').innerHTML = (d.agenda || []).slice(0, 6).map((x) => `<li class="kms-entry"><p class="kms-entry__date">${esc(x.day)} ${esc(x.dow)}<br>${esc(x.cat)}</p><div><h3>${esc(x.t)}</h3></div></li>`).join('');
+    const agendaLinks = agendaSources(d.agendaSrc);
+    $('agenda').innerHTML = (d.agenda || []).slice(0, 6).map((x) => {
+      const href = agendaHref(x.t, agendaLinks);
+      const text = href ? `<a class="agenda__link" href="${esc(href)}" target="_blank" rel="noopener">${esc(x.t)}</a>` : esc(x.t);
+      return `<li class="kms-entry agenda__item"><p class="kms-entry__date">${esc(x.day)} ${esc(x.dow)}<span>${esc(x.cat)}</span></p><h3>${text}</h3></li>`;
+    }).join('');
     $('agenda').closest('.kms-panel').hidden = !(d.agenda || []).length;
     $('notes').textContent = d.notes || '';
     $('footEdition').textContent = `대한민국 조간 · ${dateLabel(d.date)}호`;
