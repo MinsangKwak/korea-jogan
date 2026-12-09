@@ -1,0 +1,121 @@
+/* 2026-12-09 프로토타입 개편: 모든 지면이 함께 쓰는 디자인 가이드 토큰과 머리 막대·스위치 */
+/* 토큰 값은 design-guide.minsangkwak.com(Solid Neon)과 같다 */
+:root {
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-6: 1.5rem;
+  --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem;
+  --text-xs: .8125rem; --text-sm: .875rem; --text-base: 1rem; --text-lg: 1.125rem; --text-xl: 1.25rem;
+  --tap: 2.75rem; --focus-ring: 3px solid var(--color-focus);
+  --duration-base: .2s; --transition-fast: .15s ease;
+  --transition-control: color var(--duration-base), background-color var(--duration-base), border-color var(--duration-base), box-shadow var(--duration-base);
+  --material-bg: var(--color-surface); --material-border: 1px solid var(--color-border); --material-shadow: 0 0 #0000;
+  --material-bar-bg: color-mix(in srgb, var(--color-surface) 82%, transparent); --material-bar-filter: blur(12px);
+  --material-control-border: 1px solid var(--color-edge); --fill-strength: 100%;
+  --radius-control: 6px; --radius-box: 10px; --radius-panel: 12px; --radius-pill: 999px;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Jogan Korean", sans-serif;
+  --shadow-float: 0 24px 48px #0d173329;
+  --color-brand: #6d28d9; --color-brand-strong: #5b21b6; --color-brand-subtle: #f1ecfb; --color-brand-text: #6d28d9;
+  --color-focus: #6d28d9; --color-danger: #b42318; --color-danger-subtle: #fde7e5;
+  --color-success: #0b6e40; --color-success-subtle: #dff3e8; --color-warning: #8a5200; --color-warning-subtle: #fcefd9;
+  --color-bg: #fafaf8; --color-surface: #fff; --color-sunken: #f1f1ee;
+  --color-text: #161616; --color-text-muted: #4a4a46; --color-text-subtle: #5e5e59;
+  --color-border: #e3e3de; --color-edge: #85857f; --color-on-brand: #fff; --color-backdrop: #070b1f99;
+  --wrap: 1240px;
+}
+:root[data-theme="dark"] {
+  --color-brand: #7c3aed; --color-brand-strong: #6d28d9; --color-brand-subtle: #2a2450; --color-brand-text: #c4b5fd;
+  --color-focus: #c4b5fd; --color-danger: #ff958c; --color-danger-subtle: #3b1616;
+  --color-success: #5fd49d; --color-success-subtle: #0f2c22; --color-warning: #f2b552; --color-warning-subtle: #2f2411;
+  --color-bg: #0f172a; --color-surface: #1e293b; --color-sunken: #162033;
+  --color-text: #e2e8f0; --color-text-muted: #a3b1c6; --color-text-subtle: #8d9bb1;
+  --color-border: #334155; --color-edge: #7b8aa1; --color-backdrop: #02040eb8; --shadow-float: 0 24px 48px #0000008c;
+}
+
+.kms-header-bar, .kms-header-bar *, .kms-header-bar *::before, .kms-header-bar *::after { box-sizing: border-box; }
+.kms-header-bar { font-family: var(--font-sans); line-height: 1.5; }
+.kms-header-bar svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.kms-header-bar .wrap { width: min(100% - 2 * clamp(16px, 4vw, 40px), var(--wrap)); margin-inline: auto; }
+.kms-header-bar :focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+/* 본문 바로가기 */
+.kms-skip {
+  position: fixed; top: var(--space-2); left: var(--space-2); z-index: 60; padding: var(--space-2) var(--space-4);
+  background: var(--color-brand); color: var(--color-on-brand); border-radius: var(--radius-control); font-weight: 700;
+  transform: translateY(-200%);
+}
+.kms-skip:focus { transform: none; }
+
+/* 머리 막대. 지면마다 뿌리 글자 크기가 달라도 위치가 같게 간격·글자는 px로 둔다 */
+.kms-header-bar {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px; --tap: 46px; --text-sm: 15px;
+  font-size: 16px; line-height: 1.5;
+}
+.kms-header-bar { position: sticky; top: 0; z-index: 30; padding-block: var(--space-3); container-type: inline-size; }
+.kms-header {
+  position: relative; display: flex; align-items: center; gap: var(--space-3); min-height: 64px;
+  padding-inline: var(--space-4) var(--space-2); color: var(--color-text-muted);
+  background: var(--material-bar-bg); border: var(--material-border); border-radius: var(--radius-panel);
+  backdrop-filter: var(--material-bar-filter); -webkit-backdrop-filter: var(--material-bar-filter);
+}
+.kms-brand { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); font-size: 20px; font-weight: 800; letter-spacing: -.03em; color: var(--color-text); text-decoration: none; white-space: nowrap; }
+.kms-section-head h2::before {
+  content: ""; display: inline-block; flex: none; width: .62em; aspect-ratio: .866;
+  background: conic-gradient(from -60deg, var(--color-brand) 0 120deg, color-mix(in srgb, var(--color-brand) 70%, black) 0 240deg, color-mix(in srgb, var(--color-brand) 55%, white) 0);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.kms-brand img { width: 1.2em; height: 1.2em; }
+.kms-header__nav { margin-inline-start: auto; }
+.kms-nav { display: flex; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.kms-nav a {
+  display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-3); font-size: 16px; font-weight: 600;
+  color: var(--color-text-muted); text-decoration: none; border-radius: var(--radius-control); transition: var(--transition-control);
+}
+.kms-nav a:hover { color: var(--color-text); background: var(--color-sunken); }
+.kms-nav a[aria-current] { color: var(--color-brand-text); background: var(--color-brand-subtle); }
+.kms-header__tools { display: flex; align-items: center; gap: var(--space-1); }
+.kms-header__tool, .kms-icon-btn {
+  display: inline-grid; place-items: center; width: var(--tap); height: var(--tap); padding: 0; color: var(--color-text);
+  background: transparent; border: 0; border-radius: var(--radius-control); cursor: pointer; transition: var(--transition-control);
+}
+.kms-header__tool:hover, .kms-icon-btn:hover, .kms-header__tool[aria-expanded="true"] { background: var(--color-sunken); }
+.kms-header__tool svg, .kms-icon-btn svg { width: 21px; height: 21px; }
+.kms-header__menu { display: none; }
+.settings {
+  position: absolute; inset-block-start: calc(100% + var(--space-2)); inset-inline-end: 0; z-index: 2; display: grid; gap: var(--space-1);
+  padding: var(--space-2) var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel); box-shadow: var(--shadow-float);
+}
+.settings[hidden] { display: none; }
+@container (max-width: 900px) {
+  .kms-header__menu { display: inline-grid; }
+  .kms-header__nav { display: none; }
+  .kms-header__tools { margin-inline-start: auto; }
+  .kms-header__nav.is-open {
+    position: absolute; inset-block-start: calc(100% + var(--space-2)); inset-inline: 0; z-index: 1; display: block;
+    padding: var(--space-2); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-panel); box-shadow: var(--shadow-float);
+  }
+  .is-open .kms-nav { flex-direction: column; }
+}
+/* 320px 폭에서도 제호와 도구 세 개가 한 줄에 들어가게 줄인다 */
+@container (max-width: 400px) {
+  .kms-header { gap: var(--space-2); padding-inline: var(--space-3) var(--space-1); }
+  .kms-brand { font-size: 16px; }
+  .kms-header__tools { gap: 0; }
+}
+.kms-header__tool { flex: none; }
+.kms-brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+
+/* 스위치 */
+.kms-switch {
+  --switch-w: 46px; --switch-h: 28px; --switch-gap: 3px;
+  display: inline-flex; align-items: center; justify-content: space-between; gap: var(--space-6); min-height: var(--tap); padding: 0;
+  font-size: var(--text-sm); font-weight: 700; color: var(--color-text); background: none; border: 0; cursor: pointer; white-space: nowrap;
+}
+.kms-switch__track { position: relative; flex: none; width: var(--switch-w); height: var(--switch-h); background: var(--color-edge); border-radius: var(--radius-pill); transition: background var(--duration-base); }
+.kms-switch__thumb {
+  position: absolute; inset-block-start: var(--switch-gap); inset-inline-start: var(--switch-gap); width: calc(var(--switch-h) - var(--switch-gap) * 2);
+  aspect-ratio: 1; background: #fff; border-radius: 50%; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: inset-inline-start var(--duration-base);
+}
+.kms-switch[aria-checked="true"] .kms-switch__track { background: var(--color-brand); }
+.kms-switch[aria-checked="true"] .kms-switch__thumb { inset-inline-start: calc(var(--switch-w) - var(--switch-h) + var(--switch-gap)); }
+.kms-switch:focus-visible { outline: none; }
+.kms-switch:focus-visible .kms-switch__track { outline: var(--focus-ring); outline-offset: 2px; }
+

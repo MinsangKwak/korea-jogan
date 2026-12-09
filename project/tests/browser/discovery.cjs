@@ -27,6 +27,8 @@ async function surface(options = {}) {
       external.push(url.href);
       return route.fulfill({ status: 200, body: '', contentType: route.request().resourceType() === 'script' ? MIME['.js'] : MIME['.css'] });
     }
+    // 원문 사진 목록은 배포 때 만들어 저장소에는 없다. 없을 때 패턴만 보이는 것이 정상이다
+    if (url.pathname === '/data/images.json') return route.fulfill({ status: 404, body: '' });
     const file = siteFile(web, url.pathname);
     try { return route.fulfill({ body: fs.readFileSync(file), contentType: contentType(file) }); }
     catch { missing.push(url.pathname); return route.fulfill({ status: 404, body: '' }); }
@@ -74,12 +76,13 @@ async function sweep(state, visit) {
         let reference;
         for (const route of routes) {
           await page.goto(origin + route);
-          const toggle = page.locator('.paper-settings [data-big-toggle]:enabled');
+          await page.locator('#settingsBtn').click();
+          const toggle = page.locator('#settings [data-big-toggle]:enabled');
           if ((await toggle.getAttribute('aria-checked') === 'true') !== big) await toggle.click();
-          await page.locator('.paper-tools #shareBtn').waitFor();
+          await page.keyboard.press('Escape');
           await page.evaluate(() => document.fonts.ready);
           const geometry = await page.evaluate(() =>
-            [...document.querySelectorAll('.paper-header, .paper-brand, .paper-index a, .paper-settings button, .paper-tools, .paper-actions > a, #shareBtn, #menuBtn, .paper-directory > summary')].map((node) => {
+            [...document.querySelectorAll('.kms-header-bar, .kms-header, .kms-brand, #catNav a, .kms-header__tool')].filter((node) => node.getClientRects().length).map((node) => {
               const rect = node.getBoundingClientRect();
               return [rect.x, rect.y + scrollY, rect.width, rect.height].map(Math.round);
             }));
@@ -88,17 +91,14 @@ async function sweep(state, visit) {
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         }
       }
-      const menu = page.locator('.paper-directory summary');
+      // 좁은 화면에서는 메뉴 단추로 지면 메뉴를 열고 Esc로 닫는다
+      const menu = page.locator('#menuBtn');
       await menu.press('Enter');
-      assert.equal(await page.locator('.paper-directory nav a:visible').count(), 6);
-      await menu.press('Escape');
-      assert.equal(await page.locator('.paper-directory').evaluate((node) => node.open), false);
-      await page.evaluate(() => {
-        Object.defineProperty(navigator, 'share', { configurable: true, value: undefined });
-        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (url) => { window.shared = url; } } });
-      });
-      await page.locator('#shareBtn').press('Enter');
-      await page.waitForFunction(() => window.shared === location.origin + '/archive/');
+      assert.equal(await page.locator('#catNav a:visible').count(), 6);
+      await page.keyboard.press('Escape');
+      assert.equal(await menu.getAttribute('aria-expanded'), 'false');
+      assert.equal(await page.locator('#catNav a:visible').count(), 0);
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'menuBtn');
     });
     const questionPaths = ['/topics/lee-jae-myung-trials/', '/politics/regional-student-loan-interest/', '/politics/reversal-and-remand/'];
     await check('세 질문에 자바스크립트 없이 사용 가능한 고정 주소 제공', { javaScriptEnabled: false, width: 320 }, async ({ page }) => {
@@ -143,7 +143,7 @@ async function sweep(state, visit) {
     });
     await check('검색 진입 페이지의 받아보기와 복사 도구 연결', { width: 390 }, async ({ page }) => {
       await page.goto(origin + '/topics/muan-airport/');
-      await page.locator('[data-reader-subscribe]').click();
+      await page.locator('#readerSubscribe > summary').click();
       await page.waitForFunction(() => document.getElementById('readerSubscribe').open);
       await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text) => { window.readerFeedCopied = text; } } }));
       await page.locator('#readerFeedCopy:enabled').click();
@@ -199,7 +199,7 @@ async function sweep(state, visit) {
       check('전체 검색 페이지의 모바일·PC 너비 320·390·1440', { width: 320 }, (state) => sweep(state, async (page, routePath) => {
         await page.setViewportSize({ width: 320, height: 844 });
         await page.goto(origin + routePath);
-        await page.locator('#discoveryTheme:enabled').waitFor();
+        await page.locator('#discoveryTheme:enabled').waitFor({ state: 'attached' });
         for (const width of [320, 390, 1440]) {
           if (width !== 320) await page.setViewportSize({ width, height: 844 });
           const size = await page.evaluate(() => {
@@ -215,12 +215,15 @@ async function sweep(state, visit) {
 
     await check('밝은 화면 기본·화면과 글자 크기 저장·정적 본문 유지', { dark: true }, async ({ page }) => {
       await page.goto(origin + '/indicators/');
-      await page.locator('#discoveryTheme:enabled').waitFor();
+      await page.locator('#discoveryTheme:enabled').waitFor({ state: 'attached' });
       const heading = await page.locator('main h1').textContent();
-      const theme = page.getByRole('switch', { name: '어두운 화면', exact: true });
-      const size = page.getByRole('switch', { name: '글자 크게', exact: true });
+      // 설정 창이 닫혀 있어도 상태를 읽도록 id로 찾고, 처음 한 번은 이름으로 역할을 확인한다
+      const theme = page.locator('#discoveryTheme');
+      const size = page.locator('#discoveryBig');
       const headingSize = () => page.locator('main h1').evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
       const normal = await headingSize();
+      await page.locator('#settingsBtn').click();
+      assert.equal(await page.getByRole('switch', { name: '어두운 화면', exact: true }).getAttribute('id'), 'discoveryTheme');
       assert.equal(await page.locator('html').getAttribute('data-color-mode'), 'light');
       assert.equal(await theme.getAttribute('aria-checked'), 'false');
       await theme.press('Space');
@@ -228,14 +231,15 @@ async function sweep(state, visit) {
       assert.ok(await headingSize() > normal);
       assert.equal(await page.locator('html').getAttribute('data-color-mode'), 'dark');
       await page.reload();
-      await page.locator('#discoveryTheme:enabled').waitFor();
+      await page.locator('#discoveryTheme:enabled').waitFor({ state: 'attached' });
       assert.equal(await theme.getAttribute('aria-checked'), 'true');
       assert.equal(await size.getAttribute('aria-checked'), 'true');
+      await page.locator('#settingsBtn').click();
       await theme.click();
       assert.equal(await page.locator('html').getAttribute('data-color-mode'), 'light');
       assert.equal(await page.evaluate(() => localStorage.getItem('jogan-theme')), null);
       await page.reload();
-      await page.locator('#discoveryTheme:enabled').waitFor();
+      await page.locator('#discoveryTheme:enabled').waitFor({ state: 'attached' });
       assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
       assert.equal(await theme.getAttribute('aria-checked'), 'false');
       assert.equal(await page.locator('main h1').textContent(), heading);

@@ -35,7 +35,7 @@ Python이 발행 전에 IT 브리핑·종합 뉴스·정치 질문과 IT 기사�
 | `political-questions.json` | 질문·답·근거·확인일과 실제 변경일 | 편집자가 근거와 다음 확인 사항 기록 | `build_politics.py`, 1면·질문별 고정 페이지 |
 | `news-case-pairs.json` | 보도와 관련 선례의 출처·사건번호·연결 설명 | 편집자가 [선정 기준](../planning/law-data.md#기사와-판례-선정-기록)에 따라 기록 | 호별 정적 지면 생성기·1면 컴포넌트 |
 | `corrections.json` | 전체 호의 정정 이력 | 운영자 | `footer.js`, `validate.py` |
-| `live.json` | ECOS 최신 일별 확정값. Git에 없음 | `build_live.py`(배포 시) | `economy.js` 숫자 띠 |
+| `live.json` | ECOS 최신 일별 확정값. Git에 없음 | `build_live.py`(배포 시) | 공개 읽기 API·지표 페이지(첫 화면은 호 JSON의 숫자만 씀) |
 | `visits.json`(Actions 아티팩트) | GA4 지난 30일 날짜별 조회수·사용자·방문, 어제 많이 본 주소 5개, 최근 14일 많이 본 주소 20개, 최근·직전 7일 유입 경로별 방문. Git과 공개 사이트에 없음 | `build_visits.py`(배포 시, 하루 1회만 조회) | Actions 아티팩트 `visits`(GitHub 로그인 사용자만 내려받기). 실행 로그에는 기준일만 남김 |
 | `it-glossary.json` | IT 용어 풀이. 편집자가 직접 씀 | 편집자 | `insights.js`(기사별 용어 풀이) |
 | `it-insights.json` | 키워드 흐름·관련 지난 기사·복습 문제·끊긴 원문 주소. Git에 없음 | `build_it_extras.py`(배포 시, 링크 확인은 `--check-links`로 한 번) | `insights.js` |
@@ -63,8 +63,8 @@ Python이 발행 전에 IT 브리핑·종합 뉴스·정치 질문과 IT 기사�
 | --- | --- | --- |
 | 구조 검사 | `validate.py` `check_structure()` | 필수값 누락과 형식을 한 곳에서 검사하고, 필드명 변경 시 전체 공개 자료의 호환성을 확인 |
 | 시험 | `project/tests/pipeline/test_scripts.py`(호별 JSON을 복제한 시험 자료) | 기준 호에 필드가 없으면 시험 자체가 깨짐 |
-| 브라우저 방어 | `main.js` `boot()` 오류 경계 | 받은 호의 날짜가 다르거나 렌더링 중 오류가 나면 전체 로딩 실패 화면 |
-| 화면 | `lead.js`(`lead`,`briefs`,`themes`), `economy.js`(`nums`), `splits.js`·`media.js`(`themes`), `national.js`(`national`, `it`. 같은 그리기 함수로 IT 브리핑 `#itNews`와 전국 뉴스 `#national` 두 구역을 그림), `regions.js`, `politics.js`(`agenda`,`agendaSrc`), `industry.js`(`industries`,`items`,`trade`), `fiscal.js`(`debt`,`fiscal`,`nps`), `header.js`(`status`,`review`,`collectedAt`,`late`), `footer.js`(`limits`) | 해당 섹션만 깨지지만 `main.js`는 한 `try/catch`라 예외가 나면 **전체** 오류 화면 |
+| 브라우저 방어 | `home.js` `boot()` 오류 경계 | 받은 호의 날짜가 다르거나 렌더링 중 오류가 나면 날짜 줄에 실패 안내, 정적 요약 유지 |
+| 화면 | `home.js` `render()`(`lead`, `briefs`, `it`, `national`, `regions`, `nums`, `agenda`, `themes`, `notes`) | 한 `try/catch`라 예외가 나면 **전체** 실패 안내. 없는 필드는 빈 목록으로 다뤄 구역만 숨김 |
 | 검색·RSS | `build_pages.py`(`lead`, `nums`, `themes[].diffs[].q`, `national.items[].cat`, `review`), `build_feed.py`(`lead`, `diffs.q`, `status`), `build_discovery.py`(`nums`, `review.scope`, `status`) | `/YYYY-MM-DD`, `feed.xml`, `/archive/`·`/topics/`·`/indicators/` |
 | 관리자 | `admin/app.js`(`index.latest`, `status`, `review.by/at/auto`) | 공개 상태 표시 |
 | 발행·검증 | `prepare_daily.py`(`index`, `status`, `trackers.updated/items`), `build_info.py`·`verify_publication.py`(`index.latest`, `status`, `date`) | 아침 발행 중단 또는 공개 확인 실패 |
@@ -75,7 +75,7 @@ Python이 발행 전에 IT 브리핑·종합 뉴스·정치 질문과 IT 기사�
 | 바꾸는 것 | 함께 봐야 하는 곳 |
 | --- | --- |
 | `index.html`·`admin/index.html`의 인라인 스크립트 | `build_security.py`가 배포 시 CSP 해시 재계산(수동 해시 유지 금지). `security.cjs` 통과 확인 |
-| `trackers.json` 구조 | `validate.py check_trackers()`, `track.js`, `build_discovery.py`, `prepare_daily.py`의 `updated` 규칙 |
+| `trackers.json` 구조 | `validate.py check_trackers()`, `build_discovery.py`, `prepare_daily.py`의 `updated` 규칙 |
 | 발행 시각·cron | `publish.yml` cron 5개, `validate.py` `COLLECT_DEADLINE`(06:00), 런북·CONTRIBUTING.md의 시각 서술, 예약 작업(00:20 초안·05:55 감독) |
 | `frontend-vanilla-js/src/styles/tokens.json` | `build_tokens.py`로 CSS 재생성. CI `--check`가 불일치를 막음 |
 | 허용 데이터 경로 | `prepare_daily.py`의 `permitted`와 `publish.yml`의 `git add` 목록 |
@@ -86,13 +86,14 @@ Python이 발행 전에 IT 브리핑·종합 뉴스·정치 질문과 IT 기사�
 
 배포용 HTML에는 공개된 호의 `issue-data`와 `issue-index`를 포함합니다. 브라우저는 내장 데이터를 우선 쓰고 없으면 색인과 날짜별 JSON을 요청합니다. 저장소 색인에는 초안이 포함될 수 있어 생성 페이지의 공개 목록과 구분합니다.
 
-[main.js](../../../frontend-vanilla-js/src/main.js)는 초기화와 섹션 렌더링을 같은 `try/catch`에서 처리하고, 모두 성공한 뒤에만 정적 검색 요약을 제거합니다. 초기화에 실패하면 기존 요약을 유지하고 재시도 화면을 표시합니다. 보조 데이터는 본문 준비 뒤에 읽습니다.
+[home.js](../../../frontend-vanilla-js/src/home/home.js)는 호 읽기와 첫 화면 그리기를 같은 `try/catch`에서 처리하고, 모두 성공한 뒤에만 정적 검색 요약을 제거합니다. 실패하면 기존 요약을 유지하고 날짜 줄에 새로 고침 안내를 씁니다. 원문 사진 목록(`data/images.json`)은 본문 준비 뒤에 읽고, 없거나 날짜가 다르면 무늬만 보입니다.
 
 | 자원 | 실패·지연 시 |
 | --- | --- |
 | 첫 로딩 화면 | `index.html` 인라인 CSS의 `.kj-boot`가 지면 렌더링과 글꼴 준비(최대 1.2초 더)까지 로고·진행 막대를 보여 줌. 스크립트가 멈춰도 4초 뒤 CSS로 걷히고, 스크립트를 끈 독자에게는 보이지 않음 |
-| 호 본문 | 요청 12초 제한, 요약 보존·오류·재시도 |
-| 메인 스크립트 | 20초 타이머가 지연 안내·정적 요약·재시도 표시 |
+| 호 본문 | 요청 12초 제한, 요약 보존·오류 안내 |
+| 첫 화면 스크립트 | 20초 타이머가 지연 안내·정적 요약 표시 |
+| 원문 사진 | 목록이 없으면 무늬만, 사진이 열리지 않으면 그 사진만 지우고 무늬를 보임 |
 | 추적 데이터 | 상세 추적 영역은 숨김. 최신 호 HTML에 담긴 최근 변화 카드와 나머지 본문은 유지 |
 | 입법 캘린더 | 의안·공포 법률·관보 예고 중 읽은 자료는 표시하고, 읽지 못한 자료원을 안내. [자료원별 로딩](../../../frontend-vanilla-js/law/calendar/records.js) |
 | 정정 데이터 | 다시 확인 안내 |

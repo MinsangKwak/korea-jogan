@@ -15,10 +15,10 @@ const { parseCases, searchCases } = await import('../../../frontend-vanilla-js/l
 // 같은 예제로 재현되게 시드를 고정한다
 const runs = { seed: 20261130, numRuns: Number(process.env.JOGAN_PROPERTY_EXAMPLES || 200) };
 
-// ui.js는 브라우저 전역 스크립트라 빈 전역에서 읽어 함수만 꺼낸다
-const ui = { URL, window: { addEventListener() {} } };
+// safe-href.js는 브라우저 전역 스크립트라 빈 전역에서 읽어 함수만 꺼낸다
+const ui = { URL };
 vm.createContext(ui);
-vm.runInContext(readFileSync(new URL('../../../frontend-vanilla-js/src/core/ui.js', import.meta.url), 'utf8') + '\nthis.safeSourceHref = safeSourceHref;', ui);
+vm.runInContext(readFileSync(new URL('../../../frontend-vanilla-js/src/core/safe-href.js', import.meta.url), 'utf8') + '\nthis.safeSourceHref = safeSourceHref;', ui);
 
 const prefix = fc.constantFrom('https://', 'http://', 'HTTPS://', 'javascript:', 'data:', '//', 'https://u:p@', ' https://', 'https:/', 'ftp://');
 const rest = fc.string({ unit: fc.constantFrom(...'aZ0.-/?#:@%가 ‮ \\'.split('')), maxLength: 16 });

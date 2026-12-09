@@ -44,7 +44,7 @@ flowchart LR
     V --> N["이메일·텔레그램 알림"]
 ```
 
-![12월 9일호 PC 첫 화면. 흰 머리 막대에 보라 육각 제호와 알약 메뉴가 있고, 아래 IT 브리핑 제목과 분야 칩, 왼쪽에 AI 분야 머리기사 제목과 요약, 오른쪽에 보라색 블록을 쌓은 표지 그림이 있다](project/docs/assets/it-briefing-desktop.webp)
+![12월 9일호 PC 첫 화면. 둥근 흰 머리 막대에 보라 육각 제호와 지면 메뉴, 찾기·설정 아이콘이 있고, 아래 왼쪽에 원문 사진을 단 큰 머리기사, 오른쪽에 번호를 붙인 오늘 꼭 볼 소식 목록이 있다](project/docs/assets/it-briefing-desktop.webp)
 
 ## 설계에서 지킨 것
 

@@ -88,6 +88,9 @@ def policy(page: str, kind: str = "reader") -> str:
         images += ["https://*.google-analytics.com", "https://*.googletagmanager.com", "https://*.google.com", "https://*.google.co.kr", "https://*.g.doubleclick.net"]
         connections += ["https://*.google-analytics.com", "https://*.analytics.google.com", "https://*.googletagmanager.com", "https://*.google.com", "https://*.google.co.kr", "https://*.g.doubleclick.net", "https://pagead2.googlesyndication.com"]
         frames = ["https://www.googletagmanager.com"]
+        # 첫 화면·호별 지면의 기사 카드는 원문 언론사가 공유용으로 내건 대표 사진(og:image)을 그 주소 그대로 보인다
+        if 'id="artDlg"' in page:
+            images.append("https:")
     # 이메일 구독 폼이 있는 페이지만 Buttondown으로 폼 제출을 허용한다(reader_panel.py)
     if NEWSLETTER in page:
         forms.append(NEWSLETTER_ORIGIN)

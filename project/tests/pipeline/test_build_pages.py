@@ -40,11 +40,16 @@ class PagesTest(unittest.TestCase):
     def ld(self, page):
         return json.loads(build_pages.LDJSON.search(page).group(1))
 
-    def test_header_location_keeps_its_own_label(self):
+    def test_header_marks_current_section_and_keeps_edition_links_local(self):
         markup = build_pages.site_header.markup
-        self.assertIn('<span id="paperSection">이슈 추적</span>', markup("topics", label="이슈 추적"))
-        self.assertIn('<span id="paperSection">편집국</span>', markup())
-        self.assertIn('<span id="paperSection">IT 브리핑</span>', markup(edition=True))
+        self.assertIn('<a href="/#issues" aria-current="page">이슈 추적</a>', markup("topics"))
+        self.assertNotIn('aria-current', markup())
+        edition = markup(edition=True)
+        # 첫 화면·호별 지면은 같은 문서 안 지면으로 바로 내려간다
+        self.assertIn('<a href="#it">IT 브리핑</a>', edition)
+        self.assertIn('id="searchBtn"', edition)
+        self.assertIn('id="themeToggle"', edition)
+        self.assertIn('id="discoveryTheme"', markup("law"))
 
     def test_header_and_it_summary_survive_static_publication(self):
         build_pages.build()
@@ -52,14 +57,15 @@ class PagesTest(unittest.TestCase):
                  "law/index.html", "law/calendar/index.html", "admin/index.html"]
         for path in paths:
             page = (build_pages.PUBLIC / path).read_text(encoding="utf-8")
-            header = re.search(r'<nav id="cats".*?</nav>', page, re.S)
+            header = re.search(r'<ul class="kms-nav" id="catNav">.*?</ul>', page, re.S)
             self.assertIsNotNone(header, path)
+            self.assertEqual(page.count('<!-- site-header -->'), 1, path)
             self.assertEqual(re.findall(r"<a [^>]+>([^<]+)</a>", header[0]),
-                             ["IT 브리핑", "종합뉴스", "이슈 추적", "경제 지표", "판례·입법", "지난 호"])
+                             ["IT 브리핑", "종합뉴스", "지역", "이슈 추적", "판례·입법", "지난 호"])
         story = {"url": "https://example.org/story", "title": "기술 & 정책", "summary": "공개 자료", "cat": "과학·IT"}
         issue = {"date": DATE, "national": {"items": [story]}}
         self.assertIn("기술 &amp; 정책", build_pages.it_summary(issue))
-        self.assertIn('href="#home"', build_pages.it_summary({"date": DATE}))
+        self.assertIn('href="#general"', build_pages.it_summary({"date": DATE}))
         issue["it"] = {"items": [{**story, "title": "전용 IT 기사"}]}
         self.assertIn("전용 IT 기사", build_pages.it_summary(issue))
         self.assertNotIn("기술 &amp; 정책", build_pages.it_summary(issue))
@@ -77,26 +83,9 @@ class PagesTest(unittest.TestCase):
             self.assertIn('id="readerFeedCopy" disabled', page)
         self.assertEqual(build_pages.with_reader_tools(home), home)
 
-    def test_dated_weather_and_legacy_lookup_use_only_published_editions(self):
-        dates = ["2026-11-23", "2026-11-22", "2026-11-11"]
-        (self.issues / "index.json").write_text(json.dumps({"latest": dates[0], "issues": dates}), encoding="utf-8")
+    def test_removed_weather_lookup_is_not_published(self):
         build_pages.build()
-        public = build_pages.PUBLIC
-        lookup = public / "data/edition-weather.json"
-        reports = json.loads(lookup.read_text(encoding="utf-8"))
-        self.assertEqual(set(reports), set(dates[:2]))
-        for filename, day in [("index.html", dates[0]), (dates[1] + ".html", dates[1])]:
-            page = (public / filename).read_text(encoding="utf-8")
-            spread = build_pages.build_weather.SPREAD.search(page).group()
-            self.assertIn('data-issue-date="' + day + '"', spread)
-            self.assertIn(reports[day]["headline"], spread)
-            self.assertNotIn("hidden=", spread.split(">", 1)[0])
-        issue_path = self.issues / (dates[0] + ".json")
-        latest = json.loads(issue_path.read_text(encoding="utf-8"))
-        latest["status"] = "draft"
-        issue_path.write_text(json.dumps(latest, ensure_ascii=False), encoding="utf-8")
-        build_pages.build()
-        self.assertNotIn(dates[0], json.loads(lookup.read_text(encoding="utf-8")))
+        self.assertFalse((build_pages.PUBLIC / "data/edition-weather.json").exists())
 
     def test_lead_heading_is_static_single_and_escaped(self):
         self.issue["lead"]["headline"] = '코스피 <b>5,000</b> & "환율"'
@@ -140,7 +129,7 @@ class PagesTest(unittest.TestCase):
         self.assertIn(f'<meta property="og:title" content="{title}">', page)
         self.assertIn(f'<meta name="twitter:title" content="{title}">', page)
         self.assertIn('<meta property="og:type" content="article">', page)
-        self.assertIn('<p class="kj-lead__today" id="leadToday">10월 19일 한국 뉴스 요약</p>', page)
+        self.assertIn('<p class="issue-line" id="leadToday">10월 19일 한국 뉴스 요약</p>', page)
         self.assertIn('id="seoDigest"', page)
         self.assertIn(build_pages.esc(self.issue["nums"][0]["k"]), page)
         article = [g for g in self.ld(page)["@graph"] if g["@type"] == "NewsArticle"]

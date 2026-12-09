@@ -36,23 +36,23 @@
   <link rel="stylesheet" href="/src/styles/press.css">
 <link rel="stylesheet" href="/src/styles/paper.css">
 <link rel="stylesheet" href="/src/styles/magazine.css">
-  <script src="/src/core/paper-tools.js" defer></script>
+<link rel="stylesheet" href="/src/styles/site.css">
+  <script src="/src/core/site.js" defer></script>
 </head>
 <body>
   <a class="admin-skip" href="#main">본문으로 이동</a>
 <!-- site-header -->
-<header class="paper-header" id="top">
-  <div class="paper-mast paper-width">
-    <a class="paper-brand kj-mast__logo" href="/"><img src="/assets/images/jogan-symbol.svg" width="42" height="42" alt=""><span>대한민국 조간</span></a>
-    <div class="paper-settings" role="group" aria-label="읽기 설정"><button type="button" id="discoveryBig" role="switch" aria-checked="false" data-big-toggle disabled><span class="paper-switch" aria-hidden="true"></span><span>글자 크게</span><span class="paper-state" data-big-state aria-hidden="true">끔</span></button><button type="button" id="discoveryTheme" role="switch" aria-checked="false" data-theme-toggle disabled><span class="paper-switch" aria-hidden="true"></span><span>어두운 화면</span><span class="paper-state" data-theme-state aria-hidden="true">끔</span></button></div>
+<div class="kms-header-bar" id="top">
+<header class="kms-header wrap">
+  <a class="kms-brand" href="/"><img src="/assets/images/jogan-symbol.svg" width="24" height="24" alt="">대한민국 조간</a>
+  <nav class="kms-header__nav" id="mainNav" aria-label="주요 지면"><ul class="kms-nav" id="catNav"><li><a href="/#it">IT 브리핑</a></li><li><a href="/#general">종합뉴스</a></li><li><a href="/#regions">지역</a></li><li><a href="/#issues">이슈 추적</a></li><li><a href="/law/">판례·입법</a></li><li><a href="/archive/">지난 호</a></li></ul></nav>
+  <div class="kms-header__tools">
+    <a class="kms-header__tool" href="/#search" aria-label="오늘 기사 찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+    <button class="kms-header__tool" id="settingsBtn" type="button" aria-label="읽기 설정" aria-expanded="false" aria-controls="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    <button class="kms-header__tool kms-header__menu" id="menuBtn" type="button" aria-label="지면 메뉴" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
-  <nav id="cats" class="paper-index" aria-label="주요 지면"><ul id="catNav" class="paper-width">
-    <li><a href="/#itBriefing">IT 브리핑</a></li><li><a href="/#home">종합뉴스</a></li><li><a href="/topics/">이슈 추적</a></li><li><a href="/indicators/">경제 지표</a></li><li><a href="/law/">판례·입법</a></li><li><a href="/archive/">지난 호</a></li>
-  </ul></nav>
+  <div class="settings" id="settings" role="group" aria-label="읽기 설정" hidden><button class="kms-switch" type="button" id="discoveryTheme" role="switch" aria-checked="false" data-theme-toggle disabled><span class="kms-switch__label">어두운 화면</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button><button class="kms-switch" type="button" id="discoveryBig" role="switch" aria-checked="false" data-big-toggle disabled><span class="kms-switch__label">글자 크게</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button></div>
 </header>
-<div class="paper-tools paper-width">
-  <div class="paper-location"><a href="/">대한민국 조간</a><span aria-hidden="true">/</span><span id="paperSection">편집국</span></div>
-  <div class="paper-actions"><a class="paper-action paper-subscribe" href="/feed.xml">새 호 구독</a><button class="paper-action" id="shareBtn" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>공유</button><details class="paper-directory"><summary class="paper-action"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>지면 목차</summary><nav aria-label="지면 목차"><a href="/#itBriefing">IT 브리핑</a><a href="/#home">종합뉴스</a><a href="/topics/">이슈 추적</a><a href="/indicators/">경제 지표</a><a href="/law/">판례·입법</a><a href="/archive/">지난 호</a></nav></details></div>
 </div>
 <!-- /site-header -->
   <main id="main" class="kj-wrap admin-main admin-shell">
