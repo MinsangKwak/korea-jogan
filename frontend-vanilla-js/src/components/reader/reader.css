@@ -53,7 +53,7 @@
     linear-gradient(135deg, transparent 0 55%, color-mix(in srgb, var(--color-brand, #0f4c81) 22%, transparent) 55% 70%, transparent 70%),
     linear-gradient(160deg, color-mix(in srgb, var(--color-brand, #0f4c81) 45%, var(--color-surface, #fff)), color-mix(in srgb, var(--color-brand, #0f4c81) 18%, var(--color-surface, #fff)));
 }
-.reader-tools__email { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-2); margin: 0; padding: var(--space-3); background: var(--color-bg, var(--bg)); border-radius: var(--radius-box, 10px); box-shadow: 0 10px 30px #0000002e; }
+.reader-tools__email { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-2); margin: 0; padding: 0; background: none; border-radius: 0; box-shadow: none; }
 .reader-tools__email > .reader-tools__status, .reader-tools__email > p { grid-column: 1 / -1; }
 .reader-tools__whole label { display: block; margin-bottom: var(--space-1); font-size: var(--text-xs, .75rem); font-weight: 700; color: var(--color-text-subtle, var(--ink-2)); }
 .reader-tools__split { min-width: 0; margin: 0; padding: 0; border: 0; }

@@ -287,3 +287,27 @@
 .discovery-page .kms-to-top:hover { color: var(--color-brand-text); border-color: var(--color-brand-text); }
 .discovery-page .kms-to-top svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 @media print { .discovery-page .kms-to-top { display: none !important; } }
+
+/* 2026-12-09 정리: 진행 기록은 날짜 칸을 날짜 폭에 맞춰 좁히고 본문 시작선을 날짜 옆에 붙인다 */
+.discovery-main .topic-event { grid-template-columns: 7.5rem minmax(0, 1fr); gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; }
+.discovery-main .topic-event__date, .topic-event__body { grid-column: auto; }
+.discovery-main .topic-event:hover { background: none; }
+.discovery-main .topic-event--next { background: none; }
+.topic-event__body { gap: var(--space-1); line-height: 1.6; }
+@media (max-width: 600px) { .discovery-main .topic-event { grid-template-columns: minmax(0, 1fr); } }
+/* 더 보기는 상자 없이 단추 하나. 펼치면 단추 아래로 목록이 이어진다 */
+.discovery-main .topic-more-box { margin-top: var(--space-4); background: none; border: 0; }
+.discovery-main .topic-more-box > summary { display: inline-flex; min-height: 2.75rem; padding: 0 var(--space-4); gap: var(--space-3); background: var(--color-surface); border: 1px solid var(--color-edge); border-radius: var(--radius-control); }
+.discovery-main .topic-more-box > summary:hover { background: var(--color-sunken); border-color: var(--color-brand-text); border-radius: var(--radius-control); }
+.discovery-main .topic-more-box[open] > summary { margin-bottom: var(--space-3); }
+.discovery-main .topic-more-box > .topic-timeline { border-top: 1px solid var(--color-border); }
+.discovery-main .topic-more-box > .topic-sources { padding: var(--space-4) 0 0; }
+/* 현재 상황: 상자 안 상자 대신 단계 + 읽는 법(가는 선 위 짧은 안내) */
+.topic-now__main { gap: var(--space-4); }
+.topic-now__main .topic-notice { padding: var(--space-3) 0 0; background: none; border: 0; border-top: 1px solid var(--color-border); }
+/* 이슈 카드: 사진·제목·요약·단계·최근 기록이 한 기사로 읽히도록 한 상자로 묶는다 */
+.discovery-main .topic-card { gap: var(--space-3); padding-bottom: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); }
+.discovery-main .topic-card > :not(.topic-card__photo) { margin-inline: var(--space-4); }
+.discovery-main .topic-card .topic-progress, .discovery-main .topic-card > .topic-card__body { width: auto; align-self: stretch; }
+@media (hover: hover) and (pointer: fine) { .discovery-main .topic-card:hover { border-color: var(--color-brand-text); transform: none; } }
+.discovery-main .topic-card .topic-card__latest { width: auto; padding: var(--space-3) 0 0; background: none; border-top: 1px solid var(--color-border); }

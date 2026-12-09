@@ -8,7 +8,9 @@
   --duration-base: .2s; --transition-fast: .15s ease;
   --transition-control: color var(--duration-base), background-color var(--duration-base), border-color var(--duration-base), box-shadow var(--duration-base);
   --material-bg: var(--color-surface); --material-border: 1px solid var(--color-border); --material-shadow: 0 0 #0000;
-  --material-bar-bg: color-mix(in srgb, var(--color-surface) 82%, transparent); --material-bar-filter: blur(12px);
+  --material-bar-bg: color-mix(in srgb, var(--color-surface) 55%, transparent); --material-bar-filter: blur(22px) saturate(180%);
+  --glass-shine: inset 0 1px 0 color-mix(in srgb, #fff 60%, transparent), inset 0 -1px 0 color-mix(in srgb, #fff 12%, transparent), 0 10px 30px rgb(10 30 60 / .10);
+  --glass-edge: 1px solid color-mix(in srgb, #fff 45%, var(--color-border));
   --material-control-border: 1px solid var(--color-edge); --fill-strength: 100%;
   --radius-control: 4px; --radius-box: 0; --radius-panel: 0; --radius-pill: 999px;
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Jogan Korean", sans-serif;
@@ -186,3 +188,8 @@
   min-height: 32px; padding: 0 var(--space-3); font: inherit; font-weight: 700; color: var(--color-on-brand, #fff);
   background: var(--color-brand); border: 0; border-radius: 999px; cursor: pointer;
 }
+
+/* liquid glass: 머리 막대·떠 있는 단추·다음 지면·안내 말풍선은 반투명 유리(흐림+채도, 위쪽 빛 반사 선) */
+:root :is(.kms-header, .kms-to-top, .next-desk, .read-progress__tip) { border: var(--glass-edge); box-shadow: var(--glass-shine); }
+:root .brief-drop__btn { background: var(--material-bar-bg); }
+:root[data-theme="dark"] { --glass-edge: 1px solid color-mix(in srgb, #fff 14%, var(--color-border)); --glass-shine: inset 0 1px 0 color-mix(in srgb, #fff 14%, transparent), 0 10px 30px rgb(0 0 0 / .35); }

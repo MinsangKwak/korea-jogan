@@ -437,7 +437,8 @@
   const onScroll = () => {
     ticking = false;
     const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    bar.style.transform = `scaleY(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    flashChapter(max > 0 ? scrollY / max : 0);
     showTop(scrollY >= innerHeight);
     let at = null;
     for (const id of ['it', 'general', 'regions']) { const box = $(id); if (box && !box.hidden && box.getBoundingClientRect().top < 140) at = id; }
@@ -448,37 +449,76 @@
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
-  // 진행 막대 장 구분: IT 브리핑(첫 화면 머리 포함) · 종합뉴스 · 지역. 마우스를 올리면 칸 이름과 위치가 뜨고, 누르면 그 자리로 간다
+  // 진행 막대 장 구분(화면 왼쪽 세로): IT 브리핑(첫 화면 머리 포함) · 종합뉴스 · 지역
+  // 마우스는 올리면 칸 이름과 위치가 뜨고 누르면 그 자리로 간다. 터치는 막대를 누른 채 끌면 이름이 따라오고, 손을 떼면 그 자리로 간다
+  // 터치 화면은 스크롤하다 새 칸에 들어설 때 칸 이름을 잠깐 보인다
   const prog = $('readProg');
   const marks = $('readMarks');
   const tip = $('readTip');
   let chapters = [];
+  let tipTimer = 0;
+  let lastChapter = -1;
+  const coarse = matchMedia('(hover: none), (pointer: coarse)');
   const layoutChapters = () => {
     const max = document.documentElement.scrollHeight - innerHeight;
     if (max <= 0) { chapters = []; marks.innerHTML = ''; return; }
     const at = (id) => { const box = $(id); return box && !box.hidden ? Math.min(1, Math.max(0, (box.getBoundingClientRect().top + scrollY - 120) / max)) : null; };
     const cuts = [['it', 0], ['general', at('general')], ['regions', at('regions')]].filter(([, x]) => x !== null);
     chapters = cuts.map(([id, x], i) => ({ id, from: x, to: i + 1 < cuts.length ? cuts[i + 1][1] : 1, name: $(id)?.querySelector('h2')?.firstChild?.textContent?.trim() || id }));
-    marks.innerHTML = chapters.map((c, i) => `${i ? `<i style="left:${(c.from * 100).toFixed(2)}%"></i>` : ''}<b style="left:${(c.from * 100).toFixed(2)}%;width:${((c.to - c.from) * 100).toFixed(2)}%"></b>`).join('');
+    marks.innerHTML = chapters.map((c, i) => `${i ? `<i style="top:${(c.from * 100).toFixed(2)}%"></i>` : ''}<b style="top:${(c.from * 100).toFixed(2)}%;height:${((c.to - c.from) * 100).toFixed(2)}%"></b>`).join('');
   };
-  const chapterAt = (x) => chapters.findIndex((c) => x >= c.from && x <= c.to);
-  prog.addEventListener('pointermove', (event) => {
-    if (!chapters.length) layoutChapters();
-    const box = prog.getBoundingClientRect();
-    const x = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
-    const i = chapterAt(x);
+  const chapterAt = (y) => chapters.findIndex((c) => y >= c.from && y <= c.to);
+  const ratioOf = (event) => { const box = prog.getBoundingClientRect(); return Math.min(1, Math.max(0, (event.clientY - box.top) / box.height)); };
+  const showTip = (y, i) => {
     [...marks.querySelectorAll('b')].forEach((b, k) => b.classList.toggle('is-hover', k === i));
     if (i < 0) { tip.hidden = true; return; }
-    tip.innerHTML = `${esc(chapters[i].name)}<small>${Math.round(x * 100)}%</small>`;
-    tip.hidden = false;
-    tip.style.left = `${Math.min(box.width - 70, Math.max(70, event.clientX - box.left))}px`;
-  });
-  prog.addEventListener('pointerleave', () => { tip.hidden = true; marks.querySelectorAll('b').forEach((b) => b.classList.remove('is-hover')); });
-  prog.addEventListener('click', (event) => {
     const box = prog.getBoundingClientRect();
+    tip.innerHTML = `${esc(chapters[i].name)}<small>${Math.round(y * 100)}%</small>`;
+    tip.hidden = false;
+    tip.style.top = `${Math.min(box.height - 40, Math.max(90, y * box.height))}px`;
+  };
+  const hideTip = (delay = 0) => {
+    clearTimeout(tipTimer);
+    tipTimer = setTimeout(() => { tip.hidden = true; marks.querySelectorAll('b').forEach((b) => b.classList.remove('is-hover')); }, delay);
+  };
+  function flashChapter(y) {
+    if (!coarse.matches || !chapters.length || prog.classList.contains('is-dragging')) return;
+    const i = chapterAt(y);
+    if (i === lastChapter) return;
+    const first = lastChapter === -1;
+    lastChapter = i;
+    if (first || i < 0) return;
+    showTip(y, i);
+    hideTip(1200);
+  }
+  const jump = (y) => {
     const max = document.documentElement.scrollHeight - innerHeight;
-    scrollTo({ top: ((event.clientX - box.left) / box.width) * max, behavior: calm.matches ? 'auto' : 'smooth' });
+    scrollTo({ top: y * max, behavior: calm.matches ? 'auto' : 'smooth' });
+  };
+  prog.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse') return;
+    if (!chapters.length) layoutChapters();
+    prog.setPointerCapture(event.pointerId);
+    prog.classList.add('is-dragging');
+    clearTimeout(tipTimer);
+    const y = ratioOf(event);
+    showTip(y, chapterAt(y));
   });
+  prog.addEventListener('pointermove', (event) => {
+    if (event.pointerType !== 'mouse' && !prog.classList.contains('is-dragging')) return;
+    if (!chapters.length) layoutChapters();
+    const y = ratioOf(event);
+    showTip(y, chapterAt(y));
+  });
+  prog.addEventListener('pointerup', (event) => {
+    if (event.pointerType === 'mouse') { jump(ratioOf(event)); return; }
+    if (!prog.classList.contains('is-dragging')) return;
+    prog.classList.remove('is-dragging');
+    jump(ratioOf(event));
+    hideTip(900);
+  });
+  prog.addEventListener('pointercancel', () => { prog.classList.remove('is-dragging'); hideTip(); });
+  prog.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') hideTip(); });
   // 화면 아래 가운데 고정 화살표: 지금 읽는 구역의 다음 구역 이름을 보이고, 누르면 그 구역으로 내려간다
   const STOPS = ['it', 'agendaBand', 'general', 'issues', 'regions'];
   const nextDesk = $('nextDesk');
