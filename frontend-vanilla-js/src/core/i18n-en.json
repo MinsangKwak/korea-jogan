@@ -272,9 +272,31 @@
   "한국거래소": "Korea Exchange",
   "한국석유공사 오피넷": "KNOC Opinet",
   "RSS 리더에 아래 주소를 추가하면 새 호가 발행됐을 때 확인할 수 있습니다. 이메일이나 회원가입 없이 이용합니다.": "Add this address to an RSS reader to see each new issue (in Korean). No email or sign-up needed.",
-  "대한민국 조간 · 보라색 육각 심벌과 분야별 색 블록": "Korea Jogan · purple hexagon symbol with colour blocks by section"
+  "대한민국 조간 · 보라색 육각 심벌과 분야별 색 블록": "Korea Jogan · purple hexagon symbol with colour blocks by section",
+  "언론 중립, 데이터 기반 뉴스정보": "Neutral, data-driven news",
+  "뉴스레터 받아보기": "Get the newsletter",
+  "매일 아침 새 호를 메일로 보내 드려요.": "We email each new issue every morning.",
+  "RSS로 받아보기": "Follow via RSS",
+  "선관위 특검": "NEC special counsel probe",
+  "무안공항 참사": "Muan Airport air disaster",
+  "이재명 대통령 재판": "President Lee Jae-myung's trials",
+  "진행 중": "Ongoing",
+  "원인 조사·전문 분석 진행": "Cause investigation under way",
+  "다음 기일 미정": "Next hearing not set",
+  "추적 중": "Tracking",
+  "빠른 메뉴": "Quick menu",
+  "지면 바로가기": "Jump to section",
+  "전체 숫자 보기": "See all numbers"
  },
  "patterns": [
+  [
+   "^· 진행 기록 (\\d+)건 · 관련 기사 (\\d+)건$",
+   "· $1 updates · $2 stories"
+  ],
+  [
+   "^진행 기록 (\\d+)건 · 관련 기사 (\\d+)건$",
+   "$1 updates · $2 stories"
+  ],
   [
    "^(\\d+)개 기사 · 제목과 링크만 싣습니다$",
    "$1 stories · titles and links only"

@@ -341,3 +341,47 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .agenda__item:hover .agenda__link { color: var(--color-brand-text); text-decoration: underline; text-underline-offset: .2em; }
 .agenda__item:has(.agenda__link:focus-visible) { outline: var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-box); }
 .agenda__link:focus-visible { outline: none; }
+
+/* 오른쪽 패널 접기: 첫 항목만, 더보기로 아래로 펼침 */
+.is-folded > :nth-child(n+2) { display: none; }
+.fold-more { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: var(--tap); margin-top: var(--space-2); padding: 0 var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: transparent; color: var(--color-text-muted); font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer; transition: var(--transition-control); }
+.fold-more:hover { color: var(--color-brand-text); border-color: var(--color-brand-text); }
+.fold-more:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+.fold-more::after { content: ""; width: .45em; height: .45em; margin-inline-start: var(--space-2); border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.fold-more[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+:not(.is-folded) > .kms-facts__item, :not(.is-folded) > li { animation: fold-in .2s ease both; }
+@keyframes fold-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { :not(.is-folded) > .kms-facts__item, :not(.is-folded) > li { animation: none; } }
+
+/* 지역 소식 사진 카드 */
+.reg-cards { margin-top: var(--space-6); }
+
+/* … 빠른 메뉴: 맨 위로 단추 위에 붙어 열린다 */
+.kms-quick-btn { inset-block-end: calc(max(var(--space-6), env(safe-area-inset-bottom, 0px)) + var(--tap) + var(--space-3)); }
+.kms-quick-btn svg { fill: currentColor; stroke: none; }
+.kms-quick-btn[aria-expanded="true"] { color: var(--color-on-brand); background: var(--color-brand); border-color: var(--color-brand); }
+.quick {
+  position: fixed; z-index: 46; inset-inline-end: max(var(--space-4), env(safe-area-inset-right, 0px));
+  inset-block-end: calc(max(var(--space-6), env(safe-area-inset-bottom, 0px)) + 2 * var(--tap) + var(--space-6));
+  display: grid; gap: var(--space-4); width: min(22rem, calc(100vw - 2 * var(--space-4))); max-height: calc(100dvh - 10rem); overflow: auto;
+  padding: var(--space-6); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-panel); box-shadow: var(--shadow-float);
+  transform-origin: bottom right; animation: quick-in .18s ease both;
+}
+.quick[hidden] { display: none; }
+@keyframes quick-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@media (prefers-reduced-motion: reduce) { .quick { animation: none; } }
+.quick__head { display: flex; align-items: center; justify-content: space-between; }
+.quick__title { margin: 0; font-size: var(--text-lg); font-weight: 800; letter-spacing: -.02em; }
+.quick__nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.quick__nav a { display: grid; place-items: center; min-height: var(--tap); padding: var(--space-2); border-radius: var(--radius-box); background: var(--color-sunken); color: var(--color-text); font-size: var(--text-sm); font-weight: 700; text-align: center; text-decoration: none; }
+.quick__nav a:hover { background: var(--color-brand-subtle); color: var(--color-brand-text); }
+.quick__box { padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-box); }
+.quick__box h3 { margin: 0 0 var(--space-2); font-size: var(--text-sm); color: var(--color-text-subtle); }
+.quick__nums { display: grid; gap: var(--space-1); margin: 0 0 var(--space-2); padding: 0; list-style: none; }
+.quick__nums li { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--text-sm); }
+.quick__nums b { font-variant-numeric: tabular-nums; }
+.quick__box a { font-size: var(--text-sm); font-weight: 700; }
+.quick__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.quick__cta { display: grid; place-items: center; min-height: var(--tap); border-radius: var(--radius-pill); background: var(--color-brand); color: var(--color-on-brand); font-size: var(--text-sm); font-weight: 700; text-decoration: none; }
+.quick__cta--ghost { background: transparent; color: var(--color-brand-text); border: 1px solid var(--color-brand-text); }
+@media print { .kms-quick-btn, .quick { display: none !important; } }

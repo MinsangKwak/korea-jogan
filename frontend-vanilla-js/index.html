@@ -267,6 +267,15 @@ window.kjLoadTimer = setTimeout(() => {
 </footer>
 
 <div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
+<button class="kms-to-top kms-quick-btn" id="quickBtn" type="button" aria-label="빠른 메뉴" aria-expanded="false" aria-controls="quickPanel">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+</button>
+<div class="quick" id="quickPanel" role="dialog" aria-labelledby="quickTitle" hidden>
+  <div class="quick__head"><h2 class="quick__title" id="quickTitle">빠른 메뉴</h2><button class="kms-icon-btn" type="button" id="quickClose" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <nav class="quick__nav" aria-label="지면 바로가기"><a href="#it">IT 브리핑</a><a href="#general">종합뉴스</a><a href="#regions">지역</a><a href="/topics/">이슈 추적</a><a href="/law/">판례·입법</a><a href="/archive/">지난 호</a></nav>
+  <section class="quick__box" aria-labelledby="quickNumTitle"><h3 id="quickNumTitle">오늘의 숫자</h3><ul class="quick__nums" id="quickNums"></ul><a href="#numbers">전체 숫자 보기</a></section>
+  <div class="quick__row"><a class="quick__cta" href="#readerNewsletterTitle">뉴스레터 받아보기</a><a class="quick__cta quick__cta--ghost" href="#issues">이슈 추적</a></div>
+</div>
 <button class="kms-to-top" id="toTop" type="button" aria-label="맨 위로" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
