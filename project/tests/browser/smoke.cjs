@@ -441,10 +441,9 @@ async function check(name, options, run) {
     await page.goto('http://jogan.test/');
     await ready(page);
     assert.equal(await page.locator('[data-reader-tools]').count(), 1);
-    // 받아보기 띠는 바닥글 맨 위에 있고, 안내 문구가 글자 단위로 세로로 쌓이지 않는다(좁은 칸에 갇히던 문제)
-    const lead = await page.locator('.reader-tools__lead').boundingBox();
-    const side = await page.locator('.kms-footer [data-reader-tools]').boundingBox();
-    assert.ok(lead.width > side.width * 0.3 && lead.height < 80, JSON.stringify({ lead, side }));
+    // 바닥글 사이트 지도는 PC에서 분야별 열이 한 줄로 나란히 선다(세로로 쌓이지 않음)
+    const cols = await page.locator('.kms-footer .reader-tools__col').evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().top)));
+    assert.ok(cols.length >= 4 && new Set(cols).size === 1, JSON.stringify(cols));
     await page.locator('#readerSubscribe > summary').click();
     assert.equal(await page.locator('#readerFeed').inputValue(), 'https://korea-jogan.com/feed.xml');
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (value) => { window.readerCopied = value; } } }));
