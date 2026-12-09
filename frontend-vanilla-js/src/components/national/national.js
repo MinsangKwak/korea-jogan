@@ -1,6 +1,92 @@
 'use strict';
 // IT 브리핑과 전국 뉴스. 같은 그리기 함수로 두 구역(#itNews, #national)을 따로 그린다
 
+// 기사 카드 그림. 디자인 가이드의 육각 표시를 아이소메트릭 블록으로 쌓은 장식이며 분야마다 색이 다르다
+const ART_COLORS = {
+  'AI': '#7c3aed', '보안·개인정보': '#dc2626', '반도체·기기': '#0d9488', '통신·정책': '#2563eb',
+  '플랫폼·서비스': '#ea580c', '개발·오픈소스': '#16a34a', '과학·IT': '#0891b2', '사회': '#4f46e5', '안보·외교': '#0369a1',
+  '사건·안전': '#be123c', '생활·물가': '#d97706', '문화·스포츠': '#db2777', '날씨·재난': '#0891b2',
+};
+const ART_SPARE = ['#7c3aed', '#0d9488', '#2563eb', '#ea580c', '#db2777', '#16a34a', '#0891b2', '#d97706'];
+
+function artHash(text) {
+  let h = 2166136261;
+  for (const ch of String(text)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+
+function artColor(category) {
+  return ART_COLORS[category] || ART_SPARE[artHash(category) % ART_SPARE.length];
+}
+
+function mixHex(hex, other, share) {
+  const a = parseInt(hex.slice(1), 16);
+  const b = parseInt(other.slice(1), 16);
+  const ch = (shift) => Math.round(((a >> shift) & 255) * share + ((b >> shift) & 255) * (1 - share));
+  return '#' + ((1 << 24) | (ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).slice(1);
+}
+
+// 같은 제목이면 늘 같은 그림이 나오도록 제목으로 난수를 정한다
+// 요소 수를 늘리지 않게 SVG를 data: 주소의 그림 한 장으로 넣는다. 바탕색은 감싼 칸이 화면 모드에 맞춰 칠한다
+function cubeArt(seedText, color, width = 320, height = 200) {
+  let seed = artHash(seedText) || 1;
+  const rand = () => {
+    seed = (seed + 0x6d2b79f5) | 0;
+    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const size = Math.round(height / 8.5);
+  const n = 6;
+  const k = 0.866 * size;
+  const cx = width / 2 + (rand() - 0.5) * size;
+  const top = height * 0.32;
+  const accent = Math.floor(rand() * n * n);
+  const faces = {
+    t: mixHex(color, '#ffffff', 0.62), l: color, r: mixHex(color, '#000000', 0.66),
+    at: '#ffffff', al: mixHex(color, '#ffffff', 0.3), ar: mixHex(color, '#ffffff', 0.45),
+  };
+  const cells = [];
+  for (let i = 0; i < n; i++) {
+    for (let j = 0; j < n; j++) {
+      const edge = Math.min(i, j, n - 1 - i, n - 1 - j);
+      const stack = rand() < 0.42 ? 0 : 1 + Math.floor(rand() * (edge > 0 ? 4 : 2));
+      cells.push({ i, j, stack, accent: i * n + j === accent });
+    }
+  }
+  cells.sort((a, b) => (a.i + a.j) - (b.i + b.j) || a.i - b.i);
+  const r = (v) => Math.round(v * 10) / 10;
+  let floor = '';
+  let paths = '';
+  for (const c of cells) {
+    const x = r(cx + (c.i - c.j) * k);
+    const base = top + (c.i + c.j) * size * 0.5;
+    floor += `M${x} ${r(base - size / 2)}l${r(k)} ${size / 2}l${r(-k)} ${size / 2}l${r(-k)} ${-size / 2}z`;
+    for (let z = 0; z < c.stack; z++) {
+      const y = r(base - z * size);
+      const lit = c.accent && z === c.stack - 1;
+      paths += `<path fill="${lit ? faces.at : faces.t}" d="M${x} ${r(y - size)}l${r(k)} ${size / 2}l${r(-k)} ${size / 2}l${r(-k)} ${-size / 2}z"/>`
+        + `<path fill="${lit ? faces.al : faces.l}" d="M${r(x - k)} ${r(y - size / 2)}l${r(k)} ${size / 2}v${size}l${r(-k)} ${-size / 2}z"/>`
+        + `<path fill="${lit ? faces.ar : faces.r}" d="M${x} ${y}l${r(k)} ${-size / 2}v${size}l${r(-k)} ${size / 2}z"/>`;
+    }
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid slice">`
+    + `<path d="${floor}" fill="${color}" fill-opacity=".07" stroke="${color}" stroke-opacity=".22" stroke-width=".6"/>${paths}</svg>`;
+  const box = document.createElement('span');
+  box.className = 'kj-art';
+  box.setAttribute('aria-hidden', 'true');
+  box.style.setProperty('--c', color);
+  const img = document.createElement('img');
+  img.alt = '';
+  img.width = width;
+  img.height = height;
+  img.decoding = 'async';
+  img.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+  box.append(img);
+  return box;
+}
+window.kjCubeArt = (text, category) => cubeArt(text, artColor(category));
+
 function itEdition() {
   if (D.it && D.it.items.length) return D.it;
   const items = D.national ? D.national.items.filter((i) => i.cat === '과학·IT') : [];
@@ -127,12 +213,7 @@ function renderNational(view) {
   let illustration;
   if (it) {
     illustration = el('figure', { class: 'nat-cover-art' });
-    const picture = el('picture');
-    picture.append(
-      el('source', { media: '(max-width: 540px)', srcset: '/assets/images/tech-press-small.webp' }),
-      el('img', { src: '/assets/images/tech-press.webp', width: '760', height: '950', alt: '', decoding: 'async' })
-    );
-    illustration.append(picture, el('figcaption', {}, 'IT 브리핑 지면 삽화 · AI 생성'));
+    illustration.append(cubeArt(list[0].title, artColor(list[0].cat)));
   }
   let current = 0;
   let playback;
@@ -259,7 +340,7 @@ function renderNational(view) {
       const button = el('button', { class: 'nat-headline', type: 'button', 'aria-controls': reading.id, 'aria-pressed': 'false' });
       const meta = el('span', { class: 'nat-headline__meta' });
       meta.append(el('span', {}, item.cat + ' · ' + item.outlet), el('span', { class: 'nat-headline__state', 'aria-hidden': 'true' }, '읽는 중'));
-      button.append(meta, el('strong', {}, item.title));
+      button.append(cubeArt(item.title, artColor(item.cat)), meta, el('strong', {}, item.title));
       button.addEventListener('click', () => select(index, true, true));
       buttons.push(button);
       row.append(button);

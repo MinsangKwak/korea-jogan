@@ -5,11 +5,7 @@
 .news-edition .kj-mast__logo { color: var(--ink); text-align: center; font: 900 48px/1.42 var(--font-serif); white-space: nowrap; }
 .news-edition .kj-mast__logo small { color: var(--ink-3); font: 400 14px/1.7 var(--font-sans); letter-spacing: .08em; }
 .news-edition .kj-mast__meta { justify-self: start; justify-content: start; margin: 0; }
-.news-edition .kj-mast__actions { color: var(--ink); }
 .news-edition .kj-mast :focus-visible { outline-color: var(--brand); }
-.news-sticky { position: sticky; top: 0; z-index: 21; background: var(--bg); }
-.news-edition .kj-cats { display: block; position: static; }
-.news-edition .kj-cats__logo { display: none !important; }
 .news-edition .kj-rail { display: none; }
 .news-edition .kj-tabbar { position: static; margin-top: 30px; padding-bottom: env(safe-area-inset-bottom); }
 .news-edition .hero-grid { grid-template-columns: minmax(0,2fr) minmax(0,1fr); }
@@ -17,7 +13,7 @@
 .news-edition .kj-lead__stand { line-height: 1.8; }
 .news-edition .kj-panel, .news-edition .kj-stat, .news-edition .kj-track { border-radius: 0; box-shadow: none; }
 .news-edition main > section { scroll-margin-top: 120px; }
-.news-quick { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-block: 1px solid var(--ink); margin-block: 32px; }
+.news-quick { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); border-block: 1px solid var(--line); margin-block: 32px; }
 .news-quick a { display: grid; gap: 8px; padding: 20px; color: var(--ink); text-decoration: none; border-right: 1px solid var(--line); }
 .news-quick a:last-child { border: 0; }
 .news-quick span { font-size: 14px; color: var(--ink-2); }
@@ -32,40 +28,19 @@
 #trackingReopen { font-size: 13px; white-space: nowrap; color: var(--brand); padding: 0 8px; }
 #trackingDialog { color: var(--ink); border: 1px solid var(--line-strong); max-width: none; max-height: calc(100dvh - 48px); padding: 24px; overscroll-behavior: contain; }
 #trackingDialog::backdrop { background: var(--scrim); }
-#trackingDialog > header { display: flex; gap: 16px; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--ink); }
+#trackingDialog > header { display: flex; gap: 16px; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
 #trackingTitle { font-size: 22px; }
 #trackingClose { font-size: 30px; min-width: 44px; }
 #trackingContent { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 32px; }
 .tracking-summary { min-width: 0; padding-top: 24px; }
 .tracking-summary h3 { margin-block: 8px 20px; }
 .tracking-summary > small { color: var(--brand); font-size: 13px; }
-.tracking-next { background: var(--brand-soft); padding: 14px; }
 .tracking-summary summary { cursor: pointer; padding: 14px 0; color: var(--brand); font-size: 15px; }
-.tracking-summary .kj-track__grid { grid-template-columns: minmax(0,1fr); }
-.tracking-summary .kj-track__head { display: none; }
-.tracking-phases { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); list-style: none; padding: 0; margin: 24px 0; gap: 8px; }
-.tracking-phases li { display: flex; flex-direction: column; min-width: 0; gap: 6px; }
-.tracking-phases span { display: block; height: 5px; background: var(--line-strong); }
-.tracking-phases .is-done span { background: var(--brand); }
-.tracking-phases .is-current span { background: var(--brand); height: 8px; margin-top: -3px; }
-.tracking-phases .is-current b { color: var(--brand); }
-.tracking-phases small { color: var(--ink-3); }
-.tracking-articles { border-collapse: collapse; width: 100%; table-layout: fixed; margin-top: 24px; }
-.tracking-articles caption { text-align: left; font-size: 18px; font-weight: 700; padding-bottom: 16px; }
-.tracking-articles th { text-align: left; background: var(--surface); }
-.tracking-articles td, .tracking-articles th { border-block: 1px solid var(--line); padding: 16px 12px; vertical-align: top; overflow-wrap: anywhere; }
-.tracking-articles th:first-child { width: 18%; }
-.tracking-articles td > * { display: block; margin: 0 0 6px; }
-.tracking-articles small { color: var(--ink-3); font-size: 12px; }
 @media(max-width:900px) {
   .news-edition .hero-grid { grid-template-columns: minmax(0,1fr); }
   .news-edition .kj-mast__logo { text-align: left; font-size: 28px; }
   .news-edition .kj-mast__logo small { display: none; }
-  .news-edition .kj-mast__actions .kj-iconbtn__lbl { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; }
   .news-edition .kj-mast__meta { flex-wrap: wrap; }
-  .news-edition .kj-cats ul { flex: 1 1 auto; overflow: visible; }
-  .news-edition .kj-cats ul li { flex: 1; text-align: center; }
-  .news-edition .kj-menubtn { font-size: 0; width: 44px; padding: 10px; }
   .news-edition #trackingReopen { text-align: right; }
   .news-edition .kj-lead__stand { line-height: 1.8; }
   .news-edition .hero { padding-top: 24px; }
@@ -77,26 +52,14 @@
   #trackingDialog { padding: 16px; }
   #trackingContent { grid-template-columns: minmax(0,1fr); gap: 24px; }
   .tracking-summary + .tracking-summary { border-top: 1px solid var(--line); }
-  .tracking-articles thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .tracking-articles, .tracking-articles tbody, .tracking-articles tr, .tracking-articles td { display: block; width: 100%; }
-  .tracking-articles tr { border-top: 1px solid var(--line-strong); padding-block: 12px; }
-  .tracking-articles td { border: 0; padding: 6px 0; }
-  .tracking-articles td::before { content: attr(data-label); display: block; font-size: 12px; color: var(--ink-3); margin-bottom: 6px; }
 }
-.news-edition .kj-sizebtn { color: var(--ink); border-color: var(--line); }
-.news-edition .kj-mast__actions { flex-wrap: wrap; }
 .news-edition .scard { background: var(--bg); border: 1px solid var(--line); padding: 24px; }
 .news-edition .scard .st { color: var(--brand); }
 .news-edition .scard > p { background: var(--brand-soft); padding: 16px; margin-inline: -8px; }
 @media(max-width:900px) {
-  .news-edition .kj-mast__actions { margin-top: -6px; }
-  .news-edition .kj-mast__actions #menuBtn { margin-left: auto; }
-  .news-edition .kj-cats__in { flex-wrap: nowrap; }
   .news-edition #trackingReopen { flex-basis: auto; font-size: 12px; min-height: 44px; }
 }
-.news-edition .kj-mast__in > #menuBtn { grid-area: menu; justify-self: end; }
 @media(max-width:900px) {
-  .news-edition .kj-mast__actions { flex-wrap: wrap; }
   .news-edition .kj-mast__logo { white-space: normal; }
 }
 .news-related { border-bottom: 1px solid var(--line); padding-bottom: 24px; margin-bottom: 24px; }
@@ -108,16 +71,6 @@
 /* 기존 세로 메뉴의 여백·높이 규칙을 신문 지면에서 해제한다 */
 .news-edition { --nav-h: 52px; }
 .news-edition .kj-wrap { padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px)); }
-
-/* 도구 버튼은 밝은 지면·어두운 지면에서 같은 상태 대비를 유지한다 */
-.news-edition .kj-mast__actions .kj-sizebtn { width: auto; min-width: 44px; padding: 0 12px; gap: 8px; background: var(--surface-raised); color: var(--ink); border-color: var(--line-strong); }
-.news-edition .kj-sizebtn:hover { background: var(--brand-soft); color: var(--brand); border-color: var(--brand); }
-.news-edition .kj-sizebtn[aria-pressed="true"], .news-edition .kj-sizebtn:active { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
-.news-edition .kj-mast__actions .kj-sizebtn[aria-pressed="true"], .news-edition .kj-mast__actions .kj-sizebtn:active { background: var(--brand); color: var(--on-brand); border-color: var(--brand); }
-.news-edition .kj-menubtn { min-width: 44px; min-height: 44px; background: var(--surface-raised); color: var(--ink); border-color: var(--line-strong); cursor: pointer; }
-.news-edition .kj-menubtn svg { width: 24px; height: 24px; flex: none; }
-.news-edition .kj-menubtn:hover, .news-edition .kj-menubtn:active, .news-edition .kj-menubtn[aria-expanded="true"] { background: var(--brand-soft); color: var(--brand); border-color: var(--brand); }
-.news-edition .kj-sizebtn:focus-visible, .news-edition .kj-menubtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .news-edition.has-tabbar .kj-totop { bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
 .news-edition .kj-prog { padding: 24px; border: 1px solid var(--line); border-top: 4px solid var(--brand); background: var(--brand-soft); }
 .news-edition .kj-prog h4 { color: var(--ink); line-height: 1.6; }
@@ -125,10 +78,8 @@
 .news-edition .kj-prog__since { margin-block: 12px 24px; line-height: 1.8; }
 .news-edition .kj-prog__meta { margin-top: 16px; line-height: 1.8; color: var(--ink); }
 @media(max-width:900px) {
-  .news-edition .kj-mast__actions { padding-top: 4px; }
   .news-edition .kj-mast__meta { row-gap: 8px; }
   .news-edition .kj-mast__meta .kj-status { max-width: 100%; white-space: normal; }
-  .news-edition .kj-mast__actions .kj-sizebtn { font-size: 14px; }
   .news-edition .kj-prog { padding: 20px; }
 }
 
@@ -137,17 +88,13 @@
 :root[data-color-mode="dark"] .news-edition { --news-panel: var(--surface); --news-rule: var(--line-strong); }
 .news-edition .kj-status { color: var(--ink); border-color: var(--line-strong); background: var(--surface); }
 .news-edition .kj-status:hover { color: var(--brand); border-color: var(--brand); background: var(--brand-soft); }
-.news-edition .kj-cats a[aria-current="true"] { color: var(--brand); }
 .news-edition .kj-sechead > p:not(.kj-label):not(.kj-sechead__meta) { color: var(--ink-2); }
 .news-edition .kj-sechead > p > strong { display: block; color: var(--ink); }
 .kj-reading__lead { display: block; color: var(--ink); font-weight: 500; }
 .kj-reading__detail { display: block; margin-top: .5em; color: var(--ink-2); }
 .tracking-summary h3 { font-size: 1.4rem; }
 .tracking-summary p { font-size: .94rem; line-height: 1.85; }
-.tracking-phases li { font-size: .82rem; }
-.tracking-phases small { font-size: .78rem; }
-.tracking-articles { font-size: .85rem; }
-.tracking-articles small, .tracking-summary > small { font-size: .78rem; }
+ .tracking-summary > small { font-size: .78rem; }
 #trackingDialog { background: var(--surface-raised); scroll-padding-top: 90px; }
 #trackingDialog > header { position: sticky; top: -24px; z-index: 2; margin: -24px -24px 0; padding: 16px 24px; background: var(--surface-raised); }
 #trackingTitle { margin: 0; }

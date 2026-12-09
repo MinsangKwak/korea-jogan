@@ -17,4 +17,5 @@
 .links li b { font-weight: 700; }
 .links li small { display: block; color: var(--ink-3); font-size: 0.8rem; font-weight: 400; }
 .links li a { color: var(--ink); }
-@media (max-width: 520px) { .links li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+@media (max-width: 520px) { .links li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

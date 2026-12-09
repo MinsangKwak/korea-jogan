@@ -9,6 +9,8 @@
 /* 정치·재정 다단 */
 .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-8); }
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-10); }
-@media (max-width: 960px) { .three { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); } }
+@media (max-width: 960px) { .three { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+}
 .kj-panel h4 { margin: var(--space-6) 0 var(--space-2); font-size: 1rem; }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// 앱 아이콘과 ICO를 icon.html에서 그린다. 공유 이미지 원본은 별도로 관리한다
+// 앱 아이콘과 ICO는 icon.html, 공유 이미지는 share.html에서 그린다
 // 사용: node project/tools/og/build.mjs (Playwright와 Chromium이 필요하다)
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -18,7 +18,8 @@ const chromium = pw.chromium || pw.default.chromium;
 const SHOTS = [
   ['icon.html', 'icon-512.png', 512, 512, 1],
   ['icon.html', 'icon-192.png', 512, 512, 192 / 512],
-  ['icon.html', 'apple-touch-icon.png', 512, 512, 180 / 512]
+  ['icon.html', 'apple-touch-icon.png', 512, 512, 180 / 512],
+  ['share.html', 'og-share.jpg', 1200, 630, 1]
 ];
 
 const browser = await chromium.launch({ args: ['--no-sandbox'], ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
@@ -26,7 +27,7 @@ for (const [src, out, width, height, scale] of SHOTS) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale });
   await page.goto('file://' + path.join(here, src), { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: path.join(pub, out), type: 'png' });
+  await page.screenshot({ path: path.join(pub, out), ...(out.endsWith('.jpg') ? { type: 'jpeg', quality: 88 } : { type: 'png' }) });
   await page.close();
   console.log('저장: frontend-vanilla-js/assets/images/' + out);
 }

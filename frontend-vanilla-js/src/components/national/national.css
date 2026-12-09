@@ -9,7 +9,6 @@
   margin-block-end: var(--space-4);
 }
 .news-edition :is(#national, #itNews) .nat-heading > :is(h2, p) { margin: 0; }
-.news-edition :is(#national, #itNews) .nat-heading .nat-guide { grid-column: 1 / -1; font-size: .9rem; }
 .news-edition :is(#national, #itNews) :is(#natList, #itList) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

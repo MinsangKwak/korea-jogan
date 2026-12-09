@@ -18,19 +18,19 @@
 <meta property="og:url" content="https://korea-jogan.com/">
 <meta property="og:site_name" content="대한민국 조간">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://korea-jogan.com/assets/images/og-first-light.jpg">
+<meta property="og:image" content="https://korea-jogan.com/assets/images/og-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="대한민국 조간 · 신문 지면 뒤로 떠오르는 해">
+<meta property="og:image:alt" content="대한민국 조간 · 보라색 육각 심벌과 분야별 색 블록">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="광고 없는 오늘의 IT 뉴스 요약 | 대한민국 조간">
 <meta name="twitter:description" content="오늘의 IT 뉴스를 짧게 읽고, 전국 뉴스와 관련 판례까지 원문과 함께 확인해 보세요.">
-<meta name="twitter:image" content="https://korea-jogan.com/assets/images/og-first-light.jpg">
-<meta name="twitter:image:alt" content="대한민국 조간 · 신문 지면 뒤로 떠오르는 해">
+<meta name="twitter:image" content="https://korea-jogan.com/assets/images/og-share.jpg">
+<meta name="twitter:image:alt" content="대한민국 조간 · 보라색 육각 심벌과 분야별 색 블록">
 <link rel="alternate" type="application/rss+xml" title="대한민국 조간" href="feed.xml">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f8fafb">
+<meta name="theme-color" content="#fafaf8">
 <script>
 'use strict';
 // 모드 값만 먼저 적용하고 조작 스크립트는 본문을 차단하지 않는다
@@ -49,11 +49,11 @@
 <script src="src/core/theme.js" async></script>
 <meta name="application-name" content="대한민국 조간">
 <meta name="apple-mobile-web-app-title" content="조간">
-<link rel="icon" href="assets/images/favicon.svg?v=first-light-20261104" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico?v=first-light-20261104" sizes="any">
-<link rel="icon" href="assets/images/icon-192.png?v=first-light-20261104" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=first-light-20261104">
-<link rel="manifest" href="manifest.webmanifest?v=first-light-20261104">
+<link rel="icon" href="assets/images/favicon.svg?v=cube-20261209" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=cube-20261209" sizes="any">
+<link rel="icon" href="assets/images/icon-192.png?v=cube-20261209" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=cube-20261209">
+<link rel="manifest" href="manifest.webmanifest?v=cube-20261209">
 <!-- 발행 목록. 머리에 두어야 아래 스크립트가 옛 주소를 옮길 때 읽을 수 있다 -->
 <script type="application/json" id="issue-index">null</script>
 <script>
@@ -149,18 +149,19 @@ window.kjLoadTimer = setTimeout(() => {
 <link rel="stylesheet" href="src/styles/edition-rhythm.css" media="screen">
 <link rel="stylesheet" href="src/styles/weather-spread.css">
 <link rel="stylesheet" href="src/styles/paper.css">
+<link rel="stylesheet" href="src/styles/magazine.css">
 <style>
 /* 첫 화면 가림막: 지면 렌더링과 글꼴 준비가 끝날 때까지 덮고, 스크립트가 멈춰도 4초 뒤 스스로 걷힌다 */
 .kj-boot { display: none; }
 .js:not([data-boot]) .kj-boot {
   position: fixed; inset: 0; z-index: 2147483000; display: grid; place-content: center; justify-items: center; gap: 14px;
-  background: var(--press-paper, #f7f4ed); color: var(--press-ink, #1b1b19); pointer-events: none;
+  background: var(--press-paper, #fafaf8); color: var(--press-ink, #161616); pointer-events: none;
   animation: kj-boot-off 0s linear 4s forwards;
 }
-.kj-boot img { width: 48px; height: 48px; }
-.kj-boot b { font: 800 1.05rem/1.2 system-ui, sans-serif; letter-spacing: -.04em; }
-.kj-boot i { display: block; width: 120px; height: 2px; overflow: hidden; background: var(--press-rule, #d8d2c4); }
-.kj-boot i::after { content: ""; display: block; width: 40%; height: 100%; background: var(--press-accent, #a92e1d); animation: kj-boot-bar 1s ease-in-out infinite alternate; }
+.kj-boot img { width: 56px; height: 56px; }
+.kj-boot b { font: 800 1.1rem/1.2 "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; letter-spacing: -.03em; }
+.kj-boot i { display: block; width: 140px; height: 6px; overflow: hidden; border-radius: 999px; background: color-mix(in srgb, #85857f 35%, transparent); }
+.kj-boot i::after { content: ""; display: block; width: 40%; height: 100%; border-radius: 999px; background: var(--press-accent, #6d28d9); animation: kj-boot-bar 1s ease-in-out infinite alternate; }
 @keyframes kj-boot-bar { to { transform: translateX(150%); } }
 @keyframes kj-boot-off { to { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .kj-boot i::after { animation: none; width: 100%; } }
@@ -421,7 +422,7 @@ window.kjLoadTimer = setTimeout(() => {
         <ul class="weather-spread__facts"></ul>
         <a class="weather-spread__source"><time></time></a>
       </div>
-      <div class="weather-spread__scene" aria-hidden="true"><span class="weather-spread__credit">AI 풍경 삽화</span></div>
+      <div class="weather-spread__scene" aria-hidden="true"></div>
     </div>
   </aside>
 

@@ -34,9 +34,9 @@ ROOT = Path(__file__).resolve().parents[3]
 PUBLIC = ROOT / "frontend-vanilla-js"
 ISSUES = PUBLIC / "data" / "issues"
 SITE = "https://korea-jogan.com/"
-OG_IMAGE = "assets/images/og-first-light.jpg"
-OG_IMAGE_ALT = "대한민국 조간 · 신문 지면 뒤로 떠오르는 해"
-ICON_VERSION = "first-light-20261104"
+OG_IMAGE = "assets/images/og-share.jpg"
+OG_IMAGE_ALT = "대한민국 조간 · 보라색 육각 심벌과 분야별 색 블록"
+ICON_VERSION = "cube-20261209"
 DIGEST = re.compile(r"<!-- kj:digest -->.*?<!-- /kj:digest -->", re.S)
 LDJSON = re.compile(r'<script type="application/ld\+json">\n(.*?)\n</script>', re.S)
 DISCOVERY = re.compile(r"<!-- kj:discovery -->.*?<!-- /kj:discovery -->", re.S)
@@ -431,7 +431,7 @@ def discovery_page(template: str, item: dict) -> str:
 <meta name="kj-updated" content="{esc(item['modified'][:10])}">
 <meta name="jg-ga4" content="{esc(ga[1] if ga else '')}">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#f8fafb">
+<meta name="theme-color" content="#fafaf8">
 <link rel="canonical" href="{esc(url)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="대한민국 조간">
@@ -466,6 +466,7 @@ def discovery_page(template: str, item: dict) -> str:
 {recall_assets}
 <link rel="stylesheet" href="/src/styles/press.css">
 <link rel="stylesheet" href="/src/styles/paper.css">
+<link rel="stylesheet" href="/src/styles/magazine.css">
 <script type="application/ld+json">
 {data}
 </script>
