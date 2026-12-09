@@ -123,6 +123,11 @@ def require_checks(payload: dict, ref: str) -> None:
             raise PreparationError(f"일일 커밋의 {name} CI 성공이 확인되지 않았습니다")
 
 
+def english(date: str) -> str:
+    """오늘 호 영어 번역본의 main 경로."""
+    return f"{FRONTEND}/data/issues/en/{date}.json"
+
+
 def prepare(root: Path, date: str, source_ref: str, main_ref: str, allow_archive: bool = False) -> dict:
     if not valid_date(date):
         raise PreparationError("유효한 발행일이 필요합니다")
@@ -145,10 +150,12 @@ def prepare(root: Path, date: str, source_ref: str, main_ref: str, allow_archive
     source_issue_path = f"{source_frontend}/data/issues/{date}.json"
     source_index_path = f"{source_frontend}/data/issues/index.json"
     source_trackers = f"{source_frontend}/data/trackers.json"
-    permitted = {source_issue_path, source_index_path, source_trackers}
+    # 영어 번역본(data/issues/en/날짜.json)은 오늘 호와 함께 올 수 있는 선택 자료다
+    source_english = f"{source_frontend}/data/issues/en/{date}.json"
+    permitted = {source_issue_path, source_index_path, source_trackers, source_english}
     changed = set(git(root, "diff", "--name-only", "--no-renames", "-z", base, source_ref).split("\0")) - {""}
-    if not changed or not changed <= permitted:
-        raise PreparationError("일일 브랜치에는 오늘 호·색인·추적 자료만 변경할 수 있습니다: " + ", ".join(sorted(changed - permitted)))
+    if not changed or not changed <= permitted or changed <= {source_english}:
+        raise PreparationError("일일 브랜치에는 오늘 호·색인·추적 자료·영어 번역본만 변경할 수 있습니다: " + ", ".join(sorted(changed - permitted)))
     baseline_index = read_json(root, base, source_index_path)
     baseline_dates = dates(baseline_index, "시작 기준")
     source_index = read_json(root, source_ref, source_index_path)
@@ -174,6 +181,16 @@ def prepare(root: Path, date: str, source_ref: str, main_ref: str, allow_archive
         if tracker.get("updated") != date:
             raise PreparationError("새 추적 기록의 대조일은 발행일과 같아야 합니다")
         replacements[TRACKERS] = tracker_text + "\n"
+    if source_english in changed:
+        english_path = english(date)
+        if blob(root, base, source_english, required=False) != blob(root, main_ref, english_path, required=False):
+            raise PreparationError("main의 영어 번역본이 조사 시작 이후 바뀌었습니다")
+        english_text = blob(root, source_ref, source_english, required=False)
+        if english_text is None:
+            raise PreparationError("일일 브랜치에서 영어 번역본을 지울 수 없습니다")
+        if decode(english_text, english_path).get("date") != date:
+            raise PreparationError("영어 번역본의 date는 발행일과 같아야 합니다")
+        replacements[english_path] = english_text + "\n"
     updated_index = dict(current_index)
     updated_dates = sorted(set(current_dates) | {date}, reverse=True)
     updated_index.update(latest=updated_dates[0], issues=updated_dates)
