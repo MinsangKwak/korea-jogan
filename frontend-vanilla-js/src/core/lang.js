@@ -14,14 +14,43 @@
   const cache = new Map();
   const seen = new WeakSet();
 
+  // 사전에 없는 언론사·기관 이름은 흔한 낱말을 영어로 바꾸고 남은 한글은 로마자로 옮긴다(국어의 로마자 표기법 단순형)
+  const WORDS = [['정책브리핑', ' Policy Briefing '], ['내 손안에 서울', ' Seoul Hand '], ['뉴스통신', ' News Agency '], ['보도자료', ' press release '], ['일보', ' Ilbo '], ['신문', ' Shinmun '], ['뉴스', ' News '], ['방송', ' Broadcasting '], ['타임즈', ' Times '], ['타임스', ' Times '], ['데일리', ' Daily ']];
+  const SUFFIX = [['부', ' Ministry'], ['청', ' Agency'], ['처', ' Office']];
+  const INITIAL = ['g', 'kk', 'n', 'd', 'tt', 'r', 'm', 'b', 'pp', 's', 'ss', '', 'j', 'jj', 'ch', 'k', 't', 'p', 'h'];
+  const VOWEL = ['a', 'ae', 'ya', 'yae', 'eo', 'e', 'yeo', 'ye', 'o', 'wa', 'wae', 'oe', 'yo', 'u', 'wo', 'we', 'wi', 'yu', 'eu', 'ui', 'i'];
+  const FINAL = ['', 'k', 'k', 'k', 'n', 'n', 'n', 't', 'l', 'k', 'm', 'l', 'l', 'l', 'p', 'l', 'm', 'p', 'p', 't', 't', 'ng', 't', 't', 'k', 't', 'p', 't'];
+  const romanize = (word) => word.replace(/[가-힣]+/g, (run) => {
+    const out = [...run].map((ch) => {
+      const code = ch.charCodeAt(0) - 0xac00;
+      return INITIAL[Math.floor(code / 588)] + VOWEL[Math.floor((code % 588) / 28)] + FINAL[code % 28];
+    }).join('');
+    return out.charAt(0).toUpperCase() + out.slice(1);
+  });
+  const nameOf = (name) => {
+    if (Object.hasOwn(dict, name)) return dict[name];
+    if (!HANGUL.test(name)) return name;
+    return name.split('·').map((part) => {
+      let out = part.trim();
+      if (Object.hasOwn(dict, out)) return dict[out];
+      for (const [ko, en] of SUFFIX) if (/[가-힣]{2}.$/.test(out) && out.endsWith(ko)) { out = out.slice(0, -1) + en; break; }
+      for (const [ko, en] of WORDS) out = out.split(ko).join(en);
+      return romanize(out).replace(/\s+/g, ' ').replace(/\(\s+/g, '(').replace(/\s+\)/g, ')').trim();
+    }).join(' · ');
+  };
+
   const lookup = (text) => {
     if (Object.hasOwn(dict, text)) return dict[text];
     for (const [rx, to] of patterns) {
       const m = text.match(rx);
       if (m) return to.replace(/\$(\d)/g, (_, i) => (Object.hasOwn(dict, m[i]) ? dict[m[i]] : m[i]));
     }
+    // 카드의 '언론사 · 날짜' 줄
+    const credit = text.match(/^(.+?) · ((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2})$/);
+    if (credit) return nameOf(credit[1]) + ' · ' + credit[2];
     return null;
   };
+  window.kjName = nameOf;
 
   // 앞뒤 공백은 그대로 두고 가운데 글자만 바꾼다
   const swap = (value, next) => value.replace(value.trim(), next);

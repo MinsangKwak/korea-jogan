@@ -48,13 +48,20 @@
   const pageLang = root.lang.startsWith('en') ? 'en' : 'ko';
   const params = new URLSearchParams(location.search);
   const asked = params.get('lang');
+  // 고른 적이 없으면 기본은 영어, 브라우저 언어 목록에 한국어가 있으면 한국어. 검색 로봇은 원문 한국어로 둔다
+  const browserLang = () => {
+    if (/bot|crawl|spider|slurp|yeti|daum|bing|google-inspection/i.test(navigator.userAgent)) return 'ko';
+    const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+    return list.some((code) => /^ko\b/i.test(code)) ? 'ko' : 'en';
+  };
   let want;
   try {
     if (asked === 'ko' || asked === 'en') localStorage.setItem(KEY, asked);
     // 영어 정적 지면에 바로 들어온 독자는 영어를 고른 것으로 본다
     else if (pageLang === 'en') localStorage.setItem(KEY, 'en');
-    want = localStorage.getItem(KEY) === 'en' ? 'en' : 'ko';
-  } catch { want = asked === 'en' || asked === 'ko' ? asked : pageLang; }
+    const saved = localStorage.getItem(KEY);
+    want = saved === 'en' || saved === 'ko' ? saved : browserLang();
+  } catch { want = asked === 'en' || asked === 'ko' ? asked : browserLang(); }
   if (asked) {
     params.delete('lang');
     const rest = params.toString();

@@ -54,18 +54,18 @@ def markup(site: str, contained: bool = False, newsletter: str | None = None, fu
     feed = html.escape(site.rstrip('/') + '/feed.xml', quote=True)
     email = email_form(newsletter_name() if newsletter is None else newsletter, newsletter_full() if full is None else full)
     rss_intro = 'RSS 리더를 쓴다면 아래 주소를 추가해도 됩니다.' if email else 'RSS 리더에 아래 주소를 추가하면 새 호가 발행됐을 때 확인할 수 있습니다. 이메일이나 회원가입 없이 이용합니다.'
-    # 디자인: 언론사 바닥글처럼 조밀한 링크 열(왼쪽) + Medium 안내 카드처럼 입력 칸을 위에 둔 구독 카드(오른쪽)
+    # 디자인: 위는 가로로 긴 구독 띠(왼쪽 안내, 오른쪽 한 줄 입력), 아래는 언론사 바닥글처럼 조밀한 링크 열
     perks = ('<ul class="reader-tools__perks"><li>선착순 100명까지 무료</li><li>매일 아침 6시, 새 호 한 통</li>'
              '<li>확인 메일 링크를 눌러야 가입 완료</li><li>메일 아래 링크로 언제든 해지</li></ul>')
     newsletter = (f'<section class="reader-tools__newsletter" aria-labelledby="readerNewsletterTitle">'
-                  f'<div class="reader-tools__stage">{email}</div>'
                   f'<div class="reader-tools__card-body"><h2 class="reader-tools__title" id="readerNewsletterTitle">뉴스레터 받아보기</h2>'
                   f'<p class="reader-tools__desc">매일 아침 새 호를 메일로 보내 드려요.</p>'
-                  + (perks if 'id="readerEmail"' in email else '') + '</div></section>') if email else ""
+                  + (perks if 'id="readerEmail"' in email else '') + f'</div><div class="reader-tools__stage">{email}</div></section>') if email else ""
     rss_title = 'RSS로 받아보기' if email else '매일 아침 새 호 받아보기'
     classes = 'reader-tools' if contained else 'reader-tools kj-wrap'
     return f'''<aside class="{classes}" data-reader-tools aria-label="이어서 읽기와 새 호 받아보기">
   <div class="reader-tools__inner{' has-newsletter' if newsletter else ''}">
+    {newsletter}
     <div class="reader-tools__main">
       <p class="reader-tools__lead">이슈의 흐름과 숫자의 기준을 함께.</p>
       <nav class="reader-tools__cols" aria-label="기록으로 바로 읽기">
@@ -79,6 +79,5 @@ def markup(site: str, contained: bool = False, newsletter: str | None = None, fu
         <noscript><p>주소를 직접 복사해 사용하거나 RSS 직접 열기를 선택해 주세요.</p></noscript>
       </div></details>
     </div>
-    {newsletter}
   </div>
 </aside>'''

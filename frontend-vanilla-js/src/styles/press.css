@@ -14,15 +14,15 @@
   --press-serif: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", "Jogan Korean", system-ui, sans-serif;
 }
 :root[data-theme="dark"] {
-  --press-paper: #0f172a;
-  --press-panel: #1e293b;
+  --press-paper: #0a1a2b;
+  --press-panel: #163049;
   --press-ink: #e2e8f0;
   --press-muted: #a3b1c6;
-  --press-rule: #334155;
+  --press-rule: #2a4561;
   --press-accent: #9cc3eb;
   --press-on-accent: #0b2440;
-  --press-tint: #162033;
+  --press-tint: #10243a;
   --press-focus: #9cc3eb;
-  --press-copper: #ddd6fe;
+  --press-copper: #cfe3f6;
   --press-copper-tint: #16304d;
 }

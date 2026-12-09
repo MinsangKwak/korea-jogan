@@ -682,6 +682,21 @@
     Promise.race([fonts, new Promise((resolve) => setTimeout(resolve, 1200))]).then(done, done);
   }
 
+  // 영어 화면에서 번역본이 없는 한국어 자료 글(확인 못 한 것·이슈 추적 최근 기록)은 영어 안내로 바꾸거나 숨긴다
+  function englishLeftovers(d) {
+    const ko = /[가-힣]/;
+    const list = $('limits');
+    if (list) {
+      const rows = (d.limits || []).filter((x) => typeof x === 'string' && !ko.test(x));
+      list.removeAttribute('lang');
+      list.innerHTML = rows.length
+        ? rows.map((x) => `<li>${esc(x)}</li>`).join('')
+        : '<li>The detailed notes for this issue are in Korean only. Switch to KO to read them.</li>';
+      if ($('footLimitCount')) $('footLimitCount').textContent = rows.length ? `(${rows.length})` : '';
+    }
+    for (const p of document.querySelectorAll('#themes li > p')) if (ko.test(p.textContent)) p.hidden = true;
+  }
+
   async function boot() {
     const started = performance.now();
     let ok = false;
@@ -689,6 +704,7 @@
       setupMetrics();
       D = await loadIssue();
       render(D);
+      if (EN) englishLeftovers(D);
       ok = true;
     } catch (error) {
       $('leadToday').textContent = L('호를 불러오지 못했습니다. 새로 고침해 주세요. 아래 요약은 계속 읽을 수 있습니다.', 'Could not load the issue. Please refresh; the summary below is still readable.');

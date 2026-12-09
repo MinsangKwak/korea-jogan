@@ -11,7 +11,7 @@ let browser;
 let checks = 0;
 
 async function surface(options = {}) {
-  const context = await browser.newContext({ viewport: { width: options.width || 390, height: 844 }, reducedMotion: 'reduce', colorScheme: options.dark ? 'dark' : 'light', javaScriptEnabled: options.javaScriptEnabled !== false });
+  const context = await browser.newContext({ locale: options.locale || 'ko-KR', viewport: { width: options.width || 390, height: 844 }, reducedMotion: 'reduce', colorScheme: options.dark ? 'dark' : 'light', javaScriptEnabled: options.javaScriptEnabled !== false });
   if (options.human) await context.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
   if (options.internal) await context.addInitScript(() => localStorage.setItem('kj-internal', '1'));
   await context.addInitScript(() => {
@@ -68,6 +68,16 @@ async function sweep(state, visit) {
   try {
     assert.ok(pages.length >= 3, '검색 도착 페이지가 생성되지 않음');
     await checkQuestionRecall(check, origin);
+    await check('고른 언어가 없으면 브라우저 언어로: 한국어 아니면 영어, ?lang=ko는 기억', { locale: 'en-US', width: 1280 }, async ({ page }) => {
+      await page.goto(origin + '/');
+      await page.waitForFunction(() => document.documentElement.dataset.uiLang === 'en');
+      assert.equal(await page.getAttribute('.kms-lang__opt[data-lang="en"]', 'aria-current'), 'true');
+      await page.waitForFunction(() => !/[가-힣]/.test(document.getElementById('regLead').textContent));
+      await page.goto(origin + '/?lang=ko');
+      await page.goto(origin + '/');
+      assert.equal(await page.getAttribute('.kms-lang__opt[data-lang="ko"]', 'aria-current'), 'true');
+      assert.equal(await page.evaluate(() => document.documentElement.dataset.uiLang), undefined);
+    });
     await check('지면 간 같은 제호·도구 위치와 키보드 조작', { width: 1400 }, async ({ page }) => {
       await page.route('**/data/live.json', (route) => route.fulfill({ json: { items: [] } }));
       const routes = ['/', '/indicators/', '/topics/', '/law/', '/law/calendar/', '/archive/'];

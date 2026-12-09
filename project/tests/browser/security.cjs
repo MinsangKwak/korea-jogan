@@ -50,7 +50,7 @@ const probe = `
   let count = 0;
   try {
     for (const routePath of ['/', '/2026-10-19', '/admin/']) {
-      const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+      const context = await browser.newContext({ locale: 'ko-KR', viewport: { width: 390, height: 844 } });
       const page = await context.newPage();
       const errors = [];
       const fontRequests = [];

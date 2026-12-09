@@ -25,9 +25,9 @@
   --color-brand: #1f6fb2; --color-brand-strong: #0f4c81; --color-brand-subtle: #16304d; --color-brand-text: #9cc3eb;
   --color-focus: #9cc3eb; --color-danger: #ff958c; --color-danger-subtle: #3b1616;
   --color-success: #5fd49d; --color-success-subtle: #0f2c22; --color-warning: #f2b552; --color-warning-subtle: #2f2411;
-  --color-bg: #0f172a; --color-surface: #1e293b; --color-sunken: #162033;
+  --color-bg: #0a1a2b; --color-surface: #163049; --color-sunken: #10243a;
   --color-text: #e2e8f0; --color-text-muted: #a3b1c6; --color-text-subtle: #8d9bb1;
-  --color-border: #334155; --color-edge: #7b8aa1; --color-backdrop: #02040eb8; --shadow-float: 0 24px 48px #0000008c;
+  --color-border: #2a4561; --color-edge: #7b8aa1; --color-backdrop: #020a14b8; --shadow-float: 0 24px 48px #0000008c;
 }
 
 .kms-header-bar, .kms-header-bar *, .kms-header-bar *::before, .kms-header-bar *::after { box-sizing: border-box; }
