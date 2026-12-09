@@ -429,6 +429,10 @@ async function check(name, options, run) {
     await page.goto('http://jogan.test/');
     await ready(page);
     assert.equal(await page.locator('[data-reader-tools]').count(), 1);
+    // 오른쪽 기둥 안에서도 안내 문구가 한 칸 너비를 다 쓴다(두 칸 격자로 글자가 세로로 쌓이던 문제)
+    const lead = await page.locator('.reader-tools__lead').boundingBox();
+    const side = await page.locator('.layout__side [data-reader-tools]').boundingBox();
+    assert.ok(lead.width > side.width * 0.7 && lead.height < 80, JSON.stringify({ lead, side }));
     await page.locator('#readerSubscribe > summary').click();
     assert.equal(await page.locator('#readerFeed').inputValue(), 'https://korea-jogan.com/feed.xml');
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (value) => { window.readerCopied = value; } } }));
