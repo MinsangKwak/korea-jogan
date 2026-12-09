@@ -342,7 +342,6 @@
     $('cIt').textContent = it.length;
     $('cNat').textContent = nat.length;
     $('cReg').textContent = regionItems.length;
-    $('cTh').textContent = (d.themes || []).length;
 
     $('itFlow').textContent = sentences((d.it?.flow || [])[0])[0];
     $('natFlow').textContent = sentences((d.national?.flow || [])[0])[0];
@@ -357,7 +356,6 @@
     $('nums').innerHTML = (d.nums || []).map((x) => `<div class="kms-facts__item"><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd><dd class="dir dir--${x.dir === 'down' ? 'down' : x.dir === 'up' ? 'up' : 'flat'}">${esc(x.d)}</dd></div>`).join('');
     $('agenda').innerHTML = (d.agenda || []).slice(0, 6).map((x) => `<li class="kms-entry"><p class="kms-entry__date">${esc(x.day)} ${esc(x.dow)}<br>${esc(x.cat)}</p><div><h3>${esc(x.t)}</h3></div></li>`).join('');
     $('agenda').closest('.kms-panel').hidden = !(d.agenda || []).length;
-    $('themes').innerHTML = (d.themes || []).map((t) => `<li><a href="/topics/${esc(encodeURIComponent(t.id))}/"><b>${esc(t.title)}</b></a><span>관련 기사 ${(t.articles || []).length}건</span></li>`).join('');
     $('notes').textContent = d.notes || '';
     $('footEdition').textContent = `대한민국 조간 · ${dateLabel(d.date)}호`;
 

@@ -109,7 +109,7 @@ def question_page(row: dict, by_id: dict, tracker: dict | None, tracker_date: st
     content += '<nav class="question-related" aria-label="이어서 읽기"><h2>이어서 읽기</h2><ul>'
     content += ''.join('<li>' + link + '</li>' for link in links) + '</ul></nav>'
     if tracker:
-        content += discovery.topic_records(tracker)
+        content += discovery.topic_records(tracker, tracker_date)
     path = route(row).lstrip("/") + "index.html"
     result = discovery.page(path, row["question"], row["answer"], content,
                             max(row["checkedAt"], tracker_date if tracker else ""), "topic" if tracker else "question")

@@ -109,7 +109,9 @@ async function check(name, options, run) {
       assert.equal(await page.locator('#regTabs [role=tab]').count(), Object.keys(candidate.regions.summary || {}).length);
       assert.equal(await page.locator('#agenda > li').count(), Math.min(6, (candidate.agenda || []).length));
       assert.deepEqual(await page.locator('#nums dd:not(.dir)').allTextContents(), candidate.nums.map((item) => item.v));
-      assert.equal(await page.locator('#themes > li').count(), (candidate.themes || []).length);
+      // 오른쪽 이슈 추적 카드는 호 자료가 아니라 추적 기록(trackers.json)으로 발행 때 채운다
+      assert.equal(await page.locator('#themes > li').count(), JSON.parse(fs.readFileSync(path.join(web, 'data', 'trackers.json'), 'utf8')).items.length);
+      assert.equal(await page.locator('#themes a[href^="/topics/"]').count(), await page.locator('#themes > li').count());
       for (const id of ['front', 'it', 'general', 'regions', 'numbers', 'issues']) assert.equal(await page.locator('#' + id).isVisible(), true, id);
       assert.equal(await page.locator('#seoDigest').count(), 0);
       assert.equal(await page.evaluate(() => typeof window.gtag), 'undefined');

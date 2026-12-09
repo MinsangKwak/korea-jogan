@@ -1,0 +1,119 @@
+/* 이슈 추적 목록·상세. 디자인 가이드의 패널·꼬리표·사실 목록·탭·타임라인 모양을 쓴다 */
+/* 색과 간격은 site.css 토큰(--color-*, --space-*)만 쓴다 */
+.discovery-page .kms-panel { padding: var(--space-6); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-panel); }
+.discovery-page .kms-panel__title { margin: 0 0 var(--space-3); font-size: var(--text-lg); font-weight: 800; letter-spacing: -.02em; line-height: 1.4; }
+.discovery-page .kms-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.discovery-page .kms-tag {
+  display: inline-flex; align-items: center; gap: var(--space-1); padding: 2px var(--space-3); border-radius: var(--radius-pill);
+  background: var(--color-sunken); color: var(--color-text-muted); font-size: var(--text-xs); font-weight: 700; line-height: 1.6; white-space: nowrap;
+}
+.discovery-page .kms-tag--brand { background: var(--color-brand-subtle); color: var(--color-brand-text); }
+.discovery-page .kms-facts { display: grid; margin: 0; }
+.discovery-page .kms-facts__item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-3); padding-block: var(--space-2); border-top: 1px solid var(--color-border); }
+.discovery-page .kms-facts__item:first-child { border-top: 0; }
+.discovery-page .kms-facts dt { font-size: var(--text-sm); color: var(--color-text-muted); }
+.discovery-page .kms-facts dd { margin: 0; text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* 목록: 사안 카드 격자 */
+.topic-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: var(--space-6); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
+.topic-card { position: relative; display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; transition: var(--transition-control); }
+.topic-card:hover { border-color: var(--color-brand-text); }
+.topic-card:has(.topic-card__link:focus-visible) { outline: var(--focus-ring); outline-offset: 4px; }
+.discovery-main .topic-card h2 { margin: 0; font-size: clamp(1.25rem, 1rem + 1vw, 1.5rem); line-height: 1.35; }
+.discovery-page .topic-card__link { color: var(--color-text); text-decoration: none; }
+.topic-card__link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-panel); }
+.topic-card__link:focus-visible { outline: none; }
+.topic-card:hover .topic-card__link { color: var(--color-brand-text); text-decoration: underline; text-underline-offset: .22em; }
+.discovery-main .topic-card p { max-width: none; margin: 0; }
+.topic-card__summary { color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.topic-card__latest { padding: var(--space-3) var(--space-4); border-radius: var(--radius-box); background: var(--color-sunken); font-size: var(--text-sm); line-height: 1.6; }
+.discovery-main .topic-card__label { color: var(--color-brand-text); font-size: var(--text-xs); font-weight: 700; }
+.topic-card__facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin: 0; }
+.topic-card__facts div { padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
+.topic-card__facts dt { font-size: var(--text-xs); color: var(--color-text-subtle); }
+.topic-card__facts dd { margin: 0; font-weight: 800; font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.discovery-main .topic-card__next { margin: 0; padding: var(--space-3) var(--space-4); font-size: var(--text-sm); line-height: 1.6; border-radius: 0 var(--radius-box) var(--radius-box) 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.discovery-main .topic-card__more { margin-top: auto; color: var(--color-brand-text); font-size: var(--text-sm); font-weight: 700; }
+
+/* 진행 막대: 편집 단계 또는 공식 기간 */
+.topic-progress { display: grid; gap: var(--space-2); }
+.discovery-main .topic-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(4.5rem, 1fr)); gap: var(--space-2); margin: 0; max-width: none; padding: 0; list-style: none; }
+.discovery-main .topic-step { padding-top: var(--space-2); border-top: 4px solid var(--color-border); font-size: var(--text-sm); line-height: 1.5; }
+.discovery-main .topic-step--done { border-color: color-mix(in srgb, var(--color-brand) 45%, var(--color-border)); }
+.discovery-main .topic-step--now { border-color: var(--color-brand); }
+.topic-step strong { display: block; }
+.topic-step span { display: block; color: var(--color-text-subtle); font-size: var(--text-xs); }
+.topic-step--now span { color: var(--color-brand-text); font-weight: 700; }
+.topic-period { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--text-xs); font-weight: 700; color: var(--color-text-subtle); font-variant-numeric: tabular-nums; }
+.topic-bar { height: 8px; overflow: hidden; border-radius: var(--radius-pill); background: var(--color-sunken); }
+.topic-bar span { display: block; width: var(--done); height: 100%; border-radius: inherit; background: var(--color-brand); }
+.discovery-main .topic-progress__note { margin: 0; color: var(--color-text-subtle); font-size: var(--text-xs); }
+
+/* 상세: 위치 · 머리 · 본문과 옆 요약 */
+.topic-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-sm); color: var(--color-text-subtle); }
+.topic-crumbs a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; }
+.discovery-main .topic-hero { display: grid; gap: var(--space-3); padding-top: var(--space-2); }
+.discovery-main .topic-hero h1 { margin: 0; max-width: 34ch; }
+.discovery-main .topic-hero .discovery-lead { margin: 0; color: var(--color-text-muted); }
+.topic-layout { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--space-10); align-items: start; margin-top: var(--space-6); }
+.topic-side { position: sticky; top: 6rem; display: grid; gap: var(--space-4); }
+.discovery-main .topic-side__note { margin: var(--space-3) 0 0; font-size: var(--text-xs); color: var(--color-text-subtle); }
+.topic-others { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+.topic-others li { display: grid; padding-block: var(--space-2); border-top: 1px solid var(--color-border); }
+.topic-others li:first-child { border-top: 0; }
+.topic-others a { font-weight: 700; text-decoration: none; color: var(--color-text); }
+.topic-others a:hover { color: var(--color-brand-text); text-decoration: underline; }
+.topic-others span { font-size: var(--text-xs); color: var(--color-text-subtle); }
+
+/* 탭 모양 구역 이동. 내용은 숨기지 않고 해당 구역으로 내려간다 */
+.discovery-main .topic-tabs {
+  position: sticky; top: var(--topic-tabs-top, 4.75rem); z-index: 5; display: flex; flex-wrap: nowrap; gap: var(--space-1); margin: 0 0 var(--space-6);
+  overflow-x: auto; scrollbar-width: none; border-block: 0; border-bottom: 1px solid var(--color-border); background: var(--color-bg);
+}
+.discovery-main .topic-tabs a {
+  flex: none; display: inline-flex; align-items: center; gap: var(--space-1); min-height: var(--tap); padding: 0 var(--space-4);
+  border-bottom: 2px solid transparent; color: var(--color-text-muted); font-size: var(--text-sm); font-weight: 600; text-decoration: none;
+}
+.discovery-main .topic-tabs a:hover { color: var(--color-text); }
+.discovery-main .topic-tabs a[aria-current] { color: var(--color-brand-text); border-bottom-color: var(--color-brand-text); font-weight: 700; }
+.topic-tabs small { font-size: var(--text-xs); color: var(--color-text-subtle); }
+.topic-section { scroll-margin-top: 8.5rem; }
+.discovery-main .topic-section > h2 { margin: var(--space-10) 0 var(--space-3); scroll-margin-top: 8.5rem; }
+.discovery-main .topic-records > .topic-section:first-of-type > h2 { margin-top: 0; }
+.discovery-main .topic-next { margin-block: var(--space-4); max-width: var(--measure); }
+.discovery-main .topic-next h3 { margin: 0 0 var(--space-2); font-size: var(--text-base); color: var(--color-brand-text); }
+.discovery-main .topic-next p { margin: 0; max-width: none; }
+.discovery-main .topic-flag { display: inline-flex; margin: var(--space-3) 0 0; padding: 2px var(--space-3); border-radius: var(--radius-pill); background: var(--color-warning-subtle); color: var(--color-warning); font-size: var(--text-sm); font-weight: 700; }
+.discovery-main .topic-caution { color: var(--color-text-subtle); font-size: var(--text-sm); }
+
+/* 타임라인: 왼쪽 세로선과 점. 예정은 빈 점 */
+.discovery-main .topic-timeline { position: relative; max-width: var(--measure); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+.topic-timeline::before { content: ""; position: absolute; inset-block: 6px; inset-inline-start: 7px; width: 2px; background: var(--color-border); }
+.discovery-main .topic-event { position: relative; padding: 0 0 var(--space-6) var(--space-8); }
+.topic-event::before { content: ""; position: absolute; inset-inline-start: 1px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--color-brand); box-shadow: 0 0 0 4px var(--color-bg); }
+.topic-event--next::before { background: var(--color-bg); border: 2px solid var(--color-brand); }
+.discovery-main .topic-event p { margin: 0; max-width: none; }
+.discovery-main .topic-event__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-bottom: var(--space-1); font-size: var(--text-sm); font-weight: 800; color: var(--color-brand-text); font-variant-numeric: tabular-nums; }
+
+/* 관련 기사: 카드 목록 */
+.discovery-main .topic-records .issue-sources { display: grid; gap: var(--space-3); max-width: var(--measure); }
+.discovery-main .topic-records .issue-sources > li { padding: var(--space-4) var(--space-6); border: 1px solid var(--color-border); border-radius: var(--radius-box); background: var(--color-surface); }
+.discovery-main .topic-records .issue-sources h3 { font-family: var(--font-sans); font-size: var(--text-lg); font-weight: 700; }
+.discovery-main .topic-source__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: 700; color: var(--color-text-subtle); }
+.topic-source__topic { font-weight: 600; }
+.discovery-main .topic-source__check { font-size: var(--text-xs); color: var(--color-text-subtle); }
+.discovery-main .topic-records .issue-source-group { margin-top: var(--space-3); border-top: 0; }
+.discovery-main .topic-records .issue-source-group summary { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-pill); font-size: var(--text-sm); }
+.discovery-main .topic-records .issue-source-group[open] summary { margin-bottom: var(--space-3); }
+.discovery-main .topic-records > .discovery-note { margin-top: var(--space-10); border-radius: 0 var(--radius-box) var(--radius-box) 0; }
+
+@media (max-width: 1000px) {
+  .topic-layout { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .topic-side { position: static; }
+}
+@media (max-width: 600px) {
+  .discovery-page .kms-panel { padding: var(--space-4); }
+  .discovery-main .topic-records .issue-sources > li { padding: var(--space-4); }
+  .topic-card__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media print { .topic-tabs, .topic-side nav { display: none; } .topic-layout { display: block; } }
