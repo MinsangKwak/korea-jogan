@@ -36,7 +36,7 @@ let browser;
 let checks = 0;
 
 async function surface(options = {}) {
-  const context = await browser.newContext({ viewport: { width: options.width || 390, height: 844 }, reducedMotion: 'reduce', colorScheme: 'light' });
+  const context = await browser.newContext({ locale: 'ko-KR', viewport: { width: options.width || 390, height: 844 }, reducedMotion: 'reduce', colorScheme: 'light' });
   await context.addInitScript(() => {
     window.dailyCspEvents = [];
     addEventListener('securitypolicyviolation', (event) => window.dailyCspEvents.push(event.effectiveDirective + ': ' + event.blockedURI));

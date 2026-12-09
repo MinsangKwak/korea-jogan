@@ -62,7 +62,7 @@ function fake(item, state) {
 }
 
 async function fixture(options = {}) {
-  const context = await browser.newContext({ viewport: { width: options.width || 390, height: 844 }, hasTouch: !!options.touch, colorScheme: options.dark ? 'dark' : 'light', reducedMotion: 'reduce' });
+  const context = await browser.newContext({ locale: 'ko-KR', viewport: { width: options.width || 390, height: 844 }, hasTouch: !!options.touch, colorScheme: options.dark ? 'dark' : 'light', reducedMotion: 'reduce' });
   if (!options.noConfig) await context.addInitScript(({ key, id }) => localStorage.setItem(key, id), { key: storageKey, id: clientId });
   const page = await context.newPage();
   const errors = [];

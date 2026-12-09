@@ -33,7 +33,7 @@ let origin;
 let checks = 0;
 
 async function surface(options = {}) {
-  const context = await browser.newContext({ viewport: { width: options.width || 1280, height: 900 }, reducedMotion: 'reduce', serviceWorkers: options.serviceWorkers ? 'allow' : 'block', bypassCSP: Boolean(options.axe) });
+  const context = await browser.newContext({ locale: 'ko-KR', viewport: { width: options.width || 1280, height: 900 }, reducedMotion: 'reduce', serviceWorkers: options.serviceWorkers ? 'allow' : 'block', bypassCSP: Boolean(options.axe) });
   if (options.init) await context.addInitScript(options.init);
   const page = await context.newPage();
   const errors = [];

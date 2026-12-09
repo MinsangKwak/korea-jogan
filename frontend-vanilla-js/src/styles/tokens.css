@@ -96,21 +96,21 @@
 }
 
 :root[data-theme="dark"] {
-  --bg: #0f172a;
-  --surface: #162033;
-  --surface-raised: #1e293b;
+  --bg: #0a1a2b;
+  --surface: #10243a;
+  --surface-raised: #163049;
   --ink: #e2e8f0;
   --ink-2: #b8c4d6;
   --ink-3: #8d9bb1;
-  --line: #334155;
+  --line: #2a4561;
   --line-strong: #7b8aa1;
   --brand: #9cc3eb;
-  --brand-strong: #ddd6fe;
+  --brand-strong: #cfe3f6;
   --brand-soft: #16304d;
   --on-brand: #0b2440;
   --hl: #f2b552;
   --hl-soft: #2f2411;
-  --head: #0b1022;
+  --head: #071423;
   --head-ink: #e2e8f0;
   --head-line: rgba(255,255,255,0.6);
   --scrim: rgba(0,0,0,0.6);

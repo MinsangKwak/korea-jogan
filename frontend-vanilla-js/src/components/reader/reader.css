@@ -2,7 +2,9 @@
 /* 왼쪽은 언론사 바닥글처럼 조밀한 링크 열, 오른쪽은 입력 칸을 위에 둔 구독 카드(Medium 안내 카드 모양) */
 .reader-tools { margin-block: var(--space-8); font-size: var(--text-sm, .875rem); color: var(--color-text, var(--ink)); }
 .reader-tools__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding-block: var(--space-6); border-top: 1px solid var(--color-border, var(--line)); }
-.reader-tools__inner.has-newsletter { grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 1fr); gap: var(--space-6) var(--space-10); align-items: start; }
+.reader-tools__inner.has-newsletter { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
+.reader-tools__inner.has-newsletter .reader-tools__main { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; gap: var(--space-4) var(--space-10); }
+.reader-tools__inner.has-newsletter .reader-tools__subscribe { grid-column: 1 / -1; }
 .reader-tools__main { display: grid; gap: var(--space-4); align-content: start; min-width: 0; }
 .reader-tools__lead { margin: 0; font-size: var(--text-base, 1rem); font-weight: 800; letter-spacing: -.02em; color: var(--color-text, var(--ink)); }
 
@@ -43,26 +45,27 @@
 .reader-tools .kj-btn--secondary:hover { background: var(--color-sunken, var(--surface)); }
 .reader-tools .kj-btn:disabled { opacity: .55; cursor: default; }
 
-/* 구독 카드: 위는 색 무대 위 흰 입력 칸, 아래는 제목과 안내 목록 */
-.reader-tools__newsletter { overflow: hidden; min-width: 0; background: var(--color-surface, var(--surface)); border: 1px solid var(--color-border, var(--line)); border-radius: var(--radius-panel, 12px); }
+/* 구독 띠: 왼쪽 제목·안내, 오른쪽 색 무대 위 한 줄 입력(아이디 @ 메일 서비스 · 받기) */
+.reader-tools__newsletter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); align-items: stretch; overflow: hidden; min-width: 0; background: var(--color-surface, var(--surface)); border: 1px solid var(--color-border, var(--line)); border-radius: var(--radius-panel, 12px); }
 .reader-tools__stage {
-  position: relative; padding: var(--space-6) var(--space-4) var(--space-4);
+  position: relative; display: grid; align-content: center; padding: var(--space-6);
   background:
     linear-gradient(135deg, transparent 0 55%, color-mix(in srgb, var(--color-brand, #0f4c81) 22%, transparent) 55% 70%, transparent 70%),
     linear-gradient(160deg, color-mix(in srgb, var(--color-brand, #0f4c81) 45%, var(--color-surface, #fff)), color-mix(in srgb, var(--color-brand, #0f4c81) 18%, var(--color-surface, #fff)));
 }
-.reader-tools__email { display: grid; gap: var(--space-2); margin: 0; padding: var(--space-3); background: var(--color-bg, var(--bg)); border-radius: var(--radius-box, 10px); box-shadow: 0 10px 30px #0000002e; }
+.reader-tools__email { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-2); margin: 0; padding: var(--space-3); background: var(--color-bg, var(--bg)); border-radius: var(--radius-box, 10px); box-shadow: 0 10px 30px #0000002e; }
+.reader-tools__email > .reader-tools__status, .reader-tools__email > p { grid-column: 1 / -1; }
 .reader-tools__whole label { display: block; margin-bottom: var(--space-1); font-size: var(--text-xs, .75rem); font-weight: 700; color: var(--color-text-subtle, var(--ink-2)); }
 .reader-tools__split { min-width: 0; margin: 0; padding: 0; border: 0; }
 .reader-tools__parts { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.1fr); align-items: center; gap: var(--space-1); }
 .reader-tools__parts > span { color: var(--color-text-subtle, var(--ink-2)); font-weight: 700; }
 .reader-tools__split > input { margin-top: var(--space-2); }
-.reader-tools__submit { width: 100%; }
-.reader-tools__card-body { display: grid; gap: var(--space-1); padding: var(--space-4) var(--space-6) var(--space-6); }
+.reader-tools__submit { width: auto; white-space: nowrap; }
+.reader-tools__card-body { display: grid; align-content: center; gap: var(--space-1); padding: var(--space-6); }
 .reader-tools .reader-tools__title, .reader-tools .reader-tools__desc, .reader-tools .reader-tools__lead { max-width: none; }
 .reader-tools .reader-tools__title { margin: 0; line-height: 1.4; font-size: var(--text-base, 1rem); font-weight: 800; letter-spacing: -.02em; color: var(--color-text, var(--ink)); }
 .reader-tools .reader-tools__desc { margin: 0; color: var(--color-text-muted, var(--ink-2)); }
-.reader-tools__perks { display: grid; margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+.reader-tools__perks { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
 .reader-tools__perks li { display: flex; align-items: center; gap: var(--space-2); min-height: 30px; color: var(--color-text-muted, var(--ink-2)); }
 .reader-tools__perks li::before { content: "✓"; flex: none; font-size: var(--text-xs, .75rem); font-weight: 800; color: var(--color-brand-text, var(--brand)); }
 #readerEmailFull { padding: var(--space-3); font-size: var(--text-sm, .875rem); }
@@ -74,6 +77,8 @@
 .reader-tools__note { margin: 0; color: var(--color-text-subtle, var(--ink-2)); font-size: .875em; }
 
 @media (max-width: 760px) {
-  .reader-tools__inner.has-newsletter { grid-template-columns: minmax(0, 1fr); }
-  .reader-tools__newsletter { order: -1; }
+  .reader-tools__newsletter, .reader-tools__inner.has-newsletter .reader-tools__main { grid-template-columns: minmax(0, 1fr); }
+  .reader-tools__email { grid-template-columns: minmax(0, 1fr); }
+  .reader-tools__submit { width: 100%; }
+  .reader-tools__card-body, .reader-tools__stage { padding: var(--space-4); }
 }
