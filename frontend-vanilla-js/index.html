@@ -245,11 +245,15 @@ window.kjLoadTimer = setTimeout(() => {
       <section class="block" id="regions" aria-labelledby="regTitle">
         <div class="kms-section-head">
           <p class="kms-eyebrow">17개 시도</p>
-          <h2 id="regTitle">지역 소식</h2>
+          <h2 id="regTitle">지역 소식<span class="reg-pick" id="regPick"></span></h2>
           <p>지도나 시도 이름을 고르면 오늘 그 지역의 요약과 기사를 보여 줍니다.</p>
         </div>
         <div class="reg-layout">
           <div class="reg-map" id="regMap">
+            <div class="reg-select">
+              <button class="reg-select__btn" id="regBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="regList"><span class="reg-select__k">시도</span><span id="regBtnLabel">전국</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+              <ul class="reg-select__list" id="regList" role="listbox" aria-label="시도 고르기" hidden></ul>
+            </div>
 <svg class="kmap" viewBox="0 0 400 375" role="img" aria-labelledby="kmapTitle">
 <title id="kmapTitle">17개 시도 지도</title>
 <path class="kmap__area" data-region="서울" d="M132.9 62.2L136.9 63.3L138.1 67.9L137.4 72.0L141.3 70.3L141.7 72.7L139.4 75.2L140.3 76.6L135.5 80.6L131.5 78.1L129.6 79.9L126.4 80.3L124.5 76.4L121.7 77.4L121.9 73.3L118.9 72.3L120.8 68.7L123.3 70.7L126.1 69.7L126.5 65.8L128.8 65.0L129.5 67.0L130.7 66.6L132.5 62.1Z"/>
@@ -270,11 +274,21 @@ window.kjLoadTimer = setTimeout(() => {
 <path class="kmap__area" data-region="경남" d="M206.3 257.0L207.9 258.5L209.2 257.4L211.1 258.2L209.3 262.2L206.8 260.0L207.3 258.5L205 258.0L206.2 256.8ZM188.6 251.5L187.3 255.0L189.2 253.1L191.5 257.8L184.8 256.1L186.5 252.4L188.6 251.5ZM181.5 255.5L184 259.2L186.2 257.5L190.2 258.4L189.1 266.3L187.6 264.8L184.5 265.9L183.7 261.2L181.5 262.0L181.8 264.3L179 264.6L177.7 262.7L178.9 261.3L176.2 256.0L177.1 252.7L179.2 252.8L178.7 251.0L180.7 249.7L182.8 250.9L181.3 255.3ZM223.9 260.6L221.9 262.0L224 264.4L221.3 264.0L221.9 266.0L218.8 266.2L220.2 264.4L218.5 263.4L219.7 261.3L217.3 261.9L218.1 260.6L216.4 260.5L218.9 259.8L219.2 256.5L215.6 257.5L215.1 259.1L212.8 254.5L215.6 251.4L221.2 253.3L219 249.8L219.8 248.2L222.6 248.8L223.1 246.3L224.1 246.9L224.2 243.5L226.4 244.4L225 247.4L226.7 250.0L225 254.3L228.1 253.2L227.3 256.5L225.4 256.9L227.4 260.6L223.8 258.7L223.8 260.5ZM212.1 239.9L213 240.9L206.9 242.8L208 244.8L212.5 241.1L213.3 242.4L212.2 243.1L214.4 245.0L212.3 246.9L209.2 246.4L211.2 247.8L210 254.6L210.9 252.0L212.7 253.3L211.7 256.5L208.6 257.6L207.3 256.3L209.7 255.1L208.2 255.1L207.7 253.5L207.4 254.7L204.9 254.5L203.2 252.9L206.3 252.3L204.4 248.6L201.9 252.6L201.2 250.3L197.8 250.1L197.9 253.3L195.2 252.4L194.2 253.5L192.4 252.8L193.4 251.4L189.2 250.3L189.7 240.5L187.9 243.9L187.5 242.9L185.6 243.7L187.8 245.6L187.2 247.3L183.5 247.5L182.6 245.1L181.1 249.0L177 249.3L175.7 251.3L173.6 248.3L175 245.4L174 242.7L165.9 233.3L165.3 228.2L163.5 226.0L168.8 215.8L166.7 214.8L167.5 212.2L163.9 208.3L166.4 204.0L165.9 201.9L168.5 193.5L171 191.9L172.7 188.6L178 187.1L179.2 184.3L187.4 189.6L190.6 188.8L193.3 189.9L197.9 197.1L198 199.4L195.6 201.5L206 202.0L207.6 204.7L214.7 202.4L215.9 199.5L216.3 203.5L219.1 206.2L223 205.4L230 207.4L233.7 205.5L235.2 202.8L237.6 202.5L243.1 204.6L242.9 206.3L240.3 207.9L241.5 210.1L244.9 209.8L249.8 215.8L253 216.6L253.8 218.0L251.9 221.9L248.6 221.0L248 225.1L242.8 227.3L241.3 230.3L234.9 232.1L234.9 235.6L234.5 234.6L230.8 235.3L233.1 238.2L231.3 240.8L230 240.8L230.2 238.5L228.8 238.9L229.9 239.4L228.9 241.9L227.5 239.5L225.1 239.4L224.8 236.0L223.7 237.7L222.4 235.8L220.3 236.7L219.2 232.7L221.5 231.2L217.9 233.3L219.6 236.3L218.4 236.9L219.7 237.0L219.1 238.0L221.3 240.3L219.9 240.9L221.3 241.5L218.4 242.4L219.6 241.3L217.8 241.5L218.6 240.1L216.5 238.1L211.6 238.9L212.1 239.9Z"/>
 <path class="kmap__area" data-region="제주" d="M126.3 347.1L126.3 349.4L128.6 351.2L122.3 361.3L112.9 363.6L109.6 366.3L105.3 365.8L102.6 367.0L101.5 365.8L94.5 365.9L91.6 369.0L86.6 364.5L85.8 358.9L93.9 350.2L118.6 343.7L121.9 344.1L126.2 347.1Z"/>
 </svg>
-            <p class="reg-map__hint">지도에서 시도를 누르세요</p>
+            <p class="reg-map__hint">지도에서 시도를 누르면 그 지역만 봅니다. 한 번 더 누르면 전국으로 돌아갑니다.</p>
           </div>
-          <div class="kms-tabs reg-view">
-            <div class="kms-tabs__list" role="tablist" aria-label="시도" id="regTabs"></div>
-            <div class="kms-tabs__panel" role="tabpanel" id="regPanel" tabindex="0"></div>
+          <div class="reg-view" id="regPanel">
+            <p class="reg-sum" id="regSum" hidden></p>
+            <div class="reg-swiper" id="regSwiper" role="region" aria-roledescription="carousel" aria-label="지역 기사">
+              <div class="reg-swiper__bar">
+                <p class="reg-swiper__count" id="regCount"></p>
+                <div class="reg-swiper__nav">
+                  <button class="reg-swiper__play" id="regPause" type="button" aria-pressed="false">자동 넘김 멈춤</button>
+                  <button class="kms-icon-btn reg-swiper__btn" id="regPrev" type="button" aria-label="이전 기사"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+                  <button class="kms-icon-btn reg-swiper__btn" id="regNext" type="button" aria-label="다음 기사"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+                </div>
+              </div>
+              <ul class="kms-cards reg-swiper__track" id="regTrack"></ul>
+            </div>
           </div>
         </div>
       </section>

@@ -148,8 +148,10 @@ def tracker_progress(item: dict, updated: str) -> str:
             state = "이전 단계" if number < index else "현재 확인" if number == index else "후속 확인"
             mark = "done" if number < index else "now" if number == index else "next"
             current = ' aria-current="step"' if number == index else ""
-            states.append(f'<li class="topic-step topic-step--{mark}"{current}><strong>{esc(phase)}</strong><span>{state}</span></li>')
-        return ('<div class="topic-progress"><ol class="topic-steps discovery-phases">' + "".join(states) + '</ol>'
+            marker = "✓" if number < index else str(number + 1)
+            states.append(f'<li class="topic-step topic-step--{mark}"{current}><span class="topic-step__marker" aria-hidden="true">{marker}</span>'
+                          f'<span class="topic-step__label">{esc(phase)}<span class="topic-step__desc">{state}</span></span></li>')
+        return ('<div class="topic-progress"><ol class="topic-steps">' + "".join(states) + '</ol>'
                 '<p class="topic-progress__note">단계는 편집상 정리이며 공식 완료율이 아닙니다.</p></div>')
     start, end, today = date_value(item.get("start")), date_value(item.get("end")), date_value(updated)
     if item.get("periodUnknown") or not (start and end and end > start):
@@ -212,9 +214,9 @@ def topic(item: dict, updated: str, others: list[dict] | None = None) -> dict:
     name = item.get("shortTitle") or item["title"]
     steps, links = tracker_steps(item), tracker_links(item)
     latest = latest_step(item)
-    content = (f'<nav class="topic-crumbs" aria-label="현재 위치"><a href="/topics/">이슈 추적</a><span aria-hidden="true">/</span>'
-               f'<span aria-current="page">{esc(name)}</span></nav>')
-    # 첫 화면 머리기사와 같은 구성: 왼쪽 사진, 오른쪽 상태·제목·요약
+    # 디자인 가이드: breadcrumb → figure+panel 머리 → description list → 탭(구역 이동) → 구역별 section heading
+    content = (f'<nav class="topic-crumbs" aria-label="현재 위치"><ol><li><a href="/topics/">이슈 추적</a></li>'
+               f'<li aria-current="page">{esc(name)}</li></ol></nav>')
     content += (
         '<header class="topic-hero">'
         + photo_box(photo_urls(item), name, "topic-photo topic-hero__photo")
@@ -236,10 +238,35 @@ def topic(item: dict, updated: str, others: list[dict] | None = None) -> dict:
     content += topic_records(item, updated)
     rest = [other for other in (others or []) if other is not item]
     if rest:
-        content += ('<section class="topic-section topic-more" aria-labelledby="topicOthers"><h2 id="topicOthers">다른 추적 이슈</h2>'
+        content += ('<section class="topic-section topic-more" aria-labelledby="topicOthers">'
+                    '<div class="topic-head"><p class="topic-head__eyebrow">이어서 읽기</p><h2 id="topicOthers">다른 추적 이슈</h2></div>'
                     '<ul class="topic-cards topic-cards--compact">' + "".join(topic_card(other, updated, compact=True) for other in rest) + '</ul></section>')
     content += '<p class="discovery-links"><a href="/topics/">다른 이슈 읽기</a> · <a href="/">오늘의 조간 읽기</a></p>'
     return page(f'topics/{item["id"]}/index.html', f"{name} 진행 상황·일정·관련 기사", item["summary"], content, updated, "topic")
+
+
+def section_head(anchor: str, eyebrow: str, title: str, lead: str = "") -> str:
+    """디자인 가이드 section heading: 작은 머리말 + 육각 표시 제목 + 한 줄 설명."""
+    return ('<div class="topic-head">' + f'<p class="topic-head__eyebrow">{esc(eyebrow)}</p><h2 id="{anchor}">{title}</h2>'
+            + (f'<p class="topic-head__lead">{esc(lead)}</p>' if lead else "") + '</div>')
+
+
+def notice(tone: str, icon: str, title: str, body: str, anchor: str = "") -> str:
+    """디자인 가이드 notice box. tone: brand(기본)·note·warning."""
+    heading_id = f' id="{anchor}"' if anchor else ""
+    return (f'<div class="topic-notice topic-notice--{tone}"><span class="topic-notice__icon" aria-hidden="true">{icon}</span>'
+            f'<div class="topic-notice__content"><h3 class="topic-notice__title"{heading_id}>{esc(title)}</h3><p class="topic-notice__body">{body}</p></div></div>')
+
+
+def topic_event(step: dict, upcoming: bool) -> str:
+    when = date_html(step["d"]) if step.get("d") else ("일정 미확정" if upcoming else "날짜 미기록")
+    tags = '<span class="kms-tag kms-tag--brand">예정·후속 확인</span>' if upcoming else ""
+    if step.get("contextOnly"):
+        tags += '<span class="kms-tag">관련 맥락</span>'
+    tag_row = f'<p class="topic-event__tags">{tags}</p>' if tags else ""
+    kind = " topic-event--next" if upcoming else ""
+    return (f'<li class="topic-event{kind}"><p class="topic-event__date">{when}</p>'
+            f'<div class="topic-event__body">{tag_row}<p>{esc(step["t"])}</p></div></li>')
 
 
 def topic_records(item: dict, updated: str = "") -> str:
@@ -253,34 +280,35 @@ def topic_records(item: dict, updated: str = "") -> str:
         tabs.append(f'<a href="#sources">관련 기사 <small>{len(links)}</small></a>')
     if item.get("note"):
         tabs.append('<a href="#limits">읽을 때 구분할 점</a>')
-    content += '<nav class="topic-tabs issue-sections" aria-label="이슈 기록 바로가기">' + "".join(tabs) + '</nav>'
-    content += '<section class="topic-section topic-now" aria-labelledby="now"><h2 id="now">현재 상황</h2>'
-    progress = tracker_progress(item, updated)
-    if progress:
-        content += progress
+    content += '<nav class="topic-tabs issue-sections" aria-label="이슈 기록 바로가기"><div class="topic-tabs__list">' + "".join(tabs) + '</div></nav>'
+
+    # 현재 상황: 왼쪽 단계(stepper)·기간, 오른쪽 다음 확인(notice box)
+    content += '<section class="topic-section" aria-labelledby="now">' + section_head("now", "지금", "현재 상황")
+    left = tracker_progress(item, updated)
     if item.get("periodUnknown"):
-        content += f'<p class="topic-flag">{esc(item.get("label") or "최종 일정 미확정")}</p>'
-    elif item.get("start") and item.get("end") and not progress:
-        content += f'<p class="discovery-meta">{esc(item.get("label") or "기록된 기간")} {date_html(item["start"])} ~ {date_html(item["end"])}</p>'
-    if item.get("next"):
-        content += '<div class="kms-panel topic-next"><h3 id="next">다음으로 확인할 내용</h3>' + f'<p>{esc(item["next"])}</p></div>'
+        left += f'<p class="topic-flag">{esc(item.get("label") or "최종 일정 미확정")}</p>'
+    elif item.get("start") and item.get("end") and not left:
+        left += f'<p class="topic-meta">{esc(item.get("label") or "기록된 기간")} {date_html(item["start"])} ~ {date_html(item["end"])}</p>'
     if keywords:
-        content += f'<p class="discovery-meta"><strong>추적 키워드</strong> {esc(keywords[0])}</p>'
-    content += '<p class="topic-caution">보도에 따른 정리입니다. 주장·혐의·예정과 확인된 사실은 아래 근거와 확인 범위를 함께 읽어 주세요.</p></section>'
+        left += f'<p class="topic-meta"><strong>추적 키워드</strong> {esc(keywords[0])}</p>'
+    left += notice("note", "i", "읽는 법", "보도에 따른 정리입니다. 주장·혐의·예정과 확인된 사실은 아래 근거와 확인 범위를 함께 읽어 주세요.")
+    right = notice("brand", "→", "다음으로 확인할 내용", esc(item["next"]), "next") if item.get("next") else ""
+    content += f'<div class="topic-now{" topic-now--split" if right else ""}"><div class="topic-now__main">{left}</div>{right}</div></section>'
+
+    # 진행 기록: 디자인 가이드 entry list(날짜 2칸 + 내용 6칸). 예정 먼저, 지난 기록은 최근 순. 8건 뒤는 접어 둔다
     if steps:
         upcoming = [step for step in steps if not step.get("done")]
-        done = [step for step in steps if step.get("done")]
-        rows = []
-        for step in upcoming:
-            when = date_html(step["d"]) if step.get("d") else "일정 미확정"
-            rows.append(f'<li class="topic-event topic-event--next"><p class="topic-event__meta">{when}<span class="kms-tag">예정·후속 확인</span></p><p>{esc(step["t"])}</p></li>')
-        for step in reversed(done):
-            when = date_html(step["d"]) if step.get("d") else "날짜 미기록"
-            tag = '<span class="kms-tag">관련 맥락</span>' if step.get("contextOnly") else ""
-            rows.append(f'<li class="topic-event"><p class="topic-event__meta">{when}{tag}</p><p>{esc(step["t"])}</p></li>')
-        content += ('<section class="topic-section" aria-labelledby="timeline"><h2 id="timeline">날짜별 진행 기록</h2>'
-                    '<p class="discovery-meta">예정된 일정부터, 지난 기록은 최근 순으로 보입니다.</p>'
-                    '<ol class="topic-timeline discovery-timeline">' + "".join(rows) + "</ol></section>")
+        done = list(reversed([step for step in steps if step.get("done")]))
+        rows = [topic_event(step, True) for step in upcoming] + [topic_event(step, False) for step in done]
+        content += ('<section class="topic-section" aria-labelledby="timeline">'
+                    + section_head("timeline", "기록", "날짜별 진행 기록", "예정된 일정부터, 지난 기록은 최근 순으로 보입니다.")
+                    + '<ol class="topic-timeline">' + "".join(rows[:8]) + '</ol>')
+        if len(rows) > 8:
+            content += (f'<details class="topic-more-box"><summary><span>이전 기록 {len(rows) - 8}건 더 보기</span><span class="topic-plus" aria-hidden="true"></span></summary>'
+                        f'<ol class="topic-timeline" start="9">' + "".join(rows[8:]) + '</ol></details>')
+        content += '</section>'
+
+    # 관련 기사: 디자인 가이드 card(사진·꼬리표·제목·설명) 격자. 8건 뒤는 접어 둔다
     if links:
         rows = []
         for link in sorted(links, key=lambda row: str(row.get("date", "")), reverse=True):
@@ -293,15 +321,28 @@ def topic_records(item: dict, updated: str = "") -> str:
                         + '<p class="topic-source__summary">' + esc(link.get("summary") or "요약 미기록") + '</p>'
                         + (f'<p class="topic-source__topic">{esc(link["topic"])}</p>' if link.get("topic") else "")
                         + '<p class="topic-source__check">확인 범위 · ' + esc(link.get("verification") or "미기록") + '</p></div></li>')
-        content += f'<section class="topic-section" aria-labelledby="sources"><h2 id="sources">관련 기사와 확인 범위 · {len(rows)}건</h2>'
-        for start in range(0, len(rows), 8):
-            group = '<ol class="issue-sources topic-sources" start="' + str(start + 1) + '">' + ''.join(rows[start:start + 8]) + '</ol>'
-            if start:
-                group = f'<details class="issue-source-group"><summary>이전 보도 {start + 1}–{min(start + 8, len(rows))}번 보기</summary>{group}</details>'
-            content += group
+        content += ('<section class="topic-section" aria-labelledby="sources">'
+                    + section_head("sources", "근거", f"관련 기사와 확인 범위 · {len(rows)}건", "제목을 누르면 원문 기사가 새 창으로 열립니다."))
+        content += '<ol class="issue-sources topic-sources">' + ''.join(rows[:8]) + '</ol>'
+        if len(rows) > 8:
+            content += (f'<details class="topic-more-box"><summary><span>이전 보도 {len(rows) - 8}건 더 보기</span><span class="topic-plus" aria-hidden="true"></span></summary>'
+                        '<ol class="issue-sources topic-sources" start="9">' + ''.join(rows[8:]) + '</ol></details>')
         content += '</section>'
     if item.get("note"):
-        content += '<section class="topic-section discovery-note" aria-labelledby="limits"><h2 id="limits">읽을 때 구분할 점</h2>' + f'<p>{esc(item["note"])}</p></section>'
+        # 메모 뒤에 날짜별로 붙는 "추가 대조" 기록은 안내 상자 아래 접힌 목록으로 나눈다
+        parts = re.split(r"\s*(?=\d{4}\.\d{1,2}\.\d{1,2} 추가 대조:)", item["note"].strip())
+        content += ('<section class="topic-section" aria-labelledby="limits">' + section_head("limits", "주의", "읽을 때 구분할 점")
+                    + notice("warning", "!", "확인된 사실과 주장을 나눠 읽어 주세요", esc(parts[0])))
+        checks = [x for x in parts[1:] if x.strip()]
+        if checks:
+            rows = []
+            for chunk in reversed(checks):
+                day, _, body = chunk.partition(" 추가 대조:")
+                rows.append(f'<li class="topic-event"><p class="topic-event__date">{esc(day.strip())}</p>'
+                            f'<div class="topic-event__body"><p>{esc(body.strip())}</p></div></li>')
+            content += (f'<details class="topic-more-box"><summary><span>원문 대조 기록 {len(rows)}건 보기</span><span class="topic-plus" aria-hidden="true"></span></summary>'
+                        '<ol class="topic-timeline">' + ''.join(rows) + '</ol></details>')
+        content += '</section>'
     return '<div class="topic-records">' + content + '</div>'
 
 
