@@ -3,8 +3,6 @@
 .reader-tools { margin-block: var(--space-8); font-size: var(--text-sm, .875rem); color: var(--color-text, var(--ink)); }
 .reader-tools__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); padding-block: var(--space-6); border-top: 1px solid var(--color-border, var(--line)); }
 .reader-tools__inner.has-newsletter { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); }
-.reader-tools__inner.has-newsletter .reader-tools__main { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: start; gap: var(--space-4) var(--space-10); }
-.reader-tools__inner.has-newsletter .reader-tools__subscribe { grid-column: 1 / -1; }
 .reader-tools__main { display: grid; gap: var(--space-4); align-content: start; min-width: 0; }
 .reader-tools__lead { margin: 0; font-size: var(--text-base, 1rem); font-weight: 800; letter-spacing: -.02em; color: var(--color-text, var(--ink)); }
 
@@ -77,8 +75,24 @@
 .reader-tools__note { margin: 0; color: var(--color-text-subtle, var(--ink-2)); font-size: .875em; }
 
 @media (max-width: 760px) {
-  .reader-tools__newsletter, .reader-tools__inner.has-newsletter .reader-tools__main { grid-template-columns: minmax(0, 1fr); }
+  .reader-tools__newsletter { grid-template-columns: minmax(0, 1fr); }
   .reader-tools__email { grid-template-columns: minmax(0, 1fr); }
   .reader-tools__submit { width: 100%; }
   .reader-tools__card-body, .reader-tools__stage { padding: var(--space-4); }
 }
+
+/* 사이트 지도: 신문사 바닥글처럼 분야별 열(회색 굵은 제목 + 조밀한 링크), RSS는 받아보기 열 안에서 펼침 */
+.reader-tools__cols { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-6) var(--space-6); }
+.reader-tools__head { margin: 0 0 var(--space-3); font-size: var(--text-base, 1rem); font-weight: 700; letter-spacing: -.01em; color: var(--color-text-subtle, var(--ink-2)); }
+.reader-tools__cols ul { gap: 0; }
+.reader-tools__cols a { min-height: 34px; font-weight: 400; color: var(--color-text-muted, var(--ink)); }
+.reader-tools__cols a::after { content: none; }
+.reader-tools__col--get .reader-tools__subscribe { padding-top: 0; border-top: 0; }
+.reader-tools__col--get .reader-tools__subscribe > summary { min-height: 34px; font-weight: 400; color: var(--color-text-muted, var(--ink)); }
+.reader-tools__col--get .reader-tools__subscribe > summary::after { margin-inline-start: var(--space-1); }
+.reader-tools__col--get .reader-tools__subscribe > summary:hover { color: var(--color-brand-text, var(--brand)); }
+.reader-tools__col--get .reader-tools__copy { flex-wrap: wrap; }
+.reader-tools__col--get .reader-tools__rss { font-size: var(--text-xs, .75rem); }
+.reader-tools__stage { background: color-mix(in srgb, var(--color-brand, #0f4c81) 8%, var(--color-surface, #fff)); }
+@media (max-width: 900px) { .reader-tools__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .reader-tools__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); } .reader-tools__col--get { grid-column: 1 / -1; } }

@@ -285,16 +285,23 @@ window.kjLoadTimer = setTimeout(() => {
 </main>
 
 <footer class="kms-footer">
-  <div class="wrap">
+  <div class="wrap kms-footer__top">
     <aside class="reader-tools" data-reader-tools aria-label="이어서 읽기와 새 호 받아보기"></aside>
-    <div class="kms-footer__brand"><img src="/assets/images/jogan-symbol.svg" width="40" height="40" alt=""><div><p class="kms-footer__name">대한민국 조간 <span>korea-jogan</span></p><p class="kms-footer__tagline">언론 중립, 데이터 기반 뉴스정보</p></div></div>
+  </div>
+  <div class="kms-footer__row"><div class="wrap">
     <!-- kj:discovery -->
     <!-- /kj:discovery -->
+  </div></div>
+  <div class="kms-footer__bottom"><div class="wrap kms-footer__info">
+    <div class="kms-footer__brand"><img src="/assets/images/jogan-symbol.svg" width="40" height="40" alt=""><div><p class="kms-footer__name">대한민국 조간 <span>korea-jogan</span></p><p class="kms-footer__tagline">언론 중립, 데이터 기반 뉴스정보</p><p class="kms-footer__tagline">이슈의 흐름과 숫자의 기준을 함께.</p></div></div>
+    <div class="kms-footer__about">
     <p class="kms-footer__copy" id="footEdition">대한민국 조간</p>
     <p class="kms-footer__meta" id="notes"></p>
     <details class="kms-footer__limits"><summary>이 호에서 확인하지 못한 것 <span id="footLimitCount"></span></summary><ul id="limits"></ul></details>
     <p class="kms-footer__meta">카드 사진은 각 언론사가 기사에 걸어 둔 대표 사진을 그 주소에서 그대로 불러오며, 저작권은 해당 언론사에 있습니다. 사진이 없거나 열리지 않으면 분야별 무늬를 대신 보입니다. 요약은 원문을 줄인 것이니 판단 전에 원문을 확인해 주세요. 정정 요청은 <a href="https://github.com/MinsangKwak/korea-jogan/issues">GitHub 이슈</a>로 받습니다.</p>
-  </div>
+    <p class="kms-footer__legal">코드 MIT · 글 CC BY 4.0</p>
+    </div>
+  </div></div>
 </footer>
 
 <a class="next-desk" href="#general" id="nextDesk" hidden>

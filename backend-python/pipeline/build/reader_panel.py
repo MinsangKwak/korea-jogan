@@ -54,7 +54,7 @@ def markup(site: str, contained: bool = False, newsletter: str | None = None, fu
     feed = html.escape(site.rstrip('/') + '/feed.xml', quote=True)
     email = email_form(newsletter_name() if newsletter is None else newsletter, newsletter_full() if full is None else full)
     rss_intro = 'RSS 리더를 쓴다면 아래 주소를 추가해도 됩니다.' if email else 'RSS 리더에 아래 주소를 추가하면 새 호가 발행됐을 때 확인할 수 있습니다. 이메일이나 회원가입 없이 이용합니다.'
-    # 디자인: 위는 가로로 긴 구독 띠(왼쪽 안내, 오른쪽 한 줄 입력), 아래는 언론사 바닥글처럼 조밀한 링크 열
+    # 디자인: 위는 가로로 긴 구독 띠, 아래는 신문사 바닥글처럼 분야별 열로 나눈 사이트 지도
     perks = ('<ul class="reader-tools__perks"><li>선착순 100명까지 무료</li><li>매일 아침 6시, 새 호 한 통</li>'
              '<li>확인 메일 링크를 눌러야 가입 완료</li><li>메일 아래 링크로 언제든 해지</li></ul>')
     newsletter = (f'<section class="reader-tools__newsletter" aria-labelledby="readerNewsletterTitle">'
@@ -62,22 +62,26 @@ def markup(site: str, contained: bool = False, newsletter: str | None = None, fu
                   f'<p class="reader-tools__desc">매일 아침 새 호를 메일로 보내 드려요.</p>'
                   + (perks if 'id="readerEmail"' in email else '') + f'</div><div class="reader-tools__stage">{email}</div></section>') if email else ""
     rss_title = 'RSS로 받아보기' if email else '매일 아침 새 호 받아보기'
+    mail_link = '<ul><li><a href="#readerNewsletterTitle">뉴스레터 받아보기</a></li></ul>' if newsletter else ''
     classes = 'reader-tools' if contained else 'reader-tools kj-wrap'
     return f'''<aside class="{classes}" data-reader-tools aria-label="이어서 읽기와 새 호 받아보기">
   <div class="reader-tools__inner{' has-newsletter' if newsletter else ''}">
     {newsletter}
     <div class="reader-tools__main">
-      <p class="reader-tools__lead">이슈의 흐름과 숫자의 기준을 함께.</p>
-      <nav class="reader-tools__cols" aria-label="기록으로 바로 읽기">
-        <div class="reader-tools__col"><p class="reader-tools__head">이어 읽기</p><ul><li><a href="/topics/" data-reader-action="topic_open">이슈 진행 기록</a></li><li><a href="/indicators/" data-reader-action="indicator_open">경제 숫자와 기준일</a></li><li><a href="/archive/">지난 호 모아보기</a></li></ul></div>
-        <div class="reader-tools__col"><p class="reader-tools__head">판례·입법</p><ul><li><a href="/law/">판례 찾기</a></li><li><a href="/law/calendar/">입법 캘린더</a></li><li><a href="/about/how/">작동 원리</a></li></ul></div>
-      </nav>
-      <details class="reader-tools__subscribe" id="readerSubscribe"><summary>{rss_title}</summary><div class="reader-tools__rss">
+      <nav class="reader-tools__cols" aria-label="사이트 지도">
+        <div class="reader-tools__col"><p class="reader-tools__head">오늘 지면</p><ul><li><a href="/#it">IT 브리핑</a></li><li><a href="/#general">종합뉴스</a></li><li><a href="/#agendaBand">이번 주 일정</a></li><li><a href="/#issues">이슈 추적</a></li><li><a href="/#regions">지역 뉴스</a></li><li><a href="/#numbers">오늘의 숫자</a></li></ul></div>
+        <div class="reader-tools__col"><p class="reader-tools__head">기록</p><ul><li><a href="/topics/" data-reader-action="topic_open">이슈 진행 기록</a></li><li><a href="/indicators/" data-reader-action="indicator_open">경제 숫자와 기준일</a></li><li><a href="/archive/">지난 호 모아보기</a></li><li><a href="/it/">최근 IT 브리핑</a></li></ul></div>
+        <div class="reader-tools__col"><p class="reader-tools__head">판례·입법</p><ul><li><a href="/law/">판례 찾기</a></li><li><a href="/law/calendar/">입법 캘린더</a></li></ul></div>
+        <div class="reader-tools__col"><p class="reader-tools__head">안내</p><ul><li><a href="/about/how/">작동 원리</a></li><li><a href="https://github.com/MinsangKwak/korea-jogan/issues/new?template=correction.yml" rel="noopener">오류 신고</a></li><li><a href="/llms.txt">AI 도구 안내</a></li><li><a href="https://github.com/MinsangKwak/korea-jogan" rel="noopener">GitHub 저장소</a></li></ul></div>
+        <div class="reader-tools__col reader-tools__col--get"><p class="reader-tools__head">받아보기</p>
+      {mail_link}<details class="reader-tools__subscribe" id="readerSubscribe"><summary>{rss_title}</summary><div class="reader-tools__rss">
         <p>{rss_intro}</p>
         <label for="readerFeed">RSS 주소</label><div class="reader-tools__copy"><input type="url" id="readerFeed" value="{feed}" readonly><button class="kj-btn kj-btn--secondary" type="button" id="readerFeedCopy" disabled>주소 복사</button></div>
         <p class="reader-tools__status" id="readerFeedStatus" role="status"></p><a href="/feed.xml" target="_blank" rel="noopener" data-reader-action="feed_open">RSS 직접 열기</a>
         <noscript><p>주소를 직접 복사해 사용하거나 RSS 직접 열기를 선택해 주세요.</p></noscript>
       </div></details>
+        </div>
+      </nav>
     </div>
   </div>
 </aside>'''

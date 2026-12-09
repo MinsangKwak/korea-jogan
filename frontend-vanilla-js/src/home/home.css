@@ -615,3 +615,21 @@ html.photos-wait .photo::before, html.photos-wait .photo::after, .photo:has(.pho
 .kms-card:hover { transform: none; }
 .kms-card:has(.kms-card__link:focus-visible) { outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .next-desk { animation: none; } }
+
+/* 바닥글 3단: 사이트 지도(흰 바탕) → 회사 소개 줄(위 가는 선·아래 굵은 선) → 회색 바탕 제호·발행 정보 */
+.kms-footer { padding-block: var(--space-10) 0; background: var(--color-surface); border-top: 1px solid var(--color-border); }
+.kms-footer .reader-tools { margin: 0; border-bottom: 0; }
+.kms-footer .reader-tools__inner { padding-block: 0 var(--space-8); border-top: 0; }
+.kms-footer__row { border-top: 1px solid var(--color-border); border-bottom: 2px solid var(--color-text-muted); }
+.kms-footer__row .kms-footer__links { margin: 0; padding-block: var(--space-2); gap: 0 var(--space-5); }
+.kms-footer__row .kms-footer__links a { min-height: 40px; font-weight: 600; color: var(--color-text); }
+.kms-footer__info .kms-footer__name span { white-space: nowrap; }
+.kms-footer__bottom { padding-block: var(--space-8) var(--space-16); background: var(--footer-bg); }
+:root { --footer-bg: #f2f4f6; }
+:root[data-theme="dark"] { --footer-bg: #071423; }
+.kms-footer__info { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: var(--space-4) var(--space-10); align-items: start; }
+.kms-footer__info .kms-footer__brand { align-items: flex-start; margin: 0; padding: 0; border: 0; }
+.kms-footer__about p { max-width: 60rem; }
+.kms-footer__limits summary { gap: var(--space-1); }
+.kms-footer .kms-footer__legal { margin-top: var(--space-3); color: var(--color-text-subtle); }
+@media (max-width: 760px) { .kms-footer__info { grid-template-columns: minmax(0, 1fr); } }

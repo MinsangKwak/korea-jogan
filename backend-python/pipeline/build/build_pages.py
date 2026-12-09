@@ -483,7 +483,7 @@ def discovery_page(template: str, item: dict) -> str:
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 {site_header.markup(section, label=labels[parent], subscribe_here=True)}
 {body}
-<footer class="discovery-footer">{panel}<p><a href="/">대한민국 조간</a> · 출처와 기준일을 함께 읽습니다.</p><nav aria-label="운영 안내"><a href="/#limitsH">수집 방법과 한계</a><a href="/#fixH">정정 기록</a><a href="/feed.xml">RSS 구독</a><a href="https://github.com/MinsangKwak/korea-jogan/issues/new?template=correction.yml" rel="noopener">오류 신고</a><a href="/about/how/">작동 원리</a><a href="/llms.txt">AI 도구 안내</a></nav><p>코드 MIT · 글 CC BY 4.0 · <a href="https://github.com/MinsangKwak/korea-jogan">GitHub 저장소</a></p></footer>
+<footer class="discovery-footer">{panel}<p><a href="/">대한민국 조간</a> · 출처와 기준일을 함께 읽습니다.</p><nav aria-label="운영 안내"><a href="/#limitsH">수집 방법과 한계</a><a href="/#fixH">정정 기록</a></nav><p>코드 MIT · 글 CC BY 4.0</p></footer>
 </body>
 </html>
 '''
