@@ -189,6 +189,11 @@ window.kjLoadTimer = setTimeout(() => {
     </ul>
   </nav>
 
+  <section class="band band--nums wrap" id="numbers" aria-labelledby="numTitle">
+    <div class="band__head"><h2 class="band__title" id="numTitle">오늘의 숫자</h2><a class="band__more" href="/indicators/">지표 기록 보기</a></div>
+    <dl class="kms-facts band__nums" id="nums"></dl>
+  </section>
+
   <div class="layout wrap">
     <div class="layout__main">
       <section class="block" id="it" aria-labelledby="itTitle">
@@ -208,6 +213,11 @@ window.kjLoadTimer = setTimeout(() => {
         <span class="next-desk__m" id="nextDeskM"></span>
       </a>
 
+      <section class="band" id="agendaBand" aria-labelledby="agTitle">
+        <div class="band__head"><h2 class="band__title" id="agTitle">이번 주 일정</h2></div>
+        <ul class="kms-entries band__row" id="agenda"></ul>
+      </section>
+
       <section class="block" id="general" aria-labelledby="natTitle">
         <div class="kms-section-head">
           <p class="kms-eyebrow">정치 · 사회 · 경제</p>
@@ -216,6 +226,11 @@ window.kjLoadTimer = setTimeout(() => {
         </div>
         <div class="filter" role="group" aria-label="종합뉴스 분야 거르기" id="natChips"></div>
         <ul class="kms-cards" id="natCards"></ul>
+      </section>
+
+      <section class="band" id="issues" aria-labelledby="thTitle">
+        <div class="band__head"><h2 class="band__title" id="thTitle">이슈 추적</h2><a class="band__more" href="/topics/">이슈 진행 기록 보기</a></div>
+        <ul class="themes band__row" id="themes"></ul>
       </section>
 
       <section class="block" id="regions" aria-labelledby="regTitle">
@@ -235,20 +250,6 @@ window.kjLoadTimer = setTimeout(() => {
     </div>
 
     <aside class="layout__side" aria-label="오늘의 보조 정보">
-      <section class="kms-panel" id="numbers" aria-labelledby="numTitle">
-        <h2 class="kms-panel__title" id="numTitle">오늘의 숫자</h2>
-        <dl class="kms-facts" id="nums"></dl>
-        <a class="kms-panel__more" href="/indicators/">지표 기록 보기</a>
-      </section>
-      <section class="kms-panel" aria-labelledby="agTitle">
-        <h2 class="kms-panel__title" id="agTitle">이번 주 일정</h2>
-        <ul class="kms-entries" id="agenda"></ul>
-      </section>
-      <section class="kms-panel" id="issues" aria-labelledby="thTitle">
-        <h2 class="kms-panel__title" id="thTitle">이슈 추적</h2>
-        <ul class="themes" id="themes"></ul>
-        <a class="kms-panel__more" href="/topics/">이슈 진행 기록 보기</a>
-      </section>
       <aside class="reader-tools" data-reader-tools aria-label="이어서 읽기와 새 호 받아보기"></aside>
     </aside>
   </div>
@@ -273,6 +274,7 @@ window.kjLoadTimer = setTimeout(() => {
 <div class="quick" id="quickPanel" role="dialog" aria-labelledby="quickTitle" hidden>
   <div class="quick__head"><h2 class="quick__title" id="quickTitle">빠른 메뉴</h2><button class="kms-icon-btn" type="button" id="quickClose" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <nav class="quick__nav" aria-label="지면 바로가기"><a href="#it">IT 브리핑</a><a href="#general">종합뉴스</a><a href="#regions">지역</a><a href="/topics/">이슈 추적</a><a href="/law/">판례·입법</a><a href="/archive/">지난 호</a></nav>
+  <section class="quick__box" aria-labelledby="quickThTitle"><h3 id="quickThTitle">이슈 추적</h3><ul class="quick__themes" id="quickThemes"></ul><a href="/topics/">이슈 진행 기록 보기</a></section>
   <section class="quick__box" aria-labelledby="quickNumTitle"><h3 id="quickNumTitle">오늘의 숫자</h3><ul class="quick__nums" id="quickNums"></ul><a href="#numbers">전체 숫자 보기</a></section>
   <div class="quick__row"><a class="quick__cta" href="#readerNewsletterTitle">뉴스레터 받아보기</a><a class="quick__cta quick__cta--ghost" href="#issues">이슈 추적</a></div>
 </div>

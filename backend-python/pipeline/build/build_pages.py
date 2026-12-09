@@ -287,7 +287,7 @@ def embed_data(page: str, issue: dict, index: dict) -> str:
 def with_trackers(page: str, trackers: dict) -> str:
     """첫 화면·호별 지면 오른쪽 '이슈 추적' 카드를 추적 기록으로 채운다. 스크립트 없이도 읽힌다."""
     count, rows = build_discovery.tracker_sidebar(trackers)
-    page = re.sub(r'(<ul class="themes" id="themes">).*?(</ul>)', lambda m: m[1] + rows + m[2], page, count=1, flags=re.S)
+    page = re.sub(r'(<ul class="themes[^"]*" id="themes">).*?(</ul>)', lambda m: m[1] + rows + m[2], page, count=1, flags=re.S)
     return re.sub(r'(<b id="cTh">).*?(</b>)', lambda m: m[1] + str(count) + m[2], page, count=1)
 
 

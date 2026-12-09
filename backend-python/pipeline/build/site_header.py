@@ -9,6 +9,7 @@ SECTIONS = (
     ("law", "/law/", "판례·입법"),
     ("archive", "/archive/", "지난 호"),
 )
+SUBSECTIONS = ("topics", "law", "archive")
 SHELL = re.compile(r'<!-- site-header -->.*?<!-- /site-header -->', re.S)
 SEARCH_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
 SETTINGS_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>'
@@ -34,12 +35,17 @@ LANG_ROW = f'<div class="settings__lang"><span class="kms-switch__label">언어 
 def markup(section="", *, edition=False, label="", subscribe_here=False):
     """label·subscribe_here는 예전 두 번째 줄(위치·구독) 인자로, 호출부 호환을 위해 받기만 한다."""
     del label, subscribe_here
-    links = []
+    links, subs = [], []
     for key, href, name in SECTIONS:
         state = ' aria-current="page"' if key == section else ''
         if edition and href.startswith("/#"):
             href = href[1:]
-        links.append(f'<li><a href="{href}"{state}>{name}</a></li>')
+        # 오늘 호 지면(같은 문서 안)은 첫 줄, 쌓이는 기록(이슈 추적·판례·지난 호)은 둘째 줄 칩으로 위계를 나눈다
+        # 좁은 화면의 메뉴에는 여섯 개를 모두 둔다
+        sub = key in SUBSECTIONS
+        links.append(f'<li{" class=\"kms-nav__sub\"" if sub else ""}><a href="{href}"{state}>{name}</a></li>')
+        if sub:
+            subs.append(f'<li><a href="{href}"{state}>{name}</a></li>')
     # 기사 찾기는 오늘 호 기사를 가진 첫 화면·호별 지면에만 둔다
     search = (f'<button class="kms-header__tool" id="searchBtn" type="button" aria-label="기사 찾기 (/)" aria-haspopup="dialog" disabled>{SEARCH_ICON}</button>'
               if edition else f'<a class="kms-header__tool" href="/#search" aria-label="오늘 기사 찾기">{SEARCH_ICON}</a>')
@@ -57,6 +63,7 @@ def markup(section="", *, edition=False, label="", subscribe_here=False):
     <button class="kms-header__tool kms-header__menu" id="menuBtn" type="button" aria-label="지면 메뉴" aria-expanded="false" aria-controls="mainNav">{MENU_ICON}</button>
   </div>
   <div class="settings" id="settings" role="group" aria-label="읽기 설정" hidden>{LANG_ROW}{theme}{big}</div>
+  <nav class="kms-subnav" aria-label="기록 모아보기"><ul>{"".join(subs)}</ul></nav>
 </header>
 </div>
 <!-- /site-header -->'''

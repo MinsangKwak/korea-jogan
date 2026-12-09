@@ -56,7 +56,8 @@
     const rest = params.toString();
     history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
   }
-  if (want !== pageLang) {
+  // 영어는 주소를 /en/으로 바꾸지 않고 지금 페이지에서 바꾼다. 영어 정적 지면에서 한국어를 고르면 한국어 주소로 간다
+  if (want === 'ko' && pageLang === 'en') {
     const twin = document.querySelector(`link[rel="alternate"][hreflang="${want}"]`);
     // 짝 주소는 운영 도메인 절대 주소라 경로만 써서 지금 사이트 안에서 옮긴다
     if (twin) { location.replace(new URL(twin.href).pathname + location.hash); return; }
@@ -66,6 +67,8 @@
     else option.removeAttribute('aria-current');
   }
   if (want === 'en' && pageLang === 'ko' && !location.pathname.startsWith('/admin/')) {
+    // 첫 화면·호별 지면은 home.js가 영어 번역본(data/issues/en)으로 그리도록 문서 언어를 먼저 영어로 둔다
+    if (document.getElementById('issue-data')) { root.lang = 'en'; root.dataset.enEdition = 'home'; }
     const script = document.createElement('script');
     script.src = '/src/core/lang.js';
     script.defer = true;

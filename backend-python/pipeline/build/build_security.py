@@ -113,7 +113,24 @@ def policy(page: str, kind: str = "reader") -> str:
     return "; ".join(name + " " + " ".join(values) for name, values in directives.items())
 
 
+# 지면 CSS·JS 주소에 내용 해시를 붙인다. 배포 뒤 브라우저가 옛 파일을 캐시에서 쓰며 화면이 깨지는 것을 막는다
+ASSET = re.compile(r'((?:href|src)=")(/?src/[\w./-]+\.(?:css|js))(")')
+
+
+def asset_version(path: str) -> str:
+    file = PUBLIC / path.lstrip("/")
+    return hashlib.sha256(file.read_bytes()).hexdigest()[:10] if file.is_file() else ""
+
+
+def with_asset_versions(page: str) -> str:
+    def stamp(m):
+        version = asset_version(m[2])
+        return m[1] + m[2] + (f"?v={version}" if version else "") + m[3]
+    return ASSET.sub(stamp, page)
+
+
 def secure_page(page: str, kind: str = "reader") -> str:
+    page = with_asset_versions(page)
     page = CSP_META.sub("", page)
     page = REFERRER_META.sub("", page)
     referrer = "no-referrer" if kind == "law" else "strict-origin-when-cross-origin"
