@@ -246,7 +246,7 @@ window.kjLoadTimer = setTimeout(() => {
         <div class="kms-section-head">
           <p class="kms-eyebrow">17개 시도</p>
           <h2 id="regTitle">지역 소식<span class="reg-pick" id="regPick"></span></h2>
-          <p>지도나 시도 이름을 고르면 오늘 그 지역의 요약과 기사를 보여 줍니다.</p>
+          <p class="reg-lead" id="regLead">지도나 시도 이름을 고르면 오늘 그 지역의 요약과 기사를 보여 줍니다.</p>
         </div>
         <div class="reg-layout">
           <div class="reg-map" id="regMap">
@@ -277,7 +277,6 @@ window.kjLoadTimer = setTimeout(() => {
             <p class="reg-map__hint">지도에서 시도를 누르면 그 지역만 봅니다. 한 번 더 누르면 전국으로 돌아갑니다.</p>
           </div>
           <div class="reg-view" id="regPanel">
-            <p class="reg-sum" id="regSum" hidden></p>
             <div class="reg-swiper" id="regSwiper" role="region" aria-roledescription="carousel" aria-label="지역 기사">
               <div class="reg-swiper__bar">
                 <p class="reg-swiper__count" id="regCount"></p>

@@ -231,7 +231,8 @@ async function check(name, options, run) {
     const count = await options.count();
     assert.ok(count > 2);
     // 처음은 전국: 요약 없이 모든 지역 기사가 스와이퍼에 들어 있다
-    assert.equal(await page.locator('#regSum').isHidden(), true);
+    const lead = await page.locator('#regLead').textContent();
+    assert.equal(await page.locator('#regLead.is-summary').count(), 0);
     const all = await page.locator('#regTrack .kms-card').count();
     assert.ok(all > 1);
     await page.locator('#regBtn').click();
@@ -242,7 +243,8 @@ async function check(name, options, run) {
     const name = await options.nth(1).getAttribute('data-region');
     assert.equal(await options.nth(1).getAttribute('aria-selected'), 'true');
     assert.ok((await page.locator('#regTitle').textContent()).includes(name));
-    assert.ok(await page.locator('#regSum').textContent());
+    // 고른 지역의 요약이 제목 아래 안내 문장 자리를 대신한다
+    assert.notEqual(await page.locator('#regLead').textContent(), lead);
     assert.ok(await page.locator('#regTrack .kms-card').count() < all);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'regBtn');
     // 지도에서 다른 시도를 누르면 바뀌고, 같은 시도를 한 번 더 누르면 전국으로 돌아간다

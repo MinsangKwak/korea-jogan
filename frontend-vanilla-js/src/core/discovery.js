@@ -127,3 +127,70 @@ document.addEventListener('auxclick', countSourceOpen);
     }).catch(() => { /* 사진 목록이 없으면 무늬 칸으로 둔다 */ });
   }
 }
+
+// 이슈 추적 목록: 3건 이상이면 한 화면 2장 스와이퍼로 자동으로 넘기고, 끝에서 처음으로 끊김 없이 이어 붙인다
+// - 앞쪽 카드 두 장을 복제해 뒤에 붙이고, 복제본에 닿으면 같은 위치의 원본으로 순간 이동한다
+// - 마우스를 올리거나 안에 초점이 있거나 화면 밖·탭 숨김·동작 줄이기 설정이면 넘기지 않는다
+{
+  const box = document.querySelector('[data-topic-swiper]');
+  const list = box?.querySelector('.topic-cards');
+  const items = list ? [...list.children] : [];
+  if (box && items.length >= 3) {
+    const n = items.length;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    items.slice(0, 2).forEach((item) => {
+      const copy = item.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.inert = true;
+      copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+      copy.dataset.clone = '';
+      list.append(copy);
+    });
+    box.classList.add('is-on');
+    const bar = box.querySelector('.topic-swiper__bar');
+    const count = box.querySelector('[data-topic-count]');
+    const pause = box.querySelector('[data-topic-pause]');
+    bar.hidden = false;
+    const all = () => [...list.children];
+    const left = (i) => all()[i].offsetLeft - all()[0].offsetLeft;
+    const at = () => {
+      const x = list.scrollLeft;
+      let best = 0;
+      all().forEach((_, i) => { if (Math.abs(left(i) - x) < Math.abs(left(best) - x)) best = i; });
+      return best;
+    };
+    const jump = (i) => list.scrollTo({ left: left(i), behavior: 'instant' });
+    const sync = () => {
+      const i = at();
+      count.textContent = `${(i % n) + 1} / ${n}`;
+    };
+    const go = (i) => {
+      if (i < 0) { jump(n); i = n - 1; }
+      list.scrollTo({ left: left(i), behavior: reduce.matches ? 'instant' : 'smooth' });
+    };
+    // 복제본에 멈추면 같은 모습의 원본 자리로 옮겨 다음 넘김이 이어지게 한다
+    let settle = 0;
+    list.addEventListener('scroll', () => {
+      sync();
+      clearTimeout(settle);
+      settle = setTimeout(() => { const i = at(); if (i >= n) jump(i - n); }, 140);
+    }, { passive: true });
+    box.querySelector('[data-topic-prev]').addEventListener('click', () => go(at() - 1));
+    box.querySelector('[data-topic-next]').addEventListener('click', () => go(at() + 1));
+    let held = reduce.matches, hover = false, seen = true;
+    const label = () => {
+      pause.setAttribute('aria-pressed', String(held));
+      pause.textContent = held ? '자동 넘김 켜기' : '자동 넘김 멈춤';
+    };
+    pause.addEventListener('click', () => { held = !held; label(); });
+    box.addEventListener('pointerenter', () => { hover = true; });
+    box.addEventListener('pointerleave', () => { hover = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver((entries) => { seen = entries.some((e) => e.isIntersecting); }).observe(box);
+    setInterval(() => {
+      if (held || hover || !seen || document.hidden || box.contains(document.activeElement)) return;
+      go(at() + 1);
+    }, 5000);
+    label();
+    sync();
+  }
+}

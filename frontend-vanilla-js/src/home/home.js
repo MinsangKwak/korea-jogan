@@ -206,14 +206,16 @@
       const k = (i + all.length) % all.length;
       trackBox.scrollTo({ left: all[k].offsetLeft - all[0].offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
+    const leadDefault = $('regLead').textContent;
     const show = (name) => {
       picked = name;
       const own = shown();
       groups.region = own;
       $('regPick').textContent = name ? ` - ${tr(name)}` : '';
       $('regBtnLabel').textContent = name ? tr(name) : L('전국', 'All regions');
-      $('regSum').textContent = name ? summary[name] || '' : '';
-      $('regSum').hidden = !name;
+      // 고른 지역의 요약은 제목 아래 안내 문장 자리에 바로 보인다
+      $('regLead').textContent = name && summary[name] ? summary[name] : leadDefault;
+      $('regLead').classList.toggle('is-summary', !!(name && summary[name]));
       trackBox.innerHTML = own.map((a) => card(a, false, name ? '' : `${tr(a.region)} · ${tr(a.cat)}`)).join('');
       $('regSwiper').classList.toggle('is-single', own.length < 2);
       $('regPause').hidden = !!name;

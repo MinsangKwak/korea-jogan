@@ -206,7 +206,16 @@ def topic_card(item: dict, updated: str, compact: bool = False) -> str:
 def topic_cards(items: list[dict], updated: str) -> dict:
     lead = "현재 상황과 다음 확인 과제를 먼저 읽고, 날짜별 진행 기록과 근거 기사를 함께 확인합니다."
     content = heading("이슈 추적", "끝까지 확인할 이슈", lead, f'추적 사안 {len(items)}건 · 기록 갱신 {date_html(updated)}')
-    content += '<ul class="topic-cards">' + "".join(topic_card(item, updated) for item in items) + "</ul>"
+    cards = '<ul class="topic-cards topic-cards--two">' + "".join(topic_card(item, updated) for item in items) + "</ul>"
+    if len(items) >= 3:
+        # 3건 이상이면 한 화면 2장 스와이퍼. 넘기기 단추는 스크립트가 켤 때만 보인다
+        cards = ('<div class="topic-swiper" data-topic-swiper role="region" aria-roledescription="carousel" aria-label="추적 이슈 넘겨 보기">'
+                 '<div class="topic-swiper__bar" hidden><p class="topic-swiper__count" data-topic-count></p><div class="topic-swiper__nav">'
+                 '<button class="topic-swiper__play" type="button" data-topic-pause aria-pressed="false">자동 넘김 멈춤</button>'
+                 '<button class="kms-icon-btn topic-swiper__btn" type="button" data-topic-prev aria-label="이전 이슈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>'
+                 '<button class="kms-icon-btn topic-swiper__btn" type="button" data-topic-next aria-label="다음 이슈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>'
+                 '</div></div>' + cards + '</div>')
+    content += cards
     return page("topics/index.html", "이슈 추적 · 현재 상황과 확인 기록", lead, content, updated, "topics")
 
 

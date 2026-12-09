@@ -49,6 +49,32 @@
 .discovery-main .topic-card__latest p:last-child { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .discovery-main .topic-card__label { color: var(--color-brand-text); font-size: var(--text-xs); font-weight: 700; }
 .discovery-main .topic-card__meta { margin-top: auto; padding-top: var(--space-2); font-size: var(--text-xs); font-weight: 600; color: var(--color-text-subtle); }
+/* 목록: 한 화면 2장으로 넓게. 3건 이상이면 스크립트가 무한 자동 넘김을 켠다 */
+.topic-cards--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-10) var(--space-8); }
+.discovery-main .topic-cards--two .topic-card__title { font-size: clamp(1.4rem, 1rem + 1.2vw, 1.9rem); }
+.topic-cards--two .topic-card__photo { aspect-ratio: 16 / 9; }
+.topic-swiper { display: grid; gap: var(--space-4); min-width: 0; margin-top: var(--space-8); }
+.topic-swiper .topic-cards { margin-top: 0; }
+.topic-swiper__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.topic-swiper__bar[hidden] { display: none; }
+.discovery-main .topic-swiper__count { margin: 0; max-width: none; font-size: var(--text-sm); font-weight: 700; color: var(--color-text-subtle); font-variant-numeric: tabular-nums; }
+.topic-swiper__nav { display: flex; align-items: center; gap: var(--space-1); }
+.topic-swiper__play { min-height: 36px; padding: 0 var(--space-3); font: inherit; font-size: var(--text-xs); font-weight: 700; color: var(--color-text-muted); background: transparent; border: 1px solid var(--color-border); border-radius: var(--radius-pill); cursor: pointer; }
+.topic-swiper__play:hover { color: var(--color-text); border-color: var(--color-edge); }
+.topic-swiper__btn { border: 1px solid var(--color-border); border-radius: var(--radius-pill); }
+.topic-swiper__btn svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.topic-swiper.is-on .topic-cards {
+  grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: calc((100% - var(--space-8)) / 2);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: var(--space-2);
+}
+.topic-swiper.is-on .topic-cards::-webkit-scrollbar { display: none; }
+.topic-swiper.is-on .topic-card { scroll-snap-align: start; }
+.topic-swiper.is-on .topic-card:has(.topic-card__link:focus-visible) { outline-offset: -2px; }
+@media (max-width: 760px) {
+  .topic-cards--two { grid-template-columns: minmax(0, 1fr); }
+  .topic-swiper.is-on .topic-cards { grid-auto-columns: 88%; gap: var(--space-4); }
+}
+
 .topic-cards--compact { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); margin-top: var(--space-4); }
 .topic-cards--compact .topic-card__summary { -webkit-line-clamp: 2; }
 
