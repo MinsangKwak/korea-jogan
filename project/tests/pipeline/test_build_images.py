@@ -45,6 +45,25 @@ class ImagesTest(unittest.TestCase):
         self.assertNotIn("https://closed.example/b", fetched)
         self.assertNotIn("https://open.example/c", fetched)
 
+    def test_cache_from_earlier_day_is_reused_and_tracker_links_are_added(self):
+        issue = {"date": "2026-12-10", "it": {"items": [{"url": "https://open.example/a"}]}}
+        trackers = {"items": [{"links": [{"url": "https://open.example/old", "date": "2026-11-01"},
+                                         {"url": "https://open.example/t", "date": "2026-12-08"},
+                                         {"url": "http://open.example/plain", "date": "2026-12-09"}]}]}
+        self.assertEqual(build_images.tracker_urls(trackers), ["https://open.example/t", "https://open.example/old"])
+        fetched = []
+
+        def fetch(url, limit=None):
+            fetched.append(url)
+            return b"" if url.endswith("/robots.txt") else f'<meta property="og:image" content="https://cdn.example{url[-2:]}.jpg">'.encode()
+
+        cache = {"date": "2026-12-09", "images": {"https://open.example/a": "https://cdn.example/kept.jpg"}}
+        result = build_images.collect(issue, cache, fetch, extra=build_images.tracker_urls(trackers))
+        self.assertEqual(result["date"], "2026-12-10")
+        self.assertEqual(result["images"]["https://open.example/a"], "https://cdn.example/kept.jpg")
+        self.assertEqual(result["images"]["https://open.example/t"], "https://cdn.example/t.jpg")
+        self.assertNotIn("https://open.example/a", fetched)
+
 
 if __name__ == "__main__":
     unittest.main()

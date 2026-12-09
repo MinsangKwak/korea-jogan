@@ -86,3 +86,29 @@ document.addEventListener('auxclick', countSourceOpen);
   });
   sync();
 }
+
+// 이슈 추적 사진 칸: 관련 기사 원문이 공유용으로 내건 대표 사진(data/images.json)을 그 주소 그대로 보인다
+// 후보 주소 중 사진이 있는 첫 기사를 쓰고, 없거나 깨지면 무늬 칸이 그대로 남는다
+{
+  const boxes = [...document.querySelectorAll('[data-photo]')];
+  const usable = (src) => { try { return new URL(src).protocol === 'https:'; } catch { return false; } };
+  if (boxes.length) {
+    fetch('/data/images.json').then((response) => (response.ok ? response.json() : null)).then((data) => {
+      const images = data?.images || {};
+      for (const box of boxes) {
+        const src = box.dataset.photo.split(' ').map((url) => images[url]).find((value) => value && usable(value));
+        if (!src) continue;
+        const img = document.createElement('img');
+        img.className = 'topic-photo__img';
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+        img.addEventListener('error', () => img.remove(), { once: true });
+        img.addEventListener('load', () => box.classList.add('has-photo'), { once: true });
+        img.src = src;
+        box.append(img);
+      }
+    }).catch(() => { /* 사진 목록이 없으면 무늬 칸으로 둔다 */ });
+  }
+}

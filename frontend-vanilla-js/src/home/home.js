@@ -167,13 +167,32 @@
       const count = items.filter((a) => a.region === name).length;
       return `<button type="button" role="tab" class="kms-tabs__tab" id="rt${i}" aria-controls="regPanel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-region="${esc(name)}">${esc(tr(name))}<small>${count}</small></button>`;
     }).join('');
+    // 지도: 기사가 있는 시도만 누를 수 있고, 기사 수가 많을수록 진하게 칠한다
+    const map = $('regMap');
+    const most = Math.max(1, ...names.map((name) => items.filter((a) => a.region === name).length));
+    for (const area of map.querySelectorAll('.kmap__area')) {
+      const k = names.indexOf(area.dataset.region);
+      area.classList.toggle('is-empty', k < 0);
+      if (k < 0) continue;
+      area.style.setProperty('--share', (items.filter((a) => a.region === area.dataset.region).length / most).toFixed(2));
+      area.insertAdjacentHTML('afterbegin', `<title>${esc(tr(area.dataset.region))}</title>`);
+    }
+    map.addEventListener('click', (event) => {
+      const area = event.target.closest('.kmap__area:not(.is-empty)');
+      if (!area) return;
+      const k = names.indexOf(area.dataset.region);
+      show(k);
+      tabs.children[k].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      track('region_map', area.dataset.region);
+    });
     const show = (i) => {
       const name = names[i];
+      for (const area of map.querySelectorAll('.kmap__area')) area.classList.toggle('is-on', area.dataset.region === name);
       const own = items.filter((a) => a.region === name);
       groups.region = own;
       $('regPanel').setAttribute('aria-labelledby', `rt${i}`);
       // 종합뉴스와 같은 사진 카드로 보인다
-      $('regPanel').innerHTML = `<p class="reg-sum">${esc(summary[name])}</p><ul class="kms-cards reg-cards">`
+      $('regPanel').innerHTML = `<h3 class="reg-name">${esc(tr(name))} <small>${L(`기사 ${own.length}건`, `${own.length} stories`)}</small></h3><p class="reg-sum">${esc(summary[name])}</p><ul class="kms-cards reg-cards">`
         + own.map((a) => card(a)).join('')
         + '</ul>';
       for (const [k, button] of [...tabs.children].entries()) { button.setAttribute('aria-selected', String(k === i)); button.tabIndex = k === i ? 0 : -1; }
@@ -245,7 +264,7 @@
     if (event.key === 'k' || event.key === 'ArrowLeft') step(-1);
   });
   document.addEventListener('click', (event) => {
-    const button = event.target.closest('.kms-card__link, .kms-entry__link[data-n], #leadOpen');
+    const button = event.target.closest('.kms-card__link, .kms-entry__link[data-n], #leadOpen, .lead__read');
     if (!button) return;
     const n = button.dataset.n ?? button.closest('[data-n]')?.dataset.n;
     if (n !== undefined) openArticle(Number(n), button);
@@ -308,6 +327,22 @@
   addEventListener('resize', onScroll);
   toTop.addEventListener('click', () => { scrollTo({ top: 0 }); $('main').focus({ preventScroll: true }); });
 
+
+  // 오늘 꼭 볼 소식: 머리 막대 둘째 줄 왼쪽의 펼침 목록으로 옮긴다(스크립트가 없으면 본문에 그대로 보인다)
+  const briefDrop = $('briefDrop');
+  const briefBtn = $('briefBtn');
+  const briefPanel = $('briefPanel');
+  const subnav = document.querySelector('.kms-subnav');
+  if (subnav) { subnav.prepend(briefDrop); briefDrop.classList.add('is-docked'); }
+  const setBrief = (open) => {
+    briefPanel.hidden = !open;
+    briefBtn.setAttribute('aria-expanded', String(open));
+  };
+  setBrief(false);
+  briefBtn.addEventListener('click', () => { setBrief(briefPanel.hidden); if (!briefPanel.hidden) track('brief_open', ''); });
+  briefPanel.addEventListener('click', (event) => { if (event.target.closest('a')) setBrief(false); });
+  document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !briefPanel.hidden) { setBrief(false); briefBtn.focus(); } });
+  document.addEventListener('click', (event) => { if (!briefPanel.hidden && !briefDrop.contains(event.target)) setBrief(false); });
 
   // 맨 위로 단추 위의 … 단추: 바로가기·오늘의 숫자·뉴스레터를 한 판에 모아 연다
   const quickBtn = $('quickBtn');
@@ -425,11 +460,18 @@
     $('leadH').innerHTML = `<button type="button" class="lead__link" id="leadOpen" aria-haspopup="dialog"${leadArticle ? ` data-n="${leadArticle.n}"` : ''}>${esc(lead.headline || d.headline)}</button>`;
     $('leadStand').textContent = String(lead.standfirst || '').split('\n')[0];
     $('leadFacts').innerHTML = (lead.facts || []).slice(0, 3).map((f) => `<li><span>${esc(f.t)}</span><b>${esc(f.v)}</b></li>`).join('');
+    $('leadFacts').hidden = !(lead.facts || []).length;
+    $('leadCap').textContent = leadArticle ? `${tr(leadArticle.outlet)} · ${shortDate(leadArticle.date)}` : '';
+    const leadSrc = leadArticle ? safeHref(leadArticle.url) : '';
+    $('leadActions').innerHTML = (leadArticle ? `<button type="button" class="kms-btn lead__read" data-n="${leadArticle.n}" aria-haspopup="dialog">${L('요약 읽기', 'Read summary')}</button>` : '')
+      + (leadSrc ? `<a class="kms-btn kms-btn--outline" href="${esc(leadSrc)}" target="_blank" rel="noopener">${L('원문 보기', 'Original')} <span aria-hidden="true">↗</span></a>` : '');
     $('briefs').innerHTML = (d.briefs || []).map((b, i) => {
       const href = safeHref(b.href);
       const title = href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(b.k)}</a>` : `<b>${esc(b.k)}</b>`;
       return `<li><span class="kms-numbered__num">${String(i + 1).padStart(2, '0')}</span>${title}<p>${esc(b.m)}</p></li>`;
     }).join('');
+    $('briefPeek').textContent = d.briefs?.[0]?.k ? `01 ${d.briefs[0].k}` : '';
+    $('briefDrop').hidden = !(d.briefs || []).length;
 
     $('cIt').textContent = it.length;
     $('cNat').textContent = nat.length;
