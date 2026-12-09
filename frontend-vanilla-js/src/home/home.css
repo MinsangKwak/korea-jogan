@@ -11,7 +11,7 @@ body {
   margin: 0; background: var(--color-bg); color: var(--color-text); font: 400 1rem/1.65 var(--font-sans);
   word-break: keep-all; overflow-wrap: anywhere; overflow-x: clip; -webkit-font-smoothing: antialiased;
 }
-:root[data-theme="dark"] body { background-image: radial-gradient(60rem 40rem at 0 0, #7c3aed2e, #0000 70%); background-attachment: fixed; }
+:root[data-theme="dark"] body { background-image: radial-gradient(60rem 40rem at 0 0, #1f6fb22e, #0000 70%); background-attachment: fixed; }
 a { color: var(--color-brand-text); }
 button { font: inherit; color: inherit; }
 :focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
@@ -84,7 +84,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .brief-drop__list.kms-numbered { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--space-2) var(--space-6); }
 .brief-drop__list.kms-numbered li, .brief-drop__list.kms-numbered li:first-child { padding-block: var(--space-2); border-bottom: 0; border-top: 2px solid var(--color-border); }
 .brief-drop__list.kms-numbered li:hover { border-top-color: var(--color-brand); }
-@media (max-width: 600px) { .brief-drop__peek { display: none; } .brief-drop.is-docked { flex: none; } .brief-drop__btn { padding-inline: var(--space-3) var(--space-2); } .brief-drop__panel { padding: var(--space-4); } }
+@media (max-width: 600px) { .brief-drop__peek { display: none; } .brief-drop.is-docked { flex: 1 1 auto; } .brief-drop.is-docked .brief-drop__btn { width: 100%; max-width: none; justify-content: space-between; } .brief-drop__list.kms-numbered { grid-template-columns: 1fr; } .brief-drop__btn { padding-inline: var(--space-3) var(--space-2); } .brief-drop__panel { padding: var(--space-4); } }
 .side-title { margin: 0 0 var(--space-2); font-size: var(--text-xl); font-weight: 800; letter-spacing: -.02em; }
 
 /* 번호 항목 */
@@ -97,10 +97,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .kms-numbered li:hover a { color: var(--color-brand-text); text-decoration: underline; text-underline-offset: .24em; }
 .kms-numbered p { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
 
-/* 지면 차례 */
-.desk { padding-block: var(--space-4); border-block: 1px solid var(--color-border); }
-.desk .kms-tag { min-height: var(--tap); padding-inline: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border); color: var(--color-text); }
-.desk .kms-tag:hover { border-color: var(--color-brand-text); color: var(--color-brand-text); }
 
 /* 본문 + 보조 기둥 */
 .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); padding-block: var(--space-10) var(--space-16); }
@@ -155,15 +151,14 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   .kms-cards > li.is-wide .kms-card__desc { -webkit-line-clamp: 3; font-size: var(--text-base); }
 }
 
-/* 다음 지면 예고 */
-.next-desk {
-  display: grid; gap: var(--space-1); margin-top: var(--space-12); padding: var(--space-6); color: var(--color-text); text-decoration: none;
-  background: var(--color-brand-subtle); border-radius: var(--radius-panel); border: 1px solid transparent; transition: var(--transition-control);
-}
-.next-desk:hover { border-color: var(--color-brand-text); }
-.next-desk__k { font-size: var(--text-sm); font-weight: 700; color: var(--color-brand-text); }
-.next-desk__t { font-size: var(--text-xl); font-weight: 800; }
-.next-desk__m { font-size: var(--text-sm); color: var(--color-text-muted); }
+/* 다음 지면: 가운데 아래 화살표. 누르면 다음 구역으로 내려간다 */
+.next-desk { position: relative; display: grid; justify-items: center; gap: var(--space-2); width: fit-content; margin: var(--space-12) auto 0; padding: var(--space-2) var(--space-4); color: var(--color-text-muted); text-decoration: none; border-radius: var(--radius-panel); }
+.next-desk__k { font-size: var(--text-sm); font-weight: 600; }
+.next-desk__t { color: var(--color-brand-text); font-weight: 800; }
+.next-desk__arrow { display: grid; place-items: center; width: 3rem; height: 3rem; color: var(--color-brand-text); border: 1px solid color-mix(in srgb, var(--color-brand-text) 45%, transparent); border-radius: 50%; background: color-mix(in srgb, var(--color-brand) 10%, transparent); transition: background .2s ease, color .2s ease, transform .2s ease; animation: nudge-down 1.8s ease-in-out infinite; }
+.next-desk__arrow svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.next-desk:hover .next-desk__arrow { color: var(--color-on-brand); background: var(--color-brand); }
+.next-desk__m { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* 탭 */
 .kms-tabs { display: grid; gap: var(--space-6); }
@@ -216,7 +211,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 
 /* 바닥글 */
 .kms-footer { margin-top: var(--space-16); padding-block: var(--space-10) var(--space-16); font-size: var(--text-sm); color: var(--color-text-subtle); background: var(--footer-bg); border-top: 3px solid var(--color-brand); }
-:root { --footer-bg: #f1ecfb; }
+:root { --footer-bg: #e6eef6; }
 :root[data-theme="dark"] { --footer-bg: #0a1020; }
 .kms-footer__brand { display: flex; align-items: center; gap: var(--space-3); padding-bottom: var(--space-6); margin-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
 .kms-footer__brand img { flex: none; }
@@ -231,8 +226,20 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .kms-footer__meta { font-size: var(--text-xs); }
 
 /* 읽기 진행 막대(화면 맨 아래)와 맨 위로 */
-.read-progress { position: fixed; inset: auto 0 0 0; z-index: 40; height: 4px; background: color-mix(in srgb, var(--color-edge) 25%, transparent); }
-.read-progress span { display: block; height: 100%; width: 100%; background: var(--color-brand); transform-origin: left; transform: scaleX(0); }
+.read-progress { position: fixed; inset: auto 0 0 0; z-index: 40; display: flex; align-items: flex-end; height: 14px; cursor: pointer; }
+/* 영상 장 구분처럼: 구역마다 칸을 나누고, 마우스를 올리면 막대가 굵어지며 그 칸의 이름이 뜬다 */
+.read-progress__track { position: relative; width: 100%; height: 4px; overflow: hidden; background: color-mix(in srgb, var(--color-edge) 25%, transparent); transition: height .15s ease; }
+.read-progress:hover .read-progress__track { height: 8px; }
+.read-progress__track > span { position: absolute; inset: 0; display: block; background: var(--color-brand); transform-origin: left; transform: scaleX(0); }
+.read-progress__marks { position: absolute; inset: 0; }
+.read-progress__marks i { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: var(--color-bg); }
+.read-progress__marks b { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, #fff 22%, transparent); opacity: 0; transition: opacity .15s ease; }
+.read-progress__marks b.is-hover { opacity: 1; }
+.read-progress__tip {
+  position: absolute; bottom: 18px; margin: 0; padding: var(--space-1) var(--space-3); transform: translateX(-50%); white-space: nowrap; pointer-events: none;
+  font-size: var(--text-xs); font-weight: 700; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-control); box-shadow: var(--shadow-float);
+}
+.read-progress__tip small { margin-inline-start: var(--space-2); font-weight: 600; color: var(--color-text-subtle); }
 .kms-to-top {
   position: fixed; inset-inline-end: max(var(--space-4), env(safe-area-inset-right, 0px)); inset-block-end: max(var(--space-6), env(safe-area-inset-bottom, 0px));
   z-index: 45; display: grid; place-items: center; width: var(--tap); height: var(--tap); padding: .625rem; color: var(--color-text);
@@ -493,25 +500,6 @@ html.top-on .quick { inset-block-end: calc(max(var(--space-6), env(safe-area-ins
 }
 
 /* 2026-12 움직임: 모두 동작 줄이기 설정이면 멈춘다 */
-/* 다음 지면 띠: 뒤의 빛이 천천히 흐르는 유리 질감 */
-.next-desk { position: relative; isolation: isolate; overflow: hidden; background: color-mix(in srgb, var(--color-brand-subtle) 55%, transparent); border: 1px solid color-mix(in srgb, var(--color-brand-text) 28%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 18%, transparent), 0 12px 32px -18px color-mix(in srgb, var(--color-brand) 70%, transparent); }
-.next-desk::before {
-  content: ""; position: absolute; inset: -40%; z-index: -2;
-  background:
-    radial-gradient(28% 60% at 20% 50%, color-mix(in srgb, var(--color-brand) 55%, transparent), transparent 70%),
-    radial-gradient(24% 55% at 70% 40%, color-mix(in srgb, #22d3ee 35%, transparent), transparent 70%),
-    radial-gradient(30% 50% at 50% 80%, color-mix(in srgb, #f472b6 30%, transparent), transparent 70%);
-  filter: blur(28px); animation: glass-drift 14s ease-in-out infinite alternate;
-}
-.next-desk::after {
-  content: ""; position: absolute; inset: 0; z-index: -1; backdrop-filter: blur(18px) saturate(1.4);
-  background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, #fff 14%, transparent) 45%, transparent 60%) no-repeat;
-  background-size: 250% 100%; animation: glass-sheen 6s ease-in-out infinite;
-}
-.next-desk__t > span { display: inline-block; animation: nudge-down 1.8s ease-in-out infinite; }
-.next-desk:hover { transform: translateY(-2px); }
-@keyframes glass-drift { 0% { transform: translate(-6%, -4%) rotate(0); } 50% { transform: translate(5%, 3%) rotate(8deg); } 100% { transform: translate(-3%, 5%) rotate(-6deg); } }
-@keyframes glass-sheen { 0%, 55% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
 @keyframes nudge-down { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 
 /* PC에서는 기사 창을 넓게 쓴다 */
@@ -586,8 +574,8 @@ html.photos-wait .photo::before, html.photos-wait .photo::after, .photo:has(.pho
 @media (prefers-reduced-motion: reduce) {
   .photo::before, .photo::after { animation: none; }
   .photo .photo-img { transition: none; filter: none; transform: none; }
-  .next-desk::before, .next-desk::after, .next-desk__t > span, .lead__art > .photo, .kms-dialog[open], .kms-dialog[open]::backdrop, .kms-search[open], .kms-search[open]::backdrop, .kms-dialog.is-closing, .kms-search.is-closing, .kms-dialog.is-closing::backdrop, .kms-search.is-closing::backdrop, .kms-dialog[open] *, .kms-search__results > li, #regions .reg-lead.is-summary,
+  .next-desk__arrow, .lead__art > .photo, .kms-dialog[open], .kms-dialog[open]::backdrop, .kms-search[open], .kms-search[open]::backdrop, .kms-dialog.is-closing, .kms-search.is-closing, .kms-dialog.is-closing::backdrop, .kms-search.is-closing::backdrop, .kms-dialog[open] *, .kms-search__results > li, #regions .reg-lead.is-summary,
   .kms-card__thumb .photo, .kms-card__thumb .art { animation: none; }
-  .kms-card, .kms-quick-btn, #toTop, .quick, .next-desk { transition: none; }
+  .kms-card, .kms-quick-btn, #toTop, .quick { transition: none; }
   .kms-card:hover { transform: none; }
 }

@@ -188,15 +188,6 @@ window.kjLoadTimer = setTimeout(() => {
     <ul class="lead__facts" id="leadFacts"></ul>
   </section>
 
-  <nav class="desk wrap" aria-label="지면 차례">
-    <ul class="kms-tags" id="deskIndex">
-      <li><a class="kms-tag" href="#it">IT 브리핑 <b id="cIt"></b></a></li>
-      <li><a class="kms-tag" href="#general">종합뉴스 <b id="cNat"></b></a></li>
-      <li><a class="kms-tag" href="#regions">지역 17개 시도 <b id="cReg"></b></a></li>
-      <li><a class="kms-tag" href="#issues">이슈 추적 <b id="cTh"></b></a></li>
-      <li><a class="kms-tag" href="#numbers">오늘의 숫자</a></li>
-    </ul>
-  </nav>
 
   <section class="band band--nums wrap" id="numbers" aria-labelledby="numTitle">
     <div class="band__head"><h2 class="band__title" id="numTitle">오늘의 숫자</h2><a class="band__more" href="/indicators/">지표 기록 보기</a></div>
@@ -217,8 +208,8 @@ window.kjLoadTimer = setTimeout(() => {
       </section>
 
       <a class="next-desk" href="#general" id="nextDesk">
-        <span class="next-desk__k">다음 지면</span>
-        <span class="next-desk__t">종합뉴스 <span aria-hidden="true">↓</span></span>
+        <span class="next-desk__k">다음 지면 <b class="next-desk__t">종합뉴스</b></span>
+        <span class="next-desk__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></span>
         <span class="next-desk__m" id="nextDeskM"></span>
       </a>
 
@@ -314,7 +305,7 @@ window.kjLoadTimer = setTimeout(() => {
   </div>
 </footer>
 
-<div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
+<div class="read-progress" id="readProg" aria-hidden="true"><div class="read-progress__track"><span id="readBar"></span><div class="read-progress__marks" id="readMarks"></div></div><p class="read-progress__tip" id="readTip" hidden></p></div>
 <button class="kms-to-top kms-quick-btn" id="quickBtn" type="button" aria-label="빠른 메뉴" aria-expanded="false" aria-controls="quickPanel">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
 </button>

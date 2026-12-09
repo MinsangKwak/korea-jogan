@@ -5,12 +5,12 @@
   --press-ink: #161616;
   --press-muted: #4a4a46;
   --press-rule: #e3e3de;
-  --press-accent: #6d28d9;
+  --press-accent: #0f4c81;
   --press-on-accent: #ffffff;
   --press-tint: #f1f1ee;
-  --press-focus: #6d28d9;
-  --press-copper: #5b21b6;
-  --press-copper-tint: #f1ecfb;
+  --press-focus: #0f4c81;
+  --press-copper: #0b3a63;
+  --press-copper-tint: #e6eef6;
   --press-serif: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", "Jogan Korean", system-ui, sans-serif;
 }
 :root[data-theme="dark"] {
@@ -19,10 +19,10 @@
   --press-ink: #e2e8f0;
   --press-muted: #a3b1c6;
   --press-rule: #334155;
-  --press-accent: #c4b5fd;
-  --press-on-accent: #1e1b4b;
+  --press-accent: #9cc3eb;
+  --press-on-accent: #0b2440;
   --press-tint: #162033;
-  --press-focus: #c4b5fd;
+  --press-focus: #9cc3eb;
   --press-copper: #ddd6fe;
-  --press-copper-tint: #2a2450;
+  --press-copper-tint: #16304d;
 }

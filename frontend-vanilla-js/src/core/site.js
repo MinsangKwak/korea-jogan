@@ -2,6 +2,10 @@
 // 모든 지면의 머리 막대: 읽기 설정 창과 좁은 화면 메뉴를 열고 닫는다
 // 스위치 자체(어두운 화면·글자 크게)는 theme.js가 맡는다
 (function () {
+  // 지면 안 구역 이동 칩(이슈 상세·지난 호·판례·입법)은 머리 막대 둘째 줄 왼쪽 빈자리로 옮겨 모든 지면이 같은 자리에서 쓴다
+  const dock = document.querySelector('[data-dock]');
+  const subnav = document.querySelector('.kms-subnav');
+  if (dock && subnav) { subnav.prepend(dock); dock.classList.add('kms-dock'); }
   const settings = document.getElementById('settings');
   const settingsBtn = document.getElementById('settingsBtn');
   const nav = document.getElementById('mainNav');

@@ -48,8 +48,8 @@
 .reader-tools__stage {
   position: relative; padding: var(--space-6) var(--space-4) var(--space-4);
   background:
-    linear-gradient(135deg, transparent 0 55%, color-mix(in srgb, var(--color-brand, #6d28d9) 22%, transparent) 55% 70%, transparent 70%),
-    linear-gradient(160deg, color-mix(in srgb, var(--color-brand, #6d28d9) 45%, var(--color-surface, #fff)), color-mix(in srgb, var(--color-brand, #6d28d9) 18%, var(--color-surface, #fff)));
+    linear-gradient(135deg, transparent 0 55%, color-mix(in srgb, var(--color-brand, #0f4c81) 22%, transparent) 55% 70%, transparent 70%),
+    linear-gradient(160deg, color-mix(in srgb, var(--color-brand, #0f4c81) 45%, var(--color-surface, #fff)), color-mix(in srgb, var(--color-brand, #0f4c81) 18%, var(--color-surface, #fff)));
 }
 .reader-tools__email { display: grid; gap: var(--space-2); margin: 0; padding: var(--space-3); background: var(--color-bg, var(--bg)); border-radius: var(--radius-box, 10px); box-shadow: 0 10px 30px #0000002e; }
 .reader-tools__whole label { display: block; margin-bottom: var(--space-1); font-size: var(--text-xs, .75rem); font-weight: 700; color: var(--color-text-subtle, var(--ink-2)); }
