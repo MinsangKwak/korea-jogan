@@ -24,7 +24,7 @@ const kjPalette = (() => {
     if (news?.view === 'it') news.list.forEach((item, index) => add('오늘 IT 기사', item.title, () => news.select(index), item.cat + ' ' + item.outlet));
     document.querySelectorAll('#catNav a').forEach((link) => add('지면', link.textContent.trim(), () => link.click(), link.getAttribute('href')));
     SECTIONS.forEach(([id, name, hint]) => {
-      if ($(id) && !$(id).hidden) add('종합 뉴스 섹션', name, () => { location.hash = id; }, hint);
+      if ($(id) && !$(id).hidden) add('지면 구역', name, () => { location.hash = id; }, hint);
     });
     add('도구', '저장한 기사 보기', () => window.kjReader?.openSaved(), '북마크 내보내기');
     if (news?.view === 'it') {
@@ -149,7 +149,7 @@ const kjPalette = (() => {
     else if (key === 'l' && window.kjListen?.supported() && news?.view === 'it') { event.preventDefault(); window.kjListen.toggle(); }
   });
 
-  document.addEventListener('kj:news', (event) => { news = event.detail; });
+  document.addEventListener('kj:news', (event) => { if (event.detail.view === 'it') news = event.detail; });
   document.addEventListener('kj:readerbar', (event) => {
     const button = el('button', { class: 'kj-chip kj-readerbar__btn kj-readerbar__find', type: 'button', 'data-kit': 'palette', 'aria-haspopup': 'dialog', 'aria-keyshortcuts': 'Control+K Meta+K /' }, '찾기');
     button.append(el('kbd', { 'aria-hidden': 'true' }, 'Ctrl K'));
