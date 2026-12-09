@@ -211,6 +211,7 @@ window.kjLoadTimer = setTimeout(() => {
         <span id="asOf"></span>
         <a class="kj-status" id="statusChip" href="#limitsH" hidden></a>
       </p><button id="trackingReopen" type="button" hidden aria-haspopup="dialog" aria-controls="trackingDialog">추적</button></div>
+  <nav class="desk-index paper-width" aria-label="이 지면 차례"><ul id="deskIndex"></ul></nav>
   <div id="itBriefing" tabindex="-1"><!-- it-summary --><!-- /it-summary --></div>
   <section class="kj-sec" id="itNews" data-view="it" aria-labelledby="itH">
     <div class="kj-wrap">
@@ -227,6 +228,13 @@ window.kjLoadTimer = setTimeout(() => {
       <details class="kj-callout nat-flow" id="itFlow"></details>
     </div>
   </section>
+  <div class="next-desk paper-width" id="nextDesk" hidden>
+    <a class="next-desk__link" href="#home" data-next-desk>
+      <span class="next-desk__label">다음 · 종합뉴스</span>
+      <ul class="next-desk__titles" id="nextDeskTitles"></ul>
+      <span class="next-desk__more" id="nextDeskMore">종합뉴스로 계속 읽기</span>
+    </a>
+  </div>
   <section class="hero" id="home" aria-labelledby="leadH">
     <p class="edition-divide paper-width" id="generalStart">종합뉴스</p>
     <div class="kj-wrap" id="loadError" hidden></div>
@@ -677,6 +685,7 @@ window.kjLoadTimer = setTimeout(() => {
 
 <nav class="kj-tabbar" aria-label="분야별 이동"><ul id="tabNav"></ul></nav>
 
+<button class="fold-hint" id="foldHint" type="button" hidden>아래로 더 보기 <span aria-hidden="true">↓</span></button>
 <button class="kj-totop" id="toTop" type="button" aria-label="맨 위로" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 
 <div class="kj-drawer" id="drawer" hidden>

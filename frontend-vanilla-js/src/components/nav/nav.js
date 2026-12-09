@@ -21,6 +21,12 @@ function renderNav() {
     item.append(el('a', { href: '#' + sid, 'data-sec': sid, 'data-group': sid }, name));
     $('railNav').append(item);
   });
+  // 첫 화면 위쪽 지면 차례. 아래에 무엇이 얼마나 이어지는지 처음부터 보이게 한다
+  SECTIONS.forEach(([sid, name]) => {
+    const item = el('li');
+    item.append(el('a', { class: 'kj-chip', href: '#' + sid, 'data-sec': sid, 'data-group': sid }, name));
+    $('deskIndex')?.append(item);
+  });
   // 전체 메뉴의 섹션 목록. 하위 항목은 데이터를 읽은 뒤 renderDrawerSubs가 채운다
   SECTIONS.forEach(([sid, name, desc]) => {
     const item = el('li', { id: 'dn-' + sid });
@@ -138,6 +144,36 @@ function setupToTop() {
   });
 }
 
+// IT 브리핑을 다 읽은 자리의 종합뉴스 예고와 첫 화면 아래쪽 "더 보기" 표시
+function setupScrollCues() {
+  const shown = SECTIONS.filter(([id]) => id !== 'itNews' && $(id) && !$(id).hidden);
+  // 머리기사 뒤로는 분야가 겹치지 않게 전국 기사를 고른다(같은 사건 제목이 연달아 보이지 않게)
+  const seen = new Set();
+  const picks = NAT_CATS.flatMap((cat) => (D.national?.items || []).filter((item) => item.cat === cat).slice(0, 1))
+    .filter((item) => !seen.has(item.cat) && seen.add(item.cat));
+  const titles = [D.lead?.headline, ...picks.slice(1).map((item) => item.title)].filter(Boolean).slice(0, 3);
+  if (!$('itNews').hidden && titles.length) {
+    $('nextDeskTitles').replaceChildren(...titles.map((title) => el('li', {}, title)));
+    $('nextDeskMore').textContent = '↓ 종합뉴스 ' + shown.length + '개 지면 계속 · ' + shown.map(([, name]) => name).join(' · ');
+    $('nextDesk').hidden = false;
+    $('nextDesk').querySelector('a').addEventListener('click', () => track('next-desk', 'click'));
+  }
+  // 바로가기 주소로 들어왔거나 이미 내려간 독자에게는 띄우지 않는다
+  const hint = $('foldHint');
+  if (location.hash || window.scrollY > 40) return;
+  hint.hidden = false;
+  const hide = () => {
+    if (window.scrollY < 120) return;
+    hint.hidden = true;
+    window.removeEventListener('scroll', hide);
+  };
+  window.addEventListener('scroll', hide, { passive: true });
+  hint.addEventListener('click', () => {
+    track('fold-hint', 'click');
+    window.scrollBy({ top: Math.round(window.innerHeight * 0.8) });
+  });
+}
+
 function setupNav() {
   const links = Array.from(document.querySelectorAll('[data-sec]'));
   const targets = Array.from(document.querySelectorAll('main > section')).filter((section) => SECTIONS.some(([id]) => id === section.id));
@@ -156,11 +192,17 @@ function setupNav() {
   let current = '';
   let ticking = false;
   const toTop = $('toTop');
+  // 고정 머리 아래 가는 읽기 진행 막대. 지면 전체 중 어디쯤인지 보여 준다
+  const progress = el('div', { class: 'read-progress', 'aria-hidden': 'true' });
+  progress.append(el('span'));
+  document.querySelector('.paper-header')?.append(progress);
   const narrow = window.matchMedia('(max-width: 860px)');
   const update = () => {
     ticking = false;
     // 위치를 모두 읽은 뒤에 클래스를 바꾼다. 쓰고 읽으면 스크롤 프레임마다 레이아웃을 강제로 다시 계산한다
     const far = window.scrollY > window.innerHeight;
+    const room = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = room > 0 ? Math.min(1, Math.max(0, window.scrollY / room)) : 0;
     const stuck = cats.getBoundingClientRect().top <= 0 && window.scrollY > 0;
     // 화면 위쪽 기준선을 지난 섹션 중 마지막 것을 지금 읽는 분야로 본다
     // 고정 머리 높이(theme.js가 인라인으로 적어 둠)보다 아래로 기준선을 내려, 메뉴로 옮긴 구역이 바로 지금 위치가 되게 한다
@@ -170,6 +212,7 @@ function setupNav() {
     let cur = shown[0]?.id || 'home';
     shown.forEach((t) => { if (t.getBoundingClientRect().top <= line) cur = t.id; });
     // 한 화면 넘게 내려가면 맨 위로 단추를 보인다. 숨었을 때는 키보드 순서에서도 뺀다
+    progress.style.setProperty('--read', ratio.toFixed(4));
     toTop.classList.toggle('is-shown', far);
     toTop.tabIndex = far ? 0 : -1;
     // 분야 메뉴가 화면 위에 붙으면 그림자로 본문과 나눈다

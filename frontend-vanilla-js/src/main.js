@@ -80,6 +80,7 @@ async function boot() {
     renderArchive();
     setupControls();
     renderDrawerSubs();
+    setupScrollCues();
     if ($('seoDigest')) $('seoDigest').remove();
     ok = true;
   } catch (error) {

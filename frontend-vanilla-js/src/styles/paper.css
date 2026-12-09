@@ -506,3 +506,61 @@ html.big { --shell-unit: 20px; }
   font: 900 clamp(1.7rem, 3.2vw, 2.6rem)/1.2 var(--paper-font);
   letter-spacing: -.06em;
 }
+
+/* 첫 화면 위쪽 지면 차례. 한 줄로 두고 넘치면 옆으로 넘겨 본다 */
+.news-edition .desk-index { box-sizing: border-box; margin-block: .25rem clamp(.5rem, 1.5vw, 1rem); }
+.news-edition .desk-index ul { display: flex; gap: .4rem; margin: 0; padding: 0 0 .25rem; overflow-x: auto; list-style: none; scrollbar-width: thin; }
+.news-edition .desk-index li { flex: none; }
+.news-edition .desk-index a { display: inline-flex; align-items: center; min-height: 36px; text-decoration: none; white-space: nowrap; }
+.news-edition .desk-index a[aria-current] { border-color: var(--press-ink, var(--ink)); color: var(--press-ink, var(--ink)); font-weight: 800; }
+@media (max-width: 860px) { .news-edition .desk-index a { min-height: 44px; } }
+
+/* IT 브리핑 끝의 종합뉴스 예고. 아래에 이어지는 지면을 미리 보여 주고 누르면 그 자리로 간다 */
+.news-edition .next-desk { box-sizing: border-box; margin-block: clamp(1.5rem, 4vw, 3rem) 0; }
+.news-edition .next-desk__link {
+  display: grid;
+  gap: .55rem;
+  padding: clamp(1rem, 2.4vw, 1.6rem) clamp(1rem, 3vw, 2.2rem);
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--press-ink, var(--ink));
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+.news-edition .next-desk__link:hover { background: var(--press-tint, var(--brand-soft)); }
+.news-edition .next-desk__link:focus-visible { outline: var(--border-focus, 3px) solid var(--focus); outline-offset: 3px; }
+.news-edition .next-desk__label { color: var(--brand); font: 800 .85rem/1.5 var(--font-sans); letter-spacing: .02em; }
+.news-edition .next-desk__titles { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.news-edition .next-desk__titles li { font: 750 clamp(1.02rem, 1.6vw, 1.28rem)/1.5 var(--paper-font); letter-spacing: -.035em; overflow-wrap: anywhere; }
+.news-edition .next-desk__titles li + li { padding-top: .35rem; border-top: 1px solid var(--line); }
+.news-edition .next-desk__more { color: var(--ink-2); font: 700 .88rem/1.6 var(--font-sans); }
+
+/* 첫 화면 아래쪽 "더 보기" 표시. 조금이라도 내려가면 사라진다 */
+.fold-hint {
+  position: fixed;
+  z-index: 25;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  min-height: 44px;
+  padding: .5rem 1.1rem;
+  border: 1px solid var(--press-ink, var(--ink));
+  border-radius: 999px;
+  background: var(--press-ink, var(--ink));
+  color: var(--bg);
+  font: 800 .9rem/1.4 var(--font-sans);
+  box-shadow: 0 6px 18px rgb(0 0 0 / .18);
+  cursor: pointer;
+}
+.fold-hint[hidden] { display: none; }
+.fold-hint:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .fold-hint span { display: inline-block; animation: fold-hint-nudge 1.6s ease-in-out 3; }
+  @keyframes fold-hint-nudge { 50% { transform: translateY(3px); } }
+}
+@media print { .fold-hint, .read-progress { display: none; } }
+
+/* 고정 머리 아래 가는 읽기 진행 막대 */
+.read-progress { position: absolute; inset: auto 0 0; height: 3px; pointer-events: none; }
+.read-progress span { display: block; height: 100%; background: var(--brand); transform: scaleX(var(--read, 0)); transform-origin: 0 50%; }
+@media (forced-colors: active) { .read-progress span { background: Highlight; } }
