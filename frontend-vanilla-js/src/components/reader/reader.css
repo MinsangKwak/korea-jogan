@@ -27,3 +27,9 @@
 .reader-tools__rss > a { display: inline-flex; align-items: center; min-height: var(--tap-min); }
 @media (max-width: 760px) { .reader-tools__inner { grid-template-columns: minmax(0, 1fr); gap: var(--space-2); }
 }
+/* 뉴스레터: 접힌 상자 밖에 바로 보이는 구독 칸 */
+.reader-tools__newsletter { grid-row: span 2; min-width: 0; padding: var(--space-4); border-radius: var(--radius-box, 10px); background: var(--color-brand-subtle, var(--surface)); }
+.reader-tools__title { margin: 0; font-size: 1rem; font-weight: 800; letter-spacing: -.02em; color: var(--color-brand-text, var(--brand)); }
+.reader-tools__desc { margin: var(--space-1) 0 var(--space-3); font-size: .875rem; color: var(--color-text-muted, var(--ink-2)); }
+.reader-tools__newsletter .reader-tools__email { margin: 0; padding: 0; border: 0; }
+.reader-tools__newsletter label { display: block; margin-bottom: var(--space-2); font-weight: 700; }
