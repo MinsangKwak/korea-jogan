@@ -127,6 +127,19 @@ class DailyPublicationTest(unittest.TestCase):
         self.assertIn(prepare_daily.TRACKERS, result["paths"])
         self.assertEqual(self.read(prepare_daily.TRACKERS)["items"][0]["summary"], "새 근거와 확인 범위")
 
+    def test_english_translation_is_imported_with_today_issue(self):
+        english = prepare_daily.english(DATE)
+        self.edit_source(lambda: self.write(english, {"date": DATE, "headline": "Today's record"}))
+        result = self.prepare()
+        self.assertIn(english, result["paths"])
+        self.assertEqual(self.read(english)["headline"], "Today's record")
+
+    def test_english_translation_for_another_date_or_alone_is_rejected(self):
+        self.edit_source(lambda: self.write(prepare_daily.english(DATE), {"date": PREVIOUS}))
+        self.rejected_without_writing("영어 번역본의 date")
+        self.edit_source(lambda: self.write(prepare_daily.english(PREVIOUS), {"date": PREVIOUS}))
+        self.rejected_without_writing("영어 번역본만")
+
     def test_concurrent_tracker_change_is_not_overwritten(self):
         self.edit_source(lambda: self.write(prepare_daily.TRACKERS, {"updated": DATE, "items": [{"id": "case", "summary": "초안의 새 근거"}]}))
         self.write(prepare_daily.TRACKERS, {"updated": DATE, "items": [{"id": "case", "summary": "운영자의 별도 근거"}]})

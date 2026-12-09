@@ -74,6 +74,11 @@ def build_sitemap() -> str:
     urls = [(SITE, issues[0]["date"] if issues else None, "daily")]
     # 호별 페이지도 정정으로 바뀔 수 있어 변경 주기는 적지 않는다
     urls += [(f"{SITE}{i['date']}", i["date"], None) for i in issues]
+    # 영어 지면. /en/은 늘 있고, 호별 영어 페이지는 번역본이 있는 호만 있다
+    if issues:
+        urls.append((f"{SITE}en/", issues[0]["date"], "daily"))
+    urls += [(f"{SITE}en/{i['date']}", i["date"], None) for i in issues
+             if (PUBLIC / "data/issues/en" / f"{i['date']}.json").is_file()]
     trackers_file = PUBLIC / "data" / "trackers.json"
     trackers = json.loads(trackers_file.read_text(encoding="utf-8")) if trackers_file.exists() else {"items": []}
     urls += [(SITE + item["path"].removesuffix("index.html"), item["modified"], None)

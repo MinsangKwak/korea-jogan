@@ -117,3 +117,9 @@
   .topic-card__facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media print { .topic-tabs, .topic-side nav { display: none; } .topic-layout { display: block; } }
+
+/* 바닥글: 본문과 다른 면색 띠로 구분한다 */
+:root { --footer-bg: #f1ecfb; }
+:root[data-theme="dark"] { --footer-bg: #0a1020; }
+.discovery-page .discovery-footer { margin-top: var(--space-12); padding-block: var(--space-8) var(--space-12); border-top: 3px solid var(--color-brand); border-image: linear-gradient(var(--color-brand) 0 0) 1 0 0 / 3px 0 0 / 0 100vmax; background: var(--footer-bg); box-shadow: 0 0 0 100vmax var(--footer-bg); clip-path: inset(0 -100vmax); color: var(--color-text-subtle); }
+.discovery-page .discovery-footer > p:first-child a { font-weight: 800; color: var(--color-text); }

@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>운영 현황 · 대한민국 조간</title>
-  <link rel="icon" href="/assets/images/favicon.svg?v=cube-20261209" type="image/svg+xml">
-  <link rel="icon" href="/favicon.ico?v=cube-20261209" sizes="any">
+  <link rel="icon" href="/assets/images/favicon.svg?v=map-20261209" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico?v=map-20261209" sizes="any">
   <script>
 'use strict';
 // 모드 값만 먼저 적용하고 조작 스크립트는 본문을 차단하지 않는다
@@ -47,11 +47,12 @@
   <a class="kms-brand" href="/"><img src="/assets/images/jogan-symbol.svg" width="24" height="24" alt="">대한민국 조간</a>
   <nav class="kms-header__nav" id="mainNav" aria-label="주요 지면"><ul class="kms-nav" id="catNav"><li><a href="/#it">IT 브리핑</a></li><li><a href="/#general">종합뉴스</a></li><li><a href="/#regions">지역</a></li><li><a href="/#issues">이슈 추적</a></li><li><a href="/law/">판례·입법</a></li><li><a href="/archive/">지난 호</a></li></ul></nav>
   <div class="kms-header__tools">
+    <div class="kms-lang" role="group" aria-label="언어 Language"><a class="kms-lang__opt" href="?lang=ko" hreflang="ko" lang="ko" aria-current="true" data-lang="ko">KO</a><a class="kms-lang__opt" href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a></div>
     <a class="kms-header__tool" href="/#search" aria-label="오늘 기사 찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
     <button class="kms-header__tool" id="settingsBtn" type="button" aria-label="읽기 설정" aria-expanded="false" aria-controls="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
     <button class="kms-header__tool kms-header__menu" id="menuBtn" type="button" aria-label="지면 메뉴" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
-  <div class="settings" id="settings" role="group" aria-label="읽기 설정" hidden><button class="kms-switch" type="button" id="discoveryTheme" role="switch" aria-checked="false" data-theme-toggle disabled><span class="kms-switch__label">어두운 화면</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button><button class="kms-switch" type="button" id="discoveryBig" role="switch" aria-checked="false" data-big-toggle disabled><span class="kms-switch__label">글자 크게</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button></div>
+  <div class="settings" id="settings" role="group" aria-label="읽기 설정" hidden><div class="settings__lang"><span class="kms-switch__label">언어 Language</span><div class="kms-lang" role="group" aria-label="언어 Language"><a class="kms-lang__opt" href="?lang=ko" hreflang="ko" lang="ko" aria-current="true" data-lang="ko">KO</a><a class="kms-lang__opt" href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a></div></div><button class="kms-switch" type="button" id="discoveryTheme" role="switch" aria-checked="false" data-theme-toggle disabled><span class="kms-switch__label">어두운 화면</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button><button class="kms-switch" type="button" id="discoveryBig" role="switch" aria-checked="false" data-big-toggle disabled><span class="kms-switch__label">글자 크게</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button></div>
 </header>
 </div>
 <!-- /site-header -->

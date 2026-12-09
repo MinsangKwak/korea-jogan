@@ -35,3 +35,40 @@
     if (nav?.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
   });
 })();
+
+// 한국어·영어 세그먼트: ?lang=로 고른 언어를 기억하고, 짝 영어(한국어) 지면이 있으면 그 주소로 옮긴다
+// 영어 지면이 따로 없는 페이지는 lang.js가 화면 문구를 바꾸고 본문 번역을 돕는다. 관리자 화면은 그대로 둔다
+(function () {
+  const KEY = 'kj-lang';
+  const root = document.documentElement;
+  const pageLang = root.lang.startsWith('en') ? 'en' : 'ko';
+  const params = new URLSearchParams(location.search);
+  const asked = params.get('lang');
+  let want;
+  try {
+    if (asked === 'ko' || asked === 'en') localStorage.setItem(KEY, asked);
+    // 영어 정적 지면에 바로 들어온 독자는 영어를 고른 것으로 본다
+    else if (pageLang === 'en') localStorage.setItem(KEY, 'en');
+    want = localStorage.getItem(KEY) === 'en' ? 'en' : 'ko';
+  } catch { want = asked === 'en' || asked === 'ko' ? asked : pageLang; }
+  if (asked) {
+    params.delete('lang');
+    const rest = params.toString();
+    history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+  }
+  if (want !== pageLang) {
+    const twin = document.querySelector(`link[rel="alternate"][hreflang="${want}"]`);
+    // 짝 주소는 운영 도메인 절대 주소라 경로만 써서 지금 사이트 안에서 옮긴다
+    if (twin) { location.replace(new URL(twin.href).pathname + location.hash); return; }
+  }
+  for (const option of document.querySelectorAll('.kms-lang__opt')) {
+    if (option.dataset.lang === want) option.setAttribute('aria-current', 'true');
+    else option.removeAttribute('aria-current');
+  }
+  if (want === 'en' && pageLang === 'ko' && !location.pathname.startsWith('/admin/')) {
+    const script = document.createElement('script');
+    script.src = '/src/core/lang.js';
+    script.defer = true;
+    document.head.append(script);
+  }
+})();

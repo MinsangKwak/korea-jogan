@@ -22,12 +22,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="대한민국 조간 · 보라색 육각 심벌과 분야별 색 블록">
+<meta property="og:image:alt" content="대한민국 조간 korea-jogan · 태극 색 한반도 심벌과 IT 브리핑·이슈 추적·판례·입법">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="언론 중립, 데이터 기반 뉴스정보 | korea-jogan">
 <meta name="twitter:description" content="오늘의 IT 뉴스를 짧게 읽고, 전국 뉴스와 관련 판례까지 원문과 함께 확인해 보세요.">
 <meta name="twitter:image" content="https://korea-jogan.com/assets/images/og-share.jpg">
-<meta name="twitter:image:alt" content="대한민국 조간 · 보라색 육각 심벌과 분야별 색 블록">
+<meta name="twitter:image:alt" content="대한민국 조간 korea-jogan · 태극 색 한반도 심벌과 IT 브리핑·이슈 추적·판례·입법">
 <link rel="alternate" type="application/rss+xml" title="대한민국 조간" href="feed.xml">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0f172a">
@@ -40,6 +40,11 @@
   try {
     if (localStorage.getItem('jogan-theme') === 'light') mode = 'light';
     if (localStorage.getItem('jg_big') === '1') root.classList.add('big');
+    // 영어를 고른 독자는 그리기 전에 짝 영어 지면으로 옮긴다(짝이 없으면 그대로)
+    if (root.lang === 'ko' && localStorage.getItem('kj-lang') === 'en' && !/[?&]lang=ko\b/.test(location.search)) {
+      const twin = document.querySelector('link[rel="alternate"][hreflang="en"]');
+      if (twin) location.replace(new URL(twin.href).pathname + location.hash);
+    }
   } catch {}
   root.dataset.theme = mode;
   root.dataset.colorMode = mode;
@@ -49,11 +54,11 @@
 <script src="src/core/theme.js" async></script>
 <meta name="application-name" content="대한민국 조간">
 <meta name="apple-mobile-web-app-title" content="조간">
-<link rel="icon" href="assets/images/favicon.svg?v=cube-20261209" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico?v=cube-20261209" sizes="any">
-<link rel="icon" href="assets/images/icon-192.png?v=cube-20261209" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=cube-20261209">
-<link rel="manifest" href="manifest.webmanifest?v=cube-20261209">
+<link rel="icon" href="assets/images/favicon.svg?v=map-20261209" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico?v=map-20261209" sizes="any">
+<link rel="icon" href="assets/images/icon-192.png?v=map-20261209" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=map-20261209">
+<link rel="manifest" href="manifest.webmanifest?v=map-20261209">
 <!-- 발행 목록. 머리에 두어야 아래 스크립트가 옛 주소를 옮길 때 읽을 수 있다 -->
 <script type="application/json" id="issue-index">null</script>
 <script>
@@ -144,11 +149,12 @@ window.kjLoadTimer = setTimeout(() => {
   <a class="kms-brand" href="/"><img src="/assets/images/jogan-symbol.svg" width="24" height="24" alt="">대한민국 조간</a>
   <nav class="kms-header__nav" id="mainNav" aria-label="주요 지면"><ul class="kms-nav" id="catNav"><li><a href="#it">IT 브리핑</a></li><li><a href="#general">종합뉴스</a></li><li><a href="#regions">지역</a></li><li><a href="#issues">이슈 추적</a></li><li><a href="/law/">판례·입법</a></li><li><a href="/archive/">지난 호</a></li></ul></nav>
   <div class="kms-header__tools">
+    <div class="kms-lang" role="group" aria-label="언어 Language"><a class="kms-lang__opt" href="?lang=ko" hreflang="ko" lang="ko" aria-current="true" data-lang="ko">KO</a><a class="kms-lang__opt" href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a></div>
     <button class="kms-header__tool" id="searchBtn" type="button" aria-label="기사 찾기 (/)" aria-haspopup="dialog" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <button class="kms-header__tool" id="settingsBtn" type="button" aria-label="읽기 설정" aria-expanded="false" aria-controls="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
     <button class="kms-header__tool kms-header__menu" id="menuBtn" type="button" aria-label="지면 메뉴" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
-  <div class="settings" id="settings" role="group" aria-label="읽기 설정" hidden><button class="kms-switch" type="button" id="themeToggle" role="switch" aria-checked="false" data-theme-toggle disabled><span class="kms-switch__label">어두운 화면</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button><button class="kms-switch" type="button" id="bigBtn" role="switch" aria-checked="false" data-big-toggle disabled><span class="kms-switch__label">글자 크게</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button></div>
+  <div class="settings" id="settings" role="group" aria-label="읽기 설정" hidden><div class="settings__lang"><span class="kms-switch__label">언어 Language</span><div class="kms-lang" role="group" aria-label="언어 Language"><a class="kms-lang__opt" href="?lang=ko" hreflang="ko" lang="ko" aria-current="true" data-lang="ko">KO</a><a class="kms-lang__opt" href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a></div></div><button class="kms-switch" type="button" id="themeToggle" role="switch" aria-checked="false" data-theme-toggle disabled><span class="kms-switch__label">어두운 화면</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button><button class="kms-switch" type="button" id="bigBtn" role="switch" aria-checked="false" data-big-toggle disabled><span class="kms-switch__label">글자 크게</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button></div>
 </header>
 </div>
 <!-- /site-header -->
@@ -250,6 +256,7 @@ window.kjLoadTimer = setTimeout(() => {
 
 <footer class="kms-footer">
   <div class="wrap">
+    <div class="kms-footer__brand"><img src="/assets/images/jogan-symbol.svg" width="40" height="40" alt=""><div><p class="kms-footer__name">대한민국 조간 <span>korea-jogan</span></p><p class="kms-footer__tagline">언론 중립, 데이터 기반 뉴스정보</p></div></div>
     <!-- kj:discovery -->
     <!-- /kj:discovery -->
     <p class="kms-footer__copy" id="footEdition">대한민국 조간</p>
@@ -260,6 +267,15 @@ window.kjLoadTimer = setTimeout(() => {
 </footer>
 
 <div class="read-progress" aria-hidden="true"><span id="readBar"></span></div>
+<button class="kms-to-top kms-quick-btn" id="quickBtn" type="button" aria-label="빠른 메뉴" aria-expanded="false" aria-controls="quickPanel">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>
+</button>
+<div class="quick" id="quickPanel" role="dialog" aria-labelledby="quickTitle" hidden>
+  <div class="quick__head"><h2 class="quick__title" id="quickTitle">빠른 메뉴</h2><button class="kms-icon-btn" type="button" id="quickClose" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <nav class="quick__nav" aria-label="지면 바로가기"><a href="#it">IT 브리핑</a><a href="#general">종합뉴스</a><a href="#regions">지역</a><a href="/topics/">이슈 추적</a><a href="/law/">판례·입법</a><a href="/archive/">지난 호</a></nav>
+  <section class="quick__box" aria-labelledby="quickNumTitle"><h3 id="quickNumTitle">오늘의 숫자</h3><ul class="quick__nums" id="quickNums"></ul><a href="#numbers">전체 숫자 보기</a></section>
+  <div class="quick__row"><a class="quick__cta" href="#readerNewsletterTitle">뉴스레터 받아보기</a><a class="quick__cta quick__cta--ghost" href="#issues">이슈 추적</a></div>
+</div>
 <button class="kms-to-top" id="toTop" type="button" aria-label="맨 위로" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>

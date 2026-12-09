@@ -21,6 +21,16 @@ def switch(kind, control_id, label):
             '<span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button>')
 
 
+# 한국어·영어 세그먼트. 주소의 ?lang=은 site.js가 받아 고른 언어를 기억하고 영어 지면이 있으면 그리로 옮긴다
+# 영어 정적 지면(/en/)은 빌드가 두 링크를 실제 짝 주소로 바꾸고 EN을 현재 언어로 표시한다
+LANG_SWITCH = ('<div class="kms-lang" role="group" aria-label="언어 Language">'
+               '<a class="kms-lang__opt" href="?lang=ko" hreflang="ko" lang="ko" aria-current="true" data-lang="ko">KO</a>'
+               '<a class="kms-lang__opt" href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a></div>')
+
+# 320px처럼 좁은 화면에서는 머리 막대 대신 읽기 설정 창 맨 위에 같은 세그먼트를 둔다
+LANG_ROW = f'<div class="settings__lang"><span class="kms-switch__label">언어 Language</span>{LANG_SWITCH}</div>'
+
+
 def markup(section="", *, edition=False, label="", subscribe_here=False):
     """label·subscribe_here는 예전 두 번째 줄(위치·구독) 인자로, 호출부 호환을 위해 받기만 한다."""
     del label, subscribe_here
@@ -41,11 +51,12 @@ def markup(section="", *, edition=False, label="", subscribe_here=False):
   <a class="kms-brand" href="/"><img src="/assets/images/jogan-symbol.svg" width="24" height="24" alt="">대한민국 조간</a>
   <nav class="kms-header__nav" id="mainNav" aria-label="주요 지면"><ul class="kms-nav" id="catNav">{"".join(links)}</ul></nav>
   <div class="kms-header__tools">
+    {LANG_SWITCH}
     {search}
     <button class="kms-header__tool" id="settingsBtn" type="button" aria-label="읽기 설정" aria-expanded="false" aria-controls="settings">{SETTINGS_ICON}</button>
     <button class="kms-header__tool kms-header__menu" id="menuBtn" type="button" aria-label="지면 메뉴" aria-expanded="false" aria-controls="mainNav">{MENU_ICON}</button>
   </div>
-  <div class="settings" id="settings" role="group" aria-label="읽기 설정" hidden>{theme}{big}</div>
+  <div class="settings" id="settings" role="group" aria-label="읽기 설정" hidden>{LANG_ROW}{theme}{big}</div>
 </header>
 </div>
 <!-- /site-header -->'''

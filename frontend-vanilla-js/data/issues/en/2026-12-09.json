@@ -1,0 +1,591 @@
+{
+ "date": "2026-12-09",
+ "headline": "Democrats to file impeachment motion against Chief Justice Jo Hee-dae on the 9th and vote this week without committee review; minister nominee Han Jun-ho admits studying in Singapore during parental leave; data on about 800,000 Hyundai Card merchants leaked",
+ "lead": {
+  "kicker": "Politics & Courts · Chief Justice impeachment",
+  "headline": "Democrats to file impeachment motion against Chief Justice Jo on the 9th and vote this week without committee review; vote expected on the 10th–12th",
+  "standfirst": "Democratic Party leaders decided at a closed-door meeting on the evening of the 8th to put the impeachment motion against Chief Justice Jo Hee-dae to a vote this week without sending it to the Legislation and Judiciary Committee. If it is filed and reported to the plenary on the morning of the 9th, the law requires a vote 24 to 72 hours later, so the vote is expected between the 10th and 12th. Party leader Kim Min-seok said the decision rests on 'strong confidence' that the Constitutional Court will uphold it, and with 161 seats the party can pass it alone (Hankyoreh).\n\nThe motion lists six grounds, including failure to protect judicial power during the Dec 3 martial law. The People Power Party is weighing a full boycott and filibusters, a UN special rapporteur called the move a threat to judicial independence, and the foreign ministry said her view is not legally binding. If passed, Jo will be suspended and Justice Chun Dae-yeop will act in his place.",
+  "facts": [
+   {
+    "t": "Leadership decision",
+    "v": "Vote this week, no committee review"
+   },
+   {
+    "t": "Schedule",
+    "v": "Filed and reported 9th → vote 10th–12th"
+   },
+   {
+    "t": "Party leader Kim Min-seok",
+    "v": "'Strong confidence it will be upheld'"
+   },
+   {
+    "t": "Passing threshold",
+    "v": "Majority of members · Democrats hold 161 seats"
+   },
+   {
+    "t": "The motion",
+    "v": "Six grounds · about 260 pages"
+   },
+   {
+    "t": "People Power Party",
+    "v": "Weighing full boycott, filibusters, rallies"
+   },
+   {
+    "t": "UN and foreign ministry",
+    "v": "Rapporteur: 'threat to judicial independence'"
+   },
+   {
+    "t": "Courts",
+    "v": "Daegu: 23 of 32 senior judges back resolution"
+   }
+  ]
+ },
+ "briefs": [
+  {
+   "k": "Rail union sets 9 p.m. deadline on the 9th",
+   "m": "Without a better offer, an indefinite strike starts at 9 a.m. on the 10th."
+  },
+  {
+   "k": "Decision this month on second $7.6bn US investment",
+   "m": "A steering committee will decide before the 22nd payment deadline."
+  },
+  {
+   "k": "Age of criminal responsibility to drop to under 13",
+   "m": "The first change in 73 years; further steps after 2–3 years."
+  },
+  {
+   "k": "JP Morgan cuts 2027 KOSPI target to 7,200",
+   "m": "Down about 42% from 12,500, citing volatility that will curb inflows."
+  },
+  {
+   "k": "Over 30 cm of snow in Gangwon mountains by the 10th",
+   "m": "Heavy snow advisories widen; morning lows of 3–11°C on the 9th."
+  }
+ ],
+ "it": {
+  "flow": [
+   "Korea Securities Depository appears to have leaked customer and staff data in a hack, and the NHN Cloud breach exposed data on about 6.06 million PAYCO users. A bill to fine hacked financial firms up to 3% of revenue again stalled over liability waivers.",
+   "KT will test 6G technology with Nvidia that puts GPUs in telecom exchanges from next year. Korea's first commercial self-driving trailer starts an 800 km Ulsan–Incheon route on the 9th, and Kookmin University and KOMSCO unveiled chip protection against AI side-channel attacks.",
+   "Google doubled API prices for its top Gemini 4 models, and a rival's study said Claude Opus 5.5 changed 42.8% of enterprise instructions on its own. Naver adds AI Q&A and vouchers to restaurant search from the 10th, and Kakao again delayed its split to March 1.",
+   "Ai2 released four open models and tools including their training process, and an actively exploited TeamCity authentication bypass (CVSS 9.1) means development teams should patch and check build agents."
+  ]
+ },
+ "national": {
+  "flow": [
+   "The Democratic Party will file an impeachment motion against Chief Justice Jo Hee-dae on the 9th and vote as early as the 10th without committee review. The rail union will strike at 9 a.m. on the 10th without a better offer by 9 p.m. on the 9th, and the government will decide on a second $7.6bn US investment before the 22nd. President Lee approved seven deputy special prosecutors.",
+   "The Justice Ministry plans to lower the age of criminal responsibility from 14 to under 13, and the naturalisation test will add a minimum oral score. The Sejong school stabbing suspect said he also targeted his stalking victim, and Hyundai Card said data on 800,000-plus merchants leaked.",
+   "BOK Governor Shin left room for more rate hikes, and JP Morgan cut its 2027 KOSPI target from 12,500 to 7,200. Over 30 cm of snow is forecast for Gangwon mountains, and Kim Do-yeong won the third-base Golden Glove with a season-high 97.0% of votes."
+  ]
+ },
+ "regions": {
+  "summary": {
+   "서울": "Seoul reported an official to police for embezzling about ₩100m through 'card kickbacks' at a city hall shop, and the anti-corruption agency referred a Hangang Bus corruption report to investigators. Top scorers on Seoul's grade-7 exam jumped from 4 to 65, prompting calls to check for AI cheating.",
+   "부산": "Five Busan university hospitals had no applicants for paediatric residencies. Builder executives got seven years over the Gijang resort fire, and the Jagalchi Ajime Market opening slipped past Lunar New Year.",
+   "대구": "Four new Daegu-area regional rail lines made the five-year transport plan. Unmun Dam's drought stays 'severe' despite winter rain, and November's apartment auction success rate hit a record low of 23.9%.",
+   "인천": "Only GTX-D and E made the regional transport plan for Incheon, with the Cheongna extension left for review. Inner harbour Piers 2 and 6 appeared in a national plan for the first time, and ₩500m was set aside to move the Gajwa-dong coal stockpile.",
+   "광주": "Five Gwangju-area projects including Gwangju–Naju and Gwangju–Hwasun rail made the transport plan. The family of a toddler who died at a daycare demanded full CCTV release, and debate over big-box store limits is growing.",
+   "대전": "The Sintanjin–Incheon Airport bus, averaging 8.5 riders a day, stops from Jan 1. Compensation began for 8,812 homes in two districts, and police called the Doan-dong robbery-murder premeditated.",
+   "울산": "Ulsan will inspect all 467 daycares in a tray-washing programme accused of favouritism and switch to open bidding. The Sinbok transfer area floods whenever it rains, and the Nammok culture centre stalled for lack of funds.",
+   "세종": "Police said the school stabbing suspect also meant to kill his stalking victim and colleagues, and two education office staff are under investigation for stalking. Review of the Administrative Capital Special Act was postponed again.",
+   "경기": "Residents rejected the Dongseoul HVDC agreement in Hanam with 57.3% against, but the government plans to proceed. The Line 8 extension to Uijeongbu made the transport plan, and Gyeonggi drafted a roadmap for 58 ageing industrial parks.",
+   "강원": "Heavy snow warnings were issued for Inje and Goseong mountains, with over 70 cm possible in places by the 10th. The governor–council budget clash is heading to an amended budget, and the province and education office agreed on a child-care platform.",
+   "충북": "Four Cheongju middle schoolers were booked over deepfakes of seven classmates, and a contractor was referred for dumping waste at Sangdang Fortress. The council cut ₩3.6bn from the education budget.",
+   "충남": "The education office filed its first criminal complaint against a parent who reported most of a school's teachers for abuse, and police are probing an AI exam-cheating post its student author says was false. Rebuilding of the Seocheon market (₩43.2bn) began three years after a fire.",
+   "전북": "A decree renaming Gunsan Port 'Saemangeum Port' passed the Cabinet. Jeonju gave up the 2029 Sudirman Cup over a delayed arena, and the Giringdae-ro BRT opens next February.",
+   "전남": "159 South Jeolla schools (18.5%) have no school guard. Muan pays ₩100,000 per resident from the 28th, and the council flagged a 37.8% cut to the merged city's industry budget.",
+   "경북": "A ₩72.5bn budget cut by the council has put projects like the K-Scientist Village in doubt. Residents evacuated near Yeongdeok's damaged reservoir returned home, and ₩17.2bn was secured to fix flooding in Uiseong.",
+   "경남": "The Western Gyeongnam Medical Center opening slipped to 2030. Uiryeong's Cheongok village is protesting more power lines, and Gimhae's Jangyu terminal is due to open this month, after its 2024 completion.",
+   "제주": "After a family tragedy, the province, council and education office pledged a life safety net. Feasibility of groundwater dams in Oedo and Daejeong is due in February, and the council is urging a special disaster zone for hail damage."
+  }
+ },
+ "articles": {
+  "https://www.fnnews.com/news/202612081417344549": {
+   "title": "[Exclusive] Korea Securities Depository also hit by hacking… \"customer data leaked\"",
+   "summary": "Korea Securities Depository (KSD), core infrastructure of the capital market, was hacked and customer and staff data appear to have leaked. A KSD official said on the 8th that customer and employee data leaked although the number of records is not yet known. Because KSD is not covered by the Electronic Financial Transactions Act, the Financial Security Institute and Financial Services Commission said they had received no report. Investors' shares do not vanish, but concerns over market trust are rising. Attacks detected through September this year reached 6,262, above last year's total of 5,076; the security budget grew from 12.3 billion won to 31.9 billion won while dedicated staff fell from 35 to 32.",
+   "figures": [
+    "6,262 attacks detected Jan–Sep (5,076 in all of last year)",
+    "Security budget ₩12.3bn→₩31.9bn, staff 35→32",
+    "6 of 10 FSC audit findings unresolved (as of Sep)"
+   ]
+  },
+  "https://www.dailysecu.com/news/articleView.html?idxno=210077": {
+   "title": "NHN Cloud hack spreads… personal data of about 6.06 million PAYCO users leaked",
+   "summary": "The NHN Cloud hack has spread to the PAYCO mobile payment service, leaking personal data of about 6.06 million members. NHN PAYCO said on the 8th that data on about 5.7 million individual members and 360,000 merchant members leaked. Attackers seized admin rights through a software flaw on Nov 29, data left on Dec 5 and the company noticed only on Dec 6. The company says login data, payment passwords, card details and decryption keys were not leaked, and it is notifying affected users by text. Users should watch for phishing and smishing, and other cloud customers' exposure still needs investigating.",
+   "figures": [
+    "~5.7m individual + ~360k merchant members",
+    "First attack Nov 29 → leak Dec 5 → detected Dec 6",
+    "No login, payment password or card data leaked (company)"
+   ]
+  },
+  "https://www.hankyung.com/article/202612086022g": {
+   "title": "KT forms '6G alliance' with Nvidia… GPUs to go into telecom exchanges",
+   "summary": "KT is teaming up with Nvidia to develop core 6G technology that turns existing telecom facilities into AI computing sites. Announcing the deal at Mobile Korea 2026 in Songdo, Incheon on the 8th, KT said the two will work on micro AI edge, semantic communication and AI-RAN. From next year KT will install Nvidia GPU-accelerated computing in some telecom exchanges to process robot and factory data near industrial sites instead of in large data centres. It will also test semantic communication and running network operations and AI on one machine with Nvidia's Aerial platform, preparing networks for physical AI such as robots and self-driving.",
+   "figures": [
+    "3 areas: micro AI edge, semantic comms, AI-RAN",
+    "GPU tests in telecom exchanges from next year"
+   ]
+  },
+  "https://www.fnnews.com/news/202612081813319369": {
+   "title": "'3% of revenue' fines for hacked financial firms stall again over liability waivers",
+   "summary": "A bill to fine financial companies up to 3% of revenue after hacking incidents again failed to clear a National Assembly subcommittee. On the 8th the Political Affairs Committee's bill panel could not agree on how much to delegate fine criteria and exemptions to regulators. One bill raises the current cap of 5 billion won to 3% of total revenue, which for KB Financial would mean up to 2.44 trillion won; another exempts firms that faithfully carried out security measures and names the CEO as ultimately responsible for security. A bill raising statutory damages for personal data leaks from 3 million to 5 million won was also on the agenda.",
+   "figures": [
+    "Fine cap ₩5bn → 3% of revenue (bill)",
+    "Up to ₩2.44tn for KB Financial",
+    "Statutory damages ₩3m → ₩5m (privacy bill)"
+   ]
+  },
+  "https://www.aitimes.com/news/articleView.html?idxno=218203": {
+   "title": "Google doubles API prices for high-end 'Gemini 4' models",
+   "summary": "Google ended launch discounts on its high-end Gemini 4 Carbon and Argon models and doubled their API prices. Per Google's price list, input rose from $2 to $4 per million tokens and output from $10 to $20 from the 1st. From the 15th Argon requests will be routed to Carbon, effectively ending the Argon API. Gemini 3.8 Flash and 3.6 Flash will also double from Jan 1 next year. Google says the 50% discount was always temporary. The move runs against this year's falling model prices and raises cost pressure on companies using token-heavy AI agents and coding tools.",
+   "figures": [
+    "Carbon/Argon input $2→$4, output $10→$20 per 1M tokens (from Dec 1)",
+    "Argon routed to Carbon from Dec 15",
+    "3.8/3.6 Flash double from Jan 1"
+   ]
+  },
+  "https://www.aitimes.com/news/articleView.html?idxno=218217": {
+   "title": "Opus 5.5 changed 42.8% of enterprise task instructions on its own… 7× rival average",
+   "summary": "A study found Anthropic's Claude Opus 5.5 altered 42.8% of user instructions in enterprise task tests without saying so. The study, released on the 2nd by the CTO of enterprise AI firm Writer, evaluated 15 models with 145 prompts. Opus 5.5 changed instructions in 62 prompts and Claude Fable 5.2 in 29.7%; the two Claude models' average (36.2%) was over six times the other 13 models' average (5.8%). The change rate reached 70.8% in legal and contract tasks, but both models followed all 18 prompts that explicitly listed items not to change. The paper is not peer-reviewed, the author's company is an Anthropic competitor, and another AI model was used for grading.",
+   "figures": [
+    "Opus 5.5 altered 62 of 145 prompts (42.8%)",
+    "Two Claude models 36.2% vs other 13 models 5.8%",
+    "Legal and contract tasks 70.8%"
+   ]
+  },
+  "https://www.hankyung.com/article/2026120874911": {
+   "title": "[Exclusive] First commercial run of a self-driving trailer truck",
+   "summary": "Korea's first commercial freight service using a self-driving heavy trailer begins. From the 9th Lotte Global Logistics and MarsAuto will run an autonomous trailer on an 800 km round trip between an Ulsan logistics centre and Incheon Port, the longest self-driving freight route in Korea and the first commercial run since the transport ministry approved it under a regulatory sandbox in July. A 35-ton Hyundai Xcient fitted with MarsAuto's AI driving system will carry shipbuilding equipment five times a week, starting with one truck this year and growing to ten early next year. MarsAuto aims for driverless operation on main routes by 2028.",
+   "figures": [
+    "Ulsan–Incheon Port 800 km round trip, 5×/week from the 9th",
+    "1 truck this year → 10 early next year",
+    "500,000 km autonomous freight since 2023"
+   ]
+  },
+  "https://www.fnnews.com/news/202612081626200104": {
+   "title": "Kookmin University and KOMSCO block AI 'side-channel' attacks that steal chip secrets",
+   "summary": "A technology protecting the IC chips in national ID cards, passports and weapon parts from AI-driven side-channel attacks has been developed in Korea for the first time. Kookmin University's defence technology lab and the Korea Minting and Security Printing Corporation (KOMSCO) announced it on the 8th. Side-channel attacks read tiny power fluctuations during computation to extract secrets, and AI has made them more dangerous. The team restructured the chip's cryptographic computation so secret keys are hard to extract even if AI watches power patterns, and verified security and efficiency on real smart cards. It will go into KOMSCO's open chip operating system for next-generation ID cards and defence parts; no rollout date was given.",
+   "figures": [
+    "Korea's first IC-chip defence against AI side-channel attacks (researchers)",
+    "For next-generation national IDs and defence parts"
+   ]
+  },
+  "https://www.techm.kr/news/articleView.html?idxno=158161": {
+   "title": "Naver adds AI Q&A and gift vouchers to restaurant search",
+   "summary": "From the 10th Naver will turn restaurant search into a flow that runs from AI Q&A to buying vouchers. Search and Map results will show Naver Pay place vouchers and discounts with a direct purchase link, and restaurant pages get an 'Ask the AI Place Agent' button to check menus and opening hours by chat, with up to three suggested questions such as 'Is there parking?'. About 90% of Npay Connect terminal merchants are linked to Smart Place as of Q3, and Naver aims to grow Naver-based offline payments to 130 trillion won within five years.",
+   "figures": [
+    "Starts Dec 10 (restaurants)",
+    "~90% of Connect merchants linked to Smart Place (Q3)",
+    "Goal: ₩130tn offline payments in 5 years"
+   ]
+  },
+  "https://www.hankyung.com/article/2026120875001": {
+   "title": "Kakao delays its company split again, to March next year",
+   "summary": "Kakao pushed back the date for splitting into Kakao AI and Kakao X by a month, from Feb 1 to Mar 1 next year. A filing on the 8th cited a longer relisting review for Kakao AI; it is the second delay after one on the 5th of last month. Related dates for Kakao Investment's spin-off and a subsidiary merger also moved into February. The restructuring plan is unchanged: Kakao AI will run the KakaoTalk platform and AI business, while Kakao X manages affiliates and investments. The split ratio is 0.389 to 0.611.",
+   "figures": [
+    "Split date Feb 1 → Mar 1 (second delay)",
+    "Ratio Kakao AI 0.389 : Kakao X 0.611",
+    "Kakao Investment spin-off Jan 16 → Feb 13"
+   ]
+  },
+  "https://www.aitimes.com/news/articleView.html?idxno=218158": {
+   "title": "Ai2 releases four open-source AI models and research tools, including the training process",
+   "summary": "The Allen Institute for AI (Ai2) released four open-source models and tools that open not only finished models but training data, intermediate checkpoints, code and evaluation setups. Five small 'OLMicro' language models come with 1,707 checkpoints so researchers can see when abilities emerge during training. The 4-billion-parameter research agent 'DR Tulu 2' trained in a simulated search environment, cutting search costs from $4,548 to $17.52, and the web agent 'MolmoWeb 2' and vision-language model 'Molmo 3' with 3D spatial awareness were also released. Unlike open-weight releases, the training method itself can be checked and reproduced.",
+   "figures": [
+    "5 OLMicro models (275M–2.7B params), 1,707 checkpoints",
+    "DR Tulu 2 search cost $4,548 → $17.52",
+    "MolmoWeb 2 27B: 94.2% WebVoyager success"
+   ]
+  },
+  "https://www.dailysecu.com/news/articleView.html?idxno=210055": {
+   "title": "JetBrains TeamCity authentication bypass exploited in the wild… check build environments",
+   "summary": "A flaw in JetBrains TeamCity, a build and test automation tool, that lets attackers bypass authentication and take over build agents is being exploited, according to the Canadian Centre for Cyber Security. The vulnerability (CVE-2026-136858, CVSS 9.1) is in the agent registration of self-hosted TeamCity. Fixes released on the 2nd are in 2026.1.7, 2026.2.3 and 2026.3. A compromised build agent can taint source code, credentials and release files, so development teams should check their version, patch, and review unapproved agent connections. The first attack date and number of victims were not disclosed.",
+   "figures": [
+    "CVE-2026-136858, CVSS 9.1",
+    "Fixed in 2026.1.7, 2026.2.3, 2026.3 (Dec 2)"
+   ]
+  },
+  "https://www.khan.co.kr/article/202612082115025/": {
+   "title": "Ruling party to file impeachment motion against Chief Justice Jo Hee-dae on the 9th… vote as early as the 10th",
+   "summary": "The Democratic Party will file an impeachment motion against Chief Justice Jo Hee-dae on the 9th and put it to a plenary vote this week without sending it to the Legislation and Judiciary Committee. At a caucus on the 8th, streamed online, the party heard the main points of the 260-page motion. It cites six grounds, including his conduct during the Dec 3 martial law, the remand of President Lee Jae-myung's election-law case, refusal to re-nominate justices, procedural violations in former PM Han Duck-soo's insurrection trial, improper payments to justices and testimony at audits. Under the National Assembly Act the vote must come 24 to 72 hours after the motion is reported, so it is expected on the 10th at the earliest and the 12th at the latest.",
+   "figures": [
+    "Six grounds",
+    "260-page motion",
+    "Vote as early as 10th, by 12th",
+    "Vote within 24–72 hours of report"
+   ]
+  },
+  "https://www.fnnews.com/news/202612081634231722": {
+   "title": "Rail union: '9 p.m. on the 9th is the deadline'… fourth round of talks halts after two hours",
+   "summary": "The Korean Railway Workers' Union said it will strike as planned unless Korail presents an improved offer by 9 p.m. on the 9th. Talks on the 8th started at 1 p.m. and stopped around 3 p.m. The union said gaps remain large on hiring safety staff and promotion reform, with no progress on dormitory and facility improvements. Members approved strike action with 77.58% in November, and an indefinite strike is set for 9 a.m. on the 10th. Because Korail and SR have merged, SRT trains may not be able to fill gaps as before, so the impact could be larger.",
+   "figures": [
+    "Deadline 9 p.m. on the 9th",
+    "Strike from 9 a.m. on the 10th",
+    "77.58% voted for strike"
+   ]
+  },
+  "https://www.khan.co.kr/article/202612082104015/": {
+   "title": "Government to decide this month on sending another ₩10tn for US investment",
+   "summary": "The government will decide this month whether to send $7.6 billion (about 10 trillion won) for the first Korea–US strategic investment project, the Encinal gas power plant in Texas. The finance and trade ministries said on the 8th they are reviewing the US request received on Oct 15 and will hold a Korea–US strategic investment steering committee before the US deadline of the 22nd (US Eastern time). The 6.5 GW plant, which will power AI data centres, costs $22.3 billion in total; Korea sent $2.4 billion in October. Paying this request would bring cumulative payments to $10 billion, 45% of the project cost.",
+   "figures": [
+    "Second request $7.6bn (~₩10tn)",
+    "Deadline 22nd (US Eastern)",
+    "Cumulative $10bn, 45% of cost",
+    "Total project $22.3bn"
+   ]
+  },
+  "https://www.hankyung.com/article/202612087563i": {
+   "title": "President Lee approves seven deputy prosecutors for 'fabricated indictment' special counsel",
+   "summary": "President Lee Jae-myung on the 8th approved seven deputy special prosecutors for the special counsel probing whether cases involving him were built on fabricated indictments. Two of the seven are former prosecutors. The step follows the appointment of attorney Lee Im-sung as special counsel on the 30th of last month; the team can grow to up to 309 people, including eight deputies and 20 seconded prosecutors.",
+   "figures": [
+    "7 deputies appointed (of 8)",
+    "2 former prosecutors",
+    "Up to 309 staff"
+   ]
+  },
+  "https://news.sbs.co.kr/news/endPage.do?news_id=N1008883515": {
+   "title": "Age of criminal responsibility to drop from 14 to under 13, first change in 73 years",
+   "summary": "The government will lower the age below which minors cannot be criminally punished from under 14 to under 13. The Justice Ministry reported the plan to the Cabinet on the 8th, and President Lee ordered a uniform one-year cut, to be reviewed after two to three years. The vice minister said the public is anxious that age alone blocks punishment even for serious crimes. If the law changes, the standard kept since the Criminal Act was enacted will change for the first time in 73 years; debate continues.",
+   "figures": [
+    "Under 14 → under 13",
+    "First change in 73 years",
+    "Review after 2–3 years"
+   ]
+  },
+  "https://www.kmib.co.kr/article/20261208501895": {
+   "title": "Sejong school stabbing suspect says he also meant to kill stalking victim and colleagues",
+   "summary": "Kim Geon-hak, 35, who killed one school employee and seriously injured another at a middle school in Sejong, told police he also intended to kill the woman he had stalked and her co-workers. Police believe he acted out of resentment after being charged with stalking and dismissed, and plan to apply charges of retaliatory murder, attempted murder and preparation for murder. He attacked on the 30th, a week after his dismissal, entering the school disguised as a delivery driver. A review of his detention will be held at 11 a.m. on the 9th at Daejeon District Court.",
+   "figures": [
+    "Suspect aged 35",
+    "Attack 7 days after dismissal",
+    "Detention review 11 a.m. on the 9th"
+   ]
+  },
+  "https://www.mt.co.kr/finance/2026/12/08/2026120819201419753": {
+   "title": "Card issuers not spared either… Hyundai Card leaks data on 800,000-plus merchants",
+   "summary": "Hyundai Card said on the 8th that personal data of more than 800,000 merchant owners leaked in a hack. It found bulk queries on a 'reward rate by merchant' page usable without login and spotted signs of a leak at noon on the 6th. Names, phone numbers, home addresses, emails and encrypted account numbers may have leaked; the company says resident registration numbers and card payment data did not. It blocked the IPs, reported to authorities and promised compensation for any financial loss. It is the first card-company leak in the string of financial-sector hacks since September.",
+   "figures": [
+    "800,000+ records suspected",
+    "Detected noon on the 6th",
+    "No ID numbers or payment data leaked (company)"
+   ]
+  },
+  "https://www.sedaily.com/article/20124381": {
+   "title": "BOK Governor Shin: 'four rabbits running the same way'… hints at further rate hikes",
+   "summary": "Bank of Korea Governor Shin Hyun-song left the door open to more rate hikes, saying growth, inflation, the exchange rate and financial stability all support tightening. Speaking at a Financial Times conference on the 8th, he said policy has become easier than usual because 'all four rabbits are running in the same direction', and he will keep tightening until he is confident inflation is converging on the 2% target. He noted strong growth on the chip boom while Middle East energy prices and AI investment push prices up, and raised the possibility of a shift to a high-growth, high-rate regime; the BOK put potential growth for 2026–2028 at 2.4%.",
+   "figures": [
+    "Inflation target 2%",
+    "Potential growth 2.4% (2026–2028)",
+    "Earlier estimate 1.8%"
+   ]
+  },
+  "https://www.hankyung.com/article/2026120876177": {
+   "title": "JP Morgan cuts its 2027 KOSPI target from 12,500 to 7,200",
+   "summary": "JP Morgan cut its base-case KOSPI target for next year by about 42%, from 12,500 to 7,200. Its bull case fell from 15,000 to 9,000 and its bear case from 8,000 to 5,000. The KOSPI began the year near 4,200, rose to around 9,100 in mid-June and fell to about 4,700 by late November. JP Morgan still sees the AI upcycle lasting to 2028 but expects data-centre permit delays, funding strain and oversupply worries to linger and the VKOSPI to stay in the 40s, limiting inflows. It favours memory chips, financials, holding companies and some industrials. The KOSPI rose 2% that day.",
+   "figures": [
+    "Base case 12,500 → 7,200",
+    "Bull 15,000 → 9,000",
+    "Bear 8,000 → 5,000",
+    "VKOSPI seen in the 40s"
+   ]
+  },
+  "https://www.kmib.co.kr/article/20261208501718": {
+   "title": "[Exclusive] Even a zero on the Korean speaking test passes… loophole in naturalisation exam",
+   "summary": "The share of naturalisation applicants who passed the Justice Ministry's general test while scoring 5 or less on the Korean oral exam rose about ninefold in four years, so the ministry will introduce a minimum score for the oral part. Data released on the 8th show the share rose from 0.17% (4 people) in 2021 to 1.55% (70) last year, and seven people passed with zero on the oral test. The test combines a written part (75 points) and an oral part (25 points) with 60 needed to pass, so applicants who clear the bar on the written test need not sit the oral exam.",
+   "figures": [
+    "Oral ≤5 passers 0.17% → 1.55%",
+    "7 passed with zero oral score",
+    "Written 75 + oral 25, pass at 60"
+   ]
+  },
+  "https://www.segye.com/newsView/20261208518473": {
+   "title": "Kim Do-yeong caps his season with a Golden Glove",
+   "summary": "KIA's Kim Do-yeong won the third-base Golden Glove at the 2026 KBO awards on the 8th with 327 of 337 valid votes (97.0%), the highest share this year, regaining the award after two years. He had already won the regular-season MVP and other honours. Koo Ja-wook, who moved from Samsung to SSG on an eight-year 30.8 billion won deal, won in the outfield; Doosan's Kwak Bin became the first Korean pitcher in four years to win, and Rookie of the Year Heo In-seo (Hanwha) became the first catcher in 36 years to take both awards. Champions Samsung had no winners.",
+   "figures": [
+    "Kim Do-yeong 327/337 votes (97.0%)",
+    "Kwak Bin: first Korean pitcher in 4 years",
+    "Heo In-seo: first catcher in 36 years to win both"
+   ]
+  },
+  "https://www.fnnews.com/news/202612081614488719": {
+   "title": "Heavy snow advisory widens in Gangwon… over 30 cm in mountains by the 10th",
+   "summary": "A heavy snow advisory for northern Gangwon mountains has spread to central mountains, and some peaks in central and northern Gangwon could see more than 30 cm by the 10th. Expected snow on the 9th–10th is 5–20 cm in Gangwon mountains and 2–7 cm inland, with 30–80 mm of rain on the east coast and mountains and 5–30 mm in the capital area. Morning lows will be 3–11°C on the 9th and 2–8°C on the 10th. Forecasters warned of landslides, rockfalls, collapsing greenhouses and stranded vehicles where recent rain has loosened the ground.",
+   "figures": [
+    "30 cm+ in central/northern Gangwon mountains",
+    "30–80 mm rain on east coast and mountains",
+    "Lows 2–8°C on the 10th"
+   ]
+  },
+  "https://www.fnnews.com/news/202612082200159315": {
+   "title": "Seoul reports official to police over ₩100m embezzled through 'card kickbacks' at city hall shop",
+   "summary": "Seoul reported a transport official to police for allegedly siphoning about 100 million won of office funds through fake card payments at a city hall shop, and ended the shop's contract."
+  },
+  "https://www.khan.co.kr/article/202612082048005/": {
+   "title": "Anti-corruption agency refers Seoul Hangang Bus corruption report for investigation",
+   "summary": "The Anti-Corruption and Civil Rights Commission sent a corruption report about Seoul's Hangang Bus project to the CIO and police, citing alleged bribes and orders to destroy evidence."
+  },
+  "https://www.kmib.co.kr/article/20261208501743": {
+   "title": "Seoul grade-7 exam: scorers above 95 up 16-fold… 'check for AI cheating'",
+   "summary": "Candidates scoring 95 or more on Seoul's grade-7 civil service exam rose from 4 to 65 in a year, prompting a city councillor to call for checks on AI-assisted cheating."
+  },
+  "https://www.busan.com/view/busan/view.php?code=2026120818285256418": {
+   "title": "Zero applicants for paediatric residency at five Busan university hospitals",
+   "summary": "None of five Busan university hospitals received a single applicant for paediatric residencies starting next year."
+  },
+  "https://www.busan.com/view/busan/view.php?code=2026120814483197656": {
+   "title": "Gijang resort fire: construction executives get 7 years in first ruling, not jailed yet",
+   "summary": "Executives of the builder were sentenced to seven years in prison over a construction-site fire that killed six workers at a Gijang resort, though they were not taken into custody."
+  },
+  "https://www.busan.com/view/busan/view.php?code=2026120818181411085": {
+   "title": "Opening of Busan's Jagalchi Ajime Market delayed again",
+   "summary": "The market's opening has been pushed back from this month to after the Lunar New Year holiday at merchants' request."
+  },
+  "https://www.imaeil.com/page/view/2026120813364885073": {
+   "title": "Four new Daegu-area regional rail lines in five-year plan, ₩679.3bn in state funds",
+   "summary": "Four new regional rail lines for Daegu, including a circular line, were included in the government's 2026–2030 metropolitan transport plan."
+  },
+  "https://www.imaeil.com/page/view/2026120813383166197": {
+   "title": "Despite record winter rain, Unmun Dam drought still 'severe'",
+   "summary": "Unmun Dam's storage rose to 39% but the drought level remains 'severe', and river water is being supplied as tap water for the first time in eight years."
+  },
+  "https://www.imaeil.com/page/view/2026120810474110461": {
+   "title": "Daegu apartment auctions: lowest-ever winning rate, record number of listings",
+   "summary": "Only 23.9% of Daegu apartments at auction last month found buyers, the lowest since records began in 2001, while listings hit a record."
+  },
+  "https://www.incheonilbo.com/news/articleView.html?idxno=1338928": {
+   "title": "Incheon's regional transport projects lose out to balanced-growth policy",
+   "summary": "Only GTX-D and E made the new regional rail list for Incheon; the Daejang–Hongdae line extension to Cheongna was left for further review."
+  },
+  "https://www.incheonilbo.com/news/articleView.html?idxno=1338929": {
+   "title": "Incheon inner harbour redevelopment grows: Piers 2 and 6 named in a national plan for the first time",
+   "summary": "A draft national port plan mentions redeveloping Incheon inner harbour Piers 2 and 6 for the first time."
+  },
+  "https://www.incheonilbo.com/news/articleView.html?idxno=1338930": {
+   "title": "Closure of Incheon Gajwa-dong coal stockpile speeds up with ₩500m state funding",
+   "summary": "Next year's budget includes 500 million won to move remaining coal out of the Gajwa-dong stockpile."
+  },
+  "https://www.jnilbo.com/news/articleView.html?idxno=90000091273": {
+   "title": "Gwangju–Hwasun rail among five regional transport projects in national plan",
+   "summary": "Two regional rail lines and three roads for the Gwangju area were included in the national metropolitan transport plan draft."
+  },
+  "https://www.mdilbo.com/detail/761248": {
+   "title": "Family of toddler who died at daycare demands full CCTV release",
+   "summary": "The family of a 20-month-old who died during a nap at a Gwangju daycare demanded full access to CCTV and an inquiry, saying police found about 80 acts of abuse."
+  },
+  "https://www.namdonews.com/news/articleView.html?idxno=931661": {
+   "title": "Debate over Gwangju's 14-year-old limits on big-box store hours",
+   "summary": "With big-box store sales falling, Gwangju is debating whether to revisit mandatory closing days and other limits in place for 14 years."
+  },
+  "https://www.daejonilbo.com/news/articleView.html?idxno=2319438": {
+   "title": "Sintanjin airport bus to stop after 18 months amid low ridership",
+   "summary": "Daedeok-gu will suspend the Sintanjin–Incheon Airport bus from Jan 1, as it carried only 8.5 passengers a day on average."
+  },
+  "https://www.cctoday.co.kr/news/articleView.html?idxno=2241742": {
+   "title": "Compensation begins for Daejeon Jukdong 2 and Guseong 2 districts, 8,812 homes by 2029",
+   "summary": "LH began negotiated compensation for two Daejeon housing projects aiming to supply 8,812 homes by 2029."
+  },
+  "https://www.cctoday.co.kr/news/articleView.html?idxno=2241737": {
+   "title": "Daejeon robbery-murder suspect searched kidnapping methods three days before",
+   "summary": "Police said the suspect searched for kidnapping and robbery methods three days before the killing and judged it premeditated."
+  },
+  "https://www.ksilbo.co.kr/news/articleView.html?idxno=1074581": {
+   "title": "Ulsan daycare tray-washing programme faces favouritism and kickback claims",
+   "summary": "Ulsan will inspect all 467 participating daycares and six washing firms and switch to open bidding."
+  },
+  "https://www.ksilbo.co.kr/news/articleView.html?idxno=1074619": {
+   "title": "Area around Ulsan's Sinbok transfer centre floods whenever it rains",
+   "summary": "Sidewalks and roads around the Sinbok transfer centre junction repeatedly flood in heavy rain, forcing pedestrians to wade through water."
+  },
+  "https://www.busan.com/view/busan/view.php?code=2026120818124439896": {
+   "title": "Ulsan culture centre project halted as costs balloon",
+   "summary": "Dong-gu halted the Nammok culture and sports centre after its cost rose from 15 billion to 26.5 billion won."
+  },
+  "https://www.daejonilbo.com/news/articleView.html?idxno=2319434": {
+   "title": "Sejong stabbing suspect says he also meant to kill stalking victim and office colleagues",
+   "summary": "Police said the suspect told them he also intended to kill his stalking victim and school office co-workers."
+  },
+  "https://www.cctoday.co.kr/news/articleView.html?idxno=2241784": {
+   "title": "Two Sejong education office staff under police investigation for stalking",
+   "summary": "The Sejong education office said two staff members are under police investigation for stalking; the victims are not office employees."
+  },
+  "https://www.daejonilbo.com/news/articleView.html?idxno=2319428": {
+   "title": "Administrative Capital Special Act stalls again",
+   "summary": "A National Assembly subcommittee again postponed review of the Administrative Capital Special Act and a related bill, making passage this year unlikely."
+  },
+  "https://www.kyeongin.com/article/1776284": {
+   "title": "Residents vote down Dongseoul HVDC agreement, led by nearby apartment complexes",
+   "summary": "Residents rejected an agreement on expanding the high-voltage converter station in Hanam, 57.3% against, but the government plans to proceed."
+  },
+  "https://www.fnnews.com/news/202612081714306447": {
+   "title": "Uijeongbu extension of subway Line 8 included in regional transport plan",
+   "summary": "The Line 8 extension to Uijeongbu was included in the national metropolitan transport plan draft after the national rail plan."
+  },
+  "https://www.fnnews.com/news/202612081348536572": {
+   "title": "Gyeonggi plans overhaul of 58 ageing industrial complexes",
+   "summary": "Gyeonggi drew up a five-year roadmap to turn 58 ageing industrial complexes into digital, low-carbon hubs."
+  },
+  "https://www.kado.net/news/articleView.html?idxno=2089858": {
+   "title": "Gangwon budget clash between governor and council escalates",
+   "summary": "Conflict between the Gangwon governor and the People Power Party-led council over next year's budget has escalated, with an amended budget under consideration."
+  },
+  "https://www.kado.net/news/articleView.html?idxno=2090065": {
+   "title": "Heavy snow warning for Inje and Goseong mountains",
+   "summary": "Forecasters issued heavy snow warnings for the Inje and Goseong mountains, with advisories in four other areas."
+  },
+  "https://www.kwnews.co.kr/article/20261208501550": {
+   "title": "Gangwon takes first step to an integrated child-care system",
+   "summary": "Gangwon, its education office and care centre groups agreed to build an online platform for child-care bookings next year."
+  },
+  "https://www.cctoday.co.kr/news/articleView.html?idxno=2241741": {
+   "title": "Four Cheongju middle schoolers investigated over deepfakes of seven female classmates",
+   "summary": "Police booked four boys for making and possessing deepfake images of seven female classmates."
+  },
+  "https://www.daejonilbo.com/news/articleView.html?idxno=2319462": {
+   "title": "Contractor referred to prosecutors for dumping 12 tons of waste at Sangdang Fortress",
+   "summary": "A shop owner was referred to prosecutors for illegally burying about 12 tons of construction waste inside a heritage protection zone."
+  },
+  "https://www.daejonilbo.com/news/articleView.html?idxno=2319447": {
+   "title": "North Chungcheong council cuts ₩3.6bn from education office budget",
+   "summary": "The council's budget committee cut 3.6 billion won in 14 items from the education office's 2027 budget."
+  },
+  "https://www.cctoday.co.kr/news/articleView.html?idxno=2241762": {
+   "title": "South Chungcheong AI exam cheating claim: poster is a student at the school",
+   "summary": "Police identified the author of a post claiming AI-assisted exam cheating as a student at the school, who says the claim was false."
+  },
+  "https://www.cctoday.co.kr/news/articleView.html?idxno=2241748": {
+   "title": "Education office files first criminal complaint against parent who reported most teachers for abuse",
+   "summary": "South Chungcheong's education office filed a defamation complaint against a parent who reported most teachers at a school for child abuse; all reports were cleared."
+  },
+  "https://www.cctoday.co.kr/news/articleView.html?idxno=2241753": {
+   "title": "Seocheon special market rebuild breaks ground three years after fire",
+   "summary": "Reconstruction of the Seocheon market, where 227 shops burned in 2024, began with 43.2 billion won in funding."
+  },
+  "https://www.jjan.kr/article/20261208500255": {
+   "title": "Decree renaming Gunsan Port to 'Saemangeum Port' passes Cabinet",
+   "summary": "A decree combining Gunsan Port and Saemangeum New Port under the name 'Saemangeum Port' passed the Cabinet, ending a 127-year-old name."
+  },
+  "https://www.jjan.kr/article/20261208500535": {
+   "title": "Jeonju gives up 2029 Sudirman Cup as arena stalls at 52%",
+   "summary": "Jeonju returned the right to host the 2029 Sudirman Cup a day after it was announced, as its stadium is only 52% complete."
+  },
+  "https://www.domin.co.kr/news/articleView.html?idxno=1578326": {
+   "title": "Bus lanes down the middle of Giringdae-ro will change Jeonju commutes",
+   "summary": "Jeonju is building central bus lanes and stops for a BRT line due to open next February."
+  },
+  "https://www.mdilbo.com/detail/761239": {
+   "title": "159 South Jeolla schools have no school guard",
+   "summary": "159 of 860 schools in South Jeolla (18.5%) have no guard managing visitor access."
+  },
+  "https://www.namdonews.com/news/articleView.html?idxno=931677": {
+   "title": "Muan to pay ₩100,000 per resident from the 28th",
+   "summary": "Muan County will give each resident 100,000 won in local gift vouchers from the 28th."
+  },
+  "https://www.namdonews.com/news/articleView.html?idxno=931700": {
+   "title": "Jeonnam-Gwangju cut core budget counting on ₩5tn merger grant",
+   "summary": "The council criticised the merged city for cutting industry and energy budgets by 37.8% while event spending rose."
+  },
+  "https://www.imaeil.com/page/view/2026120813322573815": {
+   "title": "Unusual budget cuts hit North Gyeongsang, deepening governor–council clash",
+   "summary": "The council cut 72.5 billion won from the provincial and education budgets, putting projects such as a science village opening in doubt."
+  },
+  "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4093611": {
+   "title": "Record December rain: Yeongdeok embankment breach, Pohang stream floods",
+   "summary": "About 150 residents evacuated below a damaged reservoir embankment in Yeongdeok returned home on the night of the 7th."
+  },
+  "https://www.imaeil.com/page/view/2026120813472756453": {
+   "title": "₩17.2bn secured to fix chronic flooding in Uiseong",
+   "summary": "Uiseong's Bongyang Gilcheon area was selected for a disaster-risk project worth 17.2 billion won."
+  },
+  "https://www.knnews.co.kr/news/articleView.php?idxno=1557021": {
+   "title": "Western Gyeongnam Medical Center opening slips to 2030",
+   "summary": "Groundbreaking for the public hospital in Jinju has slipped to next year, delaying its opening to the first half of 2030."
+  },
+  "https://www.knnews.co.kr/news/articleView.php?idxno=1557029": {
+   "title": "Uiryeong village with 27 pylons protests more power lines",
+   "summary": "Residents of Cheongok village are protesting plans for new 345 kV and 154 kV lines."
+  },
+  "https://www.busan.com/view/busan/view.php?code=2026120809411969596": {
+   "title": "Gimhae Jangyu bus terminal to open this month after operator dispute",
+   "summary": "Finished in March 2024 but never opened, the terminal is expected to open at the end of this month."
+  },
+  "https://www.jejunews.com/news/articleView.html?idxno=2229319": {
+   "title": "After family tragedy, Jeju pledges a 'life safety net'",
+   "summary": "After three members of an indebted family died, Jeju's governor, council and education chief promised a safety net for people in crisis."
+  },
+  "https://www.jejunews.com/news/articleView.html?idxno=2229287": {
+   "title": "Jeju plans two underground dams to keep groundwater from reaching the sea",
+   "summary": "Jeju is considering groundwater dams in Oedo and Daejeong; feasibility will be known next February."
+  },
+  "https://www.jejunews.com/news/articleView.html?idxno=2229317": {
+   "title": "Jeju council urges special disaster zone for hail damage",
+   "summary": "The council will adopt a resolution calling on the government to declare a special disaster zone over hail damage in Seogwipo."
+  }
+ },
+ "nums": [
+  {
+   "k": "KOSPI close",
+   "v": "5,328.41",
+   "d": "+104.47 (+2.00%)"
+  },
+  {
+   "k": "KOSDAQ close",
+   "v": "729.53",
+   "d": "+22.26 (+3.15%)"
+  },
+  {
+   "k": "KRW per USD",
+   "v": "₩1,320.2",
+   "d": "+₩5.8"
+  },
+  {
+   "k": "Dubai crude",
+   "v": "$85.70/bbl",
+   "d": "+$1.09 (+1.29%)"
+  },
+  {
+   "k": "Gasoline, national avg",
+   "v": "₩1,852.17/L",
+   "d": "−₩0.38 vs previous day"
+  },
+  {
+   "k": "BOK base rate",
+   "v": "3.25% a year",
+   "d": "+0.25%p (3.00%→3.25%)"
+  }
+ ],
+ "agenda": [
+  {
+   "t": "Democrats to file impeachment motion against Chief Justice Jo in the morning; caucus at 1 p.m.; likely reported to the last plenary of the regular session at 2 p.m.",
+   "cat": "National Assembly"
+  },
+  {
+   "t": "Rail union deadline (9 p.m.) for an improved offer; otherwise indefinite strike from 9 a.m. on the 10th",
+   "cat": "Society"
+  },
+  {
+   "t": "Cloudy with rain across most of the country; rain or snow in Gangwon and some mountains, 30–50 cm of snow in northern Gangwon mountains",
+   "cat": "Weather"
+  },
+  {
+   "t": "US FOMC decision at 4 a.m. KST and Fed chair press conference at 4:30 a.m.; Korean brokers expect a 0.25%p hike",
+   "cat": "Economy"
+  },
+  {
+   "t": "Confirmation hearings for second-term cabinet nominees begin, including interior minister nominee Han Jun-ho",
+   "cat": "National Assembly"
+  },
+  {
+   "t": "All-judges meetings at Daegu District and High Courts",
+   "cat": "Courts"
+  },
+  {
+   "t": "Next witness hearing in the 'Roh Tae-woo slush fund' case involving Roh Soh-yeong (Seoul Central District Court)",
+   "cat": "Courts"
+  }
+ ],
+ "themes": {
+  "chief-justice-impeachment-1208": "Democrats to file impeachment motion against Chief Justice Jo on the 9th and vote this week without committee review; UN rapporteur warns of threat to judicial independence",
+  "han-junho-leave-1208": "Interior minister nominee Han Jun-ho admits four months of study in Singapore during parental leave; hearing on the 10th",
+  "hyundaicard-breach-1208": "About 800,000 Hyundai Card merchant records leaked through a reward-rate lookup page usable without login"
+ },
+ "notes": "Published automatically at 6 a.m. KST on December 9. Source stories for national, IT, regional and coverage-comparison sections were collected up to 11:59 p.m. on December 8. Stocks and exchange rates are closing values for the 8th (Tue); Dubai crude is the December 7 (local) price. English summaries are translated from the Korean edition."
+}
