@@ -280,22 +280,22 @@
   "선관위 특검": "NEC special counsel probe",
   "무안공항 참사": "Muan Airport air disaster",
   "이재명 대통령 재판": "President Lee Jae-myung's trials",
-  "진행 중": "Ongoing",
-  "원인 조사·전문 분석 진행": "Cause investigation under way",
-  "다음 기일 미정": "Next hearing not set",
-  "추적 중": "Tracking",
   "빠른 메뉴": "Quick menu",
   "지면 바로가기": "Jump to section",
-  "전체 숫자 보기": "See all numbers"
+  "전체 숫자 보기": "See all numbers",
+  "추적 중": "Tracking",
+  "진행 중": "Ongoing",
+  "원인 조사·전문 분석 진행": "Cause under investigation",
+  "다음 기일 미정": "Next date not set"
  },
  "patterns": [
   [
    "^· 진행 기록 (\\d+)건 · 관련 기사 (\\d+)건$",
-   "· $1 updates · $2 stories"
+   "· $1 updates · $2 related stories"
   ],
   [
    "^진행 기록 (\\d+)건 · 관련 기사 (\\d+)건$",
-   "$1 updates · $2 stories"
+   "$1 updates · $2 related stories"
   ],
   [
    "^(\\d+)개 기사 · 제목과 링크만 싣습니다$",
