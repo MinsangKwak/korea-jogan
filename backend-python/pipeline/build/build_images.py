@@ -3,7 +3,8 @@
 사용: python backend-python/pipeline/build/build_images.py [--cache 이전 images.json]
 - 사진 파일은 내려받거나 다시 호스팅하지 않는다. 언론사가 공유용으로 내건 주소만 적는다.
 - 원문 페이지는 robots.txt가 허용할 때만 한 번 읽고, 앞부분(meta가 있는 head)만 본다.
-- 같은 호를 이미 모은 캐시가 있으면 새 기사만 읽는다. 배포가 하루 여러 번이어도 원문 요청은 하루 한 번꼴이다.
+- 직전 배포의 images.json을 캐시로 받아 새 주소만 읽는다. 배포가 하루 여러 번이어도 원문 요청은 새 기사 수만큼이다.
+- 이슈 추적(trackers.json) 관련 기사 주소도 함께 모아 /topics/ 사진 칸에 쓴다.
 - 사진을 못 찾은 기사는 화면이 기하학 패턴 그림을 대신 그린다.
 """
 from __future__ import annotations
@@ -90,9 +91,19 @@ def article_urls(issue: dict) -> list[str]:
     return list(dict.fromkeys(urls))
 
 
-def collect(issue: dict, cache: dict | None = None, fetch=get) -> dict:
-    known = (cache or {}).get("images", {}) if (cache or {}).get("date") == issue["date"] else {}
-    urls = article_urls(issue)
+def tracker_urls(trackers: dict | None, per_item: int = 50) -> list[str]:
+    """이슈 추적 사안의 관련 기사 원문 주소(최근 순). 목록·상세의 사진 칸이 쓴다."""
+    urls = []
+    for item in (trackers or {}).get("items", []):
+        links = sorted((link for link in item.get("links", []) if isinstance(link, dict)), key=lambda row: str(row.get("date", "")), reverse=True)
+        urls += [str(link.get("url") or "") for link in links[:per_item] if str(link.get("url") or "").startswith("https://")]
+    return list(dict.fromkeys(urls))
+
+
+def collect(issue: dict, cache: dict | None = None, fetch=get, extra: list[str] | None = None) -> dict:
+    # 원문 대표 사진은 날짜와 상관없이 그대로라 지난 배포 결과를 모두 다시 쓴다(새 주소만 읽는다)
+    known = (cache or {}).get("images", {})
+    urls = list(dict.fromkeys(article_urls(issue) + list(extra or [])))
     todo = [url for url in urls if url not in known]
     robots = Robots(fetch)
     hosts = sorted({urllib.parse.urlsplit(url).netloc for url in todo})
@@ -135,9 +146,11 @@ def main(argv: list[str] | None = None) -> int:
             cache = json.loads(args.cache.read_text(encoding="utf-8"))
         except ValueError:
             cache = None
-    result = collect(latest_issue(), cache)
+    trackers_path = PUBLIC / "data" / "trackers.json"
+    trackers = json.loads(trackers_path.read_text(encoding="utf-8")) if trackers_path.exists() else None
+    result = collect(latest_issue(), cache, extra=tracker_urls(trackers))
     args.output.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"{result['date']}호 기사 {result['checked']}건 중 원문 사진 {len(result['images'])}건")
+    print(f"{result['date']}호 기사·이슈 추적 주소 {result['checked']}건 중 원문 사진 {len(result['images'])}건")
     return 0
 
 
