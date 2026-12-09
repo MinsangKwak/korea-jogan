@@ -67,10 +67,15 @@ document.addEventListener('auxclick', countSourceOpen);
       const line = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topic-tabs-top')) || 120) + 80;
       let current = 0;
       targets.forEach((target, index) => { if (target.getBoundingClientRect().top <= line) current = index; });
+      if (tabs[current].hasAttribute('aria-current')) return;
       tabs.forEach((tab, index) => {
         if (index === current) tab.setAttribute('aria-current', 'location');
         else tab.removeAttribute('aria-current');
       });
+      // 칩 줄이 넘치는 좁은 화면에서는 지금 칩이 보이도록 줄만 옆으로 민다
+      const list = tabs[current].parentElement;
+      const chip = tabs[current];
+      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: chip.offsetLeft - list.offsetLeft - 16, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     };
     let queued = false;
     window.addEventListener('scroll', () => {
@@ -124,23 +129,26 @@ document.addEventListener('auxclick', countSourceOpen);
   const boxes = [...document.querySelectorAll('[data-photo]')];
   const usable = (src) => { try { return new URL(src).protocol === 'https:'; } catch { return false; } };
   if (boxes.length) {
+    // 사진 목록과 사진이 오는 동안은 칸에 도는 고리와 빛 띠를 보인다
+    for (const box of boxes) box.classList.add('is-waiting');
+    const settle = (box) => box.classList.remove('is-waiting');
     fetch('/data/images.json').then((response) => (response.ok ? response.json() : null)).then((data) => {
       const images = data?.images || {};
       for (const box of boxes) {
         const src = box.dataset.photo.split(' ').map((url) => images[url]).find((value) => value && usable(value));
-        if (!src) continue;
+        if (!src) { settle(box); continue; }
         const img = document.createElement('img');
         img.className = 'topic-photo__img';
         img.alt = '';
         img.loading = 'lazy';
         img.decoding = 'async';
         img.referrerPolicy = 'no-referrer';
-        img.addEventListener('error', () => img.remove(), { once: true });
-        img.addEventListener('load', () => box.classList.add('has-photo'), { once: true });
+        img.addEventListener('error', () => { img.remove(); settle(box); }, { once: true });
+        img.addEventListener('load', () => { box.classList.add('has-photo'); settle(box); }, { once: true });
         img.src = src;
         box.append(img);
       }
-    }).catch(() => { /* 사진 목록이 없으면 무늬 칸으로 둔다 */ });
+    }).catch(() => { boxes.forEach(settle); /* 사진 목록이 없으면 무늬 칸으로 둔다 */ });
   }
 }
 

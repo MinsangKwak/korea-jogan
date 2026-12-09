@@ -515,13 +515,43 @@ html.top-on .quick { inset-block-end: calc(max(var(--space-6), env(safe-area-ins
 @keyframes nudge-down { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 
 /* PC에서는 기사 창을 넓게 쓴다 */
+/* 좁은 화면 순서: 분야·닫기 → 제목 → 출처·날짜 → 사진 → 본문 */
+.article__main { display: contents; }
+.article__top { order: 0; } .kms-dialog__title { order: 1; } .article__meta { order: 2; } .article__art { order: 3; }
+.article__text { order: 4; } #artFigs { order: 5; } .kms-dialog__actions { order: 6; }
+/* PC: 왼쪽 사진, 오른쪽 내용. 창 자체는 스크롤하지 않고 내용 칸만 넘친 만큼 움직인다 */
 @media (min-width: 1024px) {
-  .kms-dialog { width: min(64rem, calc(100% - var(--space-16))); }
-  .article__art { aspect-ratio: 21 / 9; }
+  .kms-dialog.article { width: min(72rem, calc(100% - var(--space-16))); height: min(42rem, calc(100dvh - var(--space-16))); overflow: hidden; }
+  .article .article__body { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0; height: 100%; padding: 0; }
+  .article .article__art { order: 0; aspect-ratio: auto; height: 100%; border-radius: 0; }
+  .article .article__art img { object-position: center; }
+  .article .article__main { display: flex; flex-direction: column; gap: var(--space-4); min-height: 0; padding: 0 var(--space-8) var(--space-6); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .article .article__top { margin: 0 calc(var(--space-8) * -1); padding: var(--space-5, 1.25rem) var(--space-8) var(--space-2); }
+  .article .kms-dialog__actions { margin-top: auto; }
 }
+/* 창이 열려 있으면 뒤 페이지는 움직이지 않는다 */
+html.dlg-open { overflow: hidden; }
+.kms-search { overflow: hidden; overscroll-behavior: contain; }
+.kms-search__popular { overflow: hidden; }
+.kms-search__chips .chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kms-search__themes { display: grid; gap: var(--space-1); margin: 0 0 var(--space-4); padding: 0; list-style: none; }
+.kms-search__themes a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-height: var(--tap); padding: 0 var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-box); color: var(--color-text); font-weight: 700; text-decoration: none; transition: background .15s ease, border-color .15s ease, transform .15s ease; }
+.kms-search__themes a:hover { background: var(--color-brand-subtle); border-color: var(--color-brand-text); transform: translateX(2px); }
+.kms-search__themes span { flex: none; padding: 1px var(--space-2); border-radius: var(--radius-pill); background: var(--color-brand-subtle); color: var(--color-brand-text); font-size: var(--text-xs); }
+.kms-search__results > li { animation: lead-in .25s ease both; }
 /* 기사 창·검색 창이 열릴 때 살짝 떠오른다 */
-.kms-dialog[open] { animation: dlg-in .28s cubic-bezier(.2, .9, .3, 1.1) both; }
-.kms-dialog[open]::backdrop { animation: fade-in .25s ease both; }
+.kms-dialog[open], .kms-search[open] { animation: dlg-in .32s cubic-bezier(.2, .9, .3, 1.15) both; }
+.kms-dialog[open]::backdrop, .kms-search[open]::backdrop { animation: fade-in .25s ease both; }
+.kms-dialog.is-closing, .kms-search.is-closing { animation: dlg-out .2s ease both; }
+.kms-dialog.is-closing::backdrop, .kms-search.is-closing::backdrop { animation: fade-out .2s ease both; }
+@keyframes dlg-out { to { opacity: 0; transform: translateY(12px) scale(.97); } }
+@keyframes fade-out { to { opacity: 0; } }
+/* 기사 창 안 사진과 글은 차례로 들어온다 */
+.kms-dialog[open] .article__art { animation: art-in .5s cubic-bezier(.2, .9, .3, 1) both; }
+.kms-dialog[open] .kms-dialog__title, .kms-dialog[open] .article__meta, .kms-dialog[open] .article__text { animation: lead-in .4s ease both; }
+.kms-dialog[open] .article__meta { animation-delay: .05s; }
+.kms-dialog[open] .article__text { animation-delay: .1s; }
+@keyframes art-in { from { opacity: 0; transform: scale(1.04); } }
 @keyframes dlg-in { from { opacity: 0; transform: translateY(16px) scale(.97); } }
 @keyframes fade-in { from { opacity: 0; } }
 
@@ -543,8 +573,20 @@ html.top-on .quick { inset-block-end: calc(max(var(--space-6), env(safe-area-ins
 #regions .reg-lead.is-summary { animation: lead-in .35s ease both; }
 @keyframes lead-in { from { opacity: 0; transform: translateY(6px); } }
 
+/* 사진 불러오는 동안: 빛 띠가 지나가고 가운데 고리가 돈다. 사진이 오면 흐려졌다 선명해지며 나타난다 */
+.photo .photo-img { opacity: 0; filter: blur(8px); transform: scale(1.02); transition: opacity .45s ease, filter .6s ease, transform .6s ease; }
+.photo .photo-img.is-loaded { opacity: 1; filter: none; transform: none; }
+.photo::before, .photo::after { content: ""; position: absolute; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
+.photo::before { inset: 0; background: linear-gradient(100deg, transparent 20%, color-mix(in srgb, #fff 16%, transparent) 50%, transparent 80%) no-repeat; background-size: 220% 100%; animation: shimmer 1.4s linear infinite; }
+.photo::after { inset-block-start: calc(50% - 14px); inset-inline-start: calc(50% - 14px); width: 28px; height: 28px; border: 3px solid color-mix(in srgb, #fff 25%, transparent); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
+html.photos-wait .photo::before, html.photos-wait .photo::after, .photo:has(.photo-img:not(.is-loaded))::before, .photo:has(.photo-img:not(.is-loaded))::after { opacity: 1; }
+@keyframes shimmer { from { background-position: 130% 0; } to { background-position: -130% 0; } }
+@keyframes spin { to { transform: rotate(1turn); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .next-desk::before, .next-desk::after, .next-desk__t > span, .lead__art > .photo, .kms-dialog[open], .kms-dialog[open]::backdrop, #regions .reg-lead.is-summary,
+  .photo::before, .photo::after { animation: none; }
+  .photo .photo-img { transition: none; filter: none; transform: none; }
+  .next-desk::before, .next-desk::after, .next-desk__t > span, .lead__art > .photo, .kms-dialog[open], .kms-dialog[open]::backdrop, .kms-search[open], .kms-search[open]::backdrop, .kms-dialog.is-closing, .kms-search.is-closing, .kms-dialog.is-closing::backdrop, .kms-search.is-closing::backdrop, .kms-dialog[open] *, .kms-search__results > li, #regions .reg-lead.is-summary,
   .kms-card__thumb .photo, .kms-card__thumb .art { animation: none; }
   .kms-card, .kms-quick-btn, #toTop, .quick, .next-desk { transition: none; }
   .kms-card:hover { transform: none; }

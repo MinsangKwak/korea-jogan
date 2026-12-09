@@ -331,21 +331,23 @@ window.kjLoadTimer = setTimeout(() => {
 
 <dialog class="kms-dialog article" id="artDlg" aria-labelledby="artTitle">
   <div class="article__body">
-    <div class="article__top">
-      <p class="kms-tag kms-tag--brand" id="artCat"></p>
-      <button class="kms-icon-btn" type="button" id="artClose" aria-label="닫기">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-    <h2 class="kms-dialog__title" id="artTitle" tabindex="-1"></h2>
-    <p class="article__meta" id="artMeta"></p>
     <div class="article__art" id="artArt" aria-hidden="true"></div>
-    <div class="article__text" id="artText"></div>
-    <ul class="kms-tags" id="artFigs" aria-label="핵심 숫자"></ul>
-    <div class="kms-dialog__actions">
-      <button class="kms-btn kms-btn--outline" type="button" id="artPrev">이전 기사</button>
-      <button class="kms-btn kms-btn--outline" type="button" id="artNext">다음 기사</button>
-      <a class="kms-btn" id="artLink" href="/" target="_blank" rel="noopener">원문 보기 <span aria-hidden="true">↗</span></a>
+    <div class="article__main">
+      <div class="article__top">
+        <p class="kms-tag kms-tag--brand" id="artCat"></p>
+        <button class="kms-icon-btn" type="button" id="artClose" aria-label="닫기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <h2 class="kms-dialog__title" id="artTitle" tabindex="-1"></h2>
+      <p class="article__meta" id="artMeta"></p>
+      <div class="article__text" id="artText"></div>
+      <ul class="kms-tags" id="artFigs" aria-label="핵심 숫자"></ul>
+      <div class="kms-dialog__actions">
+        <button class="kms-btn kms-btn--outline" type="button" id="artPrev">이전 기사</button>
+        <button class="kms-btn kms-btn--outline" type="button" id="artNext">다음 기사</button>
+        <a class="kms-btn" id="artLink" href="/" target="_blank" rel="noopener">원문 보기 <span aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </div>
 </dialog>
@@ -359,8 +361,10 @@ window.kjLoadTimer = setTimeout(() => {
     </div>
     <p class="kms-search__status" id="searchStatus" role="status"></p>
     <div class="kms-search__popular" id="searchPop">
-      <p class="kms-search__popular-title">자주 찾는 말</p>
-      <ul class="kms-search__chips" id="searchChips"></ul>
+      <p class="kms-search__popular-title" id="searchThTitle">이슈 추적</p>
+      <ul class="kms-search__themes" id="searchThemes" aria-labelledby="searchThTitle"></ul>
+      <p class="kms-search__popular-title" id="searchKwTitle">추천 키워드</p>
+      <ul class="kms-search__chips" id="searchChips" aria-labelledby="searchKwTitle"></ul>
     </div>
     <ul class="kms-search__results" id="results"></ul>
   </form>
