@@ -124,10 +124,10 @@
   const read = new Set((() => { try { return JSON.parse(store.get('yz-read') || '[]'); } catch { return []; } })());
 
   // 카드 한 장. 3열에서 빈칸이 남지 않을 때만 첫 카드를 넓게 둔다
-  function card(a, wide) {
+  function card(a, wide, tag = '') {
     return `<li data-cat="${esc(a.cat)}"${wide ? ' class="is-wide"' : ''}><article class="kms-card${read.has(a.url) ? ' is-read' : ''}" data-n="${a.n}">`
       + `<div class="kms-card__thumb">${thumb(a, wide ? 640 : 320, wide ? 324 : 200)}</div>`
-      + `<div class="kms-card__body"><p class="kms-tag kms-tag--brand">${esc(tr(a.cat))}</p>`
+      + `<div class="kms-card__body"><p class="kms-tag kms-tag--brand">${esc(tag || tr(a.cat))}</p>`
       + `<h3 class="kms-card__title"><button type="button" class="kms-card__link" aria-haspopup="dialog">${esc(a.title)}</button></h3>`
       + `<p class="kms-card__desc">${esc(sentences(a.summary)[0])}</p>`
       + `<p class="kms-card__meta">${esc(tr(a.outlet))} · ${esc(shortDate(a.date))}</p></div></article></li>`;
@@ -158,61 +158,124 @@
     chips(box, list, items, key);
   }
 
-  // 지역 탭
+  // 지역 소식: 왼쪽 지도와 시도 고르기(펼침 목록), 오른쪽 요약과 기사 스와이퍼
+  // 처음에는 전국 기사를 서울부터 제주까지 차례로 자동으로 넘기고, 시도를 고르면 그 시도 기사만 보인다
   function renderRegions(summary, items) {
     const names = Object.keys(summary || {});
-    const tabs = $('regTabs');
     if (!names.length) { $('regions').hidden = true; return; }
-    tabs.innerHTML = names.map((name, i) => {
-      const count = items.filter((a) => a.region === name).length;
-      return `<button type="button" role="tab" class="kms-tabs__tab" id="rt${i}" aria-controls="regPanel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-region="${esc(name)}">${esc(tr(name))}<small>${count}</small></button>`;
-    }).join('');
-    // 지도: 기사가 있는 시도만 누를 수 있고, 기사 수가 많을수록 진하게 칠한다
     const map = $('regMap');
-    const most = Math.max(1, ...names.map((name) => items.filter((a) => a.region === name).length));
+    const btn = $('regBtn');
+    const list = $('regList');
+    const trackBox = $('regTrack');
+    const ordered = names.flatMap((name) => items.filter((a) => a.region === name));
+    const countOf = (name) => items.filter((a) => a.region === name).length;
+    const most = Math.max(1, ...names.map(countOf));
+    let picked = '';
+    let at = 0;
+
+    // 지도: 기사가 있는 시도만 누를 수 있고, 기사 수가 많을수록 진하게 칠한다
     for (const area of map.querySelectorAll('.kmap__area')) {
       const k = names.indexOf(area.dataset.region);
       area.classList.toggle('is-empty', k < 0);
       if (k < 0) continue;
-      area.style.setProperty('--share', (items.filter((a) => a.region === area.dataset.region).length / most).toFixed(2));
+      area.style.setProperty('--share', (countOf(area.dataset.region) / most).toFixed(2));
       area.insertAdjacentHTML('afterbegin', `<title>${esc(tr(area.dataset.region))}</title>`);
     }
+    const option = (name, i) => `<li role="option" id="ro${i}" tabindex="-1" data-region="${esc(name)}" aria-selected="${name === picked}">`
+      + `${esc(name ? tr(name) : L('전국', 'All regions'))}<small>${name ? countOf(name) : items.length}</small></li>`;
+    list.innerHTML = ['', ...names].map(option).join('');
+    const options = () => [...list.children];
+
+    const mark = (name, cls) => { for (const area of map.querySelectorAll('.kmap__area')) area.classList.toggle(cls, area.dataset.region === name); };
+    const shown = () => (picked ? items.filter((a) => a.region === picked) : ordered);
+    const slides = () => [...trackBox.children];
+    const sync = () => {
+      const all = slides();
+      if (!all.length) return;
+      const step = all[1] ? all[1].offsetLeft - all[0].offsetLeft : trackBox.clientWidth;
+      at = Math.max(0, Math.min(all.length - 1, Math.round(trackBox.scrollLeft / Math.max(1, step))));
+      const a = shown()[at];
+      $('regCount').textContent = `${a && !picked ? `${tr(a.region)} · ` : ''}${at + 1} / ${all.length}`;
+      if (!picked) mark(a?.region, 'is-near');
+      $('regPrev').disabled = at === 0;
+      $('regNext').disabled = trackBox.scrollLeft + trackBox.clientWidth >= trackBox.scrollWidth - 4;
+    };
+    const go = (i) => {
+      const all = slides();
+      if (!all.length) return;
+      const k = (i + all.length) % all.length;
+      trackBox.scrollTo({ left: all[k].offsetLeft - all[0].offsetLeft, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    const show = (name) => {
+      picked = name;
+      const own = shown();
+      groups.region = own;
+      $('regPick').textContent = name ? ` - ${tr(name)}` : '';
+      $('regBtnLabel').textContent = name ? tr(name) : L('전국', 'All regions');
+      $('regSum').textContent = name ? summary[name] || '' : '';
+      $('regSum').hidden = !name;
+      trackBox.innerHTML = own.map((a) => card(a, false, name ? '' : `${tr(a.region)} · ${tr(a.cat)}`)).join('');
+      $('regSwiper').classList.toggle('is-single', own.length < 2);
+      $('regPause').hidden = !!name;
+      trackBox.scrollLeft = 0;
+      mark(name, 'is-on');
+      mark('', 'is-near');
+      for (const li of options()) li.setAttribute('aria-selected', String(li.dataset.region === name));
+      requestAnimationFrame(sync);
+    };
+
+    // 시도 고르기 펼침 목록(디자인 가이드 combobox처럼 단추 + 목록)
+    const open = (state) => {
+      list.hidden = !state;
+      btn.setAttribute('aria-expanded', String(state));
+      if (state) (options().find((li) => li.getAttribute('aria-selected') === 'true') || options()[0]).focus();
+    };
+    const choose = (li) => { show(li.dataset.region); open(false); btn.focus(); track('region_pick', li.dataset.region || '전국'); };
+    btn.addEventListener('click', () => open(list.hidden));
+    btn.addEventListener('keydown', (event) => { if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); open(true); } });
+    list.addEventListener('click', (event) => { const li = event.target.closest('[role=option]'); if (li) choose(li); });
+    list.addEventListener('keydown', (event) => {
+      const all = options();
+      const i = all.indexOf(document.activeElement);
+      const j = { ArrowDown: Math.min(all.length - 1, i + 1), ArrowUp: Math.max(0, i - 1), Home: 0, End: all.length - 1 }[event.key];
+      if (j !== undefined) { event.preventDefault(); all[j].focus(); return; }
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (i >= 0) choose(all[i]); }
+      if (event.key === 'Escape' || event.key === 'Tab') { open(false); if (event.key === 'Escape') btn.focus(); }
+    });
+    document.addEventListener('click', (event) => { if (!list.hidden && !event.target.closest('.reg-select')) open(false); });
+
     map.addEventListener('click', (event) => {
       const area = event.target.closest('.kmap__area:not(.is-empty)');
       if (!area) return;
-      const k = names.indexOf(area.dataset.region);
-      show(k);
-      tabs.children[k].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      show(area.dataset.region === picked ? '' : area.dataset.region);
       track('region_map', area.dataset.region);
     });
-    const show = (i) => {
-      const name = names[i];
-      for (const area of map.querySelectorAll('.kmap__area')) area.classList.toggle('is-on', area.dataset.region === name);
-      const own = items.filter((a) => a.region === name);
-      groups.region = own;
-      $('regPanel').setAttribute('aria-labelledby', `rt${i}`);
-      // 종합뉴스와 같은 사진 카드로 보인다
-      $('regPanel').innerHTML = `<h3 class="reg-name">${esc(tr(name))} <small>${L(`기사 ${own.length}건`, `${own.length} stories`)}</small></h3><p class="reg-sum">${esc(summary[name])}</p><ul class="kms-cards reg-cards">`
-        + own.map((a) => card(a)).join('')
-        + '</ul>';
-      for (const [k, button] of [...tabs.children].entries()) { button.setAttribute('aria-selected', String(k === i)); button.tabIndex = k === i ? 0 : -1; }
-    };
-    tabs.addEventListener('click', (event) => {
-      const button = event.target.closest('[role=tab]');
-      if (button) { show([...tabs.children].indexOf(button)); track('region_tab', button.dataset.region); }
+    $('regPrev').addEventListener('click', () => { stop(); go(at - 1); });
+    $('regNext').addEventListener('click', () => { stop(); go(at + 1); });
+    let queued = false;
+    trackBox.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; sync(); }); } }, { passive: true });
+
+    // 전국 보기에서만 자동으로 넘긴다. 마우스·초점이 있거나 화면 밖이거나 멈춤을 눌렀으면 쉰다
+    const pause = $('regPause');
+    let held = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let hover = false;
+    let visible = false;
+    const stop = () => { held = true; pause.setAttribute('aria-pressed', 'true'); pause.textContent = L('자동 넘김 켜기', 'Play'); };
+    pause.addEventListener('click', () => {
+      held = !held;
+      pause.setAttribute('aria-pressed', String(held));
+      pause.textContent = held ? L('자동 넘김 켜기', 'Play') : L('자동 넘김 멈춤', 'Pause');
     });
-    tabs.addEventListener('keydown', (event) => {
-      const i = [...tabs.children].indexOf(document.activeElement);
-      if (i < 0) return;
-      const last = names.length - 1;
-      const j = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[event.key];
-      if (j === undefined) return;
-      event.preventDefault();
-      show(j);
-      tabs.children[j].focus();
-      tabs.children[j].scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    });
-    show(0);
+    if (held) stop();
+    const swiper = $('regSwiper');
+    swiper.addEventListener('pointerenter', () => { hover = true; });
+    swiper.addEventListener('pointerleave', () => { hover = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver((entries) => { visible = entries.some((e) => e.isIntersecting); }).observe(swiper);
+    setInterval(() => {
+      if (picked || held || hover || !visible || document.hidden || swiper.contains(document.activeElement)) return;
+      go(at + 1);
+    }, 4500);
+    show('');
   }
 
   // 기사 창

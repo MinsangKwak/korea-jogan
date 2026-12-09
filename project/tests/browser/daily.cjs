@@ -106,7 +106,7 @@ async function check(name, options, run) {
       assert.equal(await page.locator('#itCards .kms-card').count(), it.length);
       assert.equal(await page.locator('#natCards .kms-card').count(), candidate.national.items.length);
       assert.ok((await page.locator('#natCards').textContent()).includes(candidate.national.items[0].title));
-      assert.equal(await page.locator('#regTabs [role=tab]').count(), Object.keys(candidate.regions.summary || {}).length);
+      assert.equal(await page.locator('#regList [role=option]').count(), Object.keys(candidate.regions.summary || {}).length + 1);
       assert.equal(await page.locator('#agenda > li').count(), Math.min(6, (candidate.agenda || []).length));
       assert.deepEqual(await page.locator('#nums dd:not(.dir)').allTextContents(), candidate.nums.map((item) => item.v));
       // 오른쪽 이슈 추적 카드는 호 자료가 아니라 추적 기록(trackers.json)으로 발행 때 채운다

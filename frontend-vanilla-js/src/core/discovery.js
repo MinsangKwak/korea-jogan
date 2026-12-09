@@ -43,13 +43,28 @@ document.addEventListener('auxclick', countSourceOpen);
   }
 }
 
+// 이슈 추적 상세: 구역 이동 탭은 머리 막대 바로 아래에 붙는다. 머리 막대 높이(두 줄·글자 크기)에 맞춰 잰다
+{
+  const bar = document.querySelector('.kms-header-bar');
+  const root = document.documentElement;
+  if (bar && document.querySelector('.topic-tabs')) {
+    const place = () => {
+      const top = parseFloat(getComputedStyle(bar).top) || 0;
+      root.style.setProperty('--topic-tabs-top', `${Math.round(top + bar.offsetHeight)}px`);
+    };
+    place();
+    addEventListener('resize', place);
+    if ('ResizeObserver' in window) new ResizeObserver(place).observe(bar);
+  }
+}
+
 // 이슈 추적 상세: 탭 모양 구역 이동에서 지금 읽는 구역을 표시한다
 {
   const tabs = [...document.querySelectorAll('.topic-tabs a[href^="#"]')];
   const targets = tabs.map((tab) => document.getElementById(tab.hash.slice(1))).filter(Boolean);
   if (tabs.length && targets.length === tabs.length) {
     const mark = () => {
-      const line = 160;
+      const line = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--topic-tabs-top')) || 120) + 80;
       let current = 0;
       targets.forEach((target, index) => { if (target.getBoundingClientRect().top <= line) current = index; });
       tabs.forEach((tab, index) => {

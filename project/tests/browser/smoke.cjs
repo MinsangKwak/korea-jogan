@@ -224,23 +224,33 @@ async function check(name, options, run) {
       assert.equal(await list.locator('> li:not([hidden])').count(), total);
     }
   });
-  await check('지역 탭 화살표·Home·End와 패널 갱신', { width: 390 }, async (page) => {
+  await check('지역 시도 고르기 목록·지도·스와이퍼', { width: 390 }, async (page) => {
     await page.goto('http://jogan.test/');
     await ready(page);
-    const tabs = page.locator('#regTabs [role=tab]');
-    const count = await tabs.count();
-    assert.ok(count > 1);
-    await tabs.first().focus();
-    await page.keyboard.press('ArrowRight');
-    assert.equal(await tabs.nth(1).getAttribute('aria-selected'), 'true');
-    assert.equal(await tabs.first().getAttribute('aria-selected'), 'false');
-    assert.equal(await page.locator('#regPanel').getAttribute('aria-labelledby'), 'rt1');
-    await page.keyboard.press('End');
-    assert.equal(await tabs.nth(count - 1).getAttribute('aria-selected'), 'true');
-    await page.keyboard.press('ArrowRight');
-    assert.equal(await tabs.first().getAttribute('aria-selected'), 'true');
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'rt0');
-    assert.ok(await page.locator('#regPanel .reg-sum').textContent());
+    const options = page.locator('#regList [role=option]');
+    const count = await options.count();
+    assert.ok(count > 2);
+    // 처음은 전국: 요약 없이 모든 지역 기사가 스와이퍼에 들어 있다
+    assert.equal(await page.locator('#regSum').isHidden(), true);
+    const all = await page.locator('#regTrack .kms-card').count();
+    assert.ok(all > 1);
+    await page.locator('#regBtn').click();
+    assert.equal(await page.locator('#regBtn').getAttribute('aria-expanded'), 'true');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.locator('#regList').isHidden(), true);
+    const name = await options.nth(1).getAttribute('data-region');
+    assert.equal(await options.nth(1).getAttribute('aria-selected'), 'true');
+    assert.ok((await page.locator('#regTitle').textContent()).includes(name));
+    assert.ok(await page.locator('#regSum').textContent());
+    assert.ok(await page.locator('#regTrack .kms-card').count() < all);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'regBtn');
+    // 지도에서 다른 시도를 누르면 바뀌고, 같은 시도를 한 번 더 누르면 전국으로 돌아간다
+    const other = await options.nth(2).getAttribute('data-region');
+    await page.locator(`.kmap__area[data-region="${other}"]`).dispatchEvent('click');
+    assert.ok((await page.locator('#regTitle').textContent()).includes(other));
+    await page.locator(`.kmap__area[data-region="${other}"]`).dispatchEvent('click');
+    assert.equal(await page.locator('#regTrack .kms-card').count(), all);
     assert.ok(await noOverflow(page));
   });
   await check('찾기 창 단축키·결과·없음 안내·기사 열기', { width: 1280 }, async (page) => {

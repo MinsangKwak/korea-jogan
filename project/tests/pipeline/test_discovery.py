@@ -183,7 +183,9 @@ class DiscoveryTest(unittest.TestCase):
                 doc = PageOutline(pages[f"topics/{tracker['id']}/index.html"]["body"])
                 self.assertIn(tracker["summary"], doc.visible)
                 self.assertIn(tracker["next"], doc.visible)
-                self.assertIn(tracker["note"], doc.visible)
+                # 메모 본문과 날짜별 "추가 대조" 기록은 나뉘어 보이되 모든 문장이 남아야 한다
+                for part in re.split(r"\s*\d{4}\.\d{1,2}\.\d{1,2} 추가 대조:\s*", tracker["note"].strip()):
+                    self.assertIn(part.strip(), doc.visible)
                 self.assertIn(self.trackers["updated"], doc.visible)
                 if tracker.get("periodUnknown"):
                     self.assertIn(tracker["label"], doc.visible)
