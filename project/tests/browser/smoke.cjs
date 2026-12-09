@@ -497,6 +497,20 @@ async function check(name, options, run) {
     assert.equal(await page.locator('#paperSection').innerText(), 'IT 브리핑');
     assert.ok((await page.locator('#itNews').boundingBox()).y < (await page.locator('#home').boundingBox()).y, 'IT 브리핑이 종합뉴스보다 위');
     assert.equal(await page.locator('h2#itH').innerText(), 'IT 브리핑');
+    // 아래로 이어지는 지면을 알리는 장치: 지면 차례, 종합뉴스 예고, 더 보기 표시, 읽기 진행 막대
+    assert.ok(await page.locator('#deskIndex a').count() >= 5);
+    assert.equal(await page.locator('#deskIndex a[data-sec="itNews"]').getAttribute('aria-current'), 'true');
+    assert.equal(await page.locator('.paper-header .read-progress').count(), 1);
+    assert.equal(await page.locator('#foldHint').isVisible(), true);
+    const nextDesk = page.locator('#nextDesk a[data-next-desk]');
+    assert.equal(await nextDesk.getAttribute('href'), '#home');
+    assert.equal(await page.locator('#nextDeskTitles li').first().innerText(), latest.lead.headline);
+    assert.match(await page.locator('#nextDeskMore').innerText(), /종합뉴스 \d+개 지면 계속/);
+    assert.ok((await page.locator('#nextDesk').boundingBox()).y < (await page.locator('#home').boundingBox()).y);
+    await page.locator('#foldHint').click();
+    await page.waitForFunction(() => document.getElementById('foldHint').hidden && scrollY > 0);
+    assert.ok(await page.locator('.read-progress span').evaluate((bar) => parseFloat(getComputedStyle(bar).getPropertyValue('--read')) > 0));
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     assert.ok((await page.locator('#itMeta').innerText()).startsWith(items.length + '건'));
     // 지면은 분야 순서(config.js IT_CATS)로 안정 정렬하므로 JSON 첫 기사가 아니라 정렬 뒤 첫 기사를 기대한다
     const itOrder = ['AI', '반도체·기기', '플랫폼·서비스', '보안·개인정보', '통신·정책', '개발·오픈소스', '과학·IT'];
