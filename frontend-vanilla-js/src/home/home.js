@@ -9,6 +9,14 @@
     set(key, value) { try { localStorage.setItem(key, value); } catch { /* 저장이 막혀도 화면은 계속 */ } }
   };
   const safeHref = (value) => safeSourceHref(value);
+  // 영어 지면(/en/)이면 화면 문구를 영어로 쓰고, 호의 영어 번역본(data/issues/en/날짜.json)을 덧씌운다
+  const EN = document.documentElement.lang === 'en';
+  const L = (ko, en) => (EN ? en : ko);
+  let WORDS = {};
+  // 분야·시도·언론사 이름. 사전에 없으면 한국어 그대로 둔다
+  const tr = (value) => (EN && value && Object.hasOwn(WORDS, value) ? WORDS[value] : value ?? '');
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
   // 분야별 그림 색. 없는 분야는 이름으로 고른다
   const CAT_COLOR = {
@@ -100,9 +108,14 @@
 
   const dateLabel = (iso) => {
     const [y, m, d] = iso.split('-').map(Number);
-    return `${y}년 ${m}월 ${d}일 ${'일월화수목금토'[new Date(y, m - 1, d).getDay()]}요일`;
+    const day = new Date(y, m - 1, d).getDay();
+    return EN ? `${DAYS[day]}, ${MONTHS[m - 1]} ${d}, ${y}` : `${y}년 ${m}월 ${d}일 ${'일월화수목금토'[day]}요일`;
   };
-  const shortDate = (iso) => { const [, m, d] = String(iso || '').split('-').map(Number); return m ? `${m}월 ${d}일` : ''; };
+  const shortDate = (iso) => {
+    const [, m, d] = String(iso || '').split('-').map(Number);
+    if (!m) return '';
+    return EN ? `${MONTHS[m - 1].slice(0, 3)} ${d}` : `${m}월 ${d}일`;
+  };
   const sentences = (text) => String(text || '').match(/.+?[.!?]["”’)]*(?:\s+|$)|.+$/g) || [String(text || '')];
 
   const ALL = [];
@@ -114,17 +127,17 @@
   function card(a, wide) {
     return `<li data-cat="${esc(a.cat)}"${wide ? ' class="is-wide"' : ''}><article class="kms-card${read.has(a.url) ? ' is-read' : ''}" data-n="${a.n}">`
       + `<div class="kms-card__thumb">${thumb(a, wide ? 640 : 320, wide ? 324 : 200)}</div>`
-      + `<div class="kms-card__body"><p class="kms-tag kms-tag--brand">${esc(a.cat)}</p>`
+      + `<div class="kms-card__body"><p class="kms-tag kms-tag--brand">${esc(tr(a.cat))}</p>`
       + `<h3 class="kms-card__title"><button type="button" class="kms-card__link" aria-haspopup="dialog">${esc(a.title)}</button></h3>`
       + `<p class="kms-card__desc">${esc(sentences(a.summary)[0])}</p>`
-      + `<p class="kms-card__meta">${esc(a.outlet)} · ${esc(shortDate(a.date))}</p></div></article></li>`;
+      + `<p class="kms-card__meta">${esc(tr(a.outlet))} · ${esc(shortDate(a.date))}</p></div></article></li>`;
   }
 
   // 분야 칩으로 카드 거르기
   function chips(box, list, items, key) {
     const cats = [...new Set(items.map((a) => a.cat))];
-    box.innerHTML = [`<button type="button" class="chip" aria-pressed="true" data-cat="">전체 <small>${items.length}</small></button>`]
-      .concat(cats.map((c) => `<button type="button" class="chip" aria-pressed="false" data-cat="${esc(c)}">${esc(c)} <small>${items.filter((a) => a.cat === c).length}</small></button>`)).join('');
+    box.innerHTML = [`<button type="button" class="chip" aria-pressed="true" data-cat="">${L('전체', 'All')} <small>${items.length}</small></button>`]
+      .concat(cats.map((c) => `<button type="button" class="chip" aria-pressed="false" data-cat="${esc(c)}">${esc(tr(c))} <small>${items.filter((a) => a.cat === c).length}</small></button>`)).join('');
     box.hidden = cats.length < 2;
     box.addEventListener('click', (event) => {
       const button = event.target.closest('.chip');
@@ -151,7 +164,7 @@
     if (!names.length) { $('regions').hidden = true; return; }
     tabs.innerHTML = names.map((name, i) => {
       const count = items.filter((a) => a.region === name).length;
-      return `<button type="button" role="tab" class="kms-tabs__tab" id="rt${i}" aria-controls="regPanel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(name)}<small>${count}</small></button>`;
+      return `<button type="button" role="tab" class="kms-tabs__tab" id="rt${i}" aria-controls="regPanel" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-region="${esc(name)}">${esc(tr(name))}<small>${count}</small></button>`;
     }).join('');
     const show = (i) => {
       const name = names[i];
@@ -159,13 +172,13 @@
       groups.region = own;
       $('regPanel').setAttribute('aria-labelledby', `rt${i}`);
       $('regPanel').innerHTML = `<p class="reg-sum">${esc(summary[name])}</p><ul class="kms-entries">`
-        + own.map((a) => `<li class="kms-entry"><p class="kms-entry__date">${esc(a.cat)}<br>${esc(a.outlet)}</p><div><h3><button type="button" class="kms-entry__link" data-n="${a.n}" aria-haspopup="dialog">${esc(a.title)}</button></h3><p>${esc(sentences(a.summary)[0])}</p></div></li>`).join('')
+        + own.map((a) => `<li class="kms-entry"><p class="kms-entry__date">${esc(tr(a.cat))}<br>${esc(tr(a.outlet))}</p><div><h3><button type="button" class="kms-entry__link" data-n="${a.n}" aria-haspopup="dialog">${esc(a.title)}</button></h3><p>${esc(sentences(a.summary)[0])}</p></div></li>`).join('')
         + '</ul>';
       for (const [k, button] of [...tabs.children].entries()) { button.setAttribute('aria-selected', String(k === i)); button.tabIndex = k === i ? 0 : -1; }
     };
     tabs.addEventListener('click', (event) => {
       const button = event.target.closest('[role=tab]');
-      if (button) { show([...tabs.children].indexOf(button)); track('region_tab', button.firstChild.textContent); }
+      if (button) { show([...tabs.children].indexOf(button)); track('region_tab', button.dataset.region); }
     });
     tabs.addEventListener('keydown', (event) => {
       const i = [...tabs.children].indexOf(document.activeElement);
@@ -190,9 +203,9 @@
     current = a;
     if (from) opener = from;
     $('artArt').innerHTML = thumb(a, 640, 360);
-    $('artCat').textContent = a.region ? `${a.region} · ${a.cat}` : a.cat;
+    $('artCat').textContent = a.region ? `${tr(a.region)} · ${tr(a.cat)}` : tr(a.cat);
     $('artTitle').textContent = a.title;
-    $('artMeta').textContent = `${a.outlet} · ${shortDate(a.date)} 보도`;
+    $('artMeta').textContent = L(`${a.outlet} · ${shortDate(a.date)} 보도`, `${tr(a.outlet)} · reported ${shortDate(a.date)}`);
     const parts = sentences(a.summary);
     $('artText').innerHTML = `<p>${esc(parts[0])}</p>` + (parts.length > 1 ? `<p>${esc(parts.slice(1).join(''))}</p>` : '');
     $('artFigs').innerHTML = (a.figures || []).map((f) => `<li class="kms-tag">${esc(f)}</li>`).join('');
@@ -200,7 +213,7 @@
     const href = safeHref(a.url);
     $('artLink').hidden = !href;
     if (href) $('artLink').href = href;
-    $('artLink').setAttribute('aria-label', `${a.outlet} 원문 보기 (새 창)`);
+    $('artLink').setAttribute('aria-label', L(`${a.outlet} 원문 보기 (새 창)`, `Read the source at ${tr(a.outlet)} (new window)`));
     const list = groups[a.group] || [];
     const i = list.indexOf(a);
     $('artPrev').disabled = i <= 0;
@@ -243,10 +256,10 @@
   function search() {
     const term = q.value.trim().toLowerCase();
     $('searchPop').hidden = !!term;
-    if (!term) { $('results').innerHTML = ''; $('searchStatus').textContent = `오늘 기사 ${ALL.length}건에서 찾습니다.`; return; }
-    const hit = ALL.filter((a) => `${a.title} ${a.summary} ${a.outlet} ${a.cat} ${a.region || ''}`.toLowerCase().includes(term)).slice(0, 30);
-    $('searchStatus').textContent = hit.length ? `${hit.length}건 찾음` : '맞는 기사가 없습니다. 다른 말로 찾아 보세요.';
-    $('results').innerHTML = hit.map((a) => `<li><button type="button" class="kms-search__option" data-n="${a.n}"><b>${esc(a.title)}</b><small>${esc(a.region ? `${a.region} · ` : '')}${esc(a.cat)} · ${esc(a.outlet)}</small></button></li>`).join('');
+    if (!term) { $('results').innerHTML = ''; $('searchStatus').textContent = L(`오늘 기사 ${ALL.length}건에서 찾습니다.`, `Searching ${ALL.length} stories from today.`); return; }
+    const hit = ALL.filter((a) => `${a.title} ${a.summary} ${a.outlet} ${a.cat} ${a.region || ''} ${tr(a.outlet)} ${tr(a.cat)} ${tr(a.region)}`.toLowerCase().includes(term)).slice(0, 30);
+    $('searchStatus').textContent = hit.length ? L(`${hit.length}건 찾음`, `${hit.length} found`) : L('맞는 기사가 없습니다. 다른 말로 찾아 보세요.', 'No matching stories. Try other words.');
+    $('results').innerHTML = hit.map((a) => `<li><button type="button" class="kms-search__option" data-n="${a.n}"><b>${esc(a.title)}</b><small>${esc(a.region ? `${tr(a.region)} · ` : '')}${esc(tr(a.cat))} · ${esc(tr(a.outlet))}</small></button></li>`).join('');
   }
   const openSearch = () => {
     if (searchDialog.open || !ALL.length) return;
@@ -335,7 +348,43 @@
     VIEWING_PAST = date !== INDEX.latest;
     const issue = inline && inline.date === date ? inline : await fetchJSON('/data/issues/' + date + '.json');
     if (issue.date !== date) throw new Error('요청한 호와 응답 날짜 불일치');
-    return issue;
+    if (!EN) return issue;
+    const [english, words] = await Promise.all([
+      Promise.resolve(parse('issue-en')).then((own) => (own && own.date === date ? own : fetchJSON('/data/issues/en/' + date + '.json'))).catch(() => null),
+      fetchJSON('/src/core/i18n-en.json').then((data) => data.text || {}).catch(() => ({}))
+    ]);
+    WORDS = words;
+    return localize(issue, english && english.date === date ? english : null);
+  }
+
+  // 영어 번역본의 글을 한국어 호 위에 덧씌운다. 번역이 없는 칸은 한국어 그대로 남는다
+  function localize(issue, en) {
+    const d = structuredClone(issue);
+    d.translated = !!en;
+    if (!en) return d;
+    const text = (value) => (typeof value === 'string' && value.trim() ? value : null);
+    const put = (target, source, keys) => { for (const key of keys) if (target && source && text(source[key])) target[key] = source[key]; };
+    const zip = (list, from, keys) => (from || []).forEach((x, i) => list && list[i] && put(list[i], x, keys));
+    if (text(en.headline)) d.headline = en.headline;
+    d.lead = d.lead || {};
+    put(d.lead, en.lead, ['kicker', 'headline', 'standfirst']);
+    zip(d.lead.facts, en.lead?.facts, ['t', 'v']);
+    zip(d.briefs, en.briefs, ['k', 'm']);
+    for (const key of ['it', 'national']) if (d[key] && Array.isArray(en[key]?.flow) && en[key].flow.length) d[key].flow = en[key].flow;
+    if (d.regions?.summary) for (const [name, value] of Object.entries(en.regions?.summary || {})) if (text(value) && Object.hasOwn(d.regions.summary, name)) d.regions.summary[name] = value;
+    const byUrl = en.articles || {};
+    for (const list of [d.it?.items, d.national?.items, d.regions?.items]) for (const a of list || []) {
+      const t = byUrl[a.url];
+      if (!t) continue;
+      put(a, t, ['title', 'summary']);
+      if (Array.isArray(t.figures) && t.figures.length) a.figures = t.figures;
+    }
+    zip(d.nums, en.nums, ['k', 'v', 'd']);
+    zip(d.agenda, en.agenda, ['t', 'cat']);
+    for (const t of d.themes || []) if (text(en.themes?.[t.id])) t.title = en.themes[t.id];
+    if (text(en.notes)) d.notes = en.notes;
+    if (Array.isArray(en.limits) && en.limits.length) d.limits = en.limits;
+    return d;
   }
 
   function render(d) {
@@ -346,7 +395,9 @@
     const nat = push('national', d.national?.items);
     const regionItems = push('region', d.regions?.items);
 
-    $('leadToday').textContent = `${dateLabel(d.date)} · 오전 6시 발행 · 기사 ${ALL.length}건${VIEWING_PAST ? ' · 지난 호' : ''}`;
+    $('leadToday').textContent = EN
+      ? `${dateLabel(d.date)} · Published 6 a.m. KST · ${ALL.length} stories${VIEWING_PAST ? ' · past issue' : ''}${d.translated ? '' : ' · English translation not available for this issue, showing Korean'}`
+      : `${dateLabel(d.date)} · 오전 6시 발행 · 기사 ${ALL.length}건${VIEWING_PAST ? ' · 지난 호' : ''}`;
     const lead = d.lead || {};
     $('leadArt').innerHTML = `<span class="photo">${art(lead.headline || d.headline, '#7c3aed', 800, 350)}</span>`;
     $('leadKicker').textContent = lead.kicker || '';
@@ -372,7 +423,7 @@
     renderDesk('it', $('itChips'), $('itCards'), it);
     renderDesk('national', $('natChips'), $('natCards'), nat);
     $('general').hidden = !nat.length;
-    if (nat.length) $('nextDeskM').textContent = `${nat[0].title} 외 ${nat.length - 1}건`;
+    if (nat.length) $('nextDeskM').textContent = L(`${nat[0].title} 외 ${nat.length - 1}건`, `${nat[0].title} and ${nat.length - 1} more`);
     renderRegions(d.regions?.summary, regionItems);
 
     $('nums').innerHTML = (d.nums || []).map((x) => `<div class="kms-facts__item"><dt>${esc(x.k)}</dt><dd>${esc(x.v)}</dd><dd class="dir dir--${x.dir === 'down' ? 'down' : x.dir === 'up' ? 'up' : 'flat'}">${esc(x.d)}</dd></div>`).join('');
@@ -380,14 +431,14 @@
     $('agenda').innerHTML = (d.agenda || []).slice(0, 6).map((x) => {
       const href = agendaHref(x.t, agendaLinks);
       const text = href ? `<a class="agenda__link" href="${esc(href)}" target="_blank" rel="noopener">${esc(x.t)}</a>` : esc(x.t);
-      return `<li class="kms-entry agenda__item"><p class="kms-entry__date">${esc(x.day)} ${esc(x.dow)}<span>${esc(x.cat)}</span></p><h3>${text}</h3></li>`;
+      return `<li class="kms-entry agenda__item"><p class="kms-entry__date">${esc(x.day)} ${esc(tr(x.dow))}<span>${esc(tr(x.cat))}</span></p><h3>${text}</h3></li>`;
     }).join('');
     $('agenda').closest('.kms-panel').hidden = !(d.agenda || []).length;
     $('notes').textContent = d.notes || '';
-    $('footEdition').textContent = `대한민국 조간 · ${dateLabel(d.date)}호`;
+    $('footEdition').textContent = L(`대한민국 조간 · ${dateLabel(d.date)}호`, `Korea Jogan · ${dateLabel(d.date)} issue`);
 
-    const cats = [...new Set(ALL.map((a) => a.cat))].slice(0, 6);
-    const words = (d.themes || []).flatMap((t) => (t.keywords || []).slice(0, 1)).slice(0, 2);
+    const cats = [...new Set(ALL.map((a) => tr(a.cat)))].slice(0, 6);
+    const words = EN ? [] : (d.themes || []).flatMap((t) => (t.keywords || []).slice(0, 1)).slice(0, 2);
     $('searchChips').innerHTML = [...new Set([...words, ...cats])].slice(0, 6).map((c) => `<li><button type="button" class="chip">${esc(c)}</button></li>`).join('');
     if (searchBtn) searchBtn.disabled = false;
     // 스크립트 없이 읽는 요약은 화면이 그려지면 지운다
@@ -415,7 +466,7 @@
       render(D);
       ok = true;
     } catch (error) {
-      $('leadToday').textContent = '호를 불러오지 못했습니다. 새로 고침해 주세요. 아래 요약은 계속 읽을 수 있습니다.';
+      $('leadToday').textContent = L('호를 불러오지 못했습니다. 새로 고침해 주세요. 아래 요약은 계속 읽을 수 있습니다.', 'Could not load the issue. Please refresh; the summary below is still readable.');
     } finally {
       clearTimeout(window.kjLoadTimer);
       document.documentElement.dataset.loadState = ok ? 'ready' : 'error';

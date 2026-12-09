@@ -24,6 +24,7 @@ from build_security import secure_page
 import build_politics
 import build_discovery
 import build_it_extras
+import build_english
 import site_header
 import reader_panel
 
@@ -530,7 +531,7 @@ def build() -> list[Path]:
     home = PUBLIC / "index.html"
     # 이미 한 번 돌린 index.html이어도 요약·기사 정보만 바뀌므로 그대로 틀로 쓴다
     template = home.read_text(encoding="utf-8")
-    template = site_header.apply(template, edition=True)
+    template = build_english.strip_alternates(site_header.apply(template, edition=True))
     issues = published()
     trackers_file = PUBLIC / "data" / "trackers.json"
     trackers = json.loads(trackers_file.read_text(encoding="utf-8")) if trackers_file.exists() else {"items": []}
@@ -563,12 +564,22 @@ def build() -> list[Path]:
         home.write_text(secure_page(template), encoding="utf-8")
         return written
     index = published_index(issues)
+    # 영어 번역본이 있는 호는 한국어·영어 짝 주소를 hreflang으로 잇는다. 첫 화면은 /en/과 늘 짝이다
+    english = build_english.available_dates(PUBLIC, issues)
+    built = {}
     for issue in issues:
         out = PUBLIC / f"{issue['date']}.html"
-        out.write_text(issue_page(template, issue, index), encoding="utf-8")
+        page = issue_page(template, issue, index)
+        if issue["date"] in english:
+            page = build_english.with_alternates(page, SITE + issue["date"], SITE + "en/" + issue["date"])
+        built[issue["date"]] = page
+        out.write_text(page, encoding="utf-8")
         written.append(out)
-    home.write_text(home_page(template, issues[0], index), encoding="utf-8")
+    built["home"] = build_english.with_alternates(home_page(template, issues[0], index), SITE, SITE + "en/")
+    home.write_text(built["home"], encoding="utf-8")
     written.append(home)
+    # 영어 지면(/en/)은 검색 도착 페이지 검사 대상이 아니어서 written에 넣지 않는다
+    build_english.write(PUBLIC, issues, index, built)
     for item in extra:
         out = PUBLIC / item["path"]
         out.parent.mkdir(parents=True, exist_ok=True)

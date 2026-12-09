@@ -213,6 +213,32 @@ async function sweep(state, visit) {
       })),
     ]);
 
+    await check('한국어·영어 세그먼트로 영어 지면과 화면 번역 오가기', { width: 390 }, async ({ page }) => {
+      await page.route('**/data/live.json', (route) => route.fulfill({ json: { items: [] } }));
+      await page.goto(origin + '/en/');
+      await page.locator('html[data-load-state="ready"]').waitFor({ state: 'attached' });
+      assert.equal(await page.locator('html').getAttribute('lang'), 'en');
+      assert.equal(await page.locator('#itTitle').textContent(), 'IT Briefing');
+      assert.match(await page.locator('#leadToday').textContent(), /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), /);
+      assert.equal(await page.locator('.kms-header__tools .kms-lang__opt[aria-current="true"]').textContent(), 'EN');
+      // 영어를 고른 독자는 한국어 첫 화면에 와도 영어 지면으로 옮긴다
+      await page.goto(origin + '/');
+      await page.waitForURL(origin + '/en/');
+      // 영어 지면이 따로 없는 페이지는 화면 문구를 바꾸고 번역 안내 띠를 보인다
+      await page.goto(origin + '/archive/');
+      await page.locator('.kj-lang-bar').waitFor();
+      assert.equal(await page.locator('#catNav a[href="/archive/"]').textContent(), 'Past Issues');
+      assert.match(await page.locator('.kj-lang-bar a').getAttribute('href'), /^https:\/\/translate\.google\.com\/translate\?sl=ko&tl=en&u=/);
+      // KO를 누르면 한국어로 돌아오고 고른 언어를 기억한다
+      await page.locator('.kms-header__tools .kms-lang__opt[data-lang="ko"]').click();
+      await page.waitForURL(origin + '/archive/');
+      assert.equal(await page.locator('#catNav a[href="/archive/"]').textContent(), '지난 호');
+      assert.equal(await page.locator('.kj-lang-bar').count(), 0);
+      await page.goto(origin + '/');
+      await page.locator('html[data-load-state="ready"]').waitFor({ state: 'attached' });
+      assert.equal(new URL(page.url()).pathname, '/');
+      assert.equal(await page.locator('html').getAttribute('lang'), 'ko');
+    });
     await check('어두운 화면 기본·화면과 글자 크기 저장·정적 본문 유지', { dark: true }, async ({ page }) => {
       await page.goto(origin + '/indicators/');
       await page.locator('#discoveryTheme:enabled').waitFor({ state: 'attached' });

@@ -331,6 +331,42 @@ def check_corrections(dates: list[str]) -> list[str]:
     return errors
 
 
+def check_english(dates: list[str]) -> list[str]:
+    """영어 번역본(data/issues/en/YYYY-MM-DD.json)의 꼴만 본다. 번역 품질과 빠진 칸은 막지 않는다(빠지면 한국어가 보인다)."""
+    errors: list[str] = []
+    folder = ISSUES / "en"
+    if not folder.is_dir():
+        return errors
+    for path in sorted(folder.glob("*.json")):
+        name = f"en/{path.name}"
+        # 목록에 없는 호의 번역본은 빌드가 쓰지 않으므로 보지 않는다
+        if path.stem not in dates:
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (ValueError, OSError) as exc:
+            errors.append(f"{name}: JSON 읽기 실패 ({exc})")
+            continue
+        if not isinstance(data, dict) or data.get("date") != path.stem:
+            errors.append(f"{name}: date가 파일 이름과 다름")
+            continue
+        articles = data.get("articles", {})
+        if not isinstance(articles, dict):
+            errors.append(f"{name}: articles는 원문 주소 → {{title, summary}} 객체여야 함")
+            continue
+        for url, item in articles.items():
+            if not isinstance(item, dict) or not all(isinstance(item.get(k, ""), str) for k in ("title", "summary")):
+                errors.append(f"{name}: articles[{url}]의 title·summary는 문자열이어야 함")
+            elif "<" in item.get("title", "") + item.get("summary", ""):
+                errors.append(f"{name}: articles[{url}]에 '<'를 쓰지 않음")
+        for key in ("briefs", "nums", "agenda"):
+            if not isinstance(data.get(key, []), list):
+                errors.append(f"{name}: {key}는 배열이어야 함(한국어 호와 같은 순서)")
+        if not isinstance((data.get("regions") or {}).get("summary", {}), dict):
+            errors.append(f"{name}: regions.summary는 시도 이름 → 요약 객체여야 함")
+    return errors
+
+
 def main(argv: list[str] | None = None) -> int:
     deploy = "--deploy" in (argv if argv is not None else sys.argv[1:])
     try:
@@ -360,6 +396,7 @@ def main(argv: list[str] | None = None) -> int:
             errors.append(f"{date}.json: 승인 전 초안(draft)은 배포하지 않음. backend-python/pipeline/publish/approve.py로 승인한 뒤 올림")
     errors.extend(check_corrections(index["issues"]))
     errors.extend(check_trackers())
+    errors.extend(check_english(index["issues"]))
 
     if errors:
         print("검사 실패")

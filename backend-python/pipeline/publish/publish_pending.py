@@ -189,7 +189,8 @@ def main() -> int:
             recovered.setdefault('limits', []).append(f'{target}호는 자동 발행 장애로 {day}에 복구 공개했습니다. 원래 수집 시각과 당시 자료 기준일을 유지했습니다.')
             path.write_text(json.dumps(recovered, ensure_ascii=False, indent=2) + '\n')
         run(sys.executable, 'backend-python/pipeline/publish/validate.py', '--deploy')
-        run('git', 'add', '--', f'frontend-vanilla-js/data/issues/{target}.json', prepare_daily.INDEX, prepare_daily.TRACKERS)
+        english = [prepare_daily.english(target)] if (ROOT / prepare_daily.english(target)).is_file() else []
+        run('git', 'add', '--', f'frontend-vanilla-js/data/issues/{target}.json', prepare_daily.INDEX, prepare_daily.TRACKERS, *english)
         run('git', 'commit', '-m', commit_message(target, day))
     candidate = run('git', 'rev-parse', 'HEAD')
     latest = json.loads((ROOT / prepare_daily.INDEX).read_text())['latest']

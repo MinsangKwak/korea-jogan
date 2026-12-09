@@ -101,6 +101,25 @@
   .kms-header__tools { gap: 0; }
 }
 .kms-header__tool { flex: none; }
+/* 한국어·영어 세그먼트. 두 칸 모두 같은 폭이라 언어가 바뀌어도 머리 막대 배치가 그대로다 */
+.kms-lang {
+  display: inline-flex; flex: none; align-items: center; gap: 2px; margin-inline-end: var(--space-1); padding: 3px;
+  background: var(--color-sunken); border-radius: 999px;
+}
+.kms-lang__opt {
+  display: inline-grid; place-items: center; width: 34px; height: 28px; font: 700 12px/1 var(--font-sans); letter-spacing: .02em;
+  color: var(--color-text-muted); text-decoration: none; border-radius: 999px; transition: var(--transition-control);
+}
+.kms-lang__opt:hover { color: var(--color-text); }
+.kms-lang__opt[aria-current="true"] { color: var(--color-brand-text); background: var(--color-surface); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
+.kms-lang__opt:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 1px; }
+.settings__lang { display: none; align-items: center; justify-content: space-between; gap: var(--space-6); min-height: var(--tap); font-size: var(--text-sm); font-weight: 700; color: var(--color-text); white-space: nowrap; }
+.settings__lang .kms-lang { margin: 0; }
+/* 360px 이하는 세그먼트를 읽기 설정 창으로 옮겨 제호와 도구 세 개가 한 줄에 남게 한다 */
+@container (max-width: 360px) {
+  .kms-header__tools > .kms-lang { display: none; }
+  .settings__lang { display: flex; }
+}
 .kms-brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
 
 /* 스위치 */
@@ -119,3 +138,15 @@
 .kms-switch:focus-visible { outline: none; }
 .kms-switch:focus-visible .kms-switch__track { outline: var(--focus-ring); outline-offset: 2px; }
 
+
+/* 영어 화면 번역 안내 띠(lang.js) */
+.kj-lang-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding: var(--space-2) var(--space-4);
+  font: 500 14px/1.45 var(--font-sans); color: var(--color-text); background: var(--color-brand-subtle); border-block-end: 1px solid var(--color-border);
+}
+.kj-lang-bar p { margin: 0; }
+.kj-lang-bar a { color: var(--color-brand-text); font-weight: 700; }
+.kj-lang-bar button {
+  min-height: 32px; padding: 0 var(--space-3); font: inherit; font-weight: 700; color: var(--color-on-brand, #fff);
+  background: var(--color-brand); border: 0; border-radius: 999px; cursor: pointer;
+}
