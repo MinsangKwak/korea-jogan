@@ -305,8 +305,10 @@ html.big { --shell-unit: 20px; }
   .paper-header .paper-brand { grid-area: 1 / 1; white-space: nowrap; }
   .paper-header .paper-index { grid-area: 1 / 2; border: 0; }
   .paper-header .paper-index ul { display: flex; justify-content: center; flex-wrap: wrap; width: auto; margin: 0; padding: 0; }
-  .paper-header .paper-index a { min-height: 70px; padding: .65em clamp(.4em, .7vw, .85em); }
+  .paper-header .paper-index a { min-height: 88px; padding: .65em clamp(.4em, .7vw, .85em); }
   .paper-header .paper-settings { grid-area: 1 / 3; justify-content: flex-end; }
+  /* 넓은 화면은 읽기 설정 두 개를 세로로 쌓아(각 44px), 글자를 키워도 가운데 메뉴가 한 줄을 지키게 한다. 메뉴 높이도 같은 88px로 맞춰 밑줄이 머리 경계에 붙는다 */
+  .paper-header .paper-settings { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: 0; }
 }
 .paper-header .paper-brand { font-weight: 850; letter-spacing: -.075em; }
 .news-edition #itNews[data-view="it"] #itList { grid-template-columns: minmax(0, 1fr); }
@@ -560,7 +562,7 @@ html.big { --shell-unit: 20px; }
 }
 @media print { .fold-hint, .read-progress { display: none; } }
 
-/* 고정 머리 아래 가는 읽기 진행 막대 */
-.read-progress { position: absolute; inset: auto 0 0; height: 3px; pointer-events: none; }
+/* 고정 머리 아래 가는 읽기 진행 막대. 메뉴 밑줄과 겹치지 않게 머리 경계선 바로 밑에 붙인다 */
+.read-progress { position: absolute; inset: calc(100% + 1px) 0 auto; height: 3px; background: var(--line); pointer-events: none; }
 .read-progress span { display: block; height: 100%; background: var(--brand); transform: scaleX(var(--read, 0)); transform-origin: 0 50%; }
 @media (forced-colors: active) { .read-progress span { background: Highlight; } }
