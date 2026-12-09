@@ -32,7 +32,6 @@ assert.equal(builtIndex.latest, candidate.date, '후보 대신 이전 공개 호
 const builtIssue = JSON.parse(builtHome.match(/<script type="application\/json" id="issue-data">(.*?)<\/script>/s)[1]);
 assert.deepEqual(builtIssue, candidate, '빌드에 실제 후보 내용이 실리지 않음');
 const origin = 'http://jogan.test';
-const sections = ['national', 'track', 'home', 'regions', 'media', 'politics', 'economy', 'industry', 'fiscal'];
 let browser;
 let checks = 0;
 
@@ -57,13 +56,14 @@ async function surface(options = {}) {
       if (options.brokenRender && path.extname(file) === '.html') {
         body = body.toString().replace(/(<script type="application\/json" id="issue-data">)(.*?)(<\/script>)/s, (_all, start, json, end) => {
           const broken = JSON.parse(json);
-          broken.lead.facts = null;
+          broken.briefs = {};
           return start + JSON.stringify(broken).replace(/</g, '\\u003c') + end;
         });
       }
       return route.fulfill({ body, contentType: contentType(file) });
     } catch {
-      if (url.pathname !== '/data/live.json') missing.push(url.pathname);
+      // 원문 사진 목록은 배포 때 만든다. 없으면 패턴만 보인다
+      if (!['/data/live.json', '/data/images.json'].includes(url.pathname)) missing.push(url.pathname);
       return route.fulfill({ status: 404, body: '' });
     }
   });
@@ -93,41 +93,26 @@ async function check(name, options, run) {
   try {
     console.log('일일 후보 검사:', actualDraft ? '실제 draft ' + candidate.date : '실제 draft 없음 · 모의 초안 ' + candidate.date + ' (원본 ' + sourceIssue.date + ' 복사)');
     browser = await openBrowser();
-    await check('후보의 실제 날짜·머리기사와 9개 섹션 전체 초기화', {}, async (page) => {
+    await check('후보의 실제 날짜·머리기사와 첫 화면 구역 전체 초기화', {}, async (page) => {
       await candidateReady(page);
       assert.deepEqual(await page.evaluate(() => D), candidate);
       assert.equal(await page.evaluate(() => INDEX.latest), candidate.date);
-      assert.equal(await page.locator('#issueDate').getAttribute('datetime'), candidate.date);
-      assert.equal(await page.locator('#leadH').textContent(), candidate.lead.headline);
-      assert.equal(await page.locator('#leadStand').textContent(), candidate.lead.standfirst);
-      assert.equal(await page.locator('#leadFacts > li').count(), candidate.lead.facts.length);
-      await page.locator('#track').waitFor({ state: 'visible' });
-      for (const section of sections) assert.equal(await page.locator('#' + section).isVisible(), true, section);
-      assert.match(await page.locator('#natMeta').textContent(), new RegExp('^' + candidate.national.items.length + '건'));
-      assert.ok((await page.locator('#natList').textContent()).includes(candidate.national.items[0].title));
-      assert.match(await page.locator('#regMeta').textContent(), new RegExp('^' + candidate.regions.items.length + '건'));
-      assert.equal(await page.locator('#agenda > li').count(), candidate.agenda.length);
-      assert.deepEqual(await page.locator('#nums .kj-stat__v').allTextContents(), candidate.nums.map((item) => item.v));
-      assert.equal(await page.locator('#tradeIntro').textContent(), candidate.trade.intro);
-      assert.deepEqual(await page.locator('#tradeStats .v').allTextContents(), candidate.trade.stats.map((item) => item.v));
-      assert.equal(await page.locator('#bars > li').count(), candidate.items.length);
-      assert.equal(await page.locator('#inds > article').count(), candidate.industries.length);
-      assert.deepEqual(await page.locator('#fisMonthly .v').allTextContents(), candidate.fiscal.monthly.map((item) => item.v));
-      assert.equal(await page.locator('#npsList > li').count(), candidate.nps.alloc.length);
+      assert.equal(await page.locator('meta[name="kj-date"]').count(), 0);
+      assert.equal(await page.locator('#leadOpen').textContent(), candidate.lead.headline);
+      assert.equal(await page.locator('#leadStand').textContent(), candidate.lead.standfirst.split('\n')[0]);
+      assert.equal(await page.locator('#leadFacts > li').count(), Math.min(3, candidate.lead.facts.length));
+      assert.equal(await page.locator('#briefs > li').count(), (candidate.briefs || []).length);
+      const it = candidate.it?.items?.length ? candidate.it.items : candidate.national.items.filter((item) => item.cat === '과학·IT');
+      assert.equal(await page.locator('#itCards .kms-card').count(), it.length);
+      assert.equal(await page.locator('#natCards .kms-card').count(), candidate.national.items.length);
+      assert.ok((await page.locator('#natCards').textContent()).includes(candidate.national.items[0].title));
+      assert.equal(await page.locator('#regTabs [role=tab]').count(), Object.keys(candidate.regions.summary || {}).length);
+      assert.equal(await page.locator('#agenda > li').count(), Math.min(6, (candidate.agenda || []).length));
+      assert.deepEqual(await page.locator('#nums dd:not(.dir)').allTextContents(), candidate.nums.map((item) => item.v));
+      assert.equal(await page.locator('#themes > li').count(), (candidate.themes || []).length);
+      for (const id of ['front', 'it', 'general', 'regions', 'numbers', 'issues']) assert.equal(await page.locator('#' + id).isVisible(), true, id);
       assert.equal(await page.locator('#seoDigest').count(), 0);
       assert.equal(await page.evaluate(() => typeof window.gtag), 'undefined');
-    });
-
-    await check('모든 후보 언론 주제와 요약·기사 목록 렌더링', {}, async (page) => {
-      await candidateReady(page);
-      assert.equal(await page.locator('#tchips > button').count(), candidate.themes.length);
-      for (let index = 0; index < candidate.themes.length; index += 1) {
-        const theme = candidate.themes[index];
-        await page.locator('#tchips > button').nth(index).click();
-        assert.equal(await page.locator('#tresult > h3').textContent(), theme.title);
-        assert.deepEqual(await page.locator('#tresult .kj-ai > ul > li').allTextContents(), theme.summary);
-        assert.equal(await page.locator('#tresult .links a').count(), theme.articles.length);
-      }
     });
 
     for (const width of [320, 1440]) {
@@ -141,7 +126,7 @@ async function check(name, options, run) {
 
     await check('JSON을 읽어도 렌더링이 깨진 후보는 성공 판정하지 않음', { brokenRender: true }, async (page) => {
       await assert.rejects(candidateReady(page), /후보 호 렌더링 실패/);
-      assert.equal(await page.locator('#loadError').isVisible(), true);
+      assert.match(await page.locator('#leadToday').textContent(), /불러오지 못했습니다/);
       assert.equal(await page.locator('#seoDigest').count(), 1);
     });
     console.log('일일 후보 브라우저 검사 ' + checks + '개 통과 · ' + (actualDraft ? '실제 초안' : '모의 초안 경로') + ' · 원본 JSON 변경 없음');

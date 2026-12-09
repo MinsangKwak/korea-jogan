@@ -481,43 +481,6 @@ async function check(name, options, fn) {
     await page.getByText('근거').click();
     assert.equal(await page.evaluate(() => (window.dataLayer || []).length), 0);
   });
-  await check('신문 기획 지면 노출·경로별 클릭·내부 접속 제외', { width: 390 }, async ({ page }) => {
-    await page.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
-    // 이 검사는 전국 지면을 고른 독자의 화면을 본다. IT 첫 화면은 smoke.cjs가 따로 검사한다
-    const loadCover = async (flag) => {
-      await page.goto('http://jogan.test/?d=2026-11-19&kj-internal=' + flag);
-      await page.locator('#casePairRuling[href]').waitFor();
-      await page.locator('#caseEditionTitle').scrollIntoViewIfNeeded();
-      await page.evaluate(() => {
-        document.addEventListener('click', (event) => {
-          if (event.target.closest('a[href]')) event.preventDefault();
-        });
-      });
-    };
-    const eventCount = (name) => page.evaluate((key) =>
-      (window.dataLayer || []).filter((item) => item[0] === 'event' && item[1] === key).length, name);
-    await loadCover(0);
-    await page.waitForFunction(() => window.dataLayer.some((item) => item[1] === 'reader_law_edition_view'));
-    await page.locator('#casePairSearch').click();
-    await page.locator('#casePairSearch').click();
-    await page.locator('#casePairRuling').click();
-    await page.locator('a[href="/law/"]:not([data-law-entry])').first().evaluate((link) => link.click());
-    const headline = page.locator('#natHeadlines button').filter({ hasText: '수능 집행정지' });
-    if (!await headline.isVisible()) await page.locator('button[aria-controls="natHeadlines"]').click();
-    await headline.click();
-    await page.locator('#natArticle .article-law-link').click();
-    assert.equal(await eventCount('reader_law_edition_view'), 1);
-    assert.equal(await eventCount('reader_law_edition_entry'), 1);
-    assert.equal(await eventCount('reader_law_from_edition'), 2);
-    assert.equal(await eventCount('reader_law_from_article'), 1);
-    assert.equal(await eventCount('reader_law_from_navigation'), 1);
-    assert.equal(await eventCount('reader_law_official_open'), 1);
-    assert.equal(await eventCount('reader_law_open'), 4);
-    await loadCover(1);
-    await page.locator('#casePairSearch').click();
-    assert.equal(await eventCount('reader_law_edition_view'), 0);
-    assert.equal(await eventCount('reader_law_open'), 0);
-  });
   await check('유입·캠페인·첫 페이지·재방문의 기간 일치와 실제 단위', { width: 320 }, async ({ page, requests }) => {
     await connect(page); await settled(page);
     assert.match(await page.locator('#sources').innerText(), /naver_cafe \/ referral\s+7\s+5\s+30초/);

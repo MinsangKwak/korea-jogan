@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import datetime as dt
 import re
 import shutil
 import sys
@@ -20,12 +21,8 @@ from urllib.parse import quote, urlencode
 
 from build_it_extras import esc
 from build_security import secure_page
-from build_weather import month_day
-import build_change_strip
 import build_politics
-import build_case_edition
 import build_discovery
-import build_weather
 import build_it_extras
 import site_header
 import reader_panel
@@ -45,6 +42,11 @@ LEAD_H1 = re.compile(r'(<h1 id="leadH">).*?(</h1>)', re.S)
 NEWS_MAX = 12
 REGION_MAX = 17
 DESC_MAX = 150
+
+
+def month_day(value: str) -> str:
+    day = dt.date.fromisoformat(value)
+    return f"{day.month}월 {day.day}일"
 
 
 def clip(s: str, n: int = DESC_MAX) -> str:
@@ -78,7 +80,7 @@ BASE_KEYWORDS = [
     "오늘 우리나라 뉴스", "오늘 우리나라 요약", "오늘 한국 뉴스", "오늘 한국 뉴스 요약", "우리나라 뉴스 요약", "오늘 뉴스 정리",
     "오늘 무슨 일", "오늘의 이슈", "하루 뉴스 요약",
 ]
-LEAD_TODAY = re.compile(r'(<p class="kj-lead__today" id="leadToday">).*?(</p>)', re.S)
+LEAD_TODAY = re.compile(r'(<p class="issue-line" id="leadToday">).*?(</p>)', re.S)
 WEEKDAYS = "월화수목금토일"
 KEYWORD_MAX = 60
 THEME_KEYWORDS = 5
@@ -249,7 +251,7 @@ def it_items(issue: dict) -> list:
 def it_summary(issue: dict) -> str:
     items = it_items(issue)
     if not items:
-        return '<p class="paper-width">이 호에는 IT 기사가 없습니다. <a href="#home">종합뉴스 읽기</a></p>'
+        return '<p class="paper-width">이 호에는 IT 기사가 없습니다. <a href="#general">종합뉴스 읽기</a></p>'
     # 기사별 고정 페이지가 있는 기사는 그 주소로 잇고, 원문은 옆에 따로 둔다
     pages = {id(item): slug for _, item, slug in build_it_extras.it_rows([issue])}
     rows = []
@@ -268,14 +270,12 @@ def it_summary(issue: dict) -> str:
 def embed_data(page: str, issue: dict, index: dict) -> str:
     page = re.sub(r'<!-- it-summary -->.*?<!-- /it-summary -->',
                   lambda _: '<!-- it-summary -->' + it_summary(issue) + '<!-- /it-summary -->', page, count=1, flags=re.S)
-    section_label = "IT 브리핑" if it_items(issue) else "종합뉴스"
-    page = re.sub(r'(<span id="paperSection">).*?(</span>)', lambda m: m[1] + section_label + m[2], page, count=1)
     limits = issue.get("limits") or []
     rows = "".join(f"<li>{esc(text)}</li>" for text in limits)
     page = re.sub(r'(<ul id="limits">).*?(</ul>)', lambda m: m[1] + rows + m[2], page, count=1, flags=re.S)
     page = re.sub(r'(<span id="footLimitCount">).*?(</span>)', lambda m: m[1] + f"{len(limits)}건" + m[2], page, count=1)
-    page = re.sub(r'(<p class="kj-foot__edition" id="footEdition">).*?(</p>)',
-                  lambda m: m[1] + esc(long_date(issue["date"])) + "호" + m[2], page, count=1)
+    page = re.sub(r'(<p class="kms-footer__copy" id="footEdition">).*?(</p>)',
+                  lambda m: m[1] + "대한민국 조간 · " + esc(long_date(issue["date"])) + "호" + m[2], page, count=1)
     for element_id, data in (("issue-data", issue), ("issue-index", index)):
         body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         pattern = re.compile(r'(<script type="application/json" id="' + element_id + r'">).*?(</script>)', re.S)
@@ -349,19 +349,16 @@ def with_discovery_links(page: str, issue: dict, index: dict) -> str:
     if position > 0:
         date = dates[position - 1]
         links.append(f'<a href="/{esc(date)}" rel="next">다음 호 · {esc(long_date(date))}</a>')
-    block = '<!-- kj:discovery -->\n<nav class="kj-wrap discovery-links" aria-label="주제와 지난 호">' + "".join(links) + '</nav>\n<!-- /kj:discovery -->'
+    block = '<!-- kj:discovery -->\n<nav class="kms-footer__links" aria-label="주제와 지난 호">' + "".join(links) + '</nav>\n<!-- /kj:discovery -->'
     return DISCOVERY.sub(lambda _: block, page, count=1)
 
 
 def with_reader_tools(page: str) -> str:
     pattern = r'<aside\b[^>]*data-reader-tools\b[^>]*>.*?</aside>'
-    block = reader_panel.markup(SITE)
-    if re.search(pattern, page, flags=re.S):
-        return re.sub(pattern, lambda _: block, page, count=1, flags=re.S)
-    anchor = '<div class="kj-wrap kj-loading" id="pageLoading"'
-    if anchor not in page:
-        raise ValueError('독자 안내를 넣을 위치가 없습니다')
-    return page.replace(anchor, block + '\n\n' + anchor, 1)
+    block = reader_panel.markup(SITE, contained=True)
+    if not re.search(pattern, page, flags=re.S):
+        raise ValueError('독자 안내를 넣을 위치(data-reader-tools)가 없습니다')
+    return re.sub(pattern, lambda _: block, page, count=1, flags=re.S)
 
 
 def discovery_page(template: str, item: dict) -> str:
@@ -460,20 +457,20 @@ def discovery_page(template: str, item: dict) -> str:
 <link rel="stylesheet" href="/src/styles/korean-fallback.css">
 <link rel="stylesheet" href="/src/styles/tokens.css">
 <link rel="stylesheet" href="/src/styles/kj.css">
-<link rel="stylesheet" href="/src/components/header/header.css">
 <link rel="stylesheet" href="/src/styles/discovery.css">
 <link rel="stylesheet" href="/src/components/reader/reader.css">
 {recall_assets}
 <link rel="stylesheet" href="/src/styles/press.css">
 <link rel="stylesheet" href="/src/styles/paper.css">
 <link rel="stylesheet" href="/src/styles/magazine.css">
+<link rel="stylesheet" href="/src/styles/site.css">
 <script type="application/ld+json">
 {data}
 </script>
 <script src="/src/core/theme.js" defer></script>
 <script src="/src/core/metrics.js" defer></script>
 <script src="/src/core/discovery.js" defer></script>
-<script src="/src/core/paper-tools.js" defer></script>
+<script src="/src/core/site.js" defer></script>
 <script type="module" src="/src/core/reader.js"></script>
 </head>
 <body class="discovery-page">
@@ -527,25 +524,16 @@ def build() -> list[Path]:
     template = home.read_text(encoding="utf-8")
     template = site_header.apply(template, edition=True)
     issues = published()
-    weather = {}
-    for issue in issues:
-        report = build_weather.editorial_weather(issue)
-        if report:
-            weather[issue["date"]] = report
-    (PUBLIC / "data" / "edition-weather.json").write_text(json.dumps(weather, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     trackers_file = PUBLIC / "data" / "trackers.json"
     trackers = json.loads(trackers_file.read_text(encoding="utf-8")) if trackers_file.exists() else {"items": []}
     questions = build_politics.load(PUBLIC)
     extra = build_politics.pages(issues, trackers, questions)
-    public_ids = {item.get("questionId") for item in extra}
-    questions = [q for q in questions if q["id"] in public_ids]
     expected = {PUBLIC / item["path"] for item in extra}
     for folder in build_discovery.FOLDERS:
         for stale in (PUBLIC / folder).rglob("*.html"):
             if stale not in expected and '<meta name="kj-generated" content="discovery">' in stale.read_text(encoding="utf-8"):
                 stale.unlink()
     dates = {issue["date"] for issue in issues}
-    pairs = build_case_edition.published_pairs(PUBLIC, dates)
     for stale in PUBLIC.glob("20??-??-??.html"):
         if stale.stem not in dates and '<meta name="kj-date"' in stale.read_text(encoding="utf-8"):
             stale.unlink()
@@ -553,10 +541,6 @@ def build() -> list[Path]:
     for law_page in (PUBLIC / "law").rglob("index.html"):
         law_page.write_text(secure_page(site_header.apply(law_page.read_text(encoding="utf-8"), "law", label="입법 캘린더" if law_page.parent.name == "calendar" else "판례·입법"), "law"), encoding="utf-8")
     if not issues:
-        template = build_weather.with_spread(template, "", None)
-        template = build_politics.with_front(template, {}, [], "")
-        template = build_change_strip.inject_change_strip(template, trackers, "", current=False)
-        template = build_case_edition.with_edition(template, "", pairs)
         template = DIGEST.sub("<!-- kj:digest -->\n<!-- /kj:digest -->", template, count=1)
         template = DISCOVERY.sub("<!-- kj:discovery -->\n<!-- /kj:discovery -->", template, count=1)
         template = re.sub(r"<!-- it-summary -->.*?<!-- /it-summary -->", "<!-- it-summary --><!-- /it-summary -->", template, flags=re.S)
@@ -572,17 +556,9 @@ def build() -> list[Path]:
     index = published_index(issues)
     for issue in issues:
         out = PUBLIC / f"{issue['date']}.html"
-        edition = build_case_edition.with_edition(template, issue["date"], pairs)
-        edition = build_politics.with_front(edition, issue, questions, issue["date"], dated=True)
-        edition = build_change_strip.inject_change_strip(edition, trackers, issue["date"], current=False)
-        edition = build_weather.with_spread(edition, issue["date"], weather.get(issue["date"]))
-        out.write_text(issue_page(edition, issue, index), encoding="utf-8")
+        out.write_text(issue_page(template, issue, index), encoding="utf-8")
         written.append(out)
-    edition = build_case_edition.with_edition(template, index["latest"], pairs)
-    edition = build_politics.with_front(edition, issues[0], questions, build_politics.today())
-    edition = build_change_strip.inject_change_strip(edition, trackers, index["latest"], current=True)
-    edition = build_weather.with_spread(edition, index["latest"], weather.get(index["latest"]))
-    home.write_text(home_page(edition, issues[0], index), encoding="utf-8")
+    home.write_text(home_page(template, issues[0], index), encoding="utf-8")
     written.append(home)
     for item in extra:
         out = PUBLIC / item["path"]

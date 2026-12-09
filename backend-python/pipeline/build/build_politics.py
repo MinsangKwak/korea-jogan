@@ -4,7 +4,6 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
-import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import build_discovery as discovery
@@ -15,7 +14,6 @@ from question_recall import render_recall
 
 KINDS = {"issue": "이슈 추적", "policy": "생활 정책", "term": "뉴스 속 용어"}
 CONNECTIONS = {"/law/": "law", "/law/calendar/": "calendar"}
-FRONT = re.compile(r"(<!-- politics-front:start -->)(.*?)(<!-- politics-front:end -->)", re.S)
 KST = dt.timezone(dt.timedelta(hours=9))
 
 
@@ -137,71 +135,3 @@ def pages(issues: list[dict], trackers: dict, questions: list[dict]) -> list[dic
         by_path[spec["path"]] = spec
     return list(by_path.values())
 
-
-def edition_story(issue: dict) -> dict | None:
-    for item in (issue.get("national") or {}).get("items", []):
-        if (item.get("cat") in ("정치", "정치·국회", "안보·외교") and item.get("title") and safe_url(item.get("url"))
-                and date_value(item.get("date")) and item["date"] <= issue["date"]):
-            return item
-    return None
-
-
-def front_version(row: dict, cutoff: str, dated: bool) -> dict | None:
-    versions = [row, *row.get("pastEditions", [])]
-    available = (v for v in versions if (v.get("editionFrom", v["checkedAt"]) if dated else v["checkedAt"]) <= cutoff)
-    version = max(available, key=lambda v: v["checkedAt"], default=None)
-    return {**row, **version} if version else None
-
-
-def with_front(markup: str, issue: dict, questions: list[dict], cutoff: str, *, dated: bool = False) -> str:
-    match = FRONT.search(markup)
-    if not match:
-        return markup
-    fragment = re.sub(r' hidden(?=[\s>])', ' hidden="hidden"', match[2].strip())
-    root = ET.fromstring(fragment)
-    nodes = {el.get("id"): el for el in root.iter() if el.get("id")}
-    root.attrib.pop("hidden", None)
-    root.set("data-issue-date", issue.get("date", ""))
-    root.set("data-front-view", "edition" if dated else "home")
-    # 재빌드에서도 지난 호의 제목과 주소가 감춰진 채로 남지 않게 초기화한다.
-    for name in ("frontQuestion", "frontAnswer", "frontChecked", "frontSource", "frontEditionLabel", "frontEditionStory"):
-        nodes[name].text = ""
-    for name in ("frontSource", "frontDetail", "frontPolicy", "frontTerm", "frontEditionStory"):
-        nodes[name].attrib.pop("href", None)
-    nodes["frontChecked"].attrib.pop("datetime", None)
-    nodes["frontSource"].attrib.pop("aria-label", None)
-    nodes["frontEyebrow"].text = "정치 이슈"
-    for name in ("politicsFront", "frontPolicyItem", "frontTermItem", "frontEdition"):
-        nodes[name].set("hidden", "hidden")
-    selected = {}
-    for question in sorted(questions, key=lambda q: q["id"]):
-        row = front_version(question, cutoff, dated)
-        if row and (row["kind"] not in selected or row["checkedAt"] > selected[row["kind"]]["checkedAt"]):
-            selected[row["kind"]] = row
-    for kind, field in (("policy", "frontPolicy"), ("term", "frontTerm")):
-        row = selected.get(kind)
-        nodes[field].find("strong").text = row["question"] if row else ""
-        if row:
-            nodes[field].set("href", route(row))
-            nodes[field + "Item"].attrib.pop("hidden", None)
-    lead = selected.get("issue")
-    if lead:
-        root.attrib.pop("hidden", None)
-        nodes["frontEyebrow"].text = lead["eyebrow"]
-        nodes["frontQuestion"].text = lead["question"]
-        nodes["frontAnswer"].text = lead["answer"]
-        nodes["frontChecked"].text = lead["checkedAt"].replace("-", ".") + "."
-        nodes["frontChecked"].set("datetime", lead["checkedAt"])
-        nodes["frontDetail"].set("href", route(lead))
-        nodes["frontSource"].set("href", lead["sources"][0]["url"])
-        nodes["frontSource"].text = "근거 원문 보기"
-        nodes["frontSource"].set("aria-label", "근거 원문 보기 · " + lead["sources"][0]["label"])
-        story = edition_story(issue)
-        if story:
-            day = dt.date.fromisoformat(issue["date"])
-            nodes["frontEdition"].attrib.pop("hidden", None)
-            nodes["frontEditionLabel"].text = f"{day.month}월 {day.day}일호 정치·외교"
-            nodes["frontEditionStory"].text = story["title"]
-            nodes["frontEditionStory"].set("href", story["url"])
-    html = ET.tostring(root, encoding="unicode", method="html")
-    return markup[:match.start(2)] + "\n    " + html + "\n    " + markup[match.end(2):]

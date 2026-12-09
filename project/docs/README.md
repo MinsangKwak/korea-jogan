@@ -35,7 +35,7 @@
 
 ## 디자인 자산과 작업 규칙
 
-- [브랜드 자산](design/illustrations.md) · [Swiper 원본·라이선스](design/swiper.md)
+- [사진·브랜드 자산](design/illustrations.md)
 - [기여 안내](CONTRIBUTING.md) · [커밋 기준](dev/commits.md)
 
 노션에도 같은 내용을 둡니다. [프로젝트 소개](https://app.notion.com/p/3ffcbbdd109b8167a28dd65769e55676) · [검증·운영 기록](https://app.notion.com/p/40ecbbdd109b8192be79d2ad87e1b95d)

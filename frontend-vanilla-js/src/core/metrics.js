@@ -120,8 +120,7 @@ function trackSections() {
       else if (entry.target.id === current) enter('');
     });
   }, { rootMargin: '-45% 0px -45% 0px' });
-  // IT 첫 화면(itBriefing)은 메뉴 섹션 목록에 없지만 첫 방문자가 가장 먼저 보는 영역이라 함께 잰다
-  [...SECTIONS, ['itBriefing']].forEach(([id]) => { const el = document.getElementById(id); if (el) observer.observe(el); });
+  SECTIONS.forEach(([id]) => { const el = document.getElementById(id); if (el) observer.observe(el); });
   ['scroll', 'wheel', 'pointerdown', 'keydown', 'touchstart'].forEach((type) => window.addEventListener(type, () => {
     settle();
     active = performance.now();

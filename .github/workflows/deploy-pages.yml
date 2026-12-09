@@ -204,6 +204,15 @@ jobs:
         continue-on-error: true
         timeout-minutes: 3
         run: python backend-python/pipeline/build/build_it_extras.py --check-links
+      # 최신 호 기사 원문의 대표 사진 주소(og:image)만 모은다. 사진 파일은 받지도 다시 올리지도 않는다
+      # 직전 배포 결과를 캐시로 써 새 기사만 읽으므로 원문 요청은 하루 한 번꼴이다. 실패해도 배포는 계속한다(화면은 패턴 그림)
+      - name: 원문 대표 사진 주소 모으기
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          curl -fsS -m 20 https://korea-jogan.com/data/images.json -o "$RUNNER_TEMP/images.json" || true
+          python backend-python/pipeline/build/build_images.py --cache "$RUNNER_TEMP/images.json"
       - name: 기사 저장소 갱신과 공개 읽기 API 생성
         if: steps.gate.outputs.run == 'true'
         run: python3 backend-python/edition_api.py build --issues frontend-vanilla-js/data/issues --database "$RUNNER_TEMP/articles.sqlite3" --output frontend-vanilla-js/api/v1

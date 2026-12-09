@@ -25,7 +25,8 @@
   };
   const syncThemeColor = () => {
     const meta = document.querySelector('meta[name="theme-color"]');
-    const background = getComputedStyle(root).getPropertyValue('--bg').trim();
+    const style = getComputedStyle(root);
+    const background = (style.getPropertyValue('--color-bg') || style.getPropertyValue('--bg')).trim();
     if (meta && background) meta.content = background;
   };
   const applyTheme = () => {
@@ -52,26 +53,7 @@
   };
   applyTheme();
   applyBig();
-  // 따라오는 헤더: 스크롤로 사라질 제호 높이와 화면에 남는 높이를 CSS 변수로 알린다
-  // 앵커 이동 여백(--nav-h)이 이 값을 써서 제목이 헤더 밑에 숨지 않는다
-  const pinHeader = () => {
-    const header = document.querySelector('.paper-header');
-    if (!header) return;
-    const mast = header.querySelector('.paper-mast');
-    const wide = window.matchMedia('(min-width: 1200px)');
-    const measure = () => {
-      const border = parseFloat(getComputedStyle(header).borderTopWidth) || 0;
-      const hidden = wide.matches ? 0 : Math.round(border + (mast ? mast.offsetHeight : 0));
-      root.style.setProperty('--paper-mast-h', hidden + 'px');
-      root.style.setProperty('--paper-stuck-h', Math.max(0, header.offsetHeight - hidden) + 'px');
-    };
-    // ResizeObserver는 관찰을 시작한 프레임의 레이아웃 뒤에 한 번 불리므로 바로 재지 않는다
-    if ('ResizeObserver' in window) new ResizeObserver(measure).observe(header);
-    else { measure(); window.addEventListener('resize', measure); }
-    wide.addEventListener?.('change', measure);
-  };
   const bind = () => {
-    pinHeader();
     connect('[data-theme-toggle]', 'click', () => setMode(mode === 'dark' ? 'light' : 'dark'));
     connect('[data-big-toggle]', 'click', () => {
       big = !big;

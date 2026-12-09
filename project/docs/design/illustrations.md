@@ -1,13 +1,13 @@
 # 지면 이미지와 앱 아이콘
 
-지면 그림은 모두 디자인 가이드의 육각 블록을 아이소메트릭으로 쌓은 벡터 그림입니다(2026-12-09부터, 사진·생성 삽화 없음). 제호·앱 아이콘은 보라 육각 블록 심벌을 씁니다. [운영 지면](https://korea-jogan.com/) · [디자인 가이드](guide.md)
+카드·머리기사 사진은 기사 원문의 대표 사진 주소를 그대로 불러오고, 없거나 열리지 않으면 코드로 그린 기하학 무늬를 보입니다(2026-12-09부터). 제호·앱 아이콘은 보라 육각 블록 심벌을 씁니다. [운영 지면](https://korea-jogan.com/) · [디자인 가이드](guide.md)
 
 ## 자산과 용도
 
 | 사용하는 곳 | 파일 | 표시 기준 |
 | --- | --- | --- |
-| 기사 카드·IT 표지 | 코드로 생성(`cubeArt`, [national.js](../../../frontend-vanilla-js/src/components/national/national.js)) | 제목으로 난수를 정해 같은 기사는 늘 같은 그림이 나오고, 색은 분야별입니다. 요소 수를 늘리지 않게 `data:` SVG 그림 한 장으로 넣습니다. |
-| 정치 배너·날씨 판 | [cube-stack.svg](../../../frontend-vanilla-js/assets/images/cube-stack.svg) | 2KB 벡터. [정치 배너 CSS](../../../frontend-vanilla-js/src/styles/politics-front.css)·[날씨 CSS](../../../frontend-vanilla-js/src/styles/weather-spread.css)에서 장식용 배경으로 씁니다. |
+| 기사 카드·머리기사 사진 | 원문 대표 사진 주소(`data/images.json`, 배포 때 [build_images.py](../../../backend-python/pipeline/build/build_images.py)가 생성) | `og:image`·`twitter:image`의 https 주소만, 로고·기본 그림은 제외. 파일은 내려받지 않고 언론사 주소에서 `referrerpolicy="no-referrer"`로 불러오며 저작권은 언론사에 있습니다. [기준](guide.md#카드-사진) |
+| 사진이 없을 때 | 코드로 생성(`art`, [home.js](../../../frontend-vanilla-js/src/home/home.js)) | 제목으로 난수를 정해 같은 기사는 늘 같은 무늬가 나오고, 색은 분야별입니다. 요소 수를 늘리지 않게 `data:` SVG 그림 한 장으로 넣습니다. |
 | 링크 공유 | [og-share.jpg](../../../frontend-vanilla-js/assets/images/og-share.jpg) | 1,200×630px JPEG, [공유 이미지 원본](../../tools/og/share.html)에서 생성. OG·Twitter 미리보기와 기사의 구조화 데이터에서 사용합니다. |
 | 제호·브라우저 탭 | [심벌 SVG](../../../frontend-vanilla-js/assets/images/jogan-symbol.svg) · [파비콘 SVG](../../../frontend-vanilla-js/assets/images/favicon.svg) · [favicon.ico](../../../frontend-vanilla-js/favicon.ico) | 벡터 심벌을 사용하고 ICO에는 16·32·48px 크기를 담습니다. |
 | 앱과 홈 화면 | [512px](../../../frontend-vanilla-js/assets/images/icon-512.png) · [192px](../../../frontend-vanilla-js/assets/images/icon-192.png) · [Apple 180px](../../../frontend-vanilla-js/assets/images/apple-touch-icon.png) | 웹 앱 매니페스트와 홈 화면 아이콘 선언에 연결합니다. |

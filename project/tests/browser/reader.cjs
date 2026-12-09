@@ -1,5 +1,5 @@
 'use strict';
-// 독자 도구(읽음·저장·관심 분야·찾기·이어 읽기·데이터 카드)와 오프라인 읽기, 접근성 자동 검사(axe), 첫 화면 성능 예산을 본다
+// 오프라인 읽기, 접근성 자동 검사(axe), 첫 화면 성능 예산을 본다
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const http = require('node:http');
@@ -71,110 +71,19 @@ async function axe(page, label, exclude = []) {
   origin = 'http://localhost:' + server.address().port;
   browser = await openBrowser();
   try {
-    const latest = JSON.parse(fs.readFileSync(path.join(packed, 'it/today.json'), 'utf8'));
-    const hasIt = latest.items.length > 1;
-
-    await check('읽음 표시·새 기사만·저장·내보내기·이어 읽기', {}, async (page) => {
+    await check('기사 창·찾기 창·어두운 화면 접근성(axe)', { axe: true }, async (page) => {
       await page.goto(origin + '/');
       await ready(page);
-      if (!hasIt) return;
-      const headlines = page.locator('#itHeadlines .nat-headline');
-      await headlines.nth(1).click();
-      assert.equal(await headlines.nth(1).getAttribute('data-read'), '');
-      assert.equal(await page.locator('#kjReaderBar [data-kit="unread"] .kj-count').innerText(), String(latest.items.length - 1));
-      await page.locator('#kjReaderBar [data-kit="unread"]').click();
-      assert.equal(await page.locator('#kjReaderBar [data-kit="unread"]').getAttribute('aria-pressed'), 'true');
-      assert.equal(await page.locator('#itHeadlines li').nth(1).isVisible(), false);
-      const title = await page.locator('#itArticleTitle').innerText();
-      await page.locator('#itArticle [data-kit-save]').click();
-      assert.equal(await page.locator('#itArticle [data-kit-save]').getAttribute('aria-pressed'), 'true');
-      assert.equal(await page.locator('#kjReaderBar [data-kit="saved"] .kj-count').innerText(), '1');
-      await page.locator('#kjReaderBar [data-kit="saved"]').click();
-      const dialog = page.locator('#kjSaved');
-      assert.equal(await dialog.isVisible(), true);
-      assert.equal(await dialog.locator('.kj-saved a').innerText(), title);
-      const download = page.waitForEvent('download');
-      await dialog.getByRole('button', { name: '마크다운으로 받기' }).click();
-      // 전체 검사는 원격 연결이라 path()를 쓸 수 없어 임시 폴더에 저장해 읽는다
-      const file = path.join(temp, 'saved.md');
-      await (await download).saveAs(file);
-      // 마크다운 링크가 깨지지 않게 내보낼 때 제목의 대괄호를 뺀다. [현장] 같은 말머리가 붙은 제목도 같은 기준으로 견준다
-      const exported = title.replace(/[[\]]/g, '');
-      assert.match(fs.readFileSync(file, 'utf8'), new RegExp('^# 대한민국 조간 · 저장한 기사[\\s\\S]*' + exported.replace(/[.*+?^${}()|\\]/g, '\\$&')));
+      await page.locator('.kms-card__link').first().click();
+      await page.waitForFunction(() => document.getElementById('artDlg').open);
+      await axe(page, '기사 창');
       await page.keyboard.press('Escape');
-      // 다시 열면 같은 호에서 읽던 기사로 돌아갈 수 있다
-      await page.reload();
-      await ready(page);
-      const resume = page.locator('#kjReaderBar [data-kit="resume"]');
-      assert.equal(await resume.count(), 1);
-      await resume.click();
-      assert.equal(await page.locator('#itArticleTitle').innerText(), title);
-      assert.equal(await page.locator('#itHeadlines li').nth(1).isVisible(), false, '새 기사만 보기 설정 유지');
-    });
-
-    await check('관심 분야를 고르면 그 분야 기사가 먼저', {}, async (page) => {
-      await page.goto(origin + '/');
-      await ready(page);
-      if (!hasIt) return;
-      const cats = [...new Set(latest.items.map((item) => item.category))];
-      const pick = cats[cats.length - 1];
-      await page.locator('#kjReaderBar [data-kit="interests"]').click();
-      await page.locator('#kjInterests').getByLabel(pick, { exact: true }).check();
-      await page.locator('#kjInterests').getByRole('button', { name: '저장' }).click();
-      assert.equal(await page.locator('#kjInterests').isVisible(), false);
-      assert.match(await page.locator('#itHeadlines .nat-headline').first().locator('.nat-headline__meta').innerText(), new RegExp('^' + pick));
-      assert.match(await page.locator('#kjReaderStatus').innerText(), new RegExp(pick));
-    });
-
-    await check('찾기 팔레트·단축키와 판례 검색 전달', {}, async (page) => {
-      await page.goto(origin + '/');
-      await ready(page);
-      await page.keyboard.press('Control+k');
-      const palette = page.locator('#kjPalette');
-      assert.equal(await palette.isVisible(), true);
-      assert.equal(await page.evaluate(() => document.activeElement.id), 'kjPaletteInput');
-      await page.keyboard.type('지난 호');
-      assert.ok(await palette.locator('[role="option"]').count() >= 1);
-      assert.equal(await page.locator('#kjPaletteInput').getAttribute('aria-activedescendant'), 'kjPaletteOption0');
-      await page.locator('#kjPaletteInput').fill('전세금');
-      await palette.locator('[role="option"]').last().click();
-      await page.waitForURL(/\/law\/$/);
-      await page.goBack();
-      await ready(page);
-      if (!hasIt) return;
-      const first = await page.locator('#itArticleTitle').innerText();
-      await page.locator('body').press('j');
-      assert.notEqual(await page.locator('#itArticleTitle').innerText(), first);
-      await page.locator('body').press('k');
-      assert.equal(await page.locator('#itArticleTitle').innerText(), first);
-      await page.locator('body').press('s');
-      assert.equal(await page.locator('#itArticle [data-kit-save]').getAttribute('aria-pressed'), 'true');
-      await page.locator('body').press('?');
-      assert.equal(await page.locator('#kjPaletteKeys').isVisible(), true);
-    });
-
-    await check('IT 데이터 카드: 매체 분포·키워드·복습 문제·용어 풀이', {}, async (page) => {
-      await page.goto(origin + '/');
-      await ready(page);
-      if (!hasIt) return;
-      const section = page.locator('#itInsights');
-      await section.waitFor();
-      assert.match(await section.innerText(), /매체 \d+곳/);
-      const insights = JSON.parse(fs.readFileSync(path.join(packed, 'data/it-insights.json'), 'utf8'));
-      if (insights.trend.keywords.length) assert.equal(await section.locator('.kj-trend li').count(), insights.trend.keywords.length);
-      if (insights.quiz) {
-        const quiz = section.locator('.kj-quiz');
-        await quiz.getByRole('button', { name: '정답 확인' }).click();
-        assert.equal(await page.evaluate(() => document.activeElement.id), 'kjQuiz0');
-        await quiz.getByLabel(insights.quiz.answer, { exact: true }).check();
-        await quiz.getByRole('button', { name: '정답 확인' }).click();
-        assert.match(await quiz.locator('[role="status"]').innerText(), /^정답입니다/);
-      }
-      // 용어 풀이는 지면 격자 아래에 따로 그리고, 기사 덱은 고른 기사 높이만 차지해 아래에 빈칸을 남기지 않는다
-      for (let i = 0; i < latest.items.length; i++) {
-        await page.locator('body').press('j');
-        assert.ok(await page.locator('.nat-deck').evaluate((node) => Math.abs(node.offsetHeight - node.querySelector('#itArticle').offsetHeight)) <= 1);
-      }
+      await page.locator('#searchBtn').click();
+      await page.locator('#q').fill('AI');
+      await axe(page, '찾기 창');
+      await page.keyboard.press('Escape');
+      await page.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
+      await axe(page, '어두운 첫 화면');
     });
 
     await check('오프라인일 때 마지막으로 연 호를 보관본으로', { serviceWorkers: true, init: () => localStorage.setItem('kj-sw-test', 'true') }, async (page) => {
@@ -188,17 +97,14 @@ async function axe(page, label, exclude = []) {
       try {
         await page.reload();
         await ready(page);
-        assert.ok((await page.locator('#itH').innerText()).length > 0);
+        assert.ok((await page.locator('#leadH').innerText()).length > 0);
       } finally { offline = false; }
     });
 
     for (const [route, label] of [['/', 'IT 첫 화면'], ['/about/how/', '작동 원리'], ['/it/', 'IT 모음'], ['/embed/it/', '임베드 위젯']]) {
       await check('접근성 자동 검사(axe) · ' + label, { axe: true }, async (page) => {
         await page.goto(origin + route);
-        if (route === '/') {
-          await ready(page);
-          await page.locator('#itInsights').waitFor({ state: 'attached' }).catch(() => {});
-        }
+        if (route === '/') await ready(page);
         await axe(page, label);
       });
     }
@@ -218,7 +124,7 @@ async function axe(page, label, exclude = []) {
       assert.ok(elements <= budget.elements, `요소 ${elements}개 > 예산 ${budget.elements}개`);
     });
 
-    assert.ok(checks >= 9);
+    assert.ok(checks >= 7);
   } finally {
     await browser.close();
     server.close();

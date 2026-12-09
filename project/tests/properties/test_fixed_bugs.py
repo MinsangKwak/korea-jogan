@@ -37,9 +37,8 @@ class HeaderLabelTest(unittest.TestCase):
     @given(section=st.sampled_from(SECTION_KEYS + ["", "unknown"]), label=TEXT, edition=st.booleans())
     def test_location_shows_given_label_and_index_keeps_every_section_name(self, section, label, edition):
         page = site_header.markup(section, edition=edition, label=label)
-        expected = site_header.escape(label or ("IT 브리핑" if edition else "편집국"))
-        self.assertIn(f'<span id="paperSection">{expected}</span>', page)
-        index = page.split('<ul id="catNav"', 1)[1].split("</ul>", 1)[0]
+        # 어떤 label을 줘도 메뉴는 모든 지면 이름을 그대로 담는다
+        index = page.split('<ul class="kms-nav" id="catNav">', 1)[1].split("</ul>", 1)[0]
         for _key, _href, name in site_header.SECTIONS:
             self.assertIn(f">{name}</a></li>", index)
         # 현재 지면 표시는 알려진 지면일 때만 정확히 한 번
