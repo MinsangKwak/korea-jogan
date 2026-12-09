@@ -177,7 +177,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .kms-tabs__tab[aria-selected="true"] { font-weight: 700; color: var(--color-brand-text); border-bottom-color: var(--color-brand-text); }
 .kms-tabs__tab small { font-size: var(--text-xs); color: var(--color-text-subtle); margin-inline-start: 2px; }
 .kms-tabs__panel:focus-visible { outline: var(--focus-ring); outline-offset: 4px; }
-.reg-sum { margin: 0 0 var(--space-6); padding: var(--space-6); font-size: var(--text-lg); font-weight: 600; line-height: 1.6; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-panel); }
+#regions .reg-lead { max-width: 60rem; transition: color .2s ease; }
+#regions .reg-lead.is-summary { color: var(--color-text); font-size: var(--text-base); font-weight: 600; line-height: 1.7; }
 
 /* 항목 목록 */
 .kms-entries { margin: 0; padding: 0; list-style: none; }
@@ -393,7 +394,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .reg-select__list small { font-size: var(--text-xs); opacity: .75; }
 /* 오른쪽: 고른 시도 요약과 기사 스와이퍼(가로 넘김, 끝에 닿으면 처음으로) */
 .reg-view { display: grid; gap: var(--space-4); min-width: 0; }
-.reg-view .reg-sum { margin: 0; font-size: var(--text-base); }
 .reg-swiper { display: grid; gap: var(--space-3); min-width: 0; }
 .reg-swiper__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
 .reg-swiper__count { margin: 0; font-size: var(--text-sm); font-weight: 700; color: var(--color-text-subtle); font-variant-numeric: tabular-nums; }
