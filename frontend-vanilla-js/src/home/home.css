@@ -418,17 +418,23 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 }
 
 /* … 빠른 메뉴: 맨 위로 단추 위에 붙어 열린다 */
-.kms-quick-btn { inset-block-end: calc(max(var(--space-6), env(safe-area-inset-bottom, 0px)) + var(--tap) + var(--space-3)); }
+.kms-quick-btn { transition: transform .45s cubic-bezier(.34, 1.4, .64, 1), color .15s ease, background .15s ease, border-color .15s ease; }
+html.top-on .kms-quick-btn { transform: translateY(calc(-1 * (var(--tap) + var(--space-3)))); }
+#toTop { opacity: 0; transform: translateY(14px) scale(.6) rotate(-90deg); transition: opacity .25s ease, transform .45s cubic-bezier(.34, 1.4, .64, 1); }
+#toTop.is-in { opacity: 1; transform: none; }
+#toTop svg { transition: transform .2s ease; }
+#toTop:hover svg { transform: translateY(-2px); }
 .kms-quick-btn svg { fill: currentColor; stroke: none; }
 .kms-quick-btn[aria-expanded="true"] { color: var(--color-on-brand); background: var(--color-brand); border-color: var(--color-brand); }
 .quick {
   position: fixed; z-index: 46; inset-inline-end: max(var(--space-4), env(safe-area-inset-right, 0px));
-  inset-block-end: calc(max(var(--space-6), env(safe-area-inset-bottom, 0px)) + 2 * var(--tap) + var(--space-6));
+  inset-block-end: calc(max(var(--space-6), env(safe-area-inset-bottom, 0px)) + var(--tap) + var(--space-3)); transition: inset-block-end .45s cubic-bezier(.34, 1.4, .64, 1);
   display: grid; gap: var(--space-4); width: min(22rem, calc(100vw - 2 * var(--space-4))); max-height: calc(100dvh - 10rem); overflow: auto;
   padding: var(--space-6); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-panel); box-shadow: var(--shadow-float);
   transform-origin: bottom right; animation: quick-in .18s ease both;
 }
 .quick[hidden] { display: none; }
+html.top-on .quick { inset-block-end: calc(max(var(--space-6), env(safe-area-inset-bottom, 0px)) + 2 * var(--tap) + var(--space-6)); }
 @keyframes quick-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
 @media (prefers-reduced-motion: reduce) { .quick { animation: none; } }
 .quick__head { display: flex; align-items: center; justify-content: space-between; }
@@ -484,4 +490,62 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   .reg-swiper__track .kms-card { display: flex; padding-block: 0; }
   .reg-swiper__track .kms-card__thumb { aspect-ratio: 16 / 10; border-radius: var(--radius-panel); }
   .reg-swiper__track .kms-card__desc { display: -webkit-box; }
+}
+
+/* 2026-12 움직임: 모두 동작 줄이기 설정이면 멈춘다 */
+/* 다음 지면 띠: 뒤의 빛이 천천히 흐르는 유리 질감 */
+.next-desk { position: relative; isolation: isolate; overflow: hidden; background: color-mix(in srgb, var(--color-brand-subtle) 55%, transparent); border: 1px solid color-mix(in srgb, var(--color-brand-text) 28%, transparent); box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 18%, transparent), 0 12px 32px -18px color-mix(in srgb, var(--color-brand) 70%, transparent); }
+.next-desk::before {
+  content: ""; position: absolute; inset: -40%; z-index: -2;
+  background:
+    radial-gradient(28% 60% at 20% 50%, color-mix(in srgb, var(--color-brand) 55%, transparent), transparent 70%),
+    radial-gradient(24% 55% at 70% 40%, color-mix(in srgb, #22d3ee 35%, transparent), transparent 70%),
+    radial-gradient(30% 50% at 50% 80%, color-mix(in srgb, #f472b6 30%, transparent), transparent 70%);
+  filter: blur(28px); animation: glass-drift 14s ease-in-out infinite alternate;
+}
+.next-desk::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; backdrop-filter: blur(18px) saturate(1.4);
+  background: linear-gradient(115deg, transparent 30%, color-mix(in srgb, #fff 14%, transparent) 45%, transparent 60%) no-repeat;
+  background-size: 250% 100%; animation: glass-sheen 6s ease-in-out infinite;
+}
+.next-desk__t > span { display: inline-block; animation: nudge-down 1.8s ease-in-out infinite; }
+.next-desk:hover { transform: translateY(-2px); }
+@keyframes glass-drift { 0% { transform: translate(-6%, -4%) rotate(0); } 50% { transform: translate(5%, 3%) rotate(8deg); } 100% { transform: translate(-3%, 5%) rotate(-6deg); } }
+@keyframes glass-sheen { 0%, 55% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+@keyframes nudge-down { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+/* PC에서는 기사 창을 넓게 쓴다 */
+@media (min-width: 1024px) {
+  .kms-dialog { width: min(64rem, calc(100% - var(--space-16))); }
+  .article__art { aspect-ratio: 21 / 9; }
+}
+/* 기사 창·검색 창이 열릴 때 살짝 떠오른다 */
+.kms-dialog[open] { animation: dlg-in .28s cubic-bezier(.2, .9, .3, 1.1) both; }
+.kms-dialog[open]::backdrop { animation: fade-in .25s ease both; }
+@keyframes dlg-in { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* 카드: 마우스를 올리면 살짝 들리고, 사진은 화면에 들어올 때 부드럽게 커진다 */
+@media (hover: hover) and (pointer: fine) {
+  .kms-card { transition: transform .25s ease; }
+  .kms-card:hover { transform: translateY(-3px); }
+}
+@supports (animation-timeline: view()) {
+  .kms-card__thumb .photo, .kms-card__thumb .art { animation: thumb-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  @keyframes thumb-in { from { opacity: .35; transform: scale(1.08); } }
+}
+/* 머리기사 사진은 아주 천천히 다가온다 */
+.lead__art > .photo { animation: ken 22s ease-in-out infinite alternate; }
+@keyframes ken { to { transform: scale(1.07) translate(-1%, -1%); } }
+/* 지도: 시도를 고르면 색이 번지듯 바뀐다 */
+.kmap__area { transition: fill .35s ease, opacity .35s ease; }
+/* 지역 요약이 바뀔 때 */
+#regions .reg-lead.is-summary { animation: lead-in .35s ease both; }
+@keyframes lead-in { from { opacity: 0; transform: translateY(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .next-desk::before, .next-desk::after, .next-desk__t > span, .lead__art > .photo, .kms-dialog[open], .kms-dialog[open]::backdrop, #regions .reg-lead.is-summary,
+  .kms-card__thumb .photo, .kms-card__thumb .art { animation: none; }
+  .kms-card, .kms-quick-btn, #toTop, .quick, .next-desk { transition: none; }
+  .kms-card:hover { transform: none; }
 }

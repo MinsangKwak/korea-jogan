@@ -375,12 +375,29 @@
   // 읽기 진행 막대·맨 위로·지금 구역 표시
   const bar = $('readBar');
   const toTop = $('toTop');
+  // 맨 위로 단추는 부드럽게 떠오르고, … 빠른 메뉴 단추는 그 자리를 내주며 위로 밀려 올라간다
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let topOn = false;
+  let topTimer = 0;
+  const showTop = (on) => {
+    if (on === topOn) return;
+    topOn = on;
+    clearTimeout(topTimer);
+    document.documentElement.classList.toggle('top-on', on);
+    if (on) {
+      toTop.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => toTop.classList.add('is-in')));
+    } else {
+      toTop.classList.remove('is-in');
+      topTimer = setTimeout(() => { if (!topOn) toTop.hidden = true; }, calm.matches ? 0 : 320);
+    }
+  };
   let ticking = false;
   const onScroll = () => {
     ticking = false;
     const max = document.documentElement.scrollHeight - innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
-    toTop.hidden = scrollY < innerHeight;
+    showTop(scrollY >= innerHeight);
     let at = null;
     for (const id of ['it', 'general', 'regions']) { const box = $(id); if (box && !box.hidden && box.getBoundingClientRect().top < 140) at = id; }
     for (const a of document.querySelectorAll('.kms-nav a')) {

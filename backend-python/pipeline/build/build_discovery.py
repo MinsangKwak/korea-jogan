@@ -99,24 +99,65 @@ def heading(kicker: str, title: str, lead: str, meta: str = "") -> str:
     )
 
 
+def lead_url(issue: dict) -> str:
+    """호의 머리기사 원문 주소(종합 첫 기사, 없으면 IT 첫 기사). build_images.lead_url과 같은 규칙."""
+    for part in ("national", "it"):
+        for item in (issue.get(part) or {}).get("items", [])[:1]:
+            url = str(item.get("url") or "")
+            if url.startswith("https://"):
+                return url
+    return ""
+
+
 def archive(issues: list[dict]) -> dict:
+    # 디자인 가이드: 최신 호는 사진+제목 머리, 그 아래 달별 구역(육각 머리)과 사진 카드, 달 이동 탭
     content = heading(
         "지난 호", "날짜별 대한민국 조간",
         "발행일별 머리기사와 당시의 숫자를 읽습니다. 최신 호와 과거 기록을 구분해 확인하세요.",
         f'공개 호 {len(issues)}개 · 최신 호 {date_html(issues[0]["date"])}',
     )
-    cards = []
-    for issue in issues:
+
+    def title_of(issue: dict) -> str:
         lead = issue.get("lead") or {}
-        date = issue["date"]
-        title = lead.get("headline") or issue.get("headline") or date + "호"
-        cards.append(
-            '<li class="discovery-card">'
-            f'<p class="discovery-meta">{date_html(date)}호 · {esc(review_text(issue))}</p>'
-            f'<h2><a href="/{date}">{esc(title)}</a></h2>'
-            f'<p>{esc(lead.get("standfirst", ""))}</p></li>'
-        )
-    content += '<ol class="discovery-grid discovery-archive">' + "".join(cards) + "</ol>"
+        return lead.get("headline") or issue.get("headline") or issue["date"] + "호"
+
+    def stand_of(issue: dict) -> str:
+        return str((issue.get("lead") or {}).get("standfirst", "")).split("\n")[0]
+
+    def photo(issue: dict, cls: str) -> str:
+        url = lead_url(issue)
+        return photo_box([url] if url else [], issue["date"][5:].replace("-", "."), cls)
+
+    latest = issues[0]
+    kicker = (latest.get("lead") or {}).get("kicker")
+    content += ('<article class="topic-hero archive-hero">' + photo(latest, "topic-photo topic-hero__photo")
+                + '<div class="topic-hero__body"><ul class="kms-tags"><li class="kms-tag kms-tag--brand">최신 호</li>'
+                + f'<li class="kms-tag">{date_html(latest["date"])}</li>'
+                + (f'<li class="kms-tag">{esc(kicker)}</li>' if kicker else "") + '</ul>'
+                + f'<h2 class="archive-hero__title"><a href="/{latest["date"]}">{esc(title_of(latest))}</a></h2>'
+                + f'<p class="topic-hero__lead">{esc(stand_of(latest))}</p>'
+                + f'<p class="archive-hero__meta">{esc(review_text(latest))}</p></div></article>')
+
+    months: dict[str, list[dict]] = {}
+    for issue in issues[1:]:
+        months.setdefault(issue["date"][:7], []).append(issue)
+    if months:
+        tabs = "".join(f'<a href="#m{ym.replace("-", "")}">{int(ym[:4]) % 100}.{int(ym[5:])}월 <small>{len(rows)}</small></a>' for ym, rows in months.items())
+        content += '<div class="topic-records archive-records"><nav class="topic-tabs" aria-label="달별 이동"><div class="topic-tabs__list">' + tabs + '</div></nav>'
+        for ym, rows in months.items():
+            cards = []
+            for issue in rows:
+                cards.append(
+                    '<li class="topic-card archive-card">' + photo(issue, "topic-photo topic-card__photo")
+                    + '<div class="topic-card__body"><ul class="kms-tags"><li class="kms-tag">' + date_html(issue["date"]) + '</li></ul>'
+                    + f'<h3 class="topic-card__title"><a class="topic-card__link" href="/{issue["date"]}">{esc(title_of(issue))}</a></h3>'
+                    + f'<p class="topic-card__summary">{esc(stand_of(issue))}</p>'
+                    + f'<p class="topic-card__meta">{esc(review_text(issue))}</p></div></li>'
+                )
+            content += ('<section class="topic-section" aria-labelledby="m' + ym.replace("-", "") + '">'
+                        + section_head("m" + ym.replace("-", ""), ym[:4] + "년", f"{int(ym[5:])}월호", f"공개 호 {len(rows)}개")
+                        + '<ol class="topic-cards archive-cards">' + "".join(cards) + '</ol></section>')
+        content += '</div>'
     return page("archive/index.html", "지난 호 모아보기 · 날짜별 뉴스와 핵심 숫자", "대한민국 조간의 날짜별 머리기사와 경제 숫자, 언론 보도 비교를 당시 기록으로 읽습니다.", content, issues[0]["date"], "archive")
 
 
