@@ -16,7 +16,6 @@ async function surface(browser, web, width, options = {}) {
   const { siteOrigin = origin, automated = false, ...contextOptions } = options;
   const context = await browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce', ...contextOptions });
   // 기존 검사는 전국 지면을 고른 독자의 화면을 본다. IT 첫 화면은 smoke.cjs가 따로 검사한다
-  await context.addInitScript(() => { try { history.replaceState({ joganView: 'national', ...history.state }, ''); } catch {} });
   await context.addInitScript(flag => Object.defineProperty(navigator, 'webdriver', { get: () => flag }), automated);
   const page = await context.newPage();
   const requests = [];
@@ -214,9 +213,11 @@ async function coverFlow(browser, web) {
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 844 });
       const lawEntry = page.locator('#cats a[href="/law/"]');
+      // 첫 화면은 IT 브리핑이다. 머리 메뉴 "종합뉴스"로 옮긴 자리에서 정치 배너와 판례 진입점을 함께 본다
+      await page.evaluate(() => document.getElementById('home').scrollIntoView({ behavior: 'instant' }));
       for (const element of [page.locator('#frontQuestion'), lawEntry]) {
         const box = await element.boundingBox();
-        assert.ok(box && box.y >= 0 && box.y + box.height <= 844, width + 'px 첫 화면에 오늘의 질문과 판례 자료실이 보여야 합니다.');
+        assert.ok(box && box.y >= 0 && box.y + box.height <= 844, width + 'px 종합뉴스 첫머리에 오늘의 질문과 판례 자료실이 보여야 합니다.');
       }
       await press(lawEntry);
       assert.equal(page.url(), origin + '/law/');

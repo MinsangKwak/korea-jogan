@@ -4,7 +4,7 @@ from html import escape
 
 SECTIONS = (
     ("it", "/#itBriefing", "IT 브리핑"),
-    ("national", "/#home", "종합 뉴스"),
+    ("national", "/#home", "종합뉴스"),
     ("topics", "/topics/", "이슈 추적"),
     ("indicators", "/indicators/", "경제 지표"),
     ("law", "/law/", "판례·입법"),

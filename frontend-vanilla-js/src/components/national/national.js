@@ -1,5 +1,5 @@
 'use strict';
-// 전국 뉴스와 IT 뉴스. 같은 목록 화면에 지면별 자료만 바꿔 그린다
+// IT 브리핑과 전국 뉴스. 같은 그리기 함수로 두 구역(#itNews, #national)을 따로 그린다
 
 function itEdition() {
   if (D.it && D.it.items.length) return D.it;
@@ -7,84 +7,65 @@ function itEdition() {
   return items.length ? { flow: [], items } : null;
 }
 
-function setNewsView(view) {
-  if (document.body.dataset.view === view) return;
-  newsView = view;
-  $('paperSection').textContent = view === 'it' ? 'IT 브리핑' : '종합 뉴스';
-  natCat = '전체';
-  document.body.dataset.view = view;
+// 한 화면에 IT 브리핑을 먼저, 그 아래 종합뉴스를 잇는다. 머리 메뉴와 위치 표시는 지금 읽는 구역을 따른다
+function markNewsView(view) {
+  if (document.body.dataset.reading === view) return;
+  document.body.dataset.reading = view;
+  $('paperSection').textContent = view === 'it' ? 'IT 브리핑' : '종합뉴스';
   document.querySelectorAll('[data-view-tab]').forEach((link) => {
-    if (link.dataset.viewTab === view) link.setAttribute('aria-current', 'page');
+    if (link.dataset.viewTab === view) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
-  renderNational();
 }
 
 function setupNewsView() {
-  const initial = itEdition() ? 'it' : 'national';
-
-  function destination(hash) {
-    if (hash === '#itBriefing') return initial;
-    if (/^#issue-[a-z0-9-]+$/.test(hash)) return 'national';
-    const target = $(hash.slice(1));
-    if (hash === '#natChooserTitle' || hash === '#natArticleTitle') return null;
-    if (target?.closest('main > section, main > aside:not([data-reader-tools]), main > .tracking-bar')) return 'national';
-    return null;
-  }
-  function syncLocation(event) {
-    const view = destination(location.hash) || history.state?.joganView || (event && location.hash ? newsView : initial);
-    setNewsView(view);
-    history.replaceState({ ...history.state, joganView: view }, '');
-  }
+  const hasIt = Boolean(itEdition());
+  $('itNews').hidden = !hasIt;
+  if (hasIt) renderNational('it');
+  renderNational('national');
+  document.querySelector('[data-view-tab="it"]')?.closest('li')?.toggleAttribute('hidden', !hasIt);
   document.addEventListener('click', (event) => {
-    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const link = event.target.closest('a[href^="#"]');
-    if (!link) return;
-    const next = destination(link.hash);
-    if (!next) return;
-    setNewsView(next);
-    if (link.dataset.viewTab) {
-      event.preventDefault();
-      if (location.hash !== link.hash) history.pushState({ ...history.state, issueReturn: null, joganView: next }, '', link.hash);
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      track('view-tab', next);
-    }
-  }, true);
-  window.addEventListener('hashchange', syncLocation);
-  syncLocation();
+    const link = event.target.closest('a[data-view-tab]');
+    if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    track('view-tab', link.dataset.viewTab);
+    // IT 브리핑은 지면 맨 위라 고정 머리 아래로 가리지 않게 맨 위로 올린다
+    if (link.dataset.viewTab !== 'it') return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(history.state, '', link.hash);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  });
 }
 
 let newsPlaybackController;
 // IT 브리핑은 읽는 도중 넘어가지 않게 자동 넘김을 기본으로 끈다(독자가 켜면 유지)
 let itAutoplayPreference = false;
 
-function renderNational() {
-  newsPlaybackController?.abort();
-  const it = newsView === 'it';
+function renderNational(view) {
+  const it = view === 'it';
+  if (it) newsPlaybackController?.abort();
   const N = it ? itEdition() : D.national;
+  // 두 구역의 요소 id는 앞머리만 다르다(it…, nat…)
+  const prefix = it ? 'it' : 'nat';
+  const part = (name) => $(prefix + name);
+  const section = it ? $('itNews') : $('national');
   // 독자가 고른 관심 분야가 있으면 그 분야를 앞에 둔다(reader-kit.js, 브라우저에만 저장)
   const order = it ? (window.kjReader?.itOrder(IT_CATS) || IT_CATS) : NAT_CATS;
   const name = it ? 'IT' : '전국';
-  const heading = $('natH');
-  const tag = it ? 'h1' : 'h2';
-  if (heading.localName !== tag) heading.replaceWith(el(tag, { id: 'natH' }));
-  $('natH').textContent = it ? 'IT 브리핑' : '오늘의 전국 뉴스';
-  $('national').hidden = false;
-  $('natFlow').hidden = !N?.flow?.length;
+  section.hidden = false;
+  part('Flow').hidden = !N?.flow?.length;
   if (!N) {
-    $('natMeta').textContent = '수록 기사 0건';
-    $('natCategory').closest('.nat-mobile-tools').hidden = true;
-    $('natCtrl').replaceChildren();
-    delete $('natCtrl').dataset.view;
+    part('Meta').textContent = '수록 기사 0건';
+    part('Category').closest('.nat-mobile-tools').hidden = true;
+    part('Ctrl').replaceChildren();
     const empty = el('p', { class: 'nat-empty' }, '이 호에는 ' + name + ' 기사가 없습니다. ');
-    empty.append(el('a', { href: it ? '#home' : '/archive/' }, it ? '종합 뉴스 읽기' : '지난 호 보기'));
-    $('natList').replaceChildren(empty);
+    empty.append(el('a', { href: it ? '#home' : '/archive/' }, it ? '종합뉴스 읽기' : '지난 호 보기'));
+    part('List').replaceChildren(empty);
     return;
   }
-  $('natCategory').closest('.nat-mobile-tools').hidden = false;
+  part('Category').closest('.nat-mobile-tools').hidden = false;
   const categoryCount = new Set(N.items.map((item) => item.cat)).size;
-  $('natMeta').textContent = N.items.length + '건 · ' + (it ? categoryCount + '개 분야' : asOfText());
-  const flow = $('natFlow');
+  part('Meta').textContent = N.items.length + '건 · ' + (it ? categoryCount + '개 분야' : asOfText());
+  const flow = part('Flow');
   flow.hidden = !N.flow.length;
   flow.textContent = '';
   flow.append(el('summary', {}, '오늘의 흐름 ' + N.flow.length + '가지'));
@@ -94,23 +75,17 @@ function renderNational() {
   responsiveDisclosure(flow);
 
   const cats = ['전체'].concat(order.filter((c) => N.items.some((i) => i.cat === c)));
-  const ctrl = $('natCtrl');
+  const ctrl = part('Ctrl');
   const selectCategory = (category) => {
-    if (natCat === category) return;
-    natCat = category;
-    renderNational();
+    if (newsCat[view] === category) return;
+    newsCat[view] = category;
+    renderNational(view);
   };
-  const mobileCategory = $('natCategory');
-  // 지면을 바꾸면 분야 단추도 그 지면의 분야로 다시 만든다
-  if (ctrl.dataset.view !== newsView) {
-    ctrl.replaceChildren();
-    mobileCategory.replaceChildren();
-    ctrl.dataset.view = newsView;
-  }
+  const mobileCategory = part('Category');
   if (!ctrl.childNodes.length) {
     cats.forEach((c) => {
       const n = c === '전체' ? N.items.length : N.items.filter((i) => i.cat === c).length;
-      const b = el('button', { class: 'kj-chip', type: 'button', 'aria-pressed': String(c === natCat) }, c + ' ');
+      const b = el('button', { class: 'kj-chip', type: 'button', 'aria-pressed': String(c === newsCat[view]) }, c + ' ');
       b.append(el('span', { class: 'kj-count' }, String(n)));
       b.dataset.category = c;
       b.addEventListener('click', () => selectCategory(c));
@@ -118,11 +93,11 @@ function renderNational() {
       ctrl.append(b);
     });
   }
-  ctrl.querySelectorAll('button').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.category === natCat)));
-  mobileCategory.value = natCat;
+  ctrl.querySelectorAll('button').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.category === newsCat[view])));
+  mobileCategory.value = newsCat[view];
   mobileCategory.onchange = () => selectCategory(mobileCategory.value);
-  const box = $('natList');
-  const sorted = N.items.filter((i) => natCat === '전체' || i.cat === natCat)
+  const box = part('List');
+  const sorted = N.items.filter((i) => newsCat[view] === '전체' || i.cat === newsCat[view])
     .sort((a, b) => order.indexOf(a.cat) - order.indexOf(b.cat));
   // 전체 지면에서는 한 분야가 첫 목록을 채우지 않도록 분야별 첫 기사를 앞에 둔다
   const seen = new Set();
@@ -133,11 +108,11 @@ function renderNational() {
     seen.add(item.cat);
   });
   const list = leadItems.concat(remaining);
-  $('natJump').hidden = list.length < 2;
+  part('Jump').hidden = list.length < 2;
   if (it && N.items.length > 1) {
-    const indexLink = el('a', { class: 'nat-index-link', href: '#natChooserTitle' }, '기사 목록 ↓');
+    const indexLink = el('a', { class: 'nat-index-link', href: '#' + prefix + 'ChooserTitle' }, '기사 목록 ↓');
     indexLink.inert = list.length < 2;
-    $('natMeta').append(indexLink);
+    part('Meta').append(indexLink);
   }
   box.replaceChildren();
   box.classList.toggle('nat-board--single', list.length < 2);
@@ -146,8 +121,8 @@ function renderNational() {
     return;
   }
 
-  const reading = el('div', { id: 'natArticle', class: 'nat-reading' });
-  const headlines = el('ul', { id: 'natHeadlines', class: 'nat-headlines' });
+  const reading = el('div', { id: prefix + 'Article', class: 'nat-reading' });
+  const headlines = el('ul', { id: prefix + 'Headlines', class: 'nat-headlines' });
   const buttons = [];
   let illustration;
   if (it) {
@@ -212,14 +187,14 @@ function renderNational() {
         wrapper.querySelector('article').removeAttribute('aria-labelledby');
       }
       active = articles.get(selected);
-      active.id = 'natArticle';
+      active.id = prefix + 'Article';
       active.querySelector('.nat-cover-size').after(illustration);
     } else {
       reading.replaceChildren(articleFor(selected));
       active = reading;
     }
     const title = active.querySelector('h3');
-    title.id = 'natArticleTitle';
+    title.id = prefix + 'ArticleTitle';
     title.tabIndex = -1;
     active.querySelector('.kj-newscard').setAttribute('aria-labelledby', title.id);
     if (list.length > 1 || (it && N.items.length > 1)) {
@@ -231,7 +206,7 @@ function renderNational() {
       if (list.length > 1 && (manual || !it)) expandFor(buttons[index].parentElement);
     }
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    document.dispatchEvent(new CustomEvent('kj:news-select', { detail: { view: newsView, item: selected, index, article: active, manual } }));
+    document.dispatchEvent(new CustomEvent('kj:news-select', { detail: { view, item: selected, index, article: active, manual } }));
     if (focusTitle) {
       title.focus({ preventScroll: true });
       const bounds = title.getBoundingClientRect();
@@ -253,10 +228,10 @@ function renderNational() {
     });
     box.append(deck);
     if (N.items.length > 1) {
-      $('natMeta').append(pager);
+      part('Meta').append(pager);
       toggle.disabled = list.length < 2;
       newsPlaybackController = new AbortController();
-      playback = editionPlayback($('national'), deck, toggle, () => step(1, false), newsPlaybackController.signal, itAutoplayPreference);
+      playback = editionPlayback(section, deck, toggle, () => step(1, false), newsPlaybackController.signal, itAutoplayPreference);
       playback.setAvailable(list.length > 1);
       if (list.length > 1) {
         deck.tabIndex = 0;
@@ -274,8 +249,8 @@ function renderNational() {
     }
   } else box.append(reading);
   if (list.length > 1) {
-    const chooser = el('section', { class: 'nat-chooser', 'aria-labelledby': 'natChooserTitle' });
-    const chooserTitle = el('h3', { id: 'natChooserTitle', tabindex: '-1' }, '기사 목록');
+    const chooser = el('section', { class: 'nat-chooser', 'aria-labelledby': prefix + 'ChooserTitle' });
+    const chooserTitle = el('h3', { id: prefix + 'ChooserTitle', tabindex: '-1' }, '기사 목록');
     chooserTitle.append(el('span', { class: 'nat-total' }, list.length + '건'));
     chooser.append(chooserTitle, headlines);
     box.append(chooser);
@@ -293,7 +268,7 @@ function renderNational() {
     collapse(headlines, { limit: it ? 6 : 5, noun: '건', start: true });
   }
   // 읽음 표시·이어 읽기·단축키가 같은 목록과 이동 함수를 쓴다(reader-kit.js, palette.js)
-  document.dispatchEvent(new CustomEvent('kj:news', { detail: { view: newsView, list, buttons, select: (index) => select(index, true, true), step: (by) => step(by, true) } }));
+  document.dispatchEvent(new CustomEvent('kj:news', { detail: { view, list, buttons, select: (index) => select(index, true, true), step: (by) => step(by, true) } }));
   select(0);
 }
 

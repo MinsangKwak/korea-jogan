@@ -73,7 +73,7 @@ const kjReader = (() => {
     const on = kjStore.get(KJ_KEYS.unread, false) === true;
     const toggle = bar.querySelector('[data-kit="unread"]');
     if (toggle) toggle.setAttribute('aria-pressed', String(on));
-    $('natHeadlines')?.toggleAttribute('data-unread-only', on && news?.view === 'it');
+    $('itHeadlines')?.toggleAttribute('data-unread-only', on && news?.view === 'it');
   }
 
   function toolButton(kind, label, onClick, extra = {}) {
@@ -99,8 +99,8 @@ const kjReader = (() => {
     bar.append(saved);
     document.dispatchEvent(new CustomEvent('kj:readerbar', { detail: { bar, news } }));
     // 기사 목록 칸 안, 목록 바로 위에 둔다. 읽음 표시와 새 기사만 보기가 그 목록에 적용되고 지면 격자는 그대로 둔다
-    const list = $('natList');
-    const headlines = list?.querySelector('#natHeadlines');
+    const list = $('itList');
+    const headlines = list?.querySelector('#itHeadlines');
     if (headlines) headlines.before(bar);
     else list?.after(bar);
     if (!status.isConnected) bar.after(status);
@@ -226,7 +226,7 @@ const kjReader = (() => {
       const ordered = picked.filter((cat) => chosen.includes(cat)).concat(chosen.filter((cat) => !picked.includes(cat)));
       kjStore.set(KJ_KEYS.interests, ordered);
       dialog.close();
-      if (newsView === 'it') renderNational();
+      if (itEdition()) renderNational('it');
       say(ordered.length ? '관심 분야 ' + ordered.join(', ') + ' 기사를 앞에 둡니다' : '편집 순서로 되돌렸습니다');
     });
     const tools = el('p', { class: 'kj-dialog__tools' });
@@ -245,7 +245,9 @@ const kjReader = (() => {
     card.querySelector('.nat-actions')?.append(saveButton(item));
   }
 
+  // 읽기 도구는 IT 브리핑 구역에만 붙인다. 아래 전국 뉴스 구역의 목록 알림은 건너뛴다
   document.addEventListener('kj:news', (event) => {
+    if (event.detail.view !== 'it') return;
     news = event.detail;
     current = null;
     renderBar();
@@ -258,9 +260,9 @@ const kjReader = (() => {
 
   document.addEventListener('kj:news-select', (event) => {
     const { item, article, manual, view } = event.detail;
-    current = item;
     attachSave(article, item);
     if (view !== 'it') return;
+    current = item;
     clearTimeout(readTimer);
     if (manual) markRead(item.url);
     else readTimer = setTimeout(() => { if (current === item) markRead(item.url); }, KJ_READ_AFTER_MS);

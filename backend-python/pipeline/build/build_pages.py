@@ -249,7 +249,7 @@ def it_items(issue: dict) -> list:
 def it_summary(issue: dict) -> str:
     items = it_items(issue)
     if not items:
-        return '<p class="paper-width">이 호에는 IT 기사가 없습니다. <a href="#home">종합 뉴스 읽기</a></p>'
+        return '<p class="paper-width">이 호에는 IT 기사가 없습니다. <a href="#home">종합뉴스 읽기</a></p>'
     # 기사별 고정 페이지가 있는 기사는 그 주소로 잇고, 원문은 옆에 따로 둔다
     pages = {id(item): slug for _, item, slug in build_it_extras.it_rows([issue])}
     rows = []
@@ -268,7 +268,7 @@ def it_summary(issue: dict) -> str:
 def embed_data(page: str, issue: dict, index: dict) -> str:
     page = re.sub(r'<!-- it-summary -->.*?<!-- /it-summary -->',
                   lambda _: '<!-- it-summary -->' + it_summary(issue) + '<!-- /it-summary -->', page, count=1, flags=re.S)
-    section_label = "IT 브리핑" if it_items(issue) else "종합 뉴스"
+    section_label = "IT 브리핑" if it_items(issue) else "종합뉴스"
     page = re.sub(r'(<span id="paperSection">).*?(</span>)', lambda m: m[1] + section_label + m[2], page, count=1)
     limits = issue.get("limits") or []
     rows = "".join(f"<li>{esc(text)}</li>" for text in limits)
