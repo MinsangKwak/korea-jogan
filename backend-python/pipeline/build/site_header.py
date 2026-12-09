@@ -5,7 +5,7 @@ SECTIONS = (
     ("it", "/#it", "IT 브리핑"),
     ("national", "/#general", "종합뉴스"),
     ("regions", "/#regions", "지역"),
-    ("topics", "/#issues", "이슈 추적"),
+    ("topics", "/topics/", "이슈 추적"),
     ("law", "/law/", "판례·입법"),
     ("archive", "/archive/", "지난 호"),
 )
