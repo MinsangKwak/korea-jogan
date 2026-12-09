@@ -13,8 +13,8 @@
   --radius-control: 6px; --radius-box: 10px; --radius-panel: 12px; --radius-pill: 999px;
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Jogan Korean", sans-serif;
   --shadow-float: 0 24px 48px #0d173329;
-  --color-brand: #6d28d9; --color-brand-strong: #5b21b6; --color-brand-subtle: #f1ecfb; --color-brand-text: #6d28d9;
-  --color-focus: #6d28d9; --color-danger: #b42318; --color-danger-subtle: #fde7e5;
+  --color-brand: #0f4c81; --color-brand-strong: #0b3a63; --color-brand-subtle: #e6eef6; --color-brand-text: #0f4c81;
+  --color-focus: #0f4c81; --color-danger: #b42318; --color-danger-subtle: #fde7e5;
   --color-success: #0b6e40; --color-success-subtle: #dff3e8; --color-warning: #8a5200; --color-warning-subtle: #fcefd9;
   --color-bg: #fafaf8; --color-surface: #fff; --color-sunken: #f1f1ee;
   --color-text: #161616; --color-text-muted: #4a4a46; --color-text-subtle: #5e5e59;
@@ -22,8 +22,8 @@
   --wrap: 1240px;
 }
 :root[data-theme="dark"] {
-  --color-brand: #7c3aed; --color-brand-strong: #6d28d9; --color-brand-subtle: #2a2450; --color-brand-text: #c4b5fd;
-  --color-focus: #c4b5fd; --color-danger: #ff958c; --color-danger-subtle: #3b1616;
+  --color-brand: #1f6fb2; --color-brand-strong: #0f4c81; --color-brand-subtle: #16304d; --color-brand-text: #9cc3eb;
+  --color-focus: #9cc3eb; --color-danger: #ff958c; --color-danger-subtle: #3b1616;
   --color-success: #5fd49d; --color-success-subtle: #0f2c22; --color-warning: #f2b552; --color-warning-subtle: #2f2411;
   --color-bg: #0f172a; --color-surface: #1e293b; --color-sunken: #162033;
   --color-text: #e2e8f0; --color-text-muted: #a3b1c6; --color-text-subtle: #8d9bb1;
@@ -116,6 +116,22 @@
 .kms-subnav > ul a[aria-current] { color: var(--color-on-brand); background: var(--color-brand); font-weight: 700; }
 .kms-subnav > ul a:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 @container (max-width: 400px) { .kms-subnav { flex-basis: calc(100% + var(--space-3) + var(--space-1)); margin-inline-start: calc(-1 * var(--space-3)); padding-inline: var(--space-3); } }
+/* 둘째 줄 왼쪽: 지면 안 구역 이동 칩(site.js가 옮긴다). 지금 구역은 파랑 테두리와 옅은 파랑 바탕 */
+/* 모바일은 메뉴(≡)에 같은 링크가 있어, 왼쪽 칩이나 펼침이 있는 지면은 오른쪽 칩을 숨기고 왼쪽을 꽉 채운다 */
+@media (max-width: 600px) { .kms-subnav:has(> .kms-dock, > .brief-drop) > ul { display: none; } }
+.kms-dock.law-tabs { flex-wrap: nowrap; }
+.kms-subnav > .kms-dock { position: static; top: auto; z-index: auto; display: flex; flex: 1 1 auto; width: auto; min-width: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; clip-path: none; }
+.kms-dock .topic-tabs__list, .kms-dock.law-tabs { display: flex; flex: 1 1 auto; gap: var(--space-2); width: auto; min-width: 0; margin: -2px 0; padding: 2px; border: 0; overflow-x: auto; scrollbar-width: none; }
+.kms-dock .topic-tabs__list::-webkit-scrollbar, .kms-dock.law-tabs::-webkit-scrollbar { display: none; }
+.kms-subnav .kms-dock a {
+  flex: none; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 36px; min-width: 0; margin: 0; padding: 0 var(--space-4);
+  font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); text-decoration: none; white-space: nowrap;
+  background: transparent; border: 1px solid var(--color-border); border-radius: var(--radius-pill); box-shadow: none; transition: var(--transition-control);
+}
+.kms-subnav .kms-dock a:hover { color: var(--color-text); background: var(--color-sunken); border-color: var(--color-edge); }
+.kms-subnav .kms-dock a[aria-current] { color: var(--color-brand-text); background: var(--color-brand-subtle); border-color: var(--color-brand-text); font-weight: 700; }
+.kms-dock small { padding: 0 6px; border-radius: var(--radius-pill); background: var(--color-sunken); font-size: var(--text-xs); color: var(--color-text-subtle); }
+.kms-dock a[aria-current] small { background: color-mix(in srgb, var(--color-brand) 25%, transparent); color: var(--color-brand-text); }
 /* 한국어·영어 세그먼트. 두 칸 모두 같은 폭이라 언어가 바뀌어도 머리 막대 배치가 그대로다 */
 .kms-lang {
   display: inline-flex; flex: none; align-items: center; gap: 2px; margin-inline-end: var(--space-1); padding: 3px;

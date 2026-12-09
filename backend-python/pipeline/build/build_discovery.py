@@ -143,7 +143,7 @@ def archive(issues: list[dict]) -> dict:
         months.setdefault(issue["date"][:7], []).append(issue)
     if months:
         tabs = "".join(f'<a href="#m{ym.replace("-", "")}">{int(ym[:4]) % 100}.{int(ym[5:])}월 <small>{len(rows)}</small></a>' for ym, rows in months.items())
-        content += '<div class="topic-records archive-records"><nav class="topic-tabs" aria-label="달별 이동"><div class="topic-tabs__list">' + tabs + '</div></nav>'
+        content += '<div class="topic-records archive-records"><nav class="topic-tabs" data-dock aria-label="달별 이동"><div class="topic-tabs__list">' + tabs + '</div></nav>'
         for ym, rows in months.items():
             cards = []
             for issue in rows:
@@ -330,7 +330,7 @@ def topic_records(item: dict, updated: str = "") -> str:
         tabs.append(f'<a href="#sources">관련 기사 <small>{len(links)}</small></a>')
     if item.get("note"):
         tabs.append('<a href="#limits">읽을 때 구분할 점</a>')
-    content += '<nav class="topic-tabs issue-sections" aria-label="이슈 기록 바로가기"><div class="topic-tabs__list">' + "".join(tabs) + '</div></nav>'
+    content += '<nav class="topic-tabs issue-sections" data-dock aria-label="이슈 기록 바로가기"><div class="topic-tabs__list">' + "".join(tabs) + '</div></nav>'
 
     # 현재 상황: 왼쪽 단계(stepper)·기간, 오른쪽 다음 확인(notice box)
     content += '<section class="topic-section" aria-labelledby="now">' + section_head("now", "지금", "현재 상황")

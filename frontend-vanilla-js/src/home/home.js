@@ -20,11 +20,11 @@
 
   // 분야별 그림 색. 없는 분야는 이름으로 고른다
   const CAT_COLOR = {
-    'AI': '#7c3aed', '보안·개인정보': '#dc2626', '반도체·기기': '#0d9488', '통신·정책': '#2563eb',
+    'AI': '#1f6fb2', '보안·개인정보': '#dc2626', '반도체·기기': '#0d9488', '통신·정책': '#2563eb',
     '플랫폼·서비스': '#ea580c', '개발·오픈소스': '#16a34a', '과학·IT': '#0891b2', '사회': '#4f46e5', '안보·외교': '#0369a1',
     '사건·안전': '#be123c', '생활·물가': '#d97706', '문화·스포츠': '#db2777', '날씨·재난': '#0891b2'
   };
-  const SPARE = ['#7c3aed', '#0d9488', '#2563eb', '#ea580c', '#db2777', '#16a34a', '#0891b2', '#d97706'];
+  const SPARE = ['#1f6fb2', '#0d9488', '#2563eb', '#ea580c', '#db2777', '#16a34a', '#0891b2', '#d97706'];
   const hash = (text) => { let h = 2166136261; for (const ch of String(text)) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   const colorOf = (cat) => CAT_COLOR[cat] || SPARE[hash(cat) % SPARE.length];
   const mix = (hex, other, share) => {
@@ -448,6 +448,40 @@
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll);
+  // 진행 막대 장 구분: IT 브리핑(첫 화면 머리 포함) · 종합뉴스 · 지역. 마우스를 올리면 칸 이름과 위치가 뜨고, 누르면 그 자리로 간다
+  const prog = $('readProg');
+  const marks = $('readMarks');
+  const tip = $('readTip');
+  let chapters = [];
+  const layoutChapters = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (max <= 0) { chapters = []; marks.innerHTML = ''; return; }
+    const at = (id) => { const box = $(id); return box && !box.hidden ? Math.min(1, Math.max(0, (box.getBoundingClientRect().top + scrollY - 120) / max)) : null; };
+    const cuts = [['it', 0], ['general', at('general')], ['regions', at('regions')]].filter(([, x]) => x !== null);
+    chapters = cuts.map(([id, x], i) => ({ id, from: x, to: i + 1 < cuts.length ? cuts[i + 1][1] : 1, name: $(id)?.querySelector('h2')?.firstChild?.textContent?.trim() || id }));
+    marks.innerHTML = chapters.map((c, i) => `${i ? `<i style="left:${(c.from * 100).toFixed(2)}%"></i>` : ''}<b style="left:${(c.from * 100).toFixed(2)}%;width:${((c.to - c.from) * 100).toFixed(2)}%"></b>`).join('');
+  };
+  const chapterAt = (x) => chapters.findIndex((c) => x >= c.from && x <= c.to);
+  prog.addEventListener('pointermove', (event) => {
+    if (!chapters.length) layoutChapters();
+    const box = prog.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (event.clientX - box.left) / box.width));
+    const i = chapterAt(x);
+    [...marks.querySelectorAll('b')].forEach((b, k) => b.classList.toggle('is-hover', k === i));
+    if (i < 0) { tip.hidden = true; return; }
+    tip.innerHTML = `${esc(chapters[i].name)}<small>${Math.round(x * 100)}%</small>`;
+    tip.hidden = false;
+    tip.style.left = `${Math.min(box.width - 70, Math.max(70, event.clientX - box.left))}px`;
+  });
+  prog.addEventListener('pointerleave', () => { tip.hidden = true; marks.querySelectorAll('b').forEach((b) => b.classList.remove('is-hover')); });
+  prog.addEventListener('click', (event) => {
+    const box = prog.getBoundingClientRect();
+    const max = document.documentElement.scrollHeight - innerHeight;
+    scrollTo({ top: ((event.clientX - box.left) / box.width) * max, behavior: calm.matches ? 'auto' : 'smooth' });
+  });
+  addEventListener('resize', layoutChapters);
+  addEventListener('load', layoutChapters);
+  if ('ResizeObserver' in window) new ResizeObserver(() => layoutChapters()).observe(document.body);
   toTop.addEventListener('click', () => { scrollTo({ top: 0 }); $('main').focus({ preventScroll: true }); });
 
 
@@ -576,7 +610,7 @@
       ? `${dateLabel(d.date)} · Published 6 a.m. KST · ${ALL.length} stories${VIEWING_PAST ? ' · past issue' : ''}${d.translated ? '' : ' · English translation not available for this issue, showing Korean'}`
       : `${dateLabel(d.date)} · 오전 6시 발행 · 기사 ${ALL.length}건${VIEWING_PAST ? ' · 지난 호' : ''}`;
     const lead = d.lead || {};
-    $('leadArt').innerHTML = `<span class="photo">${art(lead.headline || d.headline, '#7c3aed', 800, 350)}</span>`;
+    $('leadArt').innerHTML = `<span class="photo">${art(lead.headline || d.headline, '#1f6fb2', 800, 350)}</span>`;
     $('leadKicker').textContent = lead.kicker || '';
     $('leadKicker').hidden = !lead.kicker;
     const leadArticle = nat[0] || it[0];
@@ -596,9 +630,6 @@
     $('briefPeek').textContent = d.briefs?.[0]?.k ? `01 ${d.briefs[0].k}` : '';
     $('briefDrop').hidden = !(d.briefs || []).length;
 
-    $('cIt').textContent = it.length;
-    $('cNat').textContent = nat.length;
-    $('cReg').textContent = regionItems.length;
 
     $('itFlow').textContent = sentences((d.it?.flow || [])[0])[0];
     $('natFlow').textContent = sentences((d.national?.flow || [])[0])[0];
