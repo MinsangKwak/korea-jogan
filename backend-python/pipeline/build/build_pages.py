@@ -427,8 +427,8 @@ def discovery_page(template: str, item: dict) -> str:
 <meta name="kj-page-kind" content="{esc(item['kind'])}">
 <meta name="kj-updated" content="{esc(item['modified'][:10])}">
 <meta name="jg-ga4" content="{esc(ga[1] if ga else '')}">
-<meta name="color-scheme" content="light">
-<meta name="theme-color" content="#fafaf8">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0f172a">
 <link rel="canonical" href="{esc(url)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="대한민국 조간">

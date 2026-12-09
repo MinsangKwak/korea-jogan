@@ -99,6 +99,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .chip:hover { color: var(--color-brand-text); border-color: var(--color-brand-text); }
 .chip[aria-pressed="true"] { color: var(--color-on-brand); background: var(--color-brand); border-color: var(--color-brand); font-weight: 700; }
 .chip small { font-size: var(--text-xs); opacity: .75; font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] small { opacity: 1; }
 
 /* 카드 */
 .kms-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: var(--space-8) var(--space-6); margin: 0; padding: 0; list-style: none; }
@@ -207,17 +208,27 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .kms-dialog {
   width: min(44rem, calc(100% - var(--space-8))); max-height: calc(100dvh - var(--space-8)); padding: 0; color: var(--color-text);
   background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-box); box-shadow: var(--shadow-float); overflow: auto;
+  overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--color-edge) transparent;
 }
 .kms-dialog::backdrop, .kms-search::backdrop { background: var(--color-backdrop); }
-.article__art { aspect-ratio: 16 / 5; }
+.article__art { aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius-panel); background: var(--color-sunken); }
+.article__art .photo { display: block; width: 100%; height: 100%; }
+.article__art img { object-position: center 30%; }
 .article__body { display: grid; gap: var(--space-4); padding: var(--space-6); }
-.article__top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); }
+.article__top {
+  /* 분야 배지와 닫기 단추는 스크롤해도 창 위에 붙어 있다 */
+  position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: var(--space-2);
+  margin: calc(var(--space-6) * -1) calc(var(--space-6) * -1) 0; padding: var(--space-4) var(--space-6) var(--space-2);
+  background: var(--color-surface);
+}
 .kms-dialog__title { margin: 0; font-size: clamp(1.35rem, 1rem + 1.2vw, 1.75rem); line-height: 1.35; letter-spacing: -.025em; }
 .article__meta { margin: 0; font-size: var(--text-sm); font-weight: 600; color: var(--color-text-subtle); }
 .article__text p { margin: 0 0 var(--space-3); }
 .article__text p:first-child { font-weight: 700; font-size: var(--text-lg); }
 .kms-dialog__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: flex-end; padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
 .kms-dialog__actions .kms-btn--outline:first-child { margin-inline-end: auto; }
+/* 넘길 기사가 없을 때도 모양은 그대로 두고 흐리게만 한다 */
+.kms-dialog__actions .kms-btn--outline:disabled { --btn-bg: transparent; --btn-border: var(--material-control-border); opacity: .45; }
 
 /* 검색 창 */
 .kms-search {
@@ -263,6 +274,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   .kms-card__desc { display: none; }
   .kms-entry { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
   .article__body { padding: var(--space-4); }
+  .article__top { margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) 0; padding: var(--space-3) var(--space-4) var(--space-2); }
   .kms-dialog__actions .kms-btn { flex: 1 1 40%; padding-inline: var(--space-3); }
   .kms-dialog__actions .kms-btn--outline:first-child { margin-inline-end: 0; }
   .kms-dialog__actions a.kms-btn { flex-basis: 100%; }

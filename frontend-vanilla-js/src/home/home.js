@@ -189,7 +189,7 @@
     if (!a) return;
     current = a;
     if (from) opener = from;
-    $('artArt').innerHTML = thumb(a, 640, 200);
+    $('artArt').innerHTML = thumb(a, 640, 360);
     $('artCat').textContent = a.region ? `${a.region} · ${a.cat}` : a.cat;
     $('artTitle').textContent = a.title;
     $('artMeta').textContent = `${a.outlet} · ${shortDate(a.date)} 보도`;
