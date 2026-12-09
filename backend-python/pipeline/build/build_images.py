@@ -5,6 +5,7 @@
 - 원문 페이지는 robots.txt가 허용할 때만 한 번 읽고, 앞부분(meta가 있는 head)만 본다.
 - 직전 배포의 images.json을 캐시로 받아 새 주소만 읽는다. 배포가 하루 여러 번이어도 원문 요청은 새 기사 수만큼이다.
 - 이슈 추적(trackers.json) 관련 기사 주소도 함께 모아 /topics/ 사진 칸에 쓴다.
+- 지난 호마다 머리기사 원문 주소도 모아 /archive/ 사진 칸에 쓴다.
 - 사진을 못 찾은 기사는 화면이 기하학 패턴 그림을 대신 그린다.
 """
 from __future__ import annotations
@@ -100,6 +101,32 @@ def tracker_urls(trackers: dict | None, per_item: int = 50) -> list[str]:
     return list(dict.fromkeys(urls))
 
 
+def lead_url(issue: dict) -> str:
+    """호의 머리기사 원문 주소(종합 첫 기사, 없으면 IT 첫 기사). 지난 호 목록의 사진 칸이 쓴다."""
+    for part in ("national", "it"):
+        for item in (issue.get(part) or {}).get("items", [])[:1]:
+            url = str(item.get("url") or "")
+            if url.startswith("https://"):
+                return url
+    return ""
+
+
+def archive_urls() -> list[str]:
+    try:
+        index = json.loads((ISSUES / "index.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    urls = []
+    for date in index.get("issues", []):
+        try:
+            issue = json.loads((ISSUES / f"{date}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if issue.get("status") != "draft" and lead_url(issue):
+            urls.append(lead_url(issue))
+    return list(dict.fromkeys(urls))
+
+
 def collect(issue: dict, cache: dict | None = None, fetch=get, extra: list[str] | None = None) -> dict:
     # 원문 대표 사진은 날짜와 상관없이 그대로라 지난 배포 결과를 모두 다시 쓴다(새 주소만 읽는다)
     known = (cache or {}).get("images", {})
@@ -148,7 +175,7 @@ def main(argv: list[str] | None = None) -> int:
             cache = None
     trackers_path = PUBLIC / "data" / "trackers.json"
     trackers = json.loads(trackers_path.read_text(encoding="utf-8")) if trackers_path.exists() else None
-    result = collect(latest_issue(), cache, extra=tracker_urls(trackers))
+    result = collect(latest_issue(), cache, extra=tracker_urls(trackers) + archive_urls())
     args.output.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"{result['date']}호 기사·이슈 추적 주소 {result['checked']}건 중 원문 사진 {len(result['images'])}건")
     return 0

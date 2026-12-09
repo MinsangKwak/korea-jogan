@@ -92,7 +92,23 @@ document.addEventListener('auxclick', countSourceOpen);
   up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
   document.body.append(up);
   let queued = false;
-  const sync = () => { queued = false; up.hidden = scrollY < innerHeight; };
+  // 보일 때는 부드럽게 떠오르고, 숨을 때는 가라앉은 뒤 숨긴다
+  let shown = false;
+  let timer = 0;
+  const sync = () => {
+    queued = false;
+    const on = scrollY >= innerHeight;
+    if (on === shown) return;
+    shown = on;
+    clearTimeout(timer);
+    if (on) {
+      up.hidden = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => up.classList.add('is-in')));
+    } else {
+      up.classList.remove('is-in');
+      timer = setTimeout(() => { if (!shown) up.hidden = true; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320);
+    }
+  };
   addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(sync); } }, { passive: true });
   up.addEventListener('click', () => {
     scrollTo({ top: 0 });

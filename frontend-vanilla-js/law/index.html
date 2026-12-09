@@ -37,23 +37,25 @@
 </header>
 </div>
 <!-- /site-header -->
-  <nav class="press-inner press-nav" aria-label="법률면 목차">
+  <nav class="press-inner press-nav law-tabs" aria-label="법률면 목차">
       <a href="/law/" aria-current="page">판례 검색</a><a href="/law/?view=issues">생활 법률 이슈</a><a href="/law/calendar/">입법 캘린더</a><a href="/law/?view=saved">내 보관함</a>
     </nav>
   <main class="press-inner" id="lawMain" tabindex="-1">
     <div id="lawSearchPage">
-      <header class="desk-lead">
-        <div class="desk-intro">
+      <header class="law-hero">
+        <div class="law-hero__photo" aria-hidden="true"><img src="/law/court-archive.webp" alt="" width="1200" height="800" decoding="async"></div>
+        <div class="law-hero__body">
+          <ul class="kms-tags"><li class="kms-tag kms-tag--brand">판례·입법</li><li class="kms-tag">공개 대법원 판례</li></ul>
           <h1>판례 자료실</h1>
-          <p>판결문에 남은 질문과 판단을 찾아 읽습니다.</p>
-          <div class="desk-stats"><span><strong id="lawUniqueCount">18,460</strong>개 판례</span><span><strong id="lawThemeCount">15</strong>개 분야</span><span id="lawSourceDate">2026.10 공개자료 기준</span></div>
+          <p class="law-hero__lead">판결문에 남은 질문과 판단을 찾아 읽습니다. 생활 속 표현이나 사건번호로 찾고, 판시사항과 공식 원문을 함께 확인하세요.</p>
+          <a class="law-hero__link" href="/law/calendar/">입법 캘린더에서 시행 예정 법률 보기 <span aria-hidden="true">→</span></a>
         </div>
-        <a class="desk-spotlight" href="/#caseEdition">
-          <span>기사와 판례</span>
-          <strong>뉴스 속 쟁점,<br>법원은 어떻게 판단했을까?</strong>
-          <span class="desk-story-link">조간에서 함께 읽기 <span aria-hidden="true">↗</span></span>
-        </a>
       </header>
+      <dl class="law-facts desk-stats" aria-label="수록 범위">
+        <div><dt>수록 판례</dt><dd><strong id="lawUniqueCount">18,460</strong>건</dd></div>
+        <div><dt>분야</dt><dd><strong id="lawThemeCount">15</strong>개</dd></div>
+        <div><dt>자료 기준</dt><dd id="lawSourceDate">2026.10 공개자료 기준</dd></div>
+      </dl>
       <div class="desk-layout">
         <aside class="desk-sidebar" aria-label="판례 검색 분야">
           <h2>분야 색인</h2>
