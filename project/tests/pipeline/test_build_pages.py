@@ -43,7 +43,8 @@ class PagesTest(unittest.TestCase):
     def test_header_marks_current_section_and_keeps_edition_links_local(self):
         markup = build_pages.site_header.markup
         self.assertIn('<a href="/#issues" aria-current="page">이슈 추적</a>', markup("topics"))
-        self.assertNotIn('aria-current', markup())
+        # 언어 세그먼트의 현재 언어 표시는 지면 메뉴와 별개다
+        self.assertNotIn('aria-current', markup().split('class="kms-header__tools"')[0])
         edition = markup(edition=True)
         # 첫 화면·호별 지면은 같은 문서 안 지면으로 바로 내려간다
         self.assertIn('<a href="#it">IT 브리핑</a>', edition)
