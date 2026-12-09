@@ -99,7 +99,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 
 
 /* 본문 + 보조 기둥 */
-.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); padding-block: var(--space-10) var(--space-16); }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); padding-block: var(--space-10) var(--space-8); }
 .layout__side { display: grid; gap: var(--space-6); align-content: start; }
 .block + .block, .next-desk + .block { margin-top: var(--space-16); }
 
@@ -210,7 +210,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .themes .themes__status { padding: 1px var(--space-2); border-radius: var(--radius-pill); background: var(--color-brand-subtle); color: var(--color-brand-text); font-weight: 700; }
 
 /* 바닥글 */
-.kms-footer { margin-top: var(--space-16); padding-block: var(--space-10) var(--space-16); font-size: var(--text-sm); color: var(--color-text-subtle); background: var(--footer-bg); border-top: 3px solid var(--color-brand); }
+.kms-footer { margin-top: var(--space-8); padding-block: var(--space-8) var(--space-16); font-size: var(--text-sm); color: var(--color-text-subtle); background: var(--footer-bg); border-top: 3px solid var(--color-brand); }
 :root { --footer-bg: #e6eef6; }
 :root[data-theme="dark"] { --footer-bg: #0a1020; }
 .kms-footer__brand { display: flex; align-items: center; gap: var(--space-3); padding-bottom: var(--space-6); margin-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
@@ -348,7 +348,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .kms-footer__limits { margin: var(--space-2) 0; }
 .kms-footer__limits summary { display: inline-flex; align-items: center; min-height: var(--tap); cursor: pointer; font-weight: 600; }
 .kms-footer__limits ul { max-width: 52rem; padding-inline-start: 1.2em; }
-.layout__side .reader-tools { margin-block: var(--space-12) 0; }
+/* 구독 띠·이어 읽기·RSS는 바닥글 맨 위에 모은다 */
+.kms-footer .reader-tools { margin-block: 0 var(--space-6); border-bottom: 1px solid var(--color-border); }
+.kms-footer .reader-tools__inner { padding-block: 0 var(--space-2); border-top: 0; }
 .kms-to-top, .read-progress { print-color-adjust: exact; }
 @media print { .kms-header-bar, .read-progress, .kms-to-top, .filter, .layout__side { display: none !important; } }
 
