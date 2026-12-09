@@ -42,7 +42,7 @@ class PagesTest(unittest.TestCase):
 
     def test_header_marks_current_section_and_keeps_edition_links_local(self):
         markup = build_pages.site_header.markup
-        self.assertIn('<a href="/#issues" aria-current="page">이슈 추적</a>', markup("topics"))
+        self.assertIn('<a href="/topics/" aria-current="page">이슈 추적</a>', markup("topics"))
         # 언어 세그먼트의 현재 언어 표시는 지면 메뉴와 별개다
         self.assertNotIn('aria-current', markup().split('class="kms-header__tools"')[0])
         edition = markup(edition=True)
@@ -157,7 +157,7 @@ class PagesTest(unittest.TestCase):
         self.assertEqual(json.loads(body)["lead"]["headline"], self.issue["lead"]["headline"])
 
     def test_home_metadata_stays_stable_when_latest_issue_changes(self):
-        title = "광고 없는 오늘의 IT 뉴스 요약 | 대한민국 조간"
+        title = "언론 중립, 데이터 기반 뉴스정보 | korea-jogan"
         description = "AI·반도체·보안 소식을 IT 브리핑으로 읽고, 종합 뉴스와 이슈 추적, 경제 지표, 판례·입법 자료에서 원문을 확인하세요."
         share_description = "오늘의 IT 뉴스를 짧게 읽고, 전국 뉴스와 관련 판례까지 원문과 함께 확인해 보세요."
         home_path = build_pages.PUBLIC / "index.html"

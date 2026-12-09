@@ -42,3 +42,27 @@ document.addEventListener('auxclick', countSourceOpen);
     window.addEventListener('scroll', () => watcher.observe(pageEnd), { once: true, passive: true });
   }
 }
+
+// 이슈 추적 상세: 탭 모양 구역 이동에서 지금 읽는 구역을 표시한다
+{
+  const tabs = [...document.querySelectorAll('.topic-tabs a[href^="#"]')];
+  const targets = tabs.map((tab) => document.getElementById(tab.hash.slice(1))).filter(Boolean);
+  if (tabs.length && targets.length === tabs.length) {
+    const mark = () => {
+      const line = 160;
+      let current = 0;
+      targets.forEach((target, index) => { if (target.getBoundingClientRect().top <= line) current = index; });
+      tabs.forEach((tab, index) => {
+        if (index === current) tab.setAttribute('aria-current', 'location');
+        else tab.removeAttribute('aria-current');
+      });
+    };
+    let queued = false;
+    window.addEventListener('scroll', () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; mark(); });
+    }, { passive: true });
+    mark();
+  }
+}
