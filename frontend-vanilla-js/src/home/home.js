@@ -152,7 +152,8 @@
 
   function renderDesk(key, box, list, items) {
     groups[key] = items;
-    const wide = (items.length + 1) % 3 === 0;
+    // 넓은 화면은 한 줄에 네 장. 첫 장을 두 칸으로 넓혀 마지막 줄이 비지 않을 때만 쓴다
+    const wide = (items.length + 1) % 4 === 0;
     list.innerHTML = items.map((a, i) => card(a, wide && i === 0)).join('');
     chips(box, list, items, key);
   }
@@ -307,27 +308,6 @@
   addEventListener('resize', onScroll);
   toTop.addEventListener('click', () => { scrollTo({ top: 0 }); $('main').focus({ preventScroll: true }); });
 
-  // 오른쪽 패널은 첫 항목만 보이고, 더보기를 누르면 아래로 펼친다
-  function fold(list, label) {
-    if (!list || list.dataset.folded || list.children.length < 2) return;
-    list.dataset.folded = 'true';
-    list.classList.add('is-folded');
-    const rest = list.children.length - 1;
-    const more = document.createElement('button');
-    more.type = 'button';
-    more.className = 'fold-more';
-    more.setAttribute('aria-expanded', 'false');
-    more.setAttribute('aria-controls', list.id);
-    const text = (open) => (open ? L('접기', 'Show less') : L(`더보기 ${rest}건`, `Show ${rest} more`));
-    more.textContent = text(false);
-    more.addEventListener('click', () => {
-      const open = list.classList.toggle('is-folded') === false;
-      more.setAttribute('aria-expanded', String(open));
-      more.textContent = text(open);
-      track('panel_more', label + (open ? '_open' : '_close'));
-    });
-    list.after(more);
-  }
 
   // 맨 위로 단추 위의 … 단추: 바로가기·오늘의 숫자·뉴스레터를 한 판에 모아 연다
   const quickBtn = $('quickBtn');
@@ -472,10 +452,12 @@
       const text = href ? `<a class="agenda__link" href="${esc(href)}" target="_blank" rel="noopener">${esc(x.t)}</a>` : esc(x.t);
       return `<li class="kms-entry agenda__item"><p class="kms-entry__date">${esc(x.day)} ${esc(tr(x.dow))}<span>${esc(tr(x.cat))}</span></p><h3>${text}</h3></li>`;
     }).join('');
-    $('agenda').closest('.kms-panel').hidden = !(d.agenda || []).length;
-    fold($('nums'), 'numbers');
-    fold($('agenda'), 'agenda');
-    fold($('themes'), 'issues');
+    $('agendaBand').hidden = !(d.agenda || []).length;
+    // … 빠른 메뉴에서도 이슈 추적을 계속 볼 수 있게 발행 때 채운 목록을 옮겨 담는다
+    $('quickThemes').innerHTML = [...$('themes').children].map((li) => {
+      const link = li.querySelector('a');
+      return link ? `<li><a href="${esc(link.getAttribute('href'))}">${esc(link.querySelector('b')?.textContent || link.textContent)}</a><span>${esc(link.querySelector('.themes__status')?.textContent || '')}</span></li>` : '';
+    }).join('');
     $('quickNums').innerHTML = (d.nums || []).slice(0, 3).map((x) => `<li><span>${esc(x.k)}</span><b>${esc(x.v)}</b></li>`).join('');
     $('notes').textContent = d.notes || '';
     $('footEdition').textContent = L(`대한민국 조간 · ${dateLabel(d.date)}호`, `Korea Jogan · ${dateLabel(d.date)} issue`);

@@ -66,3 +66,23 @@ document.addEventListener('auxclick', countSourceOpen);
     mark();
   }
 }
+
+// 긴 상세 페이지에도 첫 화면처럼 맨 위로 단추를 둔다. 한 화면 넘게 내려가면 보인다
+{
+  const up = document.createElement('button');
+  up.type = 'button';
+  up.className = 'kms-to-top';
+  up.hidden = true;
+  up.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Back to top' : '맨 위로');
+  up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.append(up);
+  let queued = false;
+  const sync = () => { queued = false; up.hidden = scrollY < innerHeight; };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(sync); } }, { passive: true });
+  up.addEventListener('click', () => {
+    scrollTo({ top: 0 });
+    const main = document.getElementById('main');
+    if (main) { main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); }
+  });
+  sync();
+}

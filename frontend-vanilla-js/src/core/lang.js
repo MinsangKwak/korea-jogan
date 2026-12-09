@@ -170,6 +170,8 @@
       }, 60);
     }).observe(document.body, { childList: true, subtree: true, characterData: true });
 
+    // 첫 화면·호별 지면은 기사도 영어 번역본으로 그리므로 번역 안내 띠를 두지 않는다
+    if (root.dataset.enEdition === 'home') return;
     const box = bar();
     message(box, 'Menus are in English. Article text on this page is in Korean.', [link()]);
     const api = window.Translator;

@@ -77,8 +77,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .desk .kms-tag:hover { border-color: var(--color-brand-text); color: var(--color-brand-text); }
 
 /* 본문 + 보조 기둥 */
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--space-10); padding-block: var(--space-10) var(--space-16); }
-.layout__side { display: grid; gap: var(--space-6); align-content: start; position: sticky; top: 6rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-12); padding-block: var(--space-10) var(--space-16); }
+.layout__side { display: grid; gap: var(--space-6); align-content: start; }
 .block + .block, .next-desk + .block { margin-top: var(--space-16); }
 
 /* 구역 제목 */
@@ -316,7 +316,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .layout__side .reader-tools { padding: var(--space-6); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-panel); font-size: var(--text-sm); }
 /* reader.css는 넓은 띠용 두 칸 격자라 좁은 기둥에서는 한 칸으로 쌓는다 */
 .layout__side .reader-tools { margin-block: 0; }
-.layout__side .reader-tools__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding: 0; border: 0; }
+.layout__side .reader-tools__inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--space-3) var(--space-8); padding: 0; border: 0; }
+@media (max-width: 760px) { .layout__side .reader-tools__inner { grid-template-columns: minmax(0, 1fr); } }
 .layout__side .reader-tools__rss { padding-block: var(--space-2) 0; font-size: var(--text-sm); }
 .layout__side .reader-tools__copy input { flex: 1 1 100%; }
 .layout__side .reader-tools__rss label { display: block; margin-bottom: var(--space-2); font-weight: 700; }
@@ -331,7 +332,7 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 @media print { .kms-header-bar, .read-progress, .kms-to-top, .filter, .layout__side { display: none !important; } }
 
 /* 이번 주 일정: 날짜·분야를 위 한 줄에, 내용은 아래 전체 폭으로. 세 줄 넘으면 줄이고 누르면 원문 */
-.layout__side .agenda__item { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+.band .agenda__item { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
 .agenda__item .kms-entry__date { display: flex; align-items: center; gap: var(--space-2); margin: 0; }
 .agenda__item .kms-entry__date span { padding: 0 var(--space-2); border-radius: var(--radius-pill); background: var(--color-brand-subtle); color: var(--color-brand-text); }
 .agenda__item h3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -342,16 +343,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .agenda__item:has(.agenda__link:focus-visible) { outline: var(--focus-ring); outline-offset: 2px; border-radius: var(--radius-box); }
 .agenda__link:focus-visible { outline: none; }
 
-/* 오른쪽 패널 접기: 첫 항목만, 더보기로 아래로 펼침 */
-.is-folded > :nth-child(n+2) { display: none; }
-.fold-more { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: var(--tap); margin-top: var(--space-2); padding: 0 var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: transparent; color: var(--color-text-muted); font: inherit; font-size: var(--text-sm); font-weight: 700; cursor: pointer; transition: var(--transition-control); }
-.fold-more:hover { color: var(--color-brand-text); border-color: var(--color-brand-text); }
-.fold-more:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
-.fold-more::after { content: ""; width: .45em; height: .45em; margin-inline-start: var(--space-2); border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
-.fold-more[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
-:not(.is-folded) > .kms-facts__item, :not(.is-folded) > li { animation: fold-in .2s ease both; }
-@keyframes fold-in { from { opacity: 0; transform: translateY(-4px); } }
-@media (prefers-reduced-motion: reduce) { :not(.is-folded) > .kms-facts__item, :not(.is-folded) > li { animation: none; } }
 
 /* 지역 소식 사진 카드 */
 .reg-cards { margin-top: var(--space-6); }
@@ -385,3 +376,35 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .quick__cta { display: grid; place-items: center; min-height: var(--tap); border-radius: var(--radius-pill); background: var(--color-brand); color: var(--color-on-brand); font-size: var(--text-sm); font-weight: 700; text-decoration: none; }
 .quick__cta--ghost { background: transparent; color: var(--color-brand-text); border: 1px solid var(--color-brand-text); }
 @media print { .kms-quick-btn, .quick { display: none !important; } }
+
+/* 띠 배너: 오늘의 숫자(히어로 아래), 이번 주 일정(IT 뒤), 이슈 추적(종합뉴스 뒤) */
+.band { padding: var(--space-6); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-panel); }
+.band[hidden] { display: none; }
+.layout__main > .band { margin-top: var(--space-12); }
+.band + .block { margin-top: var(--space-12); }
+.band--nums { margin-top: var(--space-8); }
+.band__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-4); margin-bottom: var(--space-4); }
+.band__title { display: flex; align-items: center; gap: var(--space-2); margin: 0; font-size: var(--text-xl); font-weight: 800; letter-spacing: -.02em; }
+.band__title::before { content: ""; width: .55em; aspect-ratio: .866; background: var(--color-brand); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.band__more { font-size: var(--text-sm); font-weight: 700; }
+/* 숫자: 한 줄 타일 */
+.band__nums.kms-facts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: var(--space-3); }
+.band__nums .kms-facts__item { grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--space-1); padding: var(--space-3) var(--space-4); border: 0; border-radius: var(--radius-box); background: var(--color-sunken); }
+.band__nums dt { font-size: var(--text-xs); }
+.band__nums dd { text-align: start; font-size: var(--text-lg); }
+.band__nums dd.dir { grid-column: auto; justify-self: start; white-space: normal; }
+/* 일정·이슈: 가로로 넘기는 카드 줄 */
+.band__row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 1fr); gap: var(--space-3); margin: 0; padding: 0 0 var(--space-2); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+.band__row > li { scroll-snap-align: start; min-width: 0; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-box); background: var(--color-bg); }
+.band .kms-entry.agenda__item, .band .themes li, .band .themes li:first-child { padding: var(--space-4); border: 1px solid var(--color-border); border-top: 1px solid var(--color-border); }
+.band .themes { display: grid; }
+@media (max-width: 600px) {
+  .band { padding: var(--space-4); }
+  .band__row { grid-auto-columns: 82%; }
+}
+/* 오른쪽 기둥은 뉴스레터·받아보기만 남는다 */
+.quick__themes { display: grid; gap: var(--space-1); margin: 0 0 var(--space-2); padding: 0; list-style: none; }
+.quick__themes li { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--text-sm); }
+.quick__themes a { font-weight: 700; color: var(--color-text); text-decoration: none; }
+.quick__themes a:hover { color: var(--color-brand-text); text-decoration: underline; }
+.quick__themes span { flex: none; font-size: var(--text-xs); color: var(--color-text-subtle); }
