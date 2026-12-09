@@ -3,53 +3,26 @@
 <head>
 <meta charset="utf-8">
 <style>
-/* 공유 미리보기 1200×630. 심벌과 분야별 블록을 지면 카드 그림과 같은 방식으로 그린다 */
+/* 공유 미리보기 1200×630. 왼쪽 제호, 오른쪽 한반도 심벌, 아래 보라 띠에 지면 이름 */
+/* 글꼴은 그릴 때만 CDN에서 받는다. 사이트에는 싣지 않는다 */
+@font-face { font-family: "Pretendard Variable"; font-weight: 45 920; src: url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2"); }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 1200px; height: 630px; }
-body { position: relative; overflow: hidden; background: #fafaf8; color: #161616; font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif; }
-.copy { position: absolute; left: 88px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; gap: 28px; width: 560px; }
-.brand { display: flex; align-items: center; gap: 20px; font-size: 64px; font-weight: 800; letter-spacing: -.03em; }
-.brand img { width: 76px; height: 76px; }
-.lead { font-size: 34px; font-weight: 700; line-height: 1.4; letter-spacing: -.02em; }
-.lead b { color: #6d28d9; }
-.tags { display: flex; gap: 12px; }
-.tags span { padding: 10px 22px; border-radius: 999px; background: #f1ecfb; color: #5b21b6; font-size: 24px; font-weight: 700; }
-.art { position: absolute; right: 40px; top: 50%; transform: translateY(-50%); }
-.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: #6d28d9; }
+body { position: relative; overflow: hidden; background: #ffffff; color: #161616; font-family: "Pretendard Variable", sans-serif; }
+.copy { position: absolute; left: 64px; top: 128px; padding-left: 40px; border-left: 22px solid #6d28d9; }
+.name { font-size: 128px; font-weight: 900; line-height: 1.08; letter-spacing: -.045em; }
+.slug { margin-top: 12px; font-size: 92px; font-weight: 800; line-height: 1.05; letter-spacing: -.035em; color: #6d28d9; }
+.map { position: absolute; right: 72px; top: 32px; height: 478px; }
+.band { position: absolute; left: 0; right: 0; bottom: 0; height: 112px; display: flex; align-items: center; padding-left: 64px; background: #6d28d9; color: #fff; font-size: 46px; font-weight: 800; letter-spacing: -.02em; }
+.band i { display: inline-block; width: 12px; height: 12px; margin: 0 26px; border-radius: 50%; background: #fff; vertical-align: middle; }
 </style>
 </head>
 <body>
 <div class="copy">
-  <p class="brand"><img src="../../../frontend-vanilla-js/assets/images/jogan-symbol.svg" alt="">대한민국 조간</p>
-  <p class="lead">오늘의 <b>IT 브리핑</b>과 종합뉴스,<br>판례까지 한 장으로</p>
-  <p class="tags"><span>IT</span><span>종합뉴스</span><span>판례</span></p>
+  <p class="name">대한민국 조간</p>
+  <p class="slug">korea-jogan</p>
 </div>
-<svg class="art" width="520" height="520" viewBox="0 0 520 520" aria-hidden="true"></svg>
-<div class="bar"></div>
-<script>
-'use strict';
-// 아이소메트릭 블록을 분야 색으로 쌓는다. 뒤에서 앞 순서로 그린다
-const svg = document.querySelector('.art');
-const W = 70, H = 40, D = 80;
-const mix = (hex, other, share) => {
-  const a = parseInt(hex.slice(1), 16), b = parseInt(other.slice(1), 16);
-  const ch = (s) => Math.round(((a >> s) & 255) * share + ((b >> s) & 255) * (1 - share));
-  return '#' + ((1 << 24) | (ch(16) << 16) | (ch(8) << 8) | ch(0)).toString(16).slice(1);
-};
-const cube = (gx, gy, z, color) => {
-  const x = 260 + (gx - gy) * W, y = 300 + (gx + gy) * H - z * D;
-  const top = `M${x} ${y - H}l${W} ${H}l${-W} ${H}l${-W} ${-H}z`;
-  const left = `M${x - W} ${y}l${W} ${H}v${D}l${-W} ${-H}z`;
-  const right = `M${x + W} ${y}l${-W} ${H}v${D}l${W} ${-H}z`;
-  return `<path fill="${color}" d="${top}"/><path fill="${mix(color, '#ffffff', .62)}" d="${left}"/><path fill="${mix(color, '#000000', .72)}" d="${right}"/>`;
-};
-const C = ['#6d28d9', '#0d9488', '#2563eb', '#ea580c', '#db2777', '#16a34a', '#d97706'];
-// [gx, gy, 높이, 색 번호]
-const stack = [[-1, -1, 2, 5], [0, -1, 1, 2], [1, -1, 0, 3], [-1, 0, 1, 1], [0, 0, 0, 4], [1, 0, 0, 5], [-1, 1, 0, 6], [0, 1, 0, 2], [1, 1, 0, 0]];
-const cubes = stack.flatMap(([gx, gy, h, c]) => Array.from({ length: h + 1 }, (_, z) => [gx, gy, z, C[(c + z) % C.length]]));
-cubes.sort((a, b) => a[0] + a[1] - b[0] - b[1] || a[2] - b[2]);
-const out = cubes.map(([gx, gy, z, color]) => cube(gx, gy, z, color)).join('');
-svg.innerHTML = out;
-</script>
+<img class="map" src="map.png" alt="">
+<p class="band">IT 브리핑<i></i>이슈 추적<i></i>판례·입법</p>
 </body>
 </html>

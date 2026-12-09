@@ -32,8 +32,8 @@ PUBLIC = ROOT / "frontend-vanilla-js"
 ISSUES = PUBLIC / "data" / "issues"
 SITE = "https://korea-jogan.com/"
 OG_IMAGE = "assets/images/og-share.jpg"
-OG_IMAGE_ALT = "대한민국 조간 · 보라색 육각 심벌과 분야별 색 블록"
-ICON_VERSION = "cube-20261209"
+OG_IMAGE_ALT = "대한민국 조간 korea-jogan · 태극 색 한반도 심벌과 IT 브리핑·이슈 추적·판례·입법"
+ICON_VERSION = "map-20261209"
 DIGEST = re.compile(r"<!-- kj:digest -->.*?<!-- /kj:digest -->", re.S)
 LDJSON = re.compile(r'<script type="application/ld\+json">\n(.*?)\n</script>', re.S)
 DISCOVERY = re.compile(r"<!-- kj:discovery -->.*?<!-- /kj:discovery -->", re.S)
