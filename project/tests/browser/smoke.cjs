@@ -441,9 +441,9 @@ async function check(name, options, run) {
     await page.goto('http://jogan.test/');
     await ready(page);
     assert.equal(await page.locator('[data-reader-tools]').count(), 1);
-    // 본문 아래 받아보기 띠에서 안내 문구가 글자 단위로 세로로 쌓이지 않는다(좁은 칸에 갇히던 문제)
+    // 받아보기 띠는 바닥글 맨 위에 있고, 안내 문구가 글자 단위로 세로로 쌓이지 않는다(좁은 칸에 갇히던 문제)
     const lead = await page.locator('.reader-tools__lead').boundingBox();
-    const side = await page.locator('.layout__side [data-reader-tools]').boundingBox();
+    const side = await page.locator('.kms-footer [data-reader-tools]').boundingBox();
     assert.ok(lead.width > side.width * 0.3 && lead.height < 80, JSON.stringify({ lead, side }));
     await page.locator('#readerSubscribe > summary').click();
     assert.equal(await page.locator('#readerFeed').inputValue(), 'https://korea-jogan.com/feed.xml');
