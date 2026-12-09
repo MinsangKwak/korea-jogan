@@ -2,7 +2,8 @@
 .kj-readerbar { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0; }
 .kj-readerbar__btn { min-height: 44px; }
 .kj-readerbar kbd { margin-inline-start: .4em; padding: 0 .35em; border: 1px solid var(--line); border-radius: 4px; font: 500 .72rem var(--font-sans); color: var(--ink-3); }
-@media (max-width: 600px) { .kj-readerbar kbd { display: none; } }
+@media (max-width: 600px) { .kj-readerbar kbd { display: none; }
+}
 .kj-read-mark { color: var(--ink-3); font-size: .78em; font-weight: 500; }
 .nat-headline[data-read] strong { color: var(--ink-3); font-weight: 500; }
 .news-edition #itNews #itHeadlines[data-unread-only] > li[data-read] { display: none; }
@@ -28,7 +29,7 @@
 .kj-interests input, .kj-quiz input { width: 20px; height: 20px; accent-color: var(--brand); }
 
 .kj-palette { align-self: start; margin-top: 10vh; }
-.kj-palette input { width: 100%; min-height: 48px; padding: 0 var(--space-3); border: 2px solid var(--ink); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; }
+.kj-palette input { width: 100%; min-height: 48px; padding: 0 var(--space-3); border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); font: inherit; }
 .kj-palette [role="listbox"] { max-height: 45vh; overflow: auto; margin: var(--space-3) 0 0; padding: 0; list-style: none; }
 .kj-palette [role="option"] { display: flex; gap: var(--space-3); align-items: baseline; min-height: 44px; padding: var(--space-2) var(--space-3); border-radius: 6px; cursor: pointer; }
 .kj-palette [role="option"][aria-selected="true"] { background: var(--brand-soft); outline: 2px solid var(--brand); }
@@ -69,5 +70,6 @@
 .kj-related h4 { margin: 0 0 4px; font-size: .9rem; }
 .kj-related ul { margin: 0; padding-left: 1.2em; }
 .kj-related small { color: var(--ink-3); }
-@media print { .kj-readerbar, .nat-save, .kj-insights { display: none; } }
+@media print { .kj-readerbar, .nat-save, .kj-insights { display: none; }
+}
 .kj-article-extras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 0 var(--space-4); margin-top: var(--space-2); }

@@ -1,19 +1,13 @@
 [hidden] { display: none !important; }
 .admin-skip { position: fixed; top: -5rem; left: var(--space-4); z-index: 10; padding: var(--space-3); background: var(--bg); }
 .admin-skip:focus { top: var(--space-4); }
-.admin-mast, .admin-mast nav, .admin-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4); }
-.admin-mast { justify-content: space-between; padding-block: var(--space-4); }
-.admin-mast a { color: var(--head-ink); text-decoration: none; }
-.admin-mast nav { font-size: var(--text-meta, 0.85rem); }
-.admin-mast nav a { min-height: var(--tap-min); display: inline-flex; align-items: center; }
-.admin-logo { font-weight: 900; font-size: 1.25rem; }
-.admin-logo span { margin-left: var(--space-3); font-size: 0.8rem; font-weight: 400; }
+ .admin-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-4); }
 /* 관리자 화면은 넓은 모니터에서 보는 일이 많아 신문 본문 폭보다 넓게 쓴다 */
-.admin-mast, .admin-main { max-width: 1440px; }
+ .admin-main { max-width: 1440px; }
 .admin-main { padding-block: var(--space-10); }
 .admin-title, .admin-section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
 .admin-title { align-items: flex-start; }
-.admin-title h1 { margin: var(--space-2) 0; font-weight: 900; letter-spacing: -0.05em; }
+.admin-title h1 { margin: var(--space-2) 0; font-weight: 900; letter-spacing: -.03em; }
 .admin-eyebrow { margin: 0; color: var(--ink-3); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.05em; }
 .admin-muted, .admin-stat small { color: var(--ink-3); font-size: 0.85rem; }
 .admin-title p, .admin-auth p { margin-block: var(--space-2); }
@@ -55,7 +49,7 @@
 /* 오늘·이번 주 핵심 숫자 4칸. 좁으면 2칸씩 */
 .admin-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line); }
 .admin-kpis > * + *, .admin-summary > * + * { border-left: 1px solid var(--line); }
-.admin-kpis strong { font-size: 3rem; letter-spacing: -0.04em; }
+.admin-kpis strong { font-size: 3rem; letter-spacing: -.03em; }
 .admin-bars { display: grid; align-items: end; gap: 3px; height: 94px; border-bottom: 1px solid var(--line-strong); margin-top: var(--space-4); }
 .admin-bar { background: var(--brand); min-height: 2px; border-radius: var(--radius-xs) var(--radius-xs) 0 0; }
 .admin-bar[data-zero] { background: var(--line-strong); }
@@ -86,7 +80,7 @@
 .admin-chart-point { appearance: none; display: flex; align-items: flex-end; width: 100%; height: 100%; min-width: 0; padding: 0; border: 0; border-radius: var(--radius-xs); background: transparent; color: inherit; cursor: pointer; }
 .admin-chart-point .admin-bar { display: block; width: 100%; height: var(--h); }
 .admin-chart-point:is(:hover, [data-active]) { background: var(--surface); }
-.admin-chart-point[data-active] .admin-bar { outline: 2px solid var(--ink); outline-offset: -2px; }
+.admin-chart-point[data-active] .admin-bar { outline: 1px solid var(--line); outline-offset: -2px; }
 .admin-chart-point:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
 /* 툴팁은 그래프 폭 안에 두고 포인터를 옮겨도 수치를 계속 읽을 수 있게 한다 */
 .admin-chart-tooltip { position: absolute; z-index: 2; top: var(--space-2); left: 0; box-sizing: border-box; width: 13rem; max-width: 100%; padding: var(--space-3) var(--space-4); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface-raised); color: var(--ink); box-shadow: 0 4px 16px rgb(0 0 0 / 0.14); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
@@ -128,10 +122,10 @@
   .admin-summary .admin-stat > span { font-size: 0.8rem; white-space: nowrap; }
   .admin-auth { padding: var(--space-4); }
 }
-@media (prefers-reduced-motion: reduce) { .kj-btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .kj-btn { transition: none; }
+}
 
-.operations-nav, .ops-check { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem 1.2rem; }
-.operations-nav a { padding:.5rem .8rem; border:1px solid var(--line-strong); border-radius:var(--radius-sm); }
+ .ops-check { display:flex; flex-wrap:wrap; align-items:center; gap:.65rem 1.2rem; }
 .legal-ops { margin-block:2rem; }
 .legal-ops summary { cursor:pointer; padding:.75rem 0; font-weight:700; }
 .legal-ops .admin-stat strong { font-size:clamp(1.4rem,3vw,2.4rem); }
@@ -160,7 +154,8 @@
 /* 진하기는 --a(0~1). 글자는 진한 칸에서도 읽히게 배경 위에 굵게 둔다 */
 .admin-heatmap td { text-align: center; padding: var(--space-2) var(--space-1); border-radius: var(--radius-xs); background: color-mix(in srgb, var(--brand) calc(var(--a, 0) * 45%), var(--surface)); color: var(--ink); font-weight: 700; }
 .admin-heatmap td[data-zero] { color: var(--ink-3); font-weight: 400; }
-@supports not (background: color-mix(in srgb, red, blue)) { .admin-heatmap td { background: var(--surface); } }
+@supports not (background: color-mix(in srgb, red, blue)) { .admin-heatmap td { background: var(--surface); }
+}
 #realtime { font-variant-numeric: tabular-nums; }
 @media (max-width: 1100px) {
   .admin-summary--six { grid-template-columns: repeat(3, minmax(0, 1fr)); }

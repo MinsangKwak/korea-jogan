@@ -89,13 +89,6 @@
   border-bottom: 1px solid var(--line);
   background: var(--surface-raised);
 }
-.news-edition .kj-mast__in {
-  grid-template-columns: minmax(0, 1fr) minmax(0, auto);
-  grid-template-areas: "logo actions" "meta actions";
-  align-items: center;
-  gap: .45rem 1rem;
-  padding-block: clamp(.85rem, 2.15vw, 1.55rem);
-}
 .news-edition .kj-mast .kj-mast__logo {
   display: flex;
   align-items: center;
@@ -104,19 +97,10 @@
   min-inline-size: 0;
   gap: clamp(.55rem, 1.35vw, .95rem);
   font: 900 clamp(1.55rem, 3.7vw, 2.55rem)/1.25 var(--font-serif);
-  letter-spacing: -.055em;
+  letter-spacing: -.03em;
   text-align: left;
   white-space: normal;
 }
-.kj-mast__symbol {
-  display: block;
-  flex: none;
-  inline-size: clamp(2.45rem, 4.8vw, 3.7rem);
-  block-size: auto;
-  border-radius: 20.5%;
-}
-:root[data-theme="dark"] .kj-mast__symbol { outline: 1px solid var(--line-strong); }
-.kj-mast__wordmark { min-inline-size: 0; word-break: keep-all; overflow-wrap: anywhere; }
 .news-edition .kj-mast .kj-mast__logo small {
   display: block;
   margin-top: .2rem;
@@ -134,62 +118,9 @@
 }
 .news-edition .kj-mast__meta time { color: var(--ink); font-weight: 700; }
 .news-edition .kj-mast__meta > span { opacity: 1; }
-.news-edition .kj-mast__actions {
-  justify-self: end;
-  justify-content: flex-end;
-  align-items: center;
-  margin: 0;
-  padding: 0;
-  gap: .2rem .65rem;
-}
-.kj-mast__preferences, .kj-mast__utility {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: .15rem .35rem;
-}
-.kj-mast__utility {
-  padding-inline-start: .6rem;
-  border-inline-start: 1px solid var(--line);
-}
-.news-edition .kj-mast__actions #menuBtn { margin: 0; }
-.kj-mast__utility .reading-action[aria-expanded="true"] { color: var(--brand-strong); }
-
-@media (max-width: 960px) {
-  .news-edition .kj-mast__in {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "logo" "meta" "actions";
-  }
-  .news-edition .kj-mast__actions {
-    justify-self: stretch;
-    justify-content: flex-start;
-  }
-}
 @media (max-width: 600px) {
   .news-edition .kj-mast .kj-mast__logo { font-size: clamp(1.38rem, 6.2vw, 2rem); }
   .news-edition .kj-mast .kj-mast__logo small { font-size: .8rem; }
-  .news-edition .kj-mast__actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: .1rem;
-    padding-top: .3rem;
-    border-top: 1px solid var(--line);
-  }
-  .kj-mast__preferences {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .kj-mast__preferences .reading-switch { padding-inline: .15rem; }
-  .kj-mast__utility {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 0;
-    border: 0;
-  }
-  .kj-mast__utility .reading-action {
-    justify-self: start;
-    padding-inline: .15rem;
-  }
 }
 
 /* 서랍에서도 읽기 도구의 의미와 모양을 유지한다 */
@@ -210,8 +141,6 @@
   color: var(--brand-strong);
 }
 .kj-drawer__tools .reading-switch__copy { width: 100%; justify-content: space-between; }
-
-
 
 @media (forced-colors: active) {
   .reading-switch__track { border-color: ButtonText; }

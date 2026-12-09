@@ -44,7 +44,7 @@ flowchart LR
     V --> N["이메일·텔레그램 알림"]
 ```
 
-![12월 1일호 PC 첫 화면. 상단 메뉴 아래 IT 브리핑 제목과 6개 분야 필터가 있고, 왼쪽에 AI 분야 머리기사 제목과 요약, 오른쪽에 신문지와 붉은 반도체 칩 삽화가 있다](project/docs/assets/it-briefing-desktop.webp)
+![12월 9일호 PC 첫 화면. 흰 머리 막대에 보라 육각 제호와 알약 메뉴가 있고, 아래 IT 브리핑 제목과 분야 칩, 왼쪽에 AI 분야 머리기사 제목과 요약, 오른쪽에 보라색 블록을 쌓은 표지 그림이 있다](project/docs/assets/it-briefing-desktop.webp)
 
 ## 설계에서 지킨 것
 

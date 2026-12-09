@@ -1,5 +1,5 @@
 .law-reading-head {max-width: 56rem; padding-block: 1.1rem 1.65rem;}
-.law-reading-head h1 {font-family: var(--serif, serif); font-size: clamp(2rem, 4.2vw, 3.7rem); line-height: 1.2; letter-spacing: -.055em; margin: 0 0 .65rem; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere;}
+.law-reading-head h1 {font-family: var(--serif, serif); font-size: clamp(2rem, 4.2vw, 3.7rem); line-height: 1.2; letter-spacing: -.03em; margin: 0 0 .65rem; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere;}
 .law-reading-head p, .law-topic-related p, .law-comparison > p, .law-reading-empty p {margin: 0; color: var(--muted); line-height: 1.7;}
 .law-reading-head .law-reading-kicker, .law-reading-kicker {color: var(--accent); font-size: .85rem; font-weight: 750; margin-bottom: .6rem;}
 .law-reading-back, .law-reading-source {text-decoration: underline; text-decoration-thickness: .07em; text-underline-offset: .24em; color: var(--accent); font-weight: 700;}
@@ -7,13 +7,13 @@
 .law-reading-back:hover, .law-reading-source:hover {text-decoration-thickness: .14em;}
 .law-topic-index, .law-reading-cases, .law-saved-list {list-style: none; margin: 0; padding: 0;}
 .law-topic-index {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1.4rem;}
-.law-topic-index > li {border-top: 2px solid var(--ink); min-width: 0;}
+.law-topic-index > li {border-top: 1px solid var(--line); min-width: 0;}
 .law-topic-card {display: flex; flex-direction: column; align-items: flex-start; height: 100%; min-height: 12rem; padding: 1.1rem .1rem 1.3rem; box-sizing: border-box; color: var(--ink); text-decoration: none;}
-.law-topic-card h2 {font: 700 clamp(1.25rem, 2.15vw, 1.7rem)/1.45 var(--serif, serif); letter-spacing: -.045em; margin: 0 0 1.1rem; word-break: keep-all; overflow-wrap: anywhere;}
+.law-topic-card h2 {font: 700 clamp(1.25rem, 2.15vw, 1.7rem)/1.45 var(--serif, serif); letter-spacing: -.03em; margin: 0 0 1.1rem; word-break: keep-all; overflow-wrap: anywhere;}
 .law-topic-card:hover h2, .law-topic-card:focus-visible h2 {text-decoration: underline; text-underline-offset: .2em; color: var(--accent);}
 .law-topic-terms {font-size: .86rem; margin-top: auto; color: var(--muted);}
 .law-topic-layout {display: grid; grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr); gap: clamp(1.4rem, 4vw, 3rem); align-items: start;}
-.law-topic-cases, .law-saved-section {border-top: 3px solid var(--ink); padding-top: .9rem;}
+.law-topic-cases, .law-saved-section {border-top: 1px solid var(--line); padding-top: .9rem;}
 .law-topic-cases h2, .law-topic-related h2, .law-saved-section h2, .law-comparison h2, .law-reading-empty h2 {font: 700 1.45rem/1.45 var(--serif, serif); color: var(--ink); margin: 0 0 .75rem;}
 .law-reading-case {padding: 1.2rem 0; border-top: 1px solid var(--rule);}
 .law-reading-case h3, .law-topic-related h3, .law-compared-case h3 {font-size: 1.15rem; line-height: 1.55; letter-spacing: -.025em; margin: 0 0 .45rem; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere;}
@@ -28,7 +28,7 @@
 .law-topic-related h2 {color: var(--accent); font: 700 .9rem/1.5 var(--sans, sans-serif); margin-bottom: .65rem;}
 .law-topic-related h3 {font-family: var(--serif, serif); font-size: 1.4rem;}
 .law-topic-related .law-reading-primary, .law-reading-empty .law-reading-primary {margin-top: 1.05rem;}
-.law-reading-empty, .law-comparison {border: 1px solid var(--rule); border-top: 3px solid var(--ink); background: var(--panel); padding: clamp(1rem, 3vw, 1.6rem);}
+.law-reading-empty, .law-comparison {border: 1px solid var(--rule); border-top: 1px solid var(--line); background: var(--panel); padding: clamp(1rem, 3vw, 1.6rem);}
 .law-saved-section {margin-block: 1.5rem;}
 .law-saved-row {display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--rule); padding: .9rem 0;}
 .law-saved-row > div {min-width: 0; overflow-wrap: anywhere;}

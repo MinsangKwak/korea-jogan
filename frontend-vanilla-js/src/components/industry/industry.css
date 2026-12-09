@@ -75,7 +75,7 @@
   @supports (grid-template-rows: subgrid) {
     .industry-choice { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
     .industry-choice__button { grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
-  }
+}
 }
 @media (min-width: 520px) and (max-width: 739px) {
   .industry-choice:last-child:nth-child(odd) { grid-column: 1 / -1; }

@@ -558,7 +558,7 @@ async function check(name, options, run) {
     await page.waitForFunction(() => scrollY === 0);
     await page.waitForFunction(() => document.querySelector('#catNav a[data-view-tab="it"]').getAttribute('aria-current') === 'location');
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.waitForFunction(() => document.querySelector('.nat-cover-art img').currentSrc.endsWith('/tech-press-small.webp'));
+    assert.match(await cover.getAttribute('src'), /^data:image\/svg\+xml,/);
     assert.ok((await cover.boundingBox()).y >= (await page.locator('#itArticleTitle').boundingBox()).y);
     if (await page.locator('#itCategory option').count() > 1) {
       await page.locator('#itCategory').selectOption({ index: 1 });
@@ -669,9 +669,7 @@ async function check(name, options, run) {
     assert.equal(await page.locator('#loadingRetry').isVisible(), true);
   });
   for (const width of [390, 1440, 1920]) {
-    await check('전국 기사 읽기 배치·삽화 제거·푸터 ' + width, { width }, async (page) => {
-      const illustrations = [];
-      page.on('request', (request) => { if (/\/news-dawn-pixel(?:-720)?\.webp$/.test(new URL(request.url()).pathname)) illustrations.push(request.url()); });
+    await check('전국 기사 읽기 배치·카드 목록·푸터 ' + width, { width }, async (page) => {
       await page.goto('http://jogan.test/');
       await ready(page);
       await page.locator('#natList .kj-newscard').first().waitFor();
@@ -680,22 +678,17 @@ async function check(name, options, run) {
         return { columns: css.gridTemplateColumns.split(' ').filter((value) => parseFloat(value) > 0).length, align: css.alignItems };
       });
       const grid = await readGrid();
-      assert.equal(grid.columns, width < 1000 ? 1 : 2);
+      // 고른 기사는 한 열로 읽고, 기사 목록은 그 아래 그림 카드 격자로 놓는다
+      assert.equal(grid.columns, 1);
       assert.equal(grid.align, 'start');
       const articleBox = await page.locator('#natArticle').boundingBox();
       const chooserBox = await page.locator('#national .nat-chooser').boundingBox();
-      if (width < 1000) {
-        assert.ok(chooserBox.y >= articleBox.y + articleBox.height);
-        assert.equal(await page.locator('#natList[data-paired-reading]').count(), 0);
-      }
-      else {
-        assert.ok(articleBox.width > chooserBox.width);
-        assert.ok(Math.abs(articleBox.y - chooserBox.y) <= 1);
-        await noDetailScroll(page.locator('#natList'));
-      }
+      assert.ok(chooserBox.y >= articleBox.y + articleBox.height);
+      assert.equal(await page.locator('#natList[data-paired-reading]').count(), 0);
+      assert.equal(await page.locator('#natHeadlines .nat-headline .kj-art img').count(), latest.national.items.length);
+      if (width >= 1000) await noDetailScroll(page.locator('#natList'));
       assert.equal(await page.locator('.news-illustration').count(), 0);
-      assert.deepEqual(illustrations, []);
-      assert.match(await page.locator('meta[property="og:image"]').getAttribute('content'), /og-first-light\.jpg$/);
+      assert.match(await page.locator('meta[property="og:image"]').getAttribute('content'), /og-share\.jpg$/);
       const choice = page.locator('#natHeadlines .nat-headline').nth(1);
       const selectedTitle = await choice.locator('strong').innerText();
       const selected = latest.national.items.find((item) => item.title === selectedTitle);

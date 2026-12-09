@@ -29,32 +29,25 @@ button, input, select {color: inherit;}
 .press-inner {width: min(100% - clamp(2rem, 7vw, 7rem), 78rem); margin-inline: auto;}
 .press-skip {position: absolute; top: .5rem; left: .5rem; z-index: 1; transform: translateY(-160%); padding: .65rem 1rem; background: var(--ink); color: var(--paper);}
 .press-skip:focus {transform: none;}
-.press-bar {border-top: 4px solid var(--accent); border-bottom: 1px solid var(--rule);}
-.press-mast {display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-block: 1.2rem 1rem;}
-.press-brand {display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); text-decoration: none; font: 800 clamp(1.4rem, 3.2vw, 2.25rem)/1.2 var(--serif); letter-spacing: -.075em;}
-.press-brand img {width: 1.95rem; height: auto;}
-.press-settings, .press-nav {display: flex; align-items: center; gap: 1rem;}
-.press-settings button {border: 0; background: none; padding: .4rem .1rem; min-height: 2.75rem; color: var(--muted); font-size: .8125rem;}
-.press-settings button[aria-checked="true"] {color: var(--accent); font-weight: 700;}
-.press-settings button span {font-size: .75rem;}
-.press-nav {border-top: 1px solid var(--ink); gap: clamp(.85rem, 3vw, 2.75rem); flex-wrap: wrap;}
+ .press-nav {display: flex; align-items: center; gap: 1rem;}
+.press-nav {border-top: 1px solid var(--line); gap: clamp(.85rem, 3vw, 2.75rem); flex-wrap: wrap;}
 .press-nav a {display: inline-flex; min-height: 2.75rem; align-items: center; border-bottom: 3px solid transparent; color: var(--muted); text-decoration: none; font-size: .9375rem; font-weight: 650;}
 .press-nav a[aria-current="page"] {border-color: var(--accent); color: var(--accent);}
 .press-nav a:hover, .desk-theme-list button:not([aria-pressed="true"]):hover, .desk-issue-list a:hover, .desk-link:hover {color: var(--accent); text-decoration: underline;}
-.desk-lead {display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: stretch; gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(1.7rem, 3.6vw, 3.25rem); border-bottom: 3px double var(--ink);}
+.desk-lead {display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: stretch; gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(1.7rem, 3.6vw, 3.25rem); border-bottom: 1px solid var(--line);}
 .desk-intro {align-self: center;}
-.desk-intro h1 {margin: 0; font: 800 clamp(2.6rem, 6vw, 5.1rem)/1.13 var(--serif); letter-spacing: -.085em;}
+.desk-intro h1 {margin: 0; font: 800 clamp(2.6rem, 6vw, 5.1rem)/1.13 var(--serif); letter-spacing: -.03em;}
 .desk-intro > p {margin: .75rem 0 1.4rem; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.2rem);}
 .desk-stats {display: flex; gap: .4rem 1rem; align-items: baseline; flex-wrap: wrap; color: var(--muted); font-size: .875rem; font-variant-numeric: tabular-nums;}
 .desk-stats strong {color: var(--ink); font: 700 1.3rem/1.1 var(--serif);}
 .desk-spotlight {display: grid; align-content: center; justify-items: start; gap: .4rem; min-height: 11.1rem; padding: 1.6rem clamp(1.3rem, 3vw, 2.4rem); color: #fff8e9; text-decoration: none; background: linear-gradient(90deg,rgba(38,28,21,.97),rgba(42,31,23,.84) 48%,rgba(53,41,29,.05)), #483a30 url("court-archive.webp") center 51% / cover;}
 .desk-spotlight > span:first-child {color: #eee1cb; font-size: .8125rem; font-weight: 700;}
-.desk-spotlight > strong {font: 700 clamp(1.45rem, 2.4vw, 2rem)/1.4 var(--serif); letter-spacing: -.055em;}
+.desk-spotlight > strong {font: 700 clamp(1.45rem, 2.4vw, 2rem)/1.4 var(--serif); letter-spacing: -.03em;}
 .desk-story-link {font-size: .875rem; text-decoration: underline; text-underline-offset: .2em;}
 .desk-spotlight:hover .desk-story-link {text-decoration-thickness: 2px;}
 .desk-layout {display: grid; grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr); gap: clamp(1.4rem, 4vw, 4rem); padding: 1.8rem 0 2rem;}
 .desk-sidebar {border-right: 1px solid var(--rule); padding-right: clamp(.85rem, 2vw, 2rem);}
-.desk-sidebar h2, .desk-work h2 {margin: 0; font: 750 1.45rem/1.4 var(--serif); letter-spacing: -.05em;}
+.desk-sidebar h2, .desk-work h2 {margin: 0; font: 750 1.45rem/1.4 var(--serif); letter-spacing: -.03em;}
 .desk-theme-list {margin-top: .75rem;}
 .desk-theme-list div + div {border-top: 1px solid var(--rule); margin-top: .6rem; padding-top: .75rem;}
 .desk-theme-list h3 {font: 700 .78rem/1.5 var(--sans); color: var(--muted); margin: 0 0 .35rem .55rem;}
@@ -67,7 +60,7 @@ button, input, select {color: inherit;}
 .desk-input {display: flex; align-items: stretch; min-height: 3.2rem;}
 .desk-input input {flex: 1; min-width: 0; padding: .6rem .86rem; background: var(--paper); border: 1px solid var(--muted); border-right: 0; border-radius: 0; font-size: 1rem;}
 .desk-input input::placeholder {color: var(--muted);}
-.desk-input button, .desk-action {padding: .5rem 1.15rem; border: 1px solid var(--accent); min-height: 2.75rem; background: var(--accent); color: var(--accent-ink); font-weight: 750;}
+.desk-input button {padding: .5rem 1.15rem; border: 1px solid var(--accent); min-height: 2.75rem; background: var(--accent); color: var(--accent-ink); font-weight: 750;}
 .desk-search #lawError {margin: .55rem 0 0; color: var(--accent); font-weight: 600;}
 .desk-chips {display: flex; align-items: baseline; gap: .25rem .7rem; margin-top: .65rem; font-size: .875rem;}
 .desk-chips strong {flex-shrink: 0;}
@@ -77,7 +70,7 @@ button, input, select {color: inherit;}
 .desk-filters button {color: var(--muted);}
 .desk-filters button[aria-pressed="true"] {color: var(--accent); text-decoration: underline; text-underline-offset: 4px;}
 .desk-results {margin-top: 1.6rem;}
-.desk-result-head {display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; padding-bottom: .7rem; border-bottom: 2px solid var(--ink);}
+.desk-result-head {display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line);}
 .desk-result-tools {display: flex; align-items: baseline; flex-wrap: wrap; justify-content: end; gap: .15rem .6rem; font-size: .85rem;}
 #lawCount {color: var(--muted); font-size: .85rem;}
 .desk-status {font-size: .88rem; color: var(--muted); margin: .75rem 0;}
@@ -102,16 +95,12 @@ button, input, select {color: inherit;}
 .desk-pager {display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.2rem; font-size: .9rem;}
 .desk-pager button {min-height: 2.75rem; background: var(--panel); color: var(--ink); border: 1px solid var(--rule); padding: .45rem .9rem;}
 .desk-pager button:disabled {background: transparent; color: var(--muted);}
-.desk-footer {display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 1rem 1.5rem; border-top: 1px solid var(--ink);}
+.desk-footer {display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 1rem 1.5rem; border-top: 1px solid var(--line);}
 .desk-footer strong {font: 700 1.05rem var(--serif); white-space: nowrap;}
 .desk-footer p, .desk-footer a {margin: 0; color: var(--muted); font-size: .8rem;}
 .desk-footer a {white-space: nowrap;}
 @media (max-width: 47.99rem) {
   .press-inner {width: min(100% - 2rem, 44rem);}
-  .press-mast {padding-block: .7rem;}
-  .press-brand img {width: 1.45rem;}
-  .press-settings {gap: .5rem;}
-  .press-settings button {font-size: .75rem;}
   .press-nav {gap: 0 .9rem;}
   .press-nav a {font-size: .82rem;}
   .desk-lead {grid-template-columns: 1fr; gap: 1rem; padding-block: 1.5rem;}
@@ -127,8 +116,6 @@ button, input, select {color: inherit;}
   .desk-footer {display: grid; gap: .4rem;}
 }
 @media (max-width: 24rem) {
-  .press-mast {align-items: start; flex-wrap: wrap; gap: .1rem .5rem;}
-  .press-settings button {min-height: 2rem;}
   .press-nav {gap: 0 .74rem;}
   .desk-chips {flex-wrap: wrap;}
   .desk-issue-list a {display: grid; gap: .2rem;}

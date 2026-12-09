@@ -8,15 +8,9 @@
 .discovery-page a{color:var(--brand);text-underline-offset:4px}
 .discovery-page a:hover{text-decoration-thickness:2px}
 .discovery-page :focus-visible{outline:3px solid var(--focus);outline-offset:4px}
-.discovery-mast,.discovery-main,.discovery-footer{width:min(100% - 64px,1320px);margin-inline:auto}
-.discovery-mast{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo tools" "nav nav";align-items:center;gap:10px 24px;padding-top:1.2rem;border-bottom:2px solid var(--brand)}
-.discovery-logo{grid-area:logo;width:fit-content;font:900 clamp(1.45rem,3vw,2.1rem)/1.4 var(--font-serif);letter-spacing:-.04em;text-decoration:none;color:var(--ink)!important}
-.discovery-mast nav,.discovery-footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
-.discovery-mast nav a,.discovery-footer nav a{display:inline-flex;align-items:center;min-height:44px}
-.discovery-mast nav{grid-area:nav;border-top:1px solid var(--line);gap:0 .9rem}
-.discovery-mast nav a{font-size:.9rem;font-weight:700;text-decoration:none}
-.discovery-mast nav a:hover{text-decoration:underline}
-.discovery-tools{grid-area:tools;display:flex;flex-wrap:wrap;align-items:center;gap:0 .5rem}
+.discovery-main,.discovery-footer{width:min(100% - 64px,1320px);margin-inline:auto}
+.discovery-footer nav{display:flex;flex-wrap:wrap;gap:8px 24px}
+.discovery-footer nav a{display:inline-flex;align-items:center;min-height:44px}
 .discovery-main{padding-block:32px 56px;min-height:55vh}
 .discovery-main h1{font:900 clamp(1.65rem,3.4vw,2.6rem)/1.42 var(--font-serif);letter-spacing:-.035em;margin:12px 0 18px;max-width:30ch}
 .discovery-main h2{font-size:clamp(1.22rem,2vw,1.6rem);line-height:1.6;margin:36px 0 16px}
@@ -53,12 +47,15 @@
 .discovery-phases li{border-top:4px solid var(--line-strong);padding-top:12px}
 .discovery-phases li[aria-current="step"]{border-color:var(--brand);font-weight:700}
 .discovery-phases span{display:block;color:var(--ink-3);font-size:.82rem}
-.discovery-footer{padding-block:24px 48px;border-top:3px solid var(--ink);font-size:.82rem;color:var(--ink-3)}
+.discovery-footer{padding-block:24px 48px;border-top:1px solid var(--line);font-size:.82rem;color:var(--ink-3)}
 .discovery-main details{border-top:1px solid var(--line);margin-top:24px;padding-block:16px}
 .discovery-main summary{cursor:pointer;min-height:44px;font-weight:700}
-@media(max-width:900px){.discovery-mast,.discovery-main,.discovery-footer{width:calc(100% - 40px)}.discovery-mast{grid-template-columns:minmax(0,1fr);grid-template-areas:"logo" "tools" "nav";gap:8px}.discovery-mast nav{gap:0 14px}.discovery-tools{gap:0 .25rem}.discovery-main{padding-top:24px}.discovery-grid{grid-template-columns:1fr}.discovery-card{padding:20px}.discovery-phases{grid-template-columns:repeat(2,minmax(0,1fr))}.discovery-note{padding:16px 20px}.discovery-table th,.discovery-table td{padding:12px}.discovery-links{gap:4px 20px}}
-@media print{.discovery-tools,.discovery-footer nav{display:none}.discovery-mast,.discovery-main,.discovery-footer{width:100%}.discovery-table-wrap{overflow:visible}.discovery-page{font-size:11pt}.discovery-grid{display:block}.discovery-card{break-inside:avoid;margin-block:12px}}
-@media(max-width:600px){.discovery-facts{grid-template-columns:1fr}}
+@media(max-width:900px){.discovery-main,.discovery-footer{width:calc(100% - 40px)}.discovery-main{padding-top:24px}.discovery-grid{grid-template-columns:1fr}.discovery-card{padding:20px}.discovery-phases{grid-template-columns:repeat(2,minmax(0,1fr))}.discovery-note{padding:16px 20px}.discovery-table th,.discovery-table td{padding:12px}.discovery-links{gap:4px 20px}
+}
+@media print{.discovery-footer nav{display:none}.discovery-main,.discovery-footer{width:100%}.discovery-table-wrap{overflow:visible}.discovery-page{font-size:11pt}.discovery-grid{display:block}.discovery-card{break-inside:avoid;margin-block:12px}
+}
+@media(max-width:600px){.discovery-facts{grid-template-columns:1fr}
+}
 
 /* 질문을 끝까지 읽을 수 있는 본문 폭과 출처 간격 */
 .discovery-main[data-question-id]{max-width:68rem}

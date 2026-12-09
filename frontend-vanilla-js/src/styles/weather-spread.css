@@ -80,23 +80,16 @@
   aspect-ratio: 2.2;
   min-width: 0;
   padding: .5rem;
-  background: #c3b2a2 url("../../assets/images/weather-river.webp") center 56% / cover no-repeat;
+  border-radius: 12px;
+  background: var(--press-tint) url("../../assets/images/cube-stack.svg") center / auto 92% no-repeat;
 }
 
-.weather-spread__credit {
-  padding: .12rem .4rem;
-  background: #282724;
-  color: #fff9ef;
-  font-size: .72rem;
-  line-height: 1.5;
-}
 
 @media (max-width: 760px) {
   .weather-spread__inner { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .weather-spread__summary { max-inline-size: none; }
   .weather-spread__scene {
     aspect-ratio: 2.65;
-    background-image: url("../../assets/images/weather-river-720.webp");
   }
 }
 

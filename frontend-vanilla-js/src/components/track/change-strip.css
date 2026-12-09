@@ -6,12 +6,12 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .25rem .75rem;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
 }
 .change-strip__head h2 {
   margin: 0;
   font: 750 clamp(1.2rem, 2.3vw, 1.7rem)/1.4 var(--font-serif);
-  letter-spacing: -.045em;
+  letter-spacing: -.03em;
 }
 .change-strip__head a {
   display: inline-flex;
