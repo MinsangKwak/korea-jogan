@@ -500,7 +500,10 @@ async function check(name, options, run) {
     // 아래로 이어지는 지면을 알리는 장치: 지면 차례, 종합뉴스 예고, 더 보기 표시, 읽기 진행 막대
     assert.ok(await page.locator('#deskIndex a').count() >= 5);
     assert.equal(await page.locator('#deskIndex a[data-sec="itNews"]').getAttribute('aria-current'), 'true');
-    assert.equal(await page.locator('.paper-header .read-progress').count(), 1);
+    // 진행 막대는 화면 맨 아래에 붙고, 그 위에 뜬 "더 보기" 단추와 겹치지 않는다
+    const bar = await page.locator('body > .read-progress').boundingBox();
+    assert.ok(Math.abs(bar.y + bar.height - 844) <= 1, JSON.stringify(bar));
+    assert.ok((await page.locator('#foldHint').boundingBox()).y + 44 <= bar.y);
     assert.equal(await page.locator('#foldHint').isVisible(), true);
     const nextDesk = page.locator('#nextDesk a[data-next-desk]');
     assert.equal(await nextDesk.getAttribute('href'), '#home');
