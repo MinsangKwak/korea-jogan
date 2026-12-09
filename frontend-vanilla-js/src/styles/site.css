@@ -97,11 +97,11 @@
 /* 320px 폭에서도 제호와 도구 세 개가 한 줄에 들어가게 줄인다 */
 @container (max-width: 400px) {
   .kms-header { gap: var(--space-2); padding-inline: var(--space-3) var(--space-1); }
-  .kms-brand { font-size: 17px; }
+  .kms-brand { font-size: 16px; }
   .kms-header__tools { gap: 0; }
 }
 .kms-header__tool { flex: none; }
-.kms-brand { flex: 0 1 auto; overflow: hidden; }
+.kms-brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
 
 /* 스위치 */
 .kms-switch {
