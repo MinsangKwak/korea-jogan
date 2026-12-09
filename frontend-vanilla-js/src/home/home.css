@@ -304,7 +304,12 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
 .kms-footer__limits summary { display: inline-flex; align-items: center; min-height: var(--tap); cursor: pointer; font-weight: 600; }
 .kms-footer__limits ul { max-width: 52rem; padding-inline-start: 1.2em; }
 .layout__side .reader-tools { padding: var(--space-6); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-panel); font-size: var(--text-sm); }
-.layout__side .reader-tools__inner { display: grid; gap: var(--space-3); }
+/* reader.css는 넓은 띠용 두 칸 격자라 좁은 기둥에서는 한 칸으로 쌓는다 */
+.layout__side .reader-tools { margin-block: 0; }
+.layout__side .reader-tools__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding: 0; border: 0; }
+.layout__side .reader-tools__rss { padding-block: var(--space-2) 0; font-size: var(--text-sm); }
+.layout__side .reader-tools__copy input { flex: 1 1 100%; }
+.layout__side .reader-tools__rss label { display: block; margin-bottom: var(--space-2); font-weight: 700; }
 .layout__side .reader-tools__lead { margin: 0; font-size: var(--text-lg); font-weight: 800; color: var(--color-text); }
 .layout__side .reader-tools__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
 .layout__side .reader-tools__links a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; }
