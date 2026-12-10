@@ -1,5 +1,5 @@
 'use strict';
-// 즐겨찾기 API(backend-worker/src/worker.js)를 D1 대신 메모리 SQLite로 돌려 로그인·표·집계·관리자 규칙을 확인한다
+// 추적 요청 API(backend-worker/src/worker.js)를 D1 대신 메모리 SQLite로 돌려 로그인·표·집계·관리자 규칙을 확인한다
 // 실행: node --test project/tests/frontend/favorites-worker.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

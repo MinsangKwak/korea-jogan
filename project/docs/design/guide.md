@@ -18,10 +18,6 @@
 
 IT 기사가 없는 지난 호는 전국 뉴스의 과학·IT 기사를 IT 브리핑에 보이고, 그것도 없으면 IT 구역을 숨깁니다. 머리 메뉴는 스크롤 위치에 따라 지금 구역을 `aria-current="location"`으로 표시합니다. 화면 왼쪽에는 세로 읽기 진행 막대가 지금 구역 이름을 보이고(누르면 그 구역으로 이동), 화면 아래 가운데에는 다음 구역 화살표, 한 화면 이상 내려가면 맨 위로 단추가 나옵니다. 첫 화면 코드는 [home.js](../../../frontend-vanilla-js/src/home/home.js)·[home.css](../../../frontend-vanilla-js/src/home/home.css), 모든 지면이 함께 쓰는 머리 막대와 토큰은 [site.css](../../../frontend-vanilla-js/src/styles/site.css)·[site.js](../../../frontend-vanilla-js/src/core/site.js)·[site_header.py](../../../backend-python/pipeline/build/site_header.py)입니다.
 
-## 글꼴
-
-사이트 전체가 명조(Noto Serif KR 보통·굵게, SIL OFL)입니다. KS X 1001 한글 2,350자와 라틴만 남긴 부분 글꼴 네 개(약 635KB)를 [assets/fonts](../../../frontend-vanilla-js/assets/fonts/)에 직접 두고 `font-display: swap`으로 불러, 글꼴이 오기 전에는 고딕으로 먼저 보입니다. 그 밖의 글자는 고딕 목록으로 넘어갑니다. [site.css](../../../frontend-vanilla-js/src/styles/site.css)
-
 ## 카드 사진
 
 카드와 머리기사 사진은 각 기사 원문이 걸어 둔 대표 사진(`og:image`, 없으면 `twitter:image`)입니다. 배포할 때 [build_images.py](../../../backend-python/pipeline/build/build_images.py)가 최신 호 기사 원문의 앞부분만 읽어 사진 주소를 `data/images.json`에 모으고, 화면은 그 주소를 언론사 서버에서 바로 불러옵니다. 사진 파일은 내려받거나 다시 올리지 않습니다.
@@ -59,9 +55,9 @@ IT 기사가 없는 지난 호는 전국 뉴스의 과학·IT 기사를 IT 브�
 
 2026-12-09부터 지면 전체를 [디자인 가이드](https://design-guide.minsangkwak.com/)의 모서리·컴포넌트(`kms-` 접두사)에 맞춘 카드형으로 바꿨습니다. 1px 구분선과 둥근 판·카드로 구역을 나누고, 섹션 제목 앞에는 화면에 들어올 때 한 번 도는 작은 정육면체(`.kj-cube`)를 붙입니다. 움직임 줄이기 설정에서는 돌지 않습니다. 공통 토큰과 머리 막대는 [site.css](../../../frontend-vanilla-js/src/styles/site.css), 하위 지면의 개편 규칙은 [magazine.css](../../../frontend-vanilla-js/src/styles/magazine.css)에 있습니다.
 
-제목과 본문 모두 고딕 한 벌(Pretendard Variable → Pretendard → Apple SD Gothic Neo → 맑은 고딕 → Noto Sans KR 순)을 사용합니다. 웹 글꼴을 따로 내려받지 않고 기기에 설치된 글꼴을 쓰며, 한글 글꼴이 없는 기기만 같은 출처의 WOFF2(`Jogan Korean`)를 받습니다. 본문 400, 강조 600·700, 제목 800 굵기와 숫자의 `tabular-nums`를 사용하고 제목 자간은 -0.03em입니다. 첫 화면 기준 글자는 17px, 큰 글자는 20px입니다. 설명 문단의 공통 최대 너비는 `42rem`입니다. 보조 표기의 토큰 최솟값은 `caption` 0.8rem이며 최신 숫자 띠·지역 선택·토글 상태에는 더 작은 예외가 있습니다.
+2026-12-10부터 제목과 본문 모두 명조(Noto Serif KR 보통 400·굵게 700, SIL OFL)를 씁니다. KS X 1001 한글 2,350자와 라틴만 남긴 부분 글꼴 네 개(약 635KB)를 같은 출처에 두고 `font-display: swap`으로 불러, 글꼴이 오기 전과 그 밖의 글자는 고딕(Pretendard → Apple SD Gothic Neo → 맑은 고딕 → `Jogan Korean`)으로 보입니다. 굵기는 400과 700 두 단계만 쓰고 가짜 굵게(`font-synthesis`)는 끕니다. 숫자는 `tabular-nums`로 자리를 맞춥니다. 글꼴 이름표와 변수는 [site.css](../../../frontend-vanilla-js/src/styles/site.css) 끝의 `--font-serif`·`--font-sans`입니다.
 
-[한글 완성형 글꼴 원본](https://github.com/google/fonts/tree/1c96438dec81b2b5078557d91315e31fb29b9462/ofl/nanumgothic) · [자모·한자 글꼴 원본](https://github.com/google/fonts/tree/b38c5c93af322c45f633e17ac440ec1e6c94d489/ofl/notosanskr) · [배포 글꼴과 SIL OFL 1.1 라이선스](../../../frontend-vanilla-js/assets/fonts/)
+[한글 완성형 글꼴 원본](https://github.com/google/fonts/tree/1c96438dec81b2b5078557d91315e31fb29b9462/ofl/nanumgothic) · [자모·한자 글꼴 원본](https://github.com/google/fonts/tree/b38c5c93af322c45f633e17ac440ec1e6c94d489/ofl/notosanskr) · [명조 글꼴 원본(Noto Serif KR)](https://github.com/notofonts/noto-cjk/tree/main/Serif) · [배포 글꼴과 SIL OFL 1.1 라이선스](../../../frontend-vanilla-js/assets/fonts/)
 
 신문·판례·입법 캘린더·관리자는 밝은 테마에서 배경 `#fafaf8`·판 `#ffffff`·글자 `#161616`·구분선 `#e3e3de`, 어두운 테마에서 남색 배경 `#0a1a2b`·판 `#163049`·안쪽 면 `#10243a`·구분선 `#2a4561`을 사용합니다. 기사 면·도구·모달은 `surface-raised`로 구분합니다. 기본 화면 모드는 라이트이며 다크를 켰을 때만 `jogan-theme`에 저장합니다. 제호·전체 메뉴·목록 페이지와 관리자 화면이 저장한 색상 선택을 적용하고, 저장소가 막혀도 현재 페이지 전환은 동작합니다. 작은 초기 코드가 CSS 전에 모드만 적용하고 비동기 `core/theme.js`가 조작·저장을 연결합니다.
 

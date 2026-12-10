@@ -18,7 +18,7 @@ PUBLIC = Path(__file__).resolve().parents[3] / "frontend-vanilla-js"
 CSP_META = re.compile(r'\s*<meta\b(?=[^>]*http-equiv=["\']Content-Security-Policy["\'])[^>]*>', re.I)
 NEWSLETTER_ORIGIN = "https://buttondown.com"
 NEWSLETTER = NEWSLETTER_ORIGIN + "/api/emails/embed-subscribe/"
-# 독자 즐겨찾기 API(backend-worker). 즐겨찾기 스크립트가 있는 지면과 관리자 화면만 연결을 허용한다
+# 독자 추적 요청 API(backend-worker). 추적 요청 스크립트가 있는 지면과 관리자 화면만 연결을 허용한다
 FAVORITES_API = "https://jogan-api.minsangkwak.com"
 REFERRER_META = re.compile(r'\s*<meta\b(?=[^>]*name=["\']referrer["\'])[^>]*>', re.I)
 

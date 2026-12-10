@@ -1,4 +1,4 @@
-"""독자 즐겨찾기 집계(backend-worker /tally)를 한 번 읽어 frontend-vanilla-js/data/favorites.json을 만든다.
+"""독자 추적 요청 집계(backend-worker /tally)를 한 번 읽어 frontend-vanilla-js/data/favorites.json을 만든다.
 
 사용: python backend-python/pipeline/build/build_favorites.py
 배포 워크플로가 배포 때 한 번 돌린다. 저장소에는 올리지 않고 배포 파일에만 넣는다.
@@ -76,12 +76,12 @@ def build(tally: dict, now: dt.datetime) -> dict:
 def main() -> int:
     token = os.environ.get("FAVORITES_TALLY_TOKEN", "").strip()
     if not token:
-        print("FAVORITES_TALLY_TOKEN이 없어 즐겨찾기 집계를 건너뜁니다.")
+        print("FAVORITES_TALLY_TOKEN이 없어 추적 요청 집계를 건너뜁니다.")
         return 0
     data = build(fetch_tally(token), dt.datetime.now(dt.timezone(dt.timedelta(hours=9))))
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     approved = [item["title"] for item in data["candidates"] if item["status"] == "approved"]
-    print(f"즐겨찾기 집계: 기사 {len(data['counts'])}건, 후보 {len(data['candidates'])}건, 새 추적 승인 {len(approved)}건")
+    print(f"추적 요청 집계: 기사 {len(data['counts'])}건, 후보 {len(data['candidates'])}건, 새 추적 승인 {len(approved)}건")
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "")
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as handle:
@@ -90,10 +90,10 @@ def main() -> int:
 
 
 def summary(data: dict) -> str:
-    """배포 실행 요약(GitHub Actions)에 즐겨찾기 받은 기사와 승인할 후보를 적는다. 일일 발행 보고가 이 값을 옮긴다."""
+    """배포 실행 요약(GitHub Actions)에 추적 요청 받은 기사와 승인할 후보를 적는다. 일일 발행 보고가 이 값을 옮긴다."""
     # 제목은 독자 브라우저가 보낸 값이라 마크다운·HTML 기호를 지운다
     clean = lambda value: re.sub(r"[\[\]()<>*_`#|!]", "", value)
-    lines = ["## 독자 즐겨찾기", "", f"기준 {data['threshold']}표 · 최근 {data['window_days']}일 · 즐겨찾기 받은 기사 {len(data['counts'])}건", ""]
+    lines = ["## 독자 추적 요청", "", f"기준 {data['threshold']}표 · 최근 {data['window_days']}일 · 추적 요청 받은 기사 {len(data['counts'])}건", ""]
     reached = [item for item in data["candidates"] if item["status"] == "pending" and item["count"] >= data["threshold"]]
     if reached:
         lines += ["**승인 대기** (관리자 화면 /admin/#favTitle)", ""] + [f"- {clean(item['title'])} ({item['count']}표)" for item in reached] + [""]
