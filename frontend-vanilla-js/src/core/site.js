@@ -114,3 +114,9 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
   else run();
 })();
+
+// 바닥글 지난 호 상자: 고르면 그 호 지면으로 옮긴다
+document.addEventListener('change', (event) => {
+  const box = event.target.closest?.('[data-issue-jump]');
+  if (box && /^\/\d{4}-\d{2}-\d{2}$/.test(box.value)) location.assign(box.value);
+});

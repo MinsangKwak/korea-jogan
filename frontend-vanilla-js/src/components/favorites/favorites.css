@@ -95,3 +95,9 @@
 .kms-fav-toast[hidden], .kms-fav-toast__act[hidden] { display: none; }
 .kms-fav-toast__act { all: unset; font-weight: 700; color: #9cc3eb; white-space: nowrap; cursor: pointer; }
 .kms-fav-toast__act:focus-visible { outline: 2px solid #9cc3eb; outline-offset: 2px; }
+
+/* 모바일은 사진 위 뱃지를 깃발만 */
+@media (max-width: 600px) {
+  .kms-fav--photo { width: 34px; min-width: 34px; min-height: 34px; padding: 0; }
+  .kms-fav--photo .kms-fav__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
