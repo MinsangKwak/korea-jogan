@@ -1,9 +1,9 @@
 # 신문·판례 운영 화면과 GA4·검색 연결
 
-[운영 화면](https://korea-jogan.com/admin/)에서 필요한 권한은 확인할 자료에 따라 달라집니다.
+[운영 화면](https://korea-jogan.com/admin/)에서 발행 상태·자료 수록 범위·독자 통계를 확인합니다. 자료에 따라 필요한 권한이 다릅니다.
 
 - **로그인 없이** 최신 호 발행 상태, 판례·입법 수록 범위, 자료 파일 검사와 홍보 초안 도구를 이용합니다.
-- **Google 계정 연결 후** 해당 계정에 조회 권한이 있는 GA4 독자 통계와 Google 검색 실적을 확인합니다.
+- **Google 계정 연결 후** GA4 독자 통계와 Google 검색 실적을 봅니다. 연결한 계정에 각 서비스의 조회 권한이 있어야 합니다.
 
 [문서 안내](../README.md) · [기술 설계](architecture.md) · [화면 코드](../../../frontend-vanilla-js/admin/) · [측정 코드](../../../frontend-vanilla-js/src/core/metrics.js)
 
