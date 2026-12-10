@@ -9,7 +9,7 @@ Python이 발행 전에 IT 브리핑·종합 뉴스·정치 질문과 IT 기사�
 | 독자가 하는 일 | 구현에서 내린 결정 | 구현과 검증 |
 | --- | --- | --- |
 | 검색 결과에서 정치 질문의 근거 확인하기 | 질문마다 고정 주소를 부여합니다. 질문·한 줄 답·확인일·근거 원문을 HTML에 담아 첫 화면에서 바로 읽을 수 있습니다. | [질문 생성기](../../../backend-python/pipeline/build/build_politics.py) · [질문 페이지 생성 검사](../../tests/pipeline/test_politics_build.py) |
-| 1면에 사건번호를 입력해 판결문 찾기 | 검색어를 같은 탭의 판례면에 한 번 전달하고 판례면이 읽은 직후 삭제합니다. 브라우저 검사로 검색어가 주소·요청·분석 이벤트에도 남지 않는지 확인합니다. | [1면 검색](../../../frontend-vanilla-js/src/components/news-case/edition.js) · [판례면](../../../frontend-vanilla-js/law/desk.js) · [독자 동선 검사](../../tests/browser/law.cjs) |
+| 카드에서 기사 원문 열기 | 원문 주소는 사용자 이름·암호가 없는 절대 HTTP(S)만 링크로 만듭니다. 화면의 `safeSourceHref`와 파이썬 생성기의 `safe_url`이 같은 주소를 받는지 속성 검사로 맞춥니다. | [원문 주소 검사](../../../frontend-vanilla-js/src/core/safe-href.js) · [속성 검사](../../tests/frontend/properties.mjs) · [보안 브라우저 검사](../../tests/browser/security.cjs) |
 | 파기환송 판결문을 읽고 다음 재판을 맡을 법원 고르기 | 자바스크립트를 꺼도 해설과 판결문을 열 수 있게 했습니다. 선택 없이 확인하면 첫 선택지로 포커스를 옮기고 상태 메시지로 안내합니다. | [문제 마크업](../../../backend-python/pipeline/build/question_recall.py) · [응답 처리](../../../frontend-vanilla-js/src/components/question-recall/recall.js) · [키보드·스크립트 비활성 검사](../../tests/browser/question-recall.cjs) |
 
 ### 코드의 책임
@@ -19,9 +19,10 @@ Python이 발행 전에 IT 브리핑·종합 뉴스·정치 질문과 IT 기사�
 | 독자 화면 | [공통 UI·로딩](../../../frontend-vanilla-js/src/core/) · [지면 컴포넌트](../../../frontend-vanilla-js/src/components/) | 날짜·출처·테마 등 공통 동작을 섹션별 기사 렌더링과 분리 |
 | 법률 자료실 | [판례 검색·보관·비교](../../../frontend-vanilla-js/law/) · [입법 캘린더](../../../frontend-vanilla-js/law/calendar/) | 독자가 연 화면에 필요한 수록본을 읽어 브라우저에서 검색 |
 | 관리자 | [관리자 화면](../../../frontend-vanilla-js/admin/) · [운영 문서](ga4-admin.md) | 발행·법률 파일 상태 표시, Google 권한을 연결하면 GA4·검색 실적 조회 |
-| 기사 저장·조회 | [백엔드 API](article-api.md) · [독자 검색 컴포넌트](../../../frontend-vanilla-js/src/components/national/edition-search.js) | 발행일과 원문 보도일을 분리해 SQLite에 기록하고, 지면과 함께 배포한 JSON을 날짜별 검색에 사용 |
+| 기사 저장·조회 | [백엔드 API](article-api.md) · [첫 화면 찾기 창](../../../frontend-vanilla-js/src/home/home.js) | 발행일과 원문 보도일을 분리해 SQLite에 기록하고, 지면과 함께 배포한 JSON을 날짜별 검색에 사용 |
 | 수집 | [RSS·ECOS](../../../backend-python/pipeline/collect/) · [판례·입법](../../../backend-python/pipeline/law/) | RSS 중복 제거·피드별 실패 기록, ECOS 본문 오류 확인, 법률 수록본과 검수 목록 생성 |
 | 생성·발행 | [빌드](../../../backend-python/pipeline/build/) · [검사와 발행](../../../backend-python/pipeline/publish/) | 호별 HTML·IT 기사별 고정 페이지(`/it/`)·RSS·사이트맵 생성, 일일 데이터 선별, 배포 뒤 공개된 호와 소스 버전 대조 |
+| 이슈 제보 | [Cloudflare Worker + D1](../../../backend-worker/) · [지면 단추](../../../frontend-vanilla-js/src/core/favorites.js) | 카카오 로그인으로 한 사람 한 표를 받고, 기준을 넘은 기사를 관리자 승인 대기 후보로 올림. 지면은 배포 때 `/tally`를 한 번 읽은 `favorites.json`만 씀 |
 
 ## 데이터 지도
 
@@ -37,6 +38,7 @@ Python이 발행 전에 IT 브리핑·종합 뉴스·정치 질문과 IT 기사�
 | `corrections.json` | 전체 호의 정정 이력 | 운영자 | `footer.js`, `validate.py` |
 | `live.json` | ECOS 최신 일별 확정값. Git에 없음 | `build_live.py`(배포 시) | 공개 읽기 API·지표 페이지(첫 화면은 호 JSON의 숫자만 씀) |
 | `visits.json`(Actions 아티팩트) | GA4 지난 30일 날짜별 조회수·사용자·방문, 어제 많이 본 주소 5개, 최근 14일 많이 본 주소 20개, 최근·직전 7일 유입 경로별 방문. Git과 공개 사이트에 없음 | `build_visits.py`(배포 시, 하루 1회만 조회) | Actions 아티팩트 `visits`(GitHub 로그인 사용자만 내려받기). 실행 로그에는 기준일만 남김 |
+| `favorites.json`(배포 때 생성, Git에 없음) | 기사별 이슈 제보 수와 추적 후보 상태 | `build_favorites.py`가 Worker `/tally`를 읽음 | 지면 이슈 제보 단추, 관리자 독자 후보 |
 | `it-glossary.json` | IT 용어 풀이. 편집자가 직접 씀 | 편집자 | `insights.js`(기사별 용어 풀이) |
 | `it-insights.json` | 키워드 흐름·관련 지난 기사·복습 문제·끊긴 원문 주소. Git에 없음 | `build_it_extras.py`(배포 시, 링크 확인은 `--check-links`로 한 번) | `insights.js` |
 | `llms.txt`·`llms-full.txt`·`feed.json`·`it/today.json`·`it/*/index.md`·`embed/it/` | AI 도구·피드·위젯용 정적 파일. Git에 없음 | `build_it_extras.py`(배포 시) | AI 검색·답변 도구, 블로그·노션 위젯. [AI 수집](../planning/ai-discovery.md) |
@@ -104,7 +106,7 @@ Python이 발행 전에 IT 브리핑·종합 뉴스·정치 질문과 IT 기사�
 | IT 데이터 카드 | `it-insights.json`·`it-glossary.json`을 본문 뒤에 한 번 읽고, 실패하면 화면에서 매체 분포만 계산해 표시 |
 | 오프라인 읽기 | [sw.js](../../../frontend-vanilla-js/sw.js)가 지면·호 JSON은 네트워크 우선, 해시를 붙인 `/assets/`만 보관본 우선. 최근 지면 6개·자원 60개까지만 보관하고 관리자·API는 거치지 않음. CSP `worker-src 'self'`는 독자 지면에만 |
 
-배치·테마·탐색 동작은 [디자인 가이드](../design/guide.md)에 정리했습니다. 동적으로 그리는 신문 본문의 문자열은 공통 UI 함수에서 `textContent`로 삽입합니다. [UI 함수](../../../frontend-vanilla-js/src/core/ui.js)
+배치·테마·탐색 동작은 [디자인 가이드](../design/guide.md)에 정리했습니다. 동적으로 그리는 신문 본문의 문자열은 첫 화면 코드에서 `textContent`로 삽입합니다. [첫 화면 코드](../../../frontend-vanilla-js/src/home/home.js)
 
 ## 공개 본문·최신 숫자·관리자·검색의 구분
 
