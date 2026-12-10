@@ -64,7 +64,12 @@
   content: ""; display: inline-block; flex: none; width: var(--mark-size); height: var(--mark-size); aspect-ratio: 1;
   background: var(--mark-color); border-radius: var(--mark-radius); clip-path: none;
 }
-.kms-brand img { width: 1.2em; height: 1.2em; }
+.kms-brand img { width: 30px; height: 30px; }
+/* 제호: 굵은 한글 이름 아래 자간을 넓힌 파란 영문(영어 화면은 한글 자리가 영문이 되므로 숨김) */
+.kms-brand__name { display: grid; line-height: 1.05; }
+.kms-brand__name b { font-size: 19px; font-weight: 900; letter-spacing: -.05em; color: var(--color-text); }
+.kms-brand__name small { margin-top: 3px; font-size: 9.5px; font-weight: 700; letter-spacing: .24em; color: var(--color-brand-text); }
+:root[lang="en"] .kms-brand__name small { display: none; }
 .kms-header__nav { margin-inline-start: auto; }
 .kms-nav { display: flex; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
 .kms-nav a {

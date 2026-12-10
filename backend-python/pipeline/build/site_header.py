@@ -54,7 +54,7 @@ def markup(section="", *, edition=False, label="", subscribe_here=False):
     return f'''<!-- site-header -->
 <div class="kms-header-bar" id="top">
 <header class="kms-header wrap">
-  <a class="kms-brand" href="/"><img src="/assets/images/jogan-symbol.svg" width="24" height="24" alt=""><span class="kms-brand__name">대한민국 조간</span></a>
+  <a class="kms-brand" href="/"><img src="/assets/images/jogan-symbol.svg" width="24" height="24" alt=""><span class="kms-brand__name"><b>대한민국 조간</b><small lang="en" aria-hidden="true">KOREA JOGAN</small></span></a>
   <nav class="kms-header__nav" id="mainNav" aria-label="주요 지면"><ul class="kms-nav" id="catNav">{"".join(links)}</ul></nav>
   <div class="kms-header__tools">
     {LANG_SWITCH}
