@@ -34,11 +34,11 @@ class AdminInsightsTest(unittest.TestCase):
 
 
 class FavoritesWorkerTest(unittest.TestCase):
-    """독자 즐겨찾기 API(backend-worker)는 node 내장 SQLite로 D1을 흉내 내 돈다."""
+    """독자 추적 요청 API(backend-worker)는 node 내장 SQLite로 D1을 흉내 내 돈다."""
 
     def test_favorites_worker(self):
         if not shutil.which("node"):
-            self.skipTest("node가 없어 즐겨찾기 API 검사를 건너뜁니다")
+            self.skipTest("node가 없어 추적 요청 API 검사를 건너뜁니다")
         script = REPO / "project/tests/frontend/favorites-worker.mjs"
         result = subprocess.run(["node", "--no-warnings", "--test", str(script)], cwd=REPO, capture_output=True, text=True, timeout=120)
         self.assertEqual(result.returncode, 0, result.stdout[-4000:] + result.stderr[-2000:])

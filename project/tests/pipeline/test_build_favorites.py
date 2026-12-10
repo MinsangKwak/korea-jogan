@@ -1,4 +1,4 @@
-"""독자 즐겨찾기 공개 파일(favorites.json) 생성기를 가짜 집계 응답으로 돌려 본다.
+"""독자 추적 요청 공개 파일(favorites.json) 생성기를 가짜 집계 응답으로 돌려 본다.
 
 사용: python -m unittest discover -s project/tests
 """
@@ -54,7 +54,7 @@ class FavoritesBuildTest(unittest.TestCase):
         self.assertIn("**승인 대기**", text)
         self.assertIn("- 링크javascript:x b제목/b (5표)", text)
         self.assertIn("- 모으는 기사 (2/4, 모으는 중)", text)
-        self.assertNotIn("[", text.split("## 독자 즐겨찾기")[1])
+        self.assertNotIn("[", text.split("## 독자 추적 요청")[1])
 
     def test_skips_without_token(self):
         with mock.patch.dict(os.environ, {"FAVORITES_TALLY_TOKEN": ""}), redirect_stdout(io.StringIO()) as out:

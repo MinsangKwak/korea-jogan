@@ -1,5 +1,5 @@
 'use strict';
-// 독자 즐겨찾기 API(Cloudflare Worker + D1)
+// 독자 추적 요청 API(Cloudflare Worker + D1)
 // 소셜 로그인(지금은 카카오, 나중에 구글)으로 한 사람 한 표를 보장하고, 관리자가 정한 기준 수에 닿은 기사를 이슈 추적 후보로 올린다
 // 지면은 정적 파일이라 숫자는 배포 때 /tally를 한 번 읽어 data/favorites.json으로 굽는다
 // 저장 정보: 사이트 자체 번호(uid), 계정 번호의 HMAC(subject), 닉네임(관리자 회원 목록용), 표. 사진은 로그인 때 브라우저로만 넘긴다
