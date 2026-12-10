@@ -1,6 +1,6 @@
 /* 2026-12-09 매거진형 개편. 디자인 가이드(design-guide.minsangkwak.com) 컴포넌트 모양을 지면에 입힌다 */
 /* 다른 스타일 파일 뒤에 읽어 같은 선택자를 덮는다. 색은 press.css·tokens.css 변수만 쓴다 */
-:root { --paper-font: var(--press-serif); --mag-radius: 0; --mag-control: 4px; }
+:root { --paper-font: var(--press-serif); --mag-radius: 12px; --mag-control: 6px; }
 
 /* 머리 막대: 흰 판, 육각 표시 제호, 알약 메뉴 */
 .paper-header { border-top: 0; background: var(--press-panel); }
@@ -57,11 +57,9 @@
   display: flex; align-items: center; gap: .5em; font-family: var(--paper-font); font-weight: 800; letter-spacing: -.03em;
 }
 .news-edition :is(.kj-sechead h2, [data-view="it"] #itH)::before {
-  content: ""; flex: none; width: .62em; aspect-ratio: .866;
-  background: conic-gradient(from -60deg, var(--press-accent) 0 120deg, color-mix(in srgb, var(--press-accent) 70%, black) 0 240deg, color-mix(in srgb, var(--press-accent) 55%, white) 0);
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  content: ""; flex: none; width: var(--mark-size); height: var(--mark-size); aspect-ratio: 1; background: var(--mark-color); border-radius: var(--mark-radius); clip-path: none;
 }
-.news-edition .kj-label::before { width: .55em; height: auto; aspect-ratio: .866; background: currentColor; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.news-edition .kj-label::before { width: var(--mark-size); height: var(--mark-size); aspect-ratio: 1; background: currentColor; border-radius: var(--mark-radius); clip-path: none; }
 .news-edition #itNews[data-view="it"] .nat-heading { border-bottom: 0; padding-bottom: .75rem; }
 .news-edition [data-view="it"] #itH { font-size: clamp(1.69rem, 1.2rem + 2vw, 2.4rem); }
 .edition-divide { font-family: var(--paper-font); letter-spacing: -.02em; }
@@ -158,8 +156,7 @@
 .discovery-main .discovery-head, .law-paper .desk-lead, .news-edition .politics-front__mast { border-bottom: 1px solid var(--press-rule); }
 .discovery-main .discovery-head h1 { font-family: var(--paper-font); font-weight: 800; }
 .discovery-main .discovery-kicker::before, .law-paper .cal-kicker::before {
-  width: .62em; height: auto; aspect-ratio: .866; background: var(--press-accent);
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  width: var(--mark-size); height: var(--mark-size); aspect-ratio: 1; background: var(--mark-color); border-radius: var(--mark-radius); clip-path: none;
 }
 .law-paper .desk-search, .law-paper .cal-search-panel { border: 1px solid var(--press-rule); border-radius: var(--mag-radius); }
 .kj-foot { border-block-start: 1px solid var(--press-rule); }
