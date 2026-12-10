@@ -20,7 +20,9 @@
   };
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const metric = (name, label) => { if (typeof window.track === 'function') window.track(name, label); };
-  const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>';
+  // 이슈 제보 깃발. 방문자가 적은 동안은 표 숫자를 화면에 띄우지 않는다(SHOW_COUNTS)
+  const FLAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-1.6 4L16 12H5"/></svg>';
+  const SHOW_COUNTS = false;
   const LOGO = { kakao: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>' };
 
   const readJSON = (key, fallback) => { try { return JSON.parse(store.get(key) || '') ?? fallback; } catch { return fallback; } };
@@ -81,9 +83,11 @@
     const on = saved(key);
     const n = shown(key);
     button.setAttribute('aria-pressed', String(on));
-    const what = key.startsWith('t:') ? L('이 추적 즐겨찾기', 'Follow this tracker') : L('즐겨찾기', 'Favorite');
-    button.setAttribute('aria-label', `${what}, ${L(`${n}표`, `${n} votes`)}${loggedIn() ? '' : L(' · 로그인 필요', ' · log-in required')}`);
-    button.innerHTML = STAR + `<span>${n}</span>`;
+    const tracker = key.startsWith('t:');
+    const what = tracker ? L('이 추적 따라보기', 'Follow this tracker') : L('이 기사를 이슈로 제보', 'Report this as an issue');
+    button.setAttribute('aria-label', `${what}${SHOW_COUNTS ? ', ' + L(`${n}표`, `${n} votes`) : ''}${loggedIn() ? '' : L(' · 로그인 필요', ' · log-in required')}`);
+    const text = tracker ? '' : on ? L('제보함', 'Reported') : L('이슈 제보', 'Report');
+    button.innerHTML = '<span class="kms-fav__ring" aria-hidden="true"></span>' + FLAG + (text ? `<span class="kms-fav__txt">${text}</span>` : '') + (SHOW_COUNTS ? `<span>${n}</span>` : '');
   }
   const paintAll = (root = document) => Promise.all([...root.querySelectorAll('.kms-fav')].map(paint)).then(paintPanel);
 
@@ -134,19 +138,25 @@
     if (on) { state.mine.delete(key); state.delta.set(key, (state.delta.get(key) || 0) - 1); }
     else { state.mine.add(key); state.delta.set(key, (state.delta.get(key) || 0) + 1); }
     await paintAll();
+    // 제보할 때만 깃발이 흔들리고 둥근 물결이 퍼진다
+    if (!on) for (const same of document.querySelectorAll('.kms-fav')) {
+      if (same.dataset.favKey !== key) continue;
+      same.classList.remove('is-pop'); void same.offsetWidth; same.classList.add('is-pop');
+      same.addEventListener('animationend', () => same.classList.remove('is-pop'), { once: true });
+    }
     try {
       if (on) await api('DELETE', '/votes/' + encodeURIComponent(key));
       else {
         const result = await api('POST', '/votes', item);
         toast(result.capped
-          ? L('오늘 표 상한을 넘어 저장만 했어요. 내일부터 다시 셉니다.', 'Saved, but today’s vote limit is reached. It will count from tomorrow.')
-          : L('표를 올렸어요. 전체 숫자는 다음 집계 때 바뀝니다.', 'Vote added. Totals update at the next daily count.'));
+          ? L('오늘 제보 상한을 넘어 저장만 했어요. 내일부터 다시 셉니다.', 'Saved, but today’s report limit is reached. It will count from tomorrow.')
+          : L('제보했어요. 여러 독자가 제보한 기사는 이슈 추적 후보가 됩니다.', 'Reported. Stories many readers report become issue tracker candidates.'));
       }
       metric(on ? 'favorite_remove' : 'favorite_vote', tracker ? 'tracker' : 'story');
     } catch {
       if (on) { state.mine.add(key); state.delta.set(key, (state.delta.get(key) || 0) + 1); }
       else { state.mine.delete(key); state.delta.set(key, (state.delta.get(key) || 0) - 1); }
-      toast(L('표를 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.', 'Could not save the vote. Please try again.'));
+      toast(L('제보를 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.', 'Could not save the report. Please try again.'));
       paintAll();
     }
   }
@@ -160,6 +170,7 @@
   // 기사 창 안의 즐겨찾기 구역: home.js가 기사를 열 때 kj:article을 알린다
   let current = null;
   function meter(key) {
+    if (!SHOW_COUNTS) return '';
     const n = shown(key);
     const left = Math.max(0, state.threshold - n);
     const pct = Math.min(100, Math.round((n / Math.max(1, state.threshold)) * 100));
@@ -174,11 +185,11 @@
     panel.hidden = false;
     panel.innerHTML = `<div class="kms-fav-panel__row"><button type="button" class="kms-fav kms-fav--lg" data-fav-url="${esc(current.url)}" data-fav-title="${esc(current.title)}"></button>`
       + (loggedIn()
-        ? (mine ? `<span class="kms-tag kms-fav-tag--ok">${L('내 표 반영됨', 'Your vote counted')}</span>` : '')
-        : `<button type="button" class="kms-btn kms-btn--sm" data-fav-login>${L('로그인하고 즐겨찾기', 'Log in to favorite')}</button>`)
+        ? (mine ? `<span class="kms-tag kms-fav-tag--ok">${L('내 제보 반영됨', 'Your report counted')}</span>` : '')
+        : `<button type="button" class="kms-btn kms-btn--sm" data-fav-login>${L('로그인하고 이슈 제보', 'Log in to report')}</button>`)
       + `</div>${meter(key)}<p class="kms-fav-panel__note">${loggedIn()
-        ? L('숫자는 하루 한 번 새로 집계됩니다. 내 표는 지금 바로 더해 보여 줍니다.', 'Totals refresh once a day. Your vote is added here right away.') + ` <button type="button" class="kms-fav-link" data-fav-login>${esc(state.profile.name || L('로그인 정보', 'Account'))}</button>`
-        : L('즐겨찾기는 카카오로 로그인한 분만 할 수 있습니다. 한 사람이 기사마다 한 표씩, 기준 수에 닿으면 이슈 추적 후보가 됩니다.', 'Favorites need a Kakao log-in. One vote per person per story; stories that reach the threshold become issue tracker candidates.')}</p>`;
+        ? L('제보는 하루 한 번 모아 이슈 추적 후보를 정합니다.', 'Reports are gathered once a day to pick issue tracker candidates.') + ` <button type="button" class="kms-fav-link" data-fav-login>${esc(state.profile.name || L('로그인 정보', 'Account'))}</button>`
+        : L('이슈 제보는 카카오로 로그인한 분만 할 수 있습니다. 한 사람이 기사마다 한 번, 여러 독자가 제보한 기사는 이슈 추적 후보가 됩니다.', 'Reporting needs a Kakao log-in. One report per person per story; stories many readers report become issue tracker candidates.')}</p>`;
     const button = panel.querySelector('.kms-fav');
     button.dataset.favKey = key;
     paint(button);

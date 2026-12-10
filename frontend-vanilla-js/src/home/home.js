@@ -147,17 +147,17 @@
   let current = null;
   const read = new Set((() => { try { return JSON.parse(store.get('yz-read') || '[]'); } catch { return []; } })());
 
-  // 즐겨찾기 별 단추. 숫자·눌림 상태는 favorites.js가 칠한다. 원문 주소가 없으면 두지 않는다
-  const favButton = (a) => (safeHref(a.url) ? `<button type="button" class="kms-fav" data-fav-url="${esc(a.url)}" data-fav-title="${esc(a.title)}" aria-pressed="false" aria-label="${L('즐겨찾기', 'Favorite')}"></button>` : '');
+  // 이슈 제보 뱃지. 사진 오른쪽 위에 두고 눌림 상태는 favorites.js가 칠한다. 원문 주소가 없으면 두지 않는다
+  const favButton = (a) => (safeHref(a.url) ? `<button type="button" class="kms-fav kms-fav--photo" data-fav-url="${esc(a.url)}" data-fav-title="${esc(a.title)}" aria-pressed="false" aria-label="${L('이 기사를 이슈로 제보', 'Report this as an issue')}"></button>` : '');
 
   // 카드 한 장. 3열에서 빈칸이 남지 않을 때만 첫 카드를 넓게 둔다
   function card(a, wide, tag = '') {
     return `<li data-cat="${esc(a.cat)}"${wide ? ' class="is-wide"' : ''}><article class="kms-card${read.has(a.url) ? ' is-read' : ''}" data-n="${a.n}">`
-      + `<div class="kms-card__thumb">${thumb(a, wide ? 640 : 320, wide ? 324 : 200)}</div>`
+      + `<div class="kms-card__thumb">${thumb(a, wide ? 640 : 320, wide ? 324 : 200)}${favButton(a)}</div>`
       + `<div class="kms-card__body"><p class="kms-tag kms-tag--brand">${esc(tag || tr(a.cat))}</p>`
       + `<h3 class="kms-card__title"><button type="button" class="kms-card__link" aria-haspopup="dialog">${esc(a.title)}</button></h3>`
       + `<p class="kms-card__desc">${esc(sentences(a.summary)[0])}</p>`
-      + `<div class="kms-card__foot"><p class="kms-card__meta">${esc(tr(a.outlet))} · ${esc(shortDate(a.date))}</p>${favButton(a)}</div></div></article></li>`;
+      + `<div class="kms-card__foot"><p class="kms-card__meta">${esc(tr(a.outlet))} · ${esc(shortDate(a.date))}</p></div></div></article></li>`;
   }
 
   // 분야 칩으로 카드 거르기
