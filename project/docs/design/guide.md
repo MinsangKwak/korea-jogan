@@ -8,14 +8,16 @@
 
 | 순서 | 구역 | 넓은 화면 | 좁은 화면 |
 | --- | --- | --- | --- |
-| 1 | 머리 막대(`#top`) | 둥근 판 안에 제호·지면 메뉴 6개·찾기·읽기 설정 | 제호·찾기·설정·메뉴 단추. 메뉴는 단추로 펼침 |
-| 2 | 머리기사(`#front`) | 큰 사진·제목·요약·대표 숫자 3개, 오른쪽에 ‘오늘 꼭 볼 소식’ 번호 목록 | 같은 순서로 한 열 |
-| 3 | 지면 칩(`.desk`) | IT 브리핑·종합뉴스·지역·이슈 추적·오늘의 숫자로 바로 이동, 건수 표시 | 가로로 줄바꿈 |
-| 4 | IT 브리핑(`#it`)·종합뉴스(`#general`) | 분야 칩으로 거르는 3열 카드 격자. 카드 수가 맞으면 첫 카드를 넓게 | 왼쪽 작은 사진 + 제목 목록 |
-| 5 | 지역(`#regions`) | 17개 시도 탭과 그 지역 요약·기사 | 탭을 가로로 넘김 |
-| 6 | 오른쪽 기둥 | 오늘의 숫자·이번 주 일정·이슈 추적·받아보기 | 본문 아래로 내려감 |
+| 1 | 머리 막대(`#top`) | 제호(심벌 + "대한민국 조간"·"KOREA JOGAN" 두 줄)·지면 메뉴·EN \| KO·찾기·읽기 설정. 둘째 줄 왼쪽은 "오늘 꼭 볼 소식" 펼침, 오른쪽은 이슈 추적·판례·입법·지난 호 링크 | 심벌·찾기·설정·메뉴 단추. 메뉴는 단추로 펼침 |
+| 2 | 머리기사(`#front`) | 원문 사진·제목 패널과 사실 타일 | 같은 순서로 한 열 |
+| 3 | 오늘의 숫자(`#numbers`) | 머리기사 아래 띠 | 가로로 넘김 |
+| 4 | IT 브리핑(`#it`) | 분야 칩으로 거르는 한 줄 4장 카드 격자, 사진 오른쪽 위 이슈 제보 뱃지 | 왼쪽 작은 사진 + 제목 목록 |
+| 5 | 이번 주 일정(`#agendaBand`) | IT 뒤 띠, 원문 링크 | 한 열 |
+| 6 | 종합뉴스(`#general`)·이슈 추적(`#issues`) | 같은 카드 격자, 이어서 이슈 추적 사진 카드 띠 | 한 열 |
+| 7 | 지역(`#regions`) | 시도 경계 지도 위 시도 고르기와 그 지역 요약·카드 넘김 | 지도 아래 카드 |
+| 8 | 바닥글(`.kms-footer`) | 받아보기와 사이트 지도 5열 → 링크 줄과 지난 호 선택 상자 → 제호·발행 정보 | 열이 한 줄씩 쌓임 |
 
-IT 기사가 없는 지난 호는 전국 뉴스의 과학·IT 기사를 IT 브리핑에 보이고, 그것도 없으면 IT 구역을 숨깁니다. 머리 메뉴는 스크롤 위치에 따라 지금 구역을 `aria-current="location"`으로 표시하고, IT 브리핑 끝에는 종합뉴스 예고 카드, 화면 위에는 읽기 진행 막대, 한 화면 이상 내려가면 맨 위로 단추를 둡니다. 첫 화면 코드는 [home.js](../../../frontend-vanilla-js/src/home/home.js)·[home.css](../../../frontend-vanilla-js/src/home/home.css), 모든 지면이 함께 쓰는 머리 막대와 토큰은 [site.css](../../../frontend-vanilla-js/src/styles/site.css)·[site.js](../../../frontend-vanilla-js/src/core/site.js)·[site_header.py](../../../backend-python/pipeline/build/site_header.py)입니다.
+IT 기사가 없는 지난 호는 전국 뉴스의 과학·IT 기사를 IT 브리핑에 보이고, 그것도 없으면 IT 구역을 숨깁니다. 머리 메뉴는 스크롤 위치에 따라 지금 구역을 `aria-current="location"`으로 표시합니다. 화면 왼쪽에는 세로 읽기 진행 막대가 지금 구역 이름을 보이고(누르면 그 구역으로 이동), 화면 아래 가운데에는 다음 구역 화살표, 한 화면 이상 내려가면 맨 위로 단추가 나옵니다. 첫 화면 코드는 [home.js](../../../frontend-vanilla-js/src/home/home.js)·[home.css](../../../frontend-vanilla-js/src/home/home.css), 모든 지면이 함께 쓰는 머리 막대와 토큰은 [site.css](../../../frontend-vanilla-js/src/styles/site.css)·[site.js](../../../frontend-vanilla-js/src/core/site.js)·[site_header.py](../../../backend-python/pipeline/build/site_header.py)입니다.
 
 ## 카드 사진
 
@@ -25,6 +27,10 @@ IT 기사가 없는 지난 호는 전국 뉴스의 과학·IT 기사를 IT 브�
 - 사진은 `loading="lazy"`·`referrerpolicy="no-referrer"`로 불러오고 카드마다 원문 링크를 둡니다.
 - 사진이 없거나 열리지 않으면 제목으로 정한 기하학 무늬(분야 색)가 그대로 보입니다. 무늬는 `data:` SVG 한 장이라 요소 수를 늘리지 않습니다.
 - 첫 화면과 호별 지면의 CSP `img-src`만 `https:`를 허용합니다.
+
+## 이슈 제보
+
+카드 사진 오른쪽 위의 "이슈 제보" 뱃지는 카카오로 로그인한 독자만 누를 수 있습니다. 로그인하지 않았으면 로그인 안내 창을 엽니다. 누르면 깃발이 튀어 오르며 "제보함"으로 바뀌고, 독자가 적은 지금은 표 숫자를 보이지 않습니다([favorites.js](../../../frontend-vanilla-js/src/core/favorites.js)의 `SHOW_COUNTS`). 600px 이하에서는 깃발 아이콘만 보이고 글자는 화면 읽기 프로그램에만 남깁니다. 표는 [Cloudflare Worker](../../../backend-worker/src/worker.js)에 저장되고, 기준을 넘은 기사는 관리자 화면 "독자 후보"에서 승인해야 이슈 추적이 됩니다. [뱃지 스타일](../../../frontend-vanilla-js/src/components/favorites/favorites.css)
 
 ## 기사 창과 찾기 창
 
@@ -48,13 +54,13 @@ IT 기사가 없는 지난 호는 전국 뉴스의 과학·IT 기사를 IT 브�
 
 ## 시각 기준과 토큰
 
-2026-12-09부터 지면 전체를 [디자인 가이드](https://design-guide.minsangkwak.com/)(Solid Neon)의 색·모서리·컴포넌트(`kms-` 접두사)에 맞춘 카드형으로 바꿨습니다. 1px 구분선과 둥근 판·카드로 구역을 나누고, 섹션 제목 앞에는 육각 블록 표시를 붙입니다. 공통 토큰과 머리 막대는 [site.css](../../../frontend-vanilla-js/src/styles/site.css), 하위 지면의 개편 규칙은 [magazine.css](../../../frontend-vanilla-js/src/styles/magazine.css)에 있습니다.
+2026-12-09부터 지면 전체를 [디자인 가이드](https://design-guide.minsangkwak.com/)의 모서리·컴포넌트(`kms-` 접두사)에 맞춘 카드형으로 바꿨습니다. 1px 구분선과 둥근 판·카드로 구역을 나누고, 섹션 제목 앞에는 화면에 들어올 때 한 번 도는 작은 정육면체(`.kj-cube`)를 붙입니다. 움직임 줄이기 설정에서는 돌지 않습니다. 공통 토큰과 머리 막대는 [site.css](../../../frontend-vanilla-js/src/styles/site.css), 하위 지면의 개편 규칙은 [magazine.css](../../../frontend-vanilla-js/src/styles/magazine.css)에 있습니다.
 
 제목과 본문 모두 고딕 한 벌(Pretendard Variable → Pretendard → Apple SD Gothic Neo → 맑은 고딕 → Noto Sans KR 순)을 사용합니다. 웹 글꼴을 따로 내려받지 않고 기기에 설치된 글꼴을 쓰며, 한글 글꼴이 없는 기기만 같은 출처의 WOFF2(`Jogan Korean`)를 받습니다. 본문 400, 강조 600·700, 제목 800 굵기와 숫자의 `tabular-nums`를 사용하고 제목 자간은 -0.03em입니다. 첫 화면 기준 글자는 17px, 큰 글자는 20px입니다. 설명 문단의 공통 최대 너비는 `42rem`입니다. 보조 표기의 토큰 최솟값은 `caption` 0.8rem이며 최신 숫자 띠·지역 선택·토글 상태에는 더 작은 예외가 있습니다.
 
 [한글 완성형 글꼴 원본](https://github.com/google/fonts/tree/1c96438dec81b2b5078557d91315e31fb29b9462/ofl/nanumgothic) · [자모·한자 글꼴 원본](https://github.com/google/fonts/tree/b38c5c93af322c45f633e17ac440ec1e6c94d489/ofl/notosanskr) · [배포 글꼴과 SIL OFL 1.1 라이선스](../../../frontend-vanilla-js/assets/fonts/)
 
-신문·판례·입법 캘린더·관리자는 밝은 테마에서 배경 `#fafaf8`·판 `#ffffff`·글자 `#161616`·구분선 `#e3e3de`, 어두운 테마에서 배경 `#0f172a`·판 `#1e293b`·글자 `#e2e8f0`·구분선 `#334155`를 사용합니다. 기사 면·도구·모달은 `surface-raised`로 구분합니다. 기본 화면 모드는 라이트이며 다크를 켰을 때만 `jogan-theme`에 저장합니다. 제호·전체 메뉴·목록 페이지와 관리자 화면이 저장한 색상 선택을 적용하고, 저장소가 막혀도 현재 페이지 전환은 동작합니다. 작은 초기 코드가 CSS 전에 모드만 적용하고 비동기 `core/theme.js`가 조작·저장을 연결합니다.
+신문·판례·입법 캘린더·관리자는 밝은 테마에서 배경 `#fafaf8`·판 `#ffffff`·글자 `#161616`·구분선 `#e3e3de`, 어두운 테마에서 남색 배경 `#0a1a2b`·판 `#163049`·안쪽 면 `#10243a`·구분선 `#2a4561`을 사용합니다. 기사 면·도구·모달은 `surface-raised`로 구분합니다. 기본 화면 모드는 라이트이며 다크를 켰을 때만 `jogan-theme`에 저장합니다. 제호·전체 메뉴·목록 페이지와 관리자 화면이 저장한 색상 선택을 적용하고, 저장소가 막혀도 현재 페이지 전환은 동작합니다. 작은 초기 코드가 CSS 전에 모드만 적용하고 비동기 `core/theme.js`가 조작·저장을 연결합니다.
 
 공개 신문과 법률면의 지면색·제호 서체는 [press.css](../../../frontend-vanilla-js/src/styles/press.css)에서 정의합니다. 공통 컨트롤·그래프의 기본 색·글자·간격 원본은 [tokens.json](../../../frontend-vanilla-js/src/styles/tokens.json)입니다. 생성 CSS를 직접 편집하지 않고 아래 명령으로 갱신합니다.
 
@@ -75,7 +81,7 @@ python3 backend-python/pipeline/build/build_tokens.py --check
 | `bar`, `chart-1`~`chart-6` | 그래프 계열과 문자 범례 |
 | `focus`, `scrim` | 포커스·서랍 가림막 |
 
-주요 행동·선택·포커스는 보라 `#6d28d9`(어두운 테마 `#c4b5fd`), 선택 바탕은 연보라 `#f1ecfb`, 산업 강조는 `#8a5200`입니다. 어두운 테마 값은 토큰 원본에 따로 정의하며 화면 모드 스위치로 적용합니다.
+주요 행동·선택·포커스는 Classic Blue `#0F4C81`(진한 `#0b3a63`, 어두운 테마 `#1f6fb2`·글자 `#9cc3eb`), 선택 바탕은 옅은 파랑 `#e6eef6`, 산업 강조는 `#8a5200`입니다. 어두운 테마 값은 토큰 원본에 따로 정의하며 화면 모드 스위치로 적용합니다.
 
 | 글자 토큰 | 크기 | 용도 |
 | --- | --- | --- |
@@ -103,9 +109,9 @@ python3 backend-python/pipeline/build/build_tokens.py --check
 
 ## 관리자와 공유 이미지
 
-관리자도 같은 토큰과 버튼·배지를 사용합니다. 연결 전에는 비공개 통계를 숨기고 공개 발행 현황과 설정 안내만 표시합니다. 0건과 조회 실패를 구분하고, 인증 만료·권한 오류·연결 해제 시 수치를 제거합니다. 760px 이하에서 그래프·목록을 아래로 흘리고 긴 표 제목을 줄바꿈합니다. 실제 계정 연결 조건과 검증 범위는 [관리자 문서](../dev/ga4-admin.md)를 따릅니다.
+관리자는 디자인 가이드 CSS 키트에서 필요한 부품만 옮긴 [kit.css](../../../frontend-vanilla-js/admin/kit.css)와 같은 토큰을 쓰고, 본문 폭을 머리 막대와 맞춥니다. 키트를 고칠 때는 디자인 가이드 원본을 고친 뒤 다시 옮깁니다. 연결 전에는 비공개 통계를 숨기고 공개 발행 현황과 설정 안내만 표시합니다. 0건과 조회 실패를 구분하고, 인증 만료·권한 오류·연결 해제 시 수치를 제거합니다. 760px 이하에서 그래프·목록을 아래로 흘리고 긴 표 제목을 줄바꿈합니다. 실제 계정 연결 조건과 검증 범위는 [관리자 문서](../dev/ga4-admin.md)를 따릅니다.
 
-공유 미리보기는 보라 육각 심벌·제호·한 줄 소개 옆에 분야 색 블록을 쌓은 그림을 씁니다. 제호·파비콘·앱 아이콘에는 같은 육각 블록 심벌을 적용합니다. [공유 이미지](../../../frontend-vanilla-js/assets/images/og-share.jpg) · [제호 심벌](../../../frontend-vanilla-js/assets/images/jogan-symbol.svg)
+공유 미리보기와 제호·파비콘·앱 아이콘은 태극 색을 살린 한반도 심벌을 씁니다. 그림은 [og 빌드 스크립트](../../../project/tools/og/build.mjs)로 만듭니다. [공유 이미지](../../../frontend-vanilla-js/assets/images/og-share.jpg) · [제호 심벌](../../../frontend-vanilla-js/assets/images/jogan-symbol.svg)
 
 ## 관리자의 입력과 독자의 복사 동작
 

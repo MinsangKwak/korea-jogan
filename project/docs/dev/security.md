@@ -6,7 +6,7 @@
 
 | 대상 | 줄이려는 위험 | 적용한 조치와 확인할 코드 |
 | --- | --- | --- |
-| 뉴스·판례 화면 | 기사 제목이나 출처가 화면에서 명령으로 해석되는 문제 | 기사 본문을 텍스트로 넣고 정적 출력은 HTML·JSON 형식별로 인코딩합니다. 원문 버튼은 사용자 이름·암호가 없는 절대 HTTP(S) 주소를 확인한 뒤 연결합니다. 페이지별 스크립트 해시로 CSP를 생성합니다. [화면 공통 함수](../../../frontend-vanilla-js/src/core/ui.js) · [HTML 생성](../../../backend-python/pipeline/build/build_pages.py) · [CSP 생성](../../../backend-python/pipeline/build/build_security.py) |
+| 뉴스·판례 화면 | 기사 제목이나 출처가 화면에서 명령으로 해석되는 문제 | 기사 본문을 텍스트로 넣고 정적 출력은 HTML·JSON 형식별로 인코딩합니다. 원문 버튼은 사용자 이름·암호가 없는 절대 HTTP(S) 주소를 확인한 뒤 연결합니다. 페이지별 스크립트 해시로 CSP를 생성합니다. [첫 화면 코드](../../../frontend-vanilla-js/src/home/home.js) · [원문 주소 검사](../../../frontend-vanilla-js/src/core/safe-href.js) · [HTML 생성](../../../backend-python/pipeline/build/build_pages.py) · [CSP 생성](../../../backend-python/pipeline/build/build_security.py) |
 | 관리자 통계 | 발행 상태를 보러 온 사람에게 방문·검색 통계 권한까지 전달되는 문제 | 발행일과 기사 건수는 공개합니다. GA4와 Search Console은 Google의 읽기 전용 범위와 해당 속성 권한을 요구합니다. 토큰은 창의 메모리에 보관하고, 허용한 Google API 주소로만 전송하며 리디렉션을 차단합니다. 종료·만료 시 정리합니다. [토큰을 보내는 조건](../../../frontend-vanilla-js/admin/api.js) · [관리자 인증](../../../frontend-vanilla-js/admin/app.js) |
 | 방문 통계 | 검색어·공유 주소의 매개변수가 GA4로 전달되는 문제 | 지면과 검색 진입 페이지에서 읽은 경로를 기록합니다. 주소의 쿼리 중 형식이 맞는 캠페인 UTM 4종만 남기고, 외부 유입은 출처 도메인까지만 보냅니다. [GA4 주소 처리](../../../frontend-vanilla-js/src/core/metrics.js) |
 | 기사 저장소 | 미발행 자료 노출, 요청을 통한 DB 수정 | 공개 호 목록과 발행 상태를 검사한 뒤 기사 제목·요약·출처 등 지정한 필드만 내보냅니다. 정식 발행과 시범호를 표시하고 초안은 제외합니다. 호 날짜와 기사 ID를 고정된 SQL에 매개변수로 전달합니다. [기사 저장·조회 구현](../../../backend-python/edition_api.py) |
