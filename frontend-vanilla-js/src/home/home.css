@@ -624,7 +624,7 @@ html.photos-wait .photo::before, html.photos-wait .photo::after, .photo:has(.pho
 /* 주제 링크 줄 오른쪽 끝에 지난 호 고르는 상자(디자인 가이드 선택 입력) */
 .kms-footer__discovery { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-2) var(--space-6); padding-block: var(--space-2); }
 .kms-footer__discovery .kms-footer__links { padding-block: 0; }
-.kms-footer__jump { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: 700; color: var(--color-text); }
+.kms-footer__jump { display: inline-flex; margin-left: auto; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: 700; color: var(--color-text); }
 .kms-footer__jump select {
   min-height: 40px; padding: 0 var(--space-10) 0 var(--space-4); font: inherit; font-weight: 600; color: var(--color-text); cursor: pointer;
   background: var(--color-surface) linear-gradient(45deg, #0000 50%, currentColor 50%) right calc(var(--space-4) + .375rem) center / .375rem .375rem no-repeat;
