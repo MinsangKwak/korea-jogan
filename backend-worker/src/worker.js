@@ -319,6 +319,16 @@ export async function adminState(env, at = now()) {
     voters.set(row.key, list);
   }
   for (const item of data.stories) item.voters = voters.get(item.key) || [];
+  // 가입 24시간 안이거나 상한을 넘긴 표만 받은 기사도 관리자에게는 보인다(집계 0, raw에 전체 표 수)
+  const raw = await env.DB.prepare(
+    `SELECT v.key AS key, COUNT(*) AS raw, MIN(v.created_at) AS first_at, s.url AS url, s.title AS title FROM votes v LEFT JOIN stories s ON s.key = v.key
+      WHERE v.kind = 'story' GROUP BY v.key`).all();
+  const byKey = new Map(data.stories.map((item) => [item.key, item]));
+  for (const row of raw.results || []) {
+    const item = byKey.get(row.key);
+    if (item) item.raw = row.raw;
+    else data.stories.push({ key: row.key, count: 0, raw: row.raw, first_at: row.first_at, url: row.url || '', title: row.title || '', status: 'pending', tracker_id: '', voters: voters.get(row.key) || [] });
+  }
   return data;
 }
 

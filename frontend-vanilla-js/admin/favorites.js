@@ -94,7 +94,10 @@ function render() {
     status.append(text('span', STATUS[statusKey] + (item.tracker_id ? ` · ${item.tracker_id}` : ''), 'kj-badge ' + (statusKey === 'reached' ? 'kj-badge--hl' : 'kj-badge--muted')));
     const act = document.createElement('td');
     act.append(actions(item));
-    tr.append(title, text('td', `${item.count}/${state.threshold}`), text('td', day(item.first_at)), status, act);
+    const votes = text('td', `${item.count}/${state.threshold}`);
+    // 집계에서 빠진 표(가입 24시간 안·하루 상한 초과)가 있으면 따로 적는다
+    if (item.raw > item.count) votes.append(document.createElement('br'), text('small', `집계 전 ${item.raw - item.count}`, 'fav-admin__pending'));
+    tr.append(title, votes, text('td', day(item.first_at)), status, act);
     rows.append(tr);
   }
 }

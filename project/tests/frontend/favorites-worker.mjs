@@ -278,3 +278,15 @@ test('관리자 후보 목록에는 기사마다 표를 준 회원 닉네임이 
   const tallied = await (await call(env, 'GET', '/tally', { token: 'tally-token' })).json();
   assert.equal(tallied.stories[0].voters, undefined);
 });
+
+test('관리자 후보 목록에는 집계 전 표(새 회원)만 받은 기사도 raw 수와 함께 보인다', async () => {
+  const env = makeEnv();
+  const now = Math.floor(Date.now() / 1000);
+  const admin = await user(env, 'boss', now - 10);
+  env.ADMIN_UIDS = 'boss';
+  const url = 'https://news.example.com/new';
+  await call(env, 'POST', '/votes', { token: admin, body: { key: await storyKey(url), kind: 'story', url, title: '새 회원 표' } });
+  const state = await (await call(env, 'GET', '/admin/state', { token: admin })).json();
+  assert.deepEqual(state.stories.map((s) => [s.title, s.count, s.raw]), [['새 회원 표', 0, 1]]);
+  assert.equal((await (await call(env, 'GET', '/tally', { token: 'tally-token' })).json()).stories.length, 0);
+});

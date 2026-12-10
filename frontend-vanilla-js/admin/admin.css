@@ -280,4 +280,7 @@
 .fav-admin__members summary { cursor: pointer; }
 .fav-admin__members ol { margin: var(--space-2) 0 0; padding-left: 1.25rem; display: grid; gap: 2px; font-size: .875rem; }
 .fav-admin__members small { color: var(--muted); }
+/* 독자 후보 구역은 각진 모양(둥근 모서리 금지 원칙) */
+:is(.fav-admin, .fav-admin__login) :is(.kj-btn, input, select) { border-radius: 0; }
+.fav-admin__pending { color: var(--muted); font-size: .8125rem; }
 @media (max-width: 860px) { .fav-admin { grid-template-columns: 1fr; } }
