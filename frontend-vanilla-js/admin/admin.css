@@ -257,3 +257,20 @@
   .admin-rail { position: static; }
   .admin-shell :is(h2, [id$="Title"]) { scroll-margin-top: calc(var(--admin-head, 0px) + var(--space-4)); }
 }
+
+/* 독자 후보(admin/favorites.js) */
+.fav-admin { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+.fav-admin[hidden], .fav-admin__login[hidden] { display: none; }
+.fav-admin h3 { margin: 0 0 var(--space-3); font-size: 1rem; }
+.fav-admin__rules { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--line); }
+.fav-admin__rules small { display: block; margin-top: 2px; font-size: .8125rem; color: var(--muted); }
+.fav-admin__scroll { overflow-x: auto; }
+.fav-admin table { width: 100%; min-width: 38rem; border-collapse: collapse; font-size: .9375rem; }
+.fav-admin th, .fav-admin td { padding: var(--space-2); text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+.fav-admin th { font-size: .8125rem; color: var(--muted); }
+.fav-admin td:nth-child(2), .fav-admin td:nth-child(3) { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fav-admin__acts { display: flex; flex-wrap: wrap; gap: 4px; }
+.fav-admin__acts select { min-height: 2.25rem; max-width: 12rem; font: inherit; font-size: .875rem; }
+.fav-admin__acts .kj-btn { min-height: 2.25rem; padding: 0 var(--space-3); font-size: .875rem; }
+.fav-admin code { font-size: .875rem; word-break: break-all; }
+@media (max-width: 860px) { .fav-admin { grid-template-columns: 1fr; } }
