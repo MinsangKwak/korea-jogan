@@ -1,10 +1,11 @@
 -- 독자 즐겨찾기 표 저장소(Cloudflare D1)
 -- 사용자는 사이트 자체 번호(uid)로 두고, 로그인 계정(카카오·구글 등)은 identities로 그 번호에 잇는다
--- 계정 번호 원문은 저장하지 않고 비밀 값으로 HMAC한 subject만 둔다. 닉네임·사진은 저장하지 않는다
+-- 계정 번호 원문은 저장하지 않고 비밀 값으로 HMAC한 subject만 둔다. 닉네임은 관리자 회원 목록용으로 두고 사진은 저장하지 않는다
 -- 적용: wrangler d1 execute korea-jogan-favorites --remote --file backend-worker/schema.sql
 CREATE TABLE IF NOT EXISTS users (
   uid TEXT PRIMARY KEY,
-  created_at INTEGER NOT NULL
+  created_at INTEGER NOT NULL,
+  name TEXT
 );
 
 CREATE TABLE IF NOT EXISTS identities (

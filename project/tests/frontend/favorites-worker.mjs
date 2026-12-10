@@ -224,7 +224,7 @@ test('설정이 없는 제공자(구글)는 열리지 않고, 열린 제공자 �
   assert.equal((await call(env, 'GET', '/auth/unknown/start')).headers.get('Location'), `${SITE}/#kj-login-error`);
 });
 
-test('카카오 콜백: 코드로 토큰·회원 정보를 받아 1회용 코드로 돌려보내고, 이름·사진은 저장하지 않는다', async () => {
+test('카카오 콜백: 코드로 토큰·회원 정보를 받아 1회용 코드로 돌려보내고, 닉네임만 저장한다', async () => {
   const env = makeEnv();
   env.KAKAO_CLIENT_SECRET = 'secret';
   const original = globalThis.fetch;
@@ -244,8 +244,37 @@ test('카카오 콜백: 코드로 토큰·회원 정보를 받아 1회용 코드
     const data = await (await call(env, 'POST', '/auth/exchange', { body: { code } })).json();
     assert.deepEqual(data.profile, { provider: 'kakao', name: '민상', image: 'https://k.kakaocdn.net/t.jpg' });
     const stored = JSON.stringify([env.DB.db.prepare('SELECT * FROM users').all(), env.DB.db.prepare('SELECT * FROM identities').all(), env.DB.db.prepare('SELECT * FROM login_codes').all()]);
-    assert.ok(!stored.includes('민상') && !stored.includes('987654') && !stored.includes('kakaocdn'));
+    assert.ok(!stored.includes('987654') && !stored.includes('kakaocdn'));
+    assert.equal(env.DB.db.prepare('SELECT name FROM users').get().name, '민상');
   } finally {
     globalThis.fetch = original;
   }
+});
+
+test('관리자 회원 목록: 회원마다 닉네임·가입 시각·표를 준 기사, 관리자만', async () => {
+  const env = makeEnv();
+  const admin = await user(env, 'boss', 100);
+  const reader = await user(env, 'reader', 200);
+  env.DB.db.prepare('UPDATE users SET name = ? WHERE uid = ?').run('독자', 'reader');
+  const url = 'https://news.example.com/a';
+  await call(env, 'POST', '/votes', { token: reader, body: { key: await storyKey(url), kind: 'story', url, title: '기사 A' } });
+  await call(env, 'POST', '/votes', { token: reader, body: { key: 't:muan-airport', kind: 'tracker' } });
+  assert.equal((await call(env, 'GET', '/admin/members', { token: reader })).status, 403);
+  env.ADMIN_UIDS = 'boss';
+  const data = await (await call(env, 'GET', '/admin/members', { token: admin })).json();
+  assert.deepEqual(data.members.map((m) => [m.uid, m.name, m.count, m.provider]), [['reader', '독자', 2, 'kakao'], ['boss', '', 0, 'kakao']]);
+  assert.deepEqual(data.members[0].votes.map((v) => [v.kind, v.title]).sort(), [['story', '기사 A'], ['tracker', '']]);
+});
+
+test('관리자 후보 목록에는 기사마다 표를 준 회원 닉네임이 붙는다', async () => {
+  const env = makeEnv();
+  const admin = await user(env, 'boss', 0);
+  env.DB.db.prepare('UPDATE users SET name = ? WHERE uid = ?').run('운영', 'boss');
+  env.ADMIN_UIDS = 'boss';
+  const url = 'https://news.example.com/b';
+  await call(env, 'POST', '/votes', { token: admin, body: { key: await storyKey(url), kind: 'story', url, title: '기사 B' } });
+  const state = await (await call(env, 'GET', '/admin/state', { token: admin })).json();
+  assert.deepEqual(state.stories.map((s) => [s.title, s.voters]), [['기사 B', ['운영']]]);
+  const tallied = await (await call(env, 'GET', '/tally', { token: 'tally-token' })).json();
+  assert.equal(tallied.stories[0].voters, undefined);
 });

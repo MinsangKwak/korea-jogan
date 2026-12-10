@@ -72,7 +72,7 @@
       <p class="admin-rail-group">운영</p>
       <a href="#publishTitle">발행 현황</a>
       <a href="#lawStatusTitle">판례 데이터</a>
-      <a href="#favTitle">독자 후보</a>
+      <a href="#favTitle" id="favRail">독자 후보</a>
       <a href="#campaignToolsTitle">추적 링크 도구</a>
       <p class="admin-rail-group">바로 가기</p>
       <a href="https://analytics.google.com/analytics/web/#/a412742288p559927668/reports/intelligenthome">GA4 열기 ↗</a>
@@ -273,6 +273,9 @@
           <h3>후보 목록 <span class="kj-badge kj-badge--muted" id="favReached"></span></h3>
           <div class="fav-admin__scroll"><table><caption class="admin-visually-hidden">즐겨찾기 표를 받은 기사와 처리 상태</caption><thead><tr><th scope="col">기사</th><th scope="col">표</th><th scope="col">첫 표</th><th scope="col">상태</th><th scope="col">처리</th></tr></thead><tbody id="favRows"></tbody></table></div>
           <p class="admin-muted">"새 추적으로"는 다음 일일 초안에서 추적 카드 초안을 만들 후보로 표시하고, "기존 추적에 합치기"는 고른 추적의 관련 기사로 붙일 후보로 표시합니다. 공개는 06시 발행 때입니다. 숫자는 가입 24시간 안의 표와 하루 상한을 넘긴 표를 뺀 값입니다.</p>
+          <h3 class="fav-admin__sub">회원별 즐겨찾기 <span class="kj-badge kj-badge--muted" id="favMemberCount"></span></h3>
+          <div class="fav-admin__scroll"><table class="fav-admin__members"><caption class="admin-visually-hidden">로그인한 회원과 회원마다 즐겨찾기한 기사</caption><thead><tr><th scope="col">회원</th><th scope="col">가입</th><th scope="col">표</th><th scope="col">즐겨찾기한 기사</th></tr></thead><tbody id="favMembers"></tbody></table></div>
+          <p class="admin-muted">닉네임은 로그인할 때마다 카카오 동의 값으로 바뀝니다. 탈퇴한 회원은 표와 함께 바로 사라집니다.</p>
         </div>
       </div>
       <div class="fav-admin__login" id="favLogin" hidden><button class="kj-btn kj-btn--secondary" type="button" id="favLoginBtn">카카오로 로그인</button></div>

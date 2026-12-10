@@ -46,6 +46,16 @@ class FavoritesBuildTest(unittest.TestCase):
         data = build_favorites.build({"threshold": 0, "window_days": "x"}, NOW)
         self.assertEqual((data["threshold"], data["window_days"]), (5, 14))
 
+    def test_summary_lists_reached_candidates_and_strips_markup(self):
+        data = build_favorites.build({"threshold": 4, "stories": [
+            row("a" * 16, 5, title="[링크](javascript:x) <b>제목</b>"), row("b" * 16, 2, title="모으는 기사"),
+        ]}, NOW)
+        text = build_favorites.summary(data)
+        self.assertIn("**승인 대기**", text)
+        self.assertIn("- 링크javascript:x b제목/b (5표)", text)
+        self.assertIn("- 모으는 기사 (2/4, 모으는 중)", text)
+        self.assertNotIn("[", text.split("## 독자 즐겨찾기")[1])
+
     def test_skips_without_token(self):
         with mock.patch.dict(os.environ, {"FAVORITES_TALLY_TOKEN": ""}), redirect_stdout(io.StringIO()) as out:
             self.assertEqual(build_favorites.main(), 0)

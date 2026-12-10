@@ -234,14 +234,14 @@
       ? `<div class="kms-fav-login__top"><span class="kms-tag">${L('로그인됨', 'Logged in')}</span>${close}</div><div class="kms-fav-login__body">`
         + `<div class="kms-fav-who">${avatar()}<div><h2 id="favDlgTitle">${esc(state.profile.name || L('이름 없음', 'No name'))}</h2>`
         + `<p>${L(`${providerName(state.profile.provider || 'kakao')} 계정으로 로그인됨 · 내 표 ${state.mine.size}개`, `Logged in with ${providerName(state.profile.provider || 'kakao')} · ${state.mine.size} votes`)}</p></div></div>`
-        + `<p>${L('표는 한 사람이 기사마다 한 번만 셉니다. 이름과 사진은 이 브라우저에만 두고 서버에 저장하지 않습니다.', 'Each person counts once per story. Your name and photo stay in this browser only.')}</p>`
+        + `<p>${L('표는 한 사람이 기사마다 한 번만 셉니다. 닉네임과 즐겨찾기 기록은 운영 관리에만 쓰고 공개하지 않으며, 사진은 저장하지 않습니다.', 'Each person counts once per story. Your nickname and votes are used only to run the site and never published. Your photo is not stored.')}</p>`
         + `<button class="kms-btn kms-btn--outline" type="button" data-fav-logout>${L('로그아웃', 'Log out')}</button>`
         + `<button class="kms-btn kms-btn--outline kms-fav-danger" type="button" data-fav-delete>${L('로그인 정보·표 모두 지우기', 'Delete account and votes')}</button>`
         + `<p class="kms-fav-login__fine"><a href="/about/privacy/">${L('개인정보 처리방침', 'Privacy policy')}</a></p></div>`
       : `<div class="kms-fav-login__top"><span class="kms-tag">${L('로그인', 'Log in')}</span>${close}</div><div class="kms-fav-login__body">`
         + `<h2 id="favDlgTitle">${L('로그인하고 즐겨찾기하세요', 'Log in to save favorites')}</h2>`
         + `<p>${L('즐겨찾기는 로그인한 분만 할 수 있습니다. 즐겨찾기가 기준 수에 닿은 기사는 관리자 확인을 거쳐 이슈 추적에 올라갑니다.', 'Favorites need a log-in. Stories that reach the vote threshold go to issue tracking after an editor reviews them.')}</p>`
-        + `<ul><li>${L('저장하는 정보: 계정을 구분하는 내부 번호와 내가 준 표', 'Stored: an internal account number and your votes')}</li><li>${L('이름·사진은 로그인 상태 표시에만 쓰고 서버에 저장하지 않습니다', 'Name and photo are shown to you only and never stored on the server')}</li></ul>`
+        + `<ul><li>${L('저장하는 정보: 계정을 구분하는 내부 번호, 닉네임, 내가 준 표', 'Stored: an internal account number, your nickname and your votes')}</li><li>${L('누가 어떤 기사에 표를 줬는지는 운영자만 보고 공개하지 않습니다. 사진은 저장하지 않습니다', 'Only the site operator sees who voted for what. Your photo is not stored')}</li></ul>`
         + `<div class="kms-fav-providers">${PROVIDERS.map((p) => `<button class="kms-fav-provider kms-fav-provider--${p.id}" type="button" data-fav-start="${p.id}">${LOGO[p.id] || ''}${L(p.ko, p.en)}</button>`).join('')}</div>`
         + `<p class="kms-fav-login__fine">${L('로그인하면 <a href="/about/privacy/">개인정보 처리방침</a>에 동의하는 것으로 봅니다. 언제든 이 창에서 로그인 정보와 표를 지울 수 있습니다.', 'By logging in you agree to the <a href="/about/privacy/">privacy policy</a>. You can delete your account and votes here at any time.')}</p>`
         + `<button class="kms-fav-link" type="button" data-fav-close>${L('다음에 할게요', 'Not now')}</button></div>`;

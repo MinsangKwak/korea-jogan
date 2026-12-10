@@ -2,7 +2,7 @@
 // 독자 즐겨찾기 API(Cloudflare Worker + D1)
 // 소셜 로그인(지금은 카카오, 나중에 구글)으로 한 사람 한 표를 보장하고, 관리자가 정한 기준 수에 닿은 기사를 이슈 추적 후보로 올린다
 // 지면은 정적 파일이라 숫자는 배포 때 /tally를 한 번 읽어 data/favorites.json으로 굽는다
-// 저장 정보: 사이트 자체 번호(uid), 계정 번호의 HMAC(subject), 표뿐이다. 닉네임·사진은 로그인 때 브라우저로만 넘기고 저장하지 않는다
+// 저장 정보: 사이트 자체 번호(uid), 계정 번호의 HMAC(subject), 닉네임(관리자 회원 목록용), 표. 사진은 로그인 때 브라우저로만 넘긴다
 
 const DAY = 86400;
 const SESSION_DAYS = 30;
@@ -16,6 +16,8 @@ const STATUSES = ['pending', 'approved', 'merged', 'held'];
 const STORY_KEY = /^[0-9a-f]{16}$/;
 const TRACKER_KEY = /^t:[a-z0-9-]{1,60}$/;
 const NAME_MAX = 40;
+const MEMBER_MAX = 300;
+const MEMBER_VOTES = 100;
 
 // 로그인 제공자. 새 제공자는 여기에 한 칸을 더하고 Worker 변수(클라이언트 ID·비밀값)를 넣으면 /auth/<이름>/start가 열린다
 // profile()은 제공자 응답에서 계정 번호와 화면 표시용 이름·사진만 꺼낸다
@@ -284,10 +286,13 @@ async function loginCallback(env, name, request, url) {
   if (raw.id === undefined || raw.id === null || raw.id === '') return back('kj-login-error');
   const at = now();
   const uid = await userFor(env, name, String(raw.id), at);
+  const shown = displayProfile(raw);
   const once = random(24);
   await env.DB.batch([
+    // 닉네임은 로그인할 때마다 최신 값으로 바꿔 둔다(관리자 회원 목록)
+    env.DB.prepare('UPDATE users SET name = ? WHERE uid = ?').bind(shown.name || null, uid),
     env.DB.prepare('DELETE FROM login_codes WHERE expires_at < ?').bind(at),
-    env.DB.prepare('INSERT INTO login_codes (code, uid, expires_at, profile) VALUES (?, ?, ?, ?)').bind(once, uid, at + CODE_SECONDS, JSON.stringify({ provider: name, ...displayProfile(raw) })),
+    env.DB.prepare('INSERT INTO login_codes (code, uid, expires_at, profile) VALUES (?, ?, ?, ?)').bind(once, uid, at + CODE_SECONDS, JSON.stringify({ provider: name, ...shown })),
   ]);
   return back(`kj-login=${once}`);
 }
@@ -300,6 +305,40 @@ async function exchange(env, request) {
   let profile = {};
   try { profile = JSON.parse(row.profile || '{}'); } catch { /* 표시 정보 없이 로그인 */ }
   return json(env, request, { token: await signSession(env, row.uid), profile });
+}
+
+// 관리자 후보 목록: 집계에 기사마다 표를 준 회원 닉네임(최근순 10명)을 붙인다
+export async function adminState(env, at = now()) {
+  const data = await tally(env, at);
+  const rows = await env.DB.prepare(
+    `SELECT v.key AS key, u.name AS name FROM votes v JOIN users u ON u.uid = v.uid WHERE v.kind = 'story' ORDER BY v.created_at DESC`).all();
+  const voters = new Map();
+  for (const row of rows.results || []) {
+    const list = voters.get(row.key) || [];
+    if (list.length < 10) list.push(row.name || '이름 없음');
+    voters.set(row.key, list);
+  }
+  for (const item of data.stories) item.voters = voters.get(item.key) || [];
+  return data;
+}
+
+// 관리자 회원 목록: 가입 순서 최신부터, 회원마다 표를 준 기사(최근순)
+export async function members(env) {
+  const users = await env.DB.prepare(
+    `SELECT u.uid AS uid, u.name AS name, u.created_at AS created_at, i.provider AS provider, COUNT(v.key) AS votes
+       FROM users u LEFT JOIN identities i ON i.uid = u.uid LEFT JOIN votes v ON v.uid = u.uid
+      GROUP BY u.uid ORDER BY u.created_at DESC LIMIT ?`).bind(MEMBER_MAX).all();
+  const list = (users.results || []).map((row) => ({ uid: row.uid, name: row.name || '', provider: row.provider || '', created_at: row.created_at, count: row.votes, votes: [] }));
+  const byUid = new Map(list.map((item) => [item.uid, item]));
+  const votes = await env.DB.prepare(
+    `SELECT v.uid AS uid, v.key AS key, v.kind AS kind, v.created_at AS created_at, v.capped AS capped, s.url AS url, s.title AS title
+       FROM votes v LEFT JOIN stories s ON s.key = v.key ORDER BY v.created_at DESC`).all();
+  for (const row of votes.results || []) {
+    const member = byUid.get(row.uid);
+    if (!member || member.votes.length >= MEMBER_VOTES) continue;
+    member.votes.push({ key: row.key, kind: row.kind, created_at: row.created_at, capped: !!row.capped, url: row.url || '', title: row.title || '' });
+  }
+  return { members: list };
 }
 
 async function me(env, request, uid) {
@@ -346,7 +385,8 @@ async function route(request, env) {
   }
   if (!path.startsWith('/admin/')) return fail(env, request, 404, 'not_found');
   if (!isAdmin(env, uid)) return fail(env, request, 403, 'admin_only');
-  if (method === 'GET' && path === '/admin/state') return json(env, request, await tally(env));
+  if (method === 'GET' && path === '/admin/state') return json(env, request, await adminState(env));
+  if (method === 'GET' && path === '/admin/members') return json(env, request, await members(env));
   if (method === 'PUT' && path === '/admin/settings') {
     const data = await body(request);
     const threshold = Number(data.threshold);

@@ -273,4 +273,11 @@
 .fav-admin__acts select { min-height: 2.25rem; max-width: 12rem; font: inherit; font-size: .875rem; }
 .fav-admin__acts .kj-btn { min-height: 2.25rem; padding: 0 var(--space-3); font-size: .875rem; }
 .fav-admin code { font-size: .875rem; word-break: break-all; }
+.fav-admin__voters { color: var(--muted); font-size: .8125rem; }
+.fav-admin__sub { margin-top: var(--space-6) !important; }
+.fav-admin__members td { vertical-align: top; }
+.fav-admin__members td:nth-child(4) { width: 55%; }
+.fav-admin__members summary { cursor: pointer; }
+.fav-admin__members ol { margin: var(--space-2) 0 0; padding-left: 1.25rem; display: grid; gap: 2px; font-size: .875rem; }
+.fav-admin__members small { color: var(--muted); }
 @media (max-width: 860px) { .fav-admin { grid-template-columns: 1fr; } }

@@ -82,7 +82,25 @@ def main() -> int:
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     approved = [item["title"] for item in data["candidates"] if item["status"] == "approved"]
     print(f"즐겨찾기 집계: 기사 {len(data['counts'])}건, 후보 {len(data['candidates'])}건, 새 추적 승인 {len(approved)}건")
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY", "")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as handle:
+            handle.write(summary(data))
     return 0
+
+
+def summary(data: dict) -> str:
+    """배포 실행 요약(GitHub Actions)에 즐겨찾기 받은 기사와 승인할 후보를 적는다. 일일 발행 보고가 이 값을 옮긴다."""
+    # 제목은 독자 브라우저가 보낸 값이라 마크다운·HTML 기호를 지운다
+    clean = lambda value: re.sub(r"[\[\]()<>*_`#|!]", "", value)
+    lines = ["## 독자 즐겨찾기", "", f"기준 {data['threshold']}표 · 최근 {data['window_days']}일 · 즐겨찾기 받은 기사 {len(data['counts'])}건", ""]
+    reached = [item for item in data["candidates"] if item["status"] == "pending" and item["count"] >= data["threshold"]]
+    if reached:
+        lines += ["**승인 대기** (관리자 화면 /admin/#favTitle)", ""] + [f"- {clean(item['title'])} ({item['count']}표)" for item in reached] + [""]
+    rest = [item for item in data["candidates"] if item not in reached]
+    if rest:
+        lines += ["**모으는 중·승인됨**", ""] + [f"- {clean(item['title'])} ({item['count']}/{data['threshold']}, {'승인됨' if item['status'] == 'approved' else '모으는 중'})" for item in rest] + [""]
+    return "\n".join(lines) + "\n"
 
 
 if __name__ == "__main__":
