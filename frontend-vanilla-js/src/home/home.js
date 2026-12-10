@@ -147,6 +147,9 @@
   let current = null;
   const read = new Set((() => { try { return JSON.parse(store.get('yz-read') || '[]'); } catch { return []; } })());
 
+  // 즐겨찾기 별 단추. 숫자·눌림 상태는 favorites.js가 칠한다. 원문 주소가 없으면 두지 않는다
+  const favButton = (a) => (safeHref(a.url) ? `<button type="button" class="kms-fav" data-fav-url="${esc(a.url)}" data-fav-title="${esc(a.title)}" aria-pressed="false" aria-label="${L('즐겨찾기', 'Favorite')}"></button>` : '');
+
   // 카드 한 장. 3열에서 빈칸이 남지 않을 때만 첫 카드를 넓게 둔다
   function card(a, wide, tag = '') {
     return `<li data-cat="${esc(a.cat)}"${wide ? ' class="is-wide"' : ''}><article class="kms-card${read.has(a.url) ? ' is-read' : ''}" data-n="${a.n}">`
@@ -154,7 +157,7 @@
       + `<div class="kms-card__body"><p class="kms-tag kms-tag--brand">${esc(tag || tr(a.cat))}</p>`
       + `<h3 class="kms-card__title"><button type="button" class="kms-card__link" aria-haspopup="dialog">${esc(a.title)}</button></h3>`
       + `<p class="kms-card__desc">${esc(sentences(a.summary)[0])}</p>`
-      + `<p class="kms-card__meta">${esc(tr(a.outlet))} · ${esc(shortDate(a.date))}</p></div></article></li>`;
+      + `<div class="kms-card__foot"><p class="kms-card__meta">${esc(tr(a.outlet))} · ${esc(shortDate(a.date))}</p>${favButton(a)}</div></div></article></li>`;
   }
 
   // 분야 칩으로 카드 거르기
@@ -344,6 +347,8 @@
     const i = list.indexOf(a);
     $('artPrev').disabled = i <= 0;
     $('artNext').disabled = i < 0 || i >= list.length - 1;
+    // 즐겨찾기 구역(favorites.js)에 지금 기사를 알린다
+    document.dispatchEvent(new CustomEvent('kj:article', { detail: { url: href ? a.url : '', title: a.title } }));
     openDlg(dialog);
     dialog.scrollTop = 0;
     dialog.querySelector('.article__main').scrollTop = 0;

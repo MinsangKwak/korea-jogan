@@ -1,0 +1,19 @@
+# 독자 즐겨찾기 API. 무료 Workers(하루 10만 요청)와 D1(5GB)만 쓴다
+# 비밀값(wrangler secret put): KAKAO_CLIENT_SECRET, SESSION_SECRET, UID_SECRET, TALLY_TOKEN
+name = "korea-jogan-favorites"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+routes = [{ pattern = "jogan-api.minsangkwak.com", custom_domain = true }]
+
+[vars]
+SITE_ORIGIN = "https://korea-jogan.com"
+API_ORIGIN = "https://jogan-api.minsangkwak.com"
+ALLOWED_ORIGINS = "https://korea-jogan.com"
+KAKAO_REST_KEY = "6e4f728e7d6d8094267f5f9061d48db2"
+ADMIN_UIDS = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "korea-jogan-favorites"
+database_id = "623855d8-c509-48dc-8d4f-125789e98d60"

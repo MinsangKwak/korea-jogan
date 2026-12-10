@@ -18,6 +18,8 @@ PUBLIC = Path(__file__).resolve().parents[3] / "frontend-vanilla-js"
 CSP_META = re.compile(r'\s*<meta\b(?=[^>]*http-equiv=["\']Content-Security-Policy["\'])[^>]*>', re.I)
 NEWSLETTER_ORIGIN = "https://buttondown.com"
 NEWSLETTER = NEWSLETTER_ORIGIN + "/api/emails/embed-subscribe/"
+# 독자 즐겨찾기 API(backend-worker). 즐겨찾기 스크립트가 있는 지면과 관리자 화면만 연결을 허용한다
+FAVORITES_API = "https://jogan-api.minsangkwak.com"
 REFERRER_META = re.compile(r'\s*<meta\b(?=[^>]*name=["\']referrer["\'])[^>]*>', re.I)
 
 # 주석은 건너뛰고 스크립트는 본문째 잡는다. 스크립트 본문 안의 "<!--"는 앞선 스크립트 일치에 먼저 먹힌다
@@ -92,6 +94,8 @@ def policy(page: str, kind: str = "reader") -> str:
         # 이슈 추적 목록·상세의 사진 칸(data-photo)도 관련 기사 원문 사진을 같은 방식으로 보인다
         if 'id="artDlg"' in page or ' data-photo="' in page:
             images.append("https:")
+    if admin or "src/core/favorites.js" in page:
+        connections.append(FAVORITES_API)
     # 이메일 구독 폼이 있는 페이지만 Buttondown으로 폼 제출을 허용한다(reader_panel.py)
     if NEWSLETTER in page:
         forms.append(NEWSLETTER_ORIGIN)

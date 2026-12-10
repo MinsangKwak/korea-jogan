@@ -121,6 +121,7 @@ window.kjLoadTimer = setTimeout(() => {
 <link rel="stylesheet" href="src/styles/site.css">
 <link rel="stylesheet" href="src/home/home.css">
 <link rel="stylesheet" href="src/components/reader/reader.css">
+<link rel="stylesheet" href="src/components/favorites/favorites.css">
 <style>
 /* 첫 화면 가림막: 지면 렌더링과 글꼴 준비가 끝날 때까지 덮고, 스크립트가 멈춰도 4초 뒤 스스로 걷힌다 */
 .kj-boot { display: none; }
@@ -337,6 +338,7 @@ window.kjLoadTimer = setTimeout(() => {
       <p class="article__meta" id="artMeta"></p>
       <div class="article__text" id="artText"></div>
       <ul class="kms-tags" id="artFigs" aria-label="핵심 숫자"></ul>
+      <div class="kms-fav-panel" id="artFav" hidden></div>
       <div class="kms-dialog__actions">
         <button class="kms-btn kms-btn--outline" type="button" id="artPrev">이전 기사</button>
         <button class="kms-btn kms-btn--outline" type="button" id="artNext">다음 기사</button>
@@ -370,6 +372,7 @@ window.kjLoadTimer = setTimeout(() => {
 <script src="src/core/site.js" defer></script>
 <script src="src/core/safe-href.js" defer></script>
 <script src="src/home/home.js" defer></script>
+<script src="src/core/favorites.js" defer></script>
 <script type="module" src="src/core/reader.js"></script>
 </body>
 </html>

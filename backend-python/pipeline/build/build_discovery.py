@@ -753,6 +753,7 @@ def pages(issues: list[dict], trackers: dict) -> list[dict]:
         nearby = build_it_extras.related(it)
         result.extend(it_article(issue, item, slug, it, nearby.get(slug)) for issue, item, slug in it)
     result.append(how(published))
+    result.append(privacy(published))
     return result
 
 
@@ -820,3 +821,30 @@ def how(issues: list[dict]) -> dict:
         '<li><a href="/api/v1/index.json">공개 읽기 API</a> · <a href="/api/openapi.json">OpenAPI 명세</a></li>'
         f'<li><a href="{REPO}">저장소</a> · 코드 MIT, 글 CC BY 4.0</li></ul></section>')
     return page("about/how/index.html", "작동 원리 · 수집부터 공개까지", lead, content, latest, "about")
+
+
+def privacy(issues: list[dict]) -> dict:
+    """독자 즐겨찾기(카카오 로그인)를 위해 받는 정보와 지우는 방법. 로그인 창이 이 주소를 가리킨다."""
+    latest = issues[0]["date"] if issues else ""
+    lead = "대한민국 조간은 회원 가입이 없습니다. 즐겨찾기를 이슈 추적 표로 세고 싶을 때만 카카오 로그인을 씁니다."
+    content = heading("안내", "개인정보 처리방침", lead, "시행 2026년 12월 10일")
+    content += (
+        '<section aria-labelledby="collect"><h2 id="collect">받는 정보와 목적</h2><dl class="discovery-facts">'
+        '<div><dt>받는 정보</dt><dd>카카오 회원번호, 닉네임, 프로필 사진(선택 동의)</dd></div>'
+        '<div><dt>서버에 저장하는 정보</dt><dd>회원번호를 비밀 값으로 변환(HMAC)한 식별자, 사이트 내부 번호, 닉네임, 가입 시각. 회원번호 원문은 저장하지 않습니다</dd></div>'
+        '<div><dt>저장하지 않는 정보</dt><dd>프로필 사진은 로그인 상태 화면에 보이려고 이 브라우저에만 두고 서버에 저장하지 않습니다. 이메일·전화번호는 받지 않습니다</dd></div>'
+        '<div><dt>함께 남는 기록</dt><dd>내가 표를 준 기사(원문 주소·제목)와 표를 준 시각</dd></div>'
+        '<div><dt>목적</dt><dd>한 사람이 기사마다 한 번만 표를 주도록 해 이슈 추적 후보를 정하고, 관리자가 회원별 즐겨찾기 기록을 관리하는 데 씁니다. 광고·제3자 제공에 쓰지 않습니다</dd></div>'
+        '<div><dt>공개 범위</dt><dd>기사별 표 수만 공개합니다. 누가 어떤 기사에 표를 줬는지는 공개하지 않고, 운영자만 관리자 화면에서 닉네임과 함께 봅니다</dd></div>'
+        '</dl></section>'
+        '<section aria-labelledby="keep"><h2 id="keep">보관과 삭제</h2><ul>'
+        '<li>탈퇴하기 전까지 보관합니다. 즐겨찾기 창의 "로그인 정보·표 모두 지우기"를 누르면 식별자·닉네임·표가 바로 지워집니다.</li>'
+        '<li>카카오 계정의 연결 해제는 카카오 계정 설정의 연결된 서비스 관리에서 할 수 있습니다.</li>'
+        '<li>즐겨찾기는 로그인한 회원만 쓸 수 있고, 로그인하지 않은 방문자의 정보는 받지 않습니다.</li>'
+        '</ul></section>'
+        '<section aria-labelledby="where"><h2 id="where">처리 위탁과 저장 위치</h2><ul>'
+        '<li>Cloudflare(Workers·D1): 표 저장과 로그인 처리. 데이터는 아시아·태평양 지역에 두며 국외 서버일 수 있습니다.</li>'
+        '<li>카카오: 로그인 인증.</li>'
+        '</ul><p>방문 측정(GA4)은 로그인과 연결하지 않습니다. 문의는 '
+        f'<a href="{REPO}/issues">GitHub 저장소 이슈</a>로 남겨 주세요. 서비스 구조는 <a href="/about/how/">작동 원리</a>에 있습니다.</p></section>')
+    return page("about/privacy/index.html", "개인정보 처리방침", lead, content, latest, "about")
