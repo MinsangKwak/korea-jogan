@@ -177,7 +177,7 @@ function table(target, data, heading, columns) {
   }
   const labels = [].concat(columns);
   const element = document.createElement('table');
-  element.className = 'admin-table';
+  element.className = 'admin-table kms-table';
   const caption = document.createElement('caption');
   caption.className = 'kj-sr';
   caption.textContent = [heading, ...labels].join(' · ');
@@ -200,7 +200,11 @@ function table(target, data, heading, columns) {
     meter.setAttribute('aria-hidden', 'true');
     meter.style.setProperty('--w', Math.max(2, entry.value / max * 100) + '%');
     name.append(label, meter);
-    for (const cell of entry.cells || [number(entry.value)]) row.insertCell().textContent = cell;
+    for (const cell of entry.cells || [number(entry.value)]) {
+      const td = row.insertCell();
+      td.className = 'kms-table__num';
+      td.textContent = cell;
+    }
   }
   target.append(element);
 }

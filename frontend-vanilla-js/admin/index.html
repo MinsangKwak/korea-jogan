@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="/src/styles/korean-fallback.css">
   <link rel="stylesheet" href="/src/styles/tokens.css">
   <link rel="stylesheet" href="/src/styles/kj.css">
+  <link rel="stylesheet" href="./kit.css">
   <link rel="stylesheet" href="./admin.css">
   <script type="module" src="./app.js"></script>
   <script type="module" src="./campaigns.js"></script>
@@ -61,41 +62,41 @@
 </div>
 <!-- /site-header -->
   <main id="main" class="kj-wrap admin-main admin-shell">
-    <nav class="admin-rail" id="adminRail" aria-label="운영 화면 목차">
-      <p class="admin-rail-title">편집국</p>
-      <p class="admin-rail-group">독자 통계</p>
-      <a href="#glanceTitle">오늘과 이번 주</a>
-      <a href="#acquisitionTitle">유입 경로</a>
-      <a href="#reportTitle">이용 흐름</a>
-      <a href="#readerTitle">읽기 행동</a>
-      <a href="#searchTitle">검색 실적</a>
-      <p class="admin-rail-group">운영</p>
-      <a href="#publishTitle">발행 현황</a>
-      <a href="#lawStatusTitle">판례 데이터</a>
-      <a href="#favTitle" id="favRail">독자 후보</a>
-      <a href="#campaignToolsTitle">추적 링크 도구</a>
-      <p class="admin-rail-group">바로 가기</p>
-      <a href="https://analytics.google.com/analytics/web/#/a412742288p559927668/reports/intelligenthome">GA4 열기 ↗</a>
-      <a href="https://github.com/MinsangKwak/korea-jogan/actions">배포 기록 ↗</a>
+    <nav class="admin-rail kms-toc kms-panel" id="adminRail" aria-label="운영 화면 목차">
+      <p class="admin-rail-title kms-toc__title">편집국</p>
+      <p class="admin-rail-group kms-toc__title">독자 통계</p>
+      <a class="kms-toc__link" href="#glanceTitle">오늘과 이번 주</a>
+      <a class="kms-toc__link" href="#acquisitionTitle">유입 경로</a>
+      <a class="kms-toc__link" href="#reportTitle">이용 흐름</a>
+      <a class="kms-toc__link" href="#readerTitle">읽기 행동</a>
+      <a class="kms-toc__link" href="#searchTitle">검색 실적</a>
+      <p class="admin-rail-group kms-toc__title">운영</p>
+      <a class="kms-toc__link" href="#publishTitle">발행 현황</a>
+      <a class="kms-toc__link" href="#lawStatusTitle">판례 데이터</a>
+      <a class="kms-toc__link" href="#favTitle" id="favRail">독자 후보</a>
+      <a class="kms-toc__link" href="#campaignToolsTitle">추적 링크 도구</a>
+      <p class="admin-rail-group kms-toc__title">바로 가기</p>
+      <a class="kms-toc__link" href="https://analytics.google.com/analytics/web/#/a412742288p559927668/reports/intelligenthome">GA4 열기 ↗</a>
+      <a class="kms-toc__link" href="https://github.com/MinsangKwak/korea-jogan/actions">배포 기록 ↗</a>
     </nav>
 
     <div class="admin-content">
     <div class="admin-title">
       <div><p class="admin-eyebrow">대한민국 조간 · 편집국</p><h1>뉴스·판례 운영 현황</h1><p class="admin-muted">독자 통계, 유입 경로, 발행·판례 자료 상태를 한 화면에서 확인합니다.</p></div>
-      <p class="kj-badge kj-badge--muted" id="connection">연결 전</p>
+      <p class="kms-tag" id="connection">연결 전</p>
     </div>
 
-    <section class="admin-auth" aria-labelledby="authTitle">
+    <section class="admin-auth kms-callout" aria-labelledby="authTitle">
       <div><h2 id="authTitle">Google 계정으로 통계 연결</h2><p id="authMessage" role="status">대한민국 조간 GA4 속성의 조회 권한이 있는 계정이 필요합니다.</p></div>
-      <div class="admin-actions"><button type="button" class="kj-btn kj-btn--primary" id="connect">Google 계정으로 연결</button><button type="button" class="kj-btn kj-btn--secondary" id="disconnect" hidden>Google 연결 해제</button></div>
+      <div class="admin-actions"><button type="button" class="kms-btn" id="connect">Google 계정으로 연결</button><button type="button" class="kms-btn kms-btn--secondary" id="disconnect" hidden>Google 연결 해제</button></div>
     </section>
-    <details id="setup" class="admin-setup">
+    <details id="setup" class="admin-setup kms-panel kms-panel--sunken">
       <summary>처음 연결하는 경우 · Google OAuth 설정</summary>
       <p>Google Cloud에서 Analytics Data API를 사용 설정하고, 웹 애플리케이션 OAuth 클라이언트를 만드세요. 승인된 JavaScript 원본에 <code>https://korea-jogan.com</code>을 등록하고 아래에 클라이언트 ID를 입력합니다.</p>
       <p>테스트 모드라면 연결할 Google 계정을 테스트 사용자로 추가해야 합니다. <a href="https://developers.google.com/identity/oauth2/web/guides/get-google-api-clientid">Google 설정 안내 ↗</a></p>
       <form id="configForm" novalidate>
-        <label for="clientId">OAuth 클라이언트 ID <span class="admin-muted">(공개 식별자)</span></label>
-        <div class="admin-config-row"><input id="clientId" name="clientId" type="text" placeholder="…apps.googleusercontent.com" autocomplete="off" spellcheck="false" aria-describedby="configHelp configError" required><button class="kj-btn kj-btn--secondary" type="submit">이 기기에 설정</button></div>
+        <label class="kms-field__label" for="clientId">OAuth 클라이언트 ID <span class="admin-muted">(공개 식별자)</span></label>
+        <div class="admin-config-row"><input class="kms-input" id="clientId" name="clientId" type="text" placeholder="…apps.googleusercontent.com" autocomplete="off" spellcheck="false" aria-describedby="configHelp configError" required><button class="kms-btn kms-btn--secondary" type="submit">이 기기에 설정</button></div>
         <p id="configHelp" class="admin-muted">공개 ID만 이 브라우저에 저장합니다. 비밀번호나 클라이언트 보안 비밀은 입력하지 마세요.</p>
         <p id="configError" class="admin-error" role="alert"></p>
       </form>
@@ -104,51 +105,51 @@
 
     <div id="privateData" hidden>
       <!-- 기간·새로고침·CSV를 한 줄에 모아 아래 모든 표가 같은 기간을 쓴다는 점을 드러낸다 -->
-      <div class="admin-toolbar" role="group" aria-label="통계 기간과 새로고침">
-        <label class="admin-period" for="period">기간 <select id="period"><option value="today">오늘</option><option value="7daysAgo" selected>최근 7일</option><option value="28daysAgo">최근 28일</option></select></label>
-        <span class="kj-badge kj-badge--muted" id="realtime" role="status">지금 접속 —</span>
+      <div class="admin-toolbar kms-panel" role="group" aria-label="통계 기간과 새로고침">
+        <label class="admin-period" for="period">기간 <select class="kms-input kms-input--select" id="period"><option value="today">오늘</option><option value="7daysAgo" selected>최근 7일</option><option value="28daysAgo">최근 28일</option></select></label>
+        <span class="kms-tag" id="realtime" role="status">지금 접속 —</span>
         <span class="admin-muted admin-toolbar-clock" id="reportClock">불러오기 전</span>
-        <button class="kj-btn kj-btn--secondary" type="button" id="refresh">새로고침</button>
-        <button class="kj-btn kj-btn--secondary" type="button" id="exportCsv" disabled>이 기간 표를 CSV로 저장</button>
+        <button class="kms-btn kms-btn--secondary" type="button" id="refresh">새로고침</button>
+        <button class="kms-btn kms-btn--secondary" type="button" id="exportCsv" disabled>이 기간 표를 CSV로 저장</button>
       </div>
       <p id="reportError" class="admin-error" role="status"></p>
 
       <section aria-labelledby="glanceTitle" class="admin-section" id="reportSection">
-        <div class="admin-section-head"><div><p class="admin-eyebrow">한눈에 보기 · 오늘 0시와 최근 7일 고정</p><h2 id="glanceTitle">오늘과 이번 주</h2></div></div>
+        <div class="admin-section-head kms-section-head"><div><p class="admin-eyebrow">한눈에 보기 · 오늘 0시와 최근 7일 고정</p><h2 id="glanceTitle">오늘과 이번 주</h2></div></div>
         <div class="admin-kpis">
           <div class="admin-stat admin-stat--lead"><span>오늘 방문자</span><strong id="todayUsers">—</strong><small id="todayNote">오늘 0시부터 · 고유 사용자</small></div>
           <div class="admin-stat"><span>오늘 1인 평균 체류</span><strong id="todayTime">—</strong><small>화면을 실제로 보고 있던 시간</small></div>
           <div class="admin-stat"><span>최근 7일 방문자</span><strong id="weekUsers">—</strong><small id="weekNote">오늘 포함 7일 · 고유 사용자</small></div>
           <div class="admin-stat"><span>최근 7일 1인 평균 체류</span><strong id="weekTime">—</strong><small>화면을 실제로 보고 있던 시간</small></div>
         </div>
-        <article class="admin-panel admin-notes" aria-labelledby="notesTitle"><h3 id="notesTitle">숫자가 말하는 것</h3><p class="admin-muted">선택한 기간의 숫자를 규칙으로 읽은 요약입니다. 표본이 작으면 판단을 미룹니다.</p><ul id="notes"><li>통계를 불러오면 여기에 먼저 볼 점을 적습니다.</li></ul></article>
+        <article class="kms-panel kms-panel--sunken admin-panel admin-notes" aria-labelledby="notesTitle"><h3 class="kms-panel__title" id="notesTitle">숫자가 말하는 것</h3><p class="admin-muted">선택한 기간의 숫자를 규칙으로 읽은 요약입니다. 표본이 작으면 판단을 미룹니다.</p><ul id="notes"><li>통계를 불러오면 여기에 먼저 볼 점을 적습니다.</li></ul></article>
       </section>
 
       <section class="admin-section" aria-labelledby="acquisitionTitle">
-        <div class="admin-section-head"><div><p class="admin-eyebrow">유입 경로 · 선택한 기간</p><h2 id="acquisitionTitle">어디에서 들어왔나요</h2></div></div>
+        <div class="admin-section-head kms-section-head"><div><p class="admin-eyebrow">유입 경로 · 선택한 기간</p><h2 id="acquisitionTitle">어디에서 들어왔나요</h2></div></div>
         <p class="admin-muted">세션은 방문 횟수, 세션당 참여는 GA4 참여 시간을 세션으로 나눈 값입니다.</p>
         <div class="admin-grid admin-grid--three">
-          <article class="admin-panel"><h3>어디서 알고 왔나요</h3><p class="admin-muted">유입 출처를 AI 답변 도구·검색엔진·커뮤니티·직접 방문으로 묶은 세션 수입니다.</p><div id="sourceGroups"></div></article>
-          <article class="admin-panel"><h3>어디에서 왔나요</h3><p class="admin-muted">기본 채널 그룹별 세션</p><div id="channels"></div></article>
-          <article class="admin-panel"><h3>첫 방문과 재방문</h3><p class="admin-muted">같은 사람이 기간 안에 두 유형에 포함될 수 있습니다. 재방문율을 계산한 표는 아닙니다.</p><div class="admin-table-scroll" id="returning"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">어디서 알고 왔나요</h3><p class="admin-muted">유입 출처를 AI 답변 도구·검색엔진·커뮤니티·직접 방문으로 묶은 세션 수입니다.</p><div id="sourceGroups"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">어디에서 왔나요</h3><p class="admin-muted">기본 채널 그룹별 세션</p><div id="channels"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">첫 방문과 재방문</h3><p class="admin-muted">같은 사람이 기간 안에 두 유형에 포함될 수 있습니다. 재방문율을 계산한 표는 아닙니다.</p><div class="admin-table-scroll" id="returning"></div></article>
         </div>
         <div class="admin-grid">
-          <article class="admin-panel"><h3>소스·매체별 유입</h3><p class="admin-muted">검색·카페·SNS 등 실제 유입 출처</p><div class="admin-table-scroll" id="sources"></div></article>
-          <article class="admin-panel"><h3>처음 들어온 페이지</h3><p class="admin-muted">첫 페이지가 어떤 읽기로 이어졌는지 비교합니다.</p><div class="admin-table-scroll" id="landings"></div></article>
-          <article class="admin-panel"><h3>홍보 캠페인별 유입</h3><p class="admin-muted">홍보 링크의 캠페인과 소스·매체 기준</p><div class="admin-table-scroll" id="campaigns"></div></article>
-          <article class="admin-panel"><h3>어느 지역에서 읽나요</h3><p class="admin-muted">시·도별 방문자 · IP 기반 추정</p><div id="regions"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">소스·매체별 유입</h3><p class="admin-muted">검색·카페·SNS 등 실제 유입 출처</p><div class="admin-table-scroll" id="sources"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">처음 들어온 페이지</h3><p class="admin-muted">첫 페이지가 어떤 읽기로 이어졌는지 비교합니다.</p><div class="admin-table-scroll" id="landings"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">홍보 캠페인별 유입</h3><p class="admin-muted">홍보 링크의 캠페인과 소스·매체 기준</p><div class="admin-table-scroll" id="campaigns"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">어느 지역에서 읽나요</h3><p class="admin-muted">시·도별 방문자 · IP 기반 추정</p><div id="regions"></div></article>
         </div>
         <p class="admin-muted" id="acquisitionNote">상위 10개 기준입니다. 방문자 수는 여러 항목에 겹칠 수 있어 합산하지 않습니다.</p>
       </section>
 
       <section aria-labelledby="reportTitle" class="admin-section">
-        <div class="admin-section-head"><div><p class="admin-eyebrow">이용 흐름 · 선택한 기간</p><h2 id="reportTitle">이용 흐름</h2></div></div>
+        <div class="admin-section-head kms-section-head"><div><p class="admin-eyebrow">이용 흐름 · 선택한 기간</p><h2 id="reportTitle">이용 흐름</h2></div></div>
         <p class="admin-goal" id="goalProgress" role="status">기간을 최근 28일로 고르면 4주 목표(외부 방문자 150명) 진행률을 함께 보여 줍니다.</p>
         <div class="admin-summary admin-summary--six"><div class="admin-stat"><span>방문자</span><strong id="reportUsers">—</strong><small id="reportUsersDelta"></small></div><div class="admin-stat"><span>조회수</span><strong id="reportViews">—</strong><small id="reportViewsDelta"></small></div><div class="admin-stat"><span>세션</span><strong id="reportSessions">—</strong><small id="reportSessionsDelta"></small></div><div class="admin-stat"><span>1인 평균 체류</span><strong id="reportTimeAvg">—</strong><small id="reportTimeDelta"></small></div><div class="admin-stat"><span>방문당 페이지</span><strong id="reportDepth">—</strong><small>조회수 ÷ 세션</small></div><div class="admin-stat"><span>참여율</span><strong id="reportEngagement">—</strong><small>10초 넘게 머물거나 2페이지 이상 본 방문</small></div></div>
         <p class="admin-muted" id="reportTime">기간별 보고서는 GA4 속성 시간대를 따르며, 오늘의 수치는 집계가 늦을 수 있습니다.</p>
         <div class="admin-grid admin-grid--wide">
-          <article class="admin-panel">
-            <h3>방문자 추이</h3>
+          <article class="kms-panel admin-panel">
+            <h3 class="kms-panel__title">방문자 추이</h3>
             <p class="admin-muted" id="trendHelp">오늘은 시간별, 그 밖은 날짜별 · 막대에 마우스를 올리거나 터치하면 수치가 보입니다. 키보드는 Tab으로 이동하고 Esc로 닫습니다.</p>
             <div class="admin-trend" id="trendPlot">
               <div class="admin-trend-scroll" id="trendViewport">
@@ -161,40 +162,40 @@
               </div>
             </div>
           </article>
-          <article class="admin-panel"><h3>접속 기기</h3><p class="admin-muted">기기별 방문자</p><div id="devices"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">접속 기기</h3><p class="admin-muted">기기별 방문자</p><div id="devices"></div></article>
         </div>
         <div class="admin-grid admin-grid--stack">
-          <article class="admin-panel"><h3>많이 읽은 페이지</h3><p class="admin-muted">페이지 경로별 조회수와 1인 평균 체류</p><div id="topPages"></div></article>
-          <article class="admin-panel"><h3>섹션별 체류</h3><p class="admin-muted">메뉴로 들어오거나 3초 넘게 머문 섹션을 셉니다 · 2분 넘게 조작이 없으면 시간을 더하지 않습니다</p><div id="sections"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">많이 읽은 페이지</h3><p class="admin-muted">페이지 경로별 조회수와 1인 평균 체류</p><div id="topPages"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">섹션별 체류</h3><p class="admin-muted">메뉴로 들어오거나 3초 넘게 머문 섹션을 셉니다 · 2분 넘게 조작이 없으면 시간을 더하지 않습니다</p><div id="sections"></div></article>
         </div>
         <p class="admin-muted">화면이 열려 있을 때 5분마다 갱신합니다. 체류 시간은 GA4 참여 시간(화면이 앞에 있던 시간) 기준입니다.</p>
       </section>
 
       <section class="admin-section" aria-labelledby="readerTitle">
-        <div class="admin-section-head"><div><p class="admin-eyebrow">읽기 행동 · 선택한 기간</p><h2 id="readerTitle">독자는 어떻게 읽고 있나요</h2></div></div>
+        <div class="admin-section-head kms-section-head"><div><p class="admin-eyebrow">읽기 행동 · 선택한 기간</p><h2 id="readerTitle">독자는 어떻게 읽고 있나요</h2></div></div>
         <p class="admin-muted">원문·검색어 같은 내용은 수집하지 않고 횟수만 셉니다.</p>
         <div class="admin-grid">
-          <article class="admin-panel"><h3>끝까지 읽고 원문으로 갔나요</h3><p class="admin-muted">고정 페이지별 조회 중 페이지 끝까지 내려간 비율과 원문 기사를 연 비율입니다.</p><div class="admin-table-scroll" id="pageDepth" tabindex="0" role="region" aria-label="페이지별 끝까지 읽은 비율과 원문 이동"></div></article>
-          <article class="admin-panel"><h3>언제 읽나요</h3><p class="admin-muted">요일·4시간 단위 조회수 · GA4 속성 시간대 기준 · 진할수록 많이 읽음</p><div class="admin-table-scroll" id="heatmap" tabindex="0" role="region" aria-label="요일과 시간대별 조회수"></div></article>
-          <article class="admin-panel"><h3>어떤 기능을 쓰나요</h3><p class="admin-muted">메뉴·검색·빠른 이동·복습 문제처럼 독자가 직접 누른 기능의 횟수입니다.</p><div id="features"></div></article>
-          <article class="admin-panel"><h3>읽기·받아보기 행동</h3><p class="admin-muted">전체 지면의 법률면 이동과 RSS 열기·주소 복사를 확인합니다. 법률면 전체 이동에는 경로별 집계를 시작하기 전의 클릭도 포함됩니다.</p><div id="readerActions"></div></article>
-          <article class="admin-panel"><h3>1면에서 법률면으로</h3><p id="lawEditionRate"></p><p class="admin-muted">‘기사와 판례’ 제목이 절반 이상 보였거나 법률 링크·검색을 사용한 지면 중, 이 코너에서 자료실이나 입법 캘린더를 연 비율입니다. 노출과 첫 진입은 지면당 한 번 셉니다.</p><div id="lawEntryActions"></div><p class="admin-muted">경로별 행은 실제 클릭·검색 제출 횟수입니다. 공식 판결문은 외부로 바로 가므로 따로 셉니다. 검색어와 개인 보관 내역은 이 집계에 포함하지 않습니다.</p></article>
-          <article class="admin-panel"><h3>정치 질문을 읽고 연 자료</h3><p class="admin-muted">질문별로 근거 원문·용어 풀이·입법 캘린더를 연 횟수입니다. 같은 독자의 반복 클릭을 포함합니다. GA4 기간에서 28일을 선택하면 최근 4주를 살펴볼 수 있습니다. — 표시는 일부 집계가 생략되어 횟수를 확인할 수 없는 경우입니다.</p><div id="pilotActions" class="admin-table-scroll" tabindex="0" role="region" aria-label="질문별 자료 열기 횟수"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">끝까지 읽고 원문으로 갔나요</h3><p class="admin-muted">고정 페이지별 조회 중 페이지 끝까지 내려간 비율과 원문 기사를 연 비율입니다.</p><div class="admin-table-scroll" id="pageDepth" tabindex="0" role="region" aria-label="페이지별 끝까지 읽은 비율과 원문 이동"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">언제 읽나요</h3><p class="admin-muted">요일·4시간 단위 조회수 · GA4 속성 시간대 기준 · 진할수록 많이 읽음</p><div class="admin-table-scroll" id="heatmap" tabindex="0" role="region" aria-label="요일과 시간대별 조회수"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">어떤 기능을 쓰나요</h3><p class="admin-muted">메뉴·검색·빠른 이동·복습 문제처럼 독자가 직접 누른 기능의 횟수입니다.</p><div id="features"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">읽기·받아보기 행동</h3><p class="admin-muted">전체 지면의 법률면 이동과 RSS 열기·주소 복사를 확인합니다. 법률면 전체 이동에는 경로별 집계를 시작하기 전의 클릭도 포함됩니다.</p><div id="readerActions"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">1면에서 법률면으로</h3><p id="lawEditionRate"></p><p class="admin-muted">‘기사와 판례’ 제목이 절반 이상 보였거나 법률 링크·검색을 사용한 지면 중, 이 코너에서 자료실이나 입법 캘린더를 연 비율입니다. 노출과 첫 진입은 지면당 한 번 셉니다.</p><div id="lawEntryActions"></div><p class="admin-muted">경로별 행은 실제 클릭·검색 제출 횟수입니다. 공식 판결문은 외부로 바로 가므로 따로 셉니다. 검색어와 개인 보관 내역은 이 집계에 포함하지 않습니다.</p></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">정치 질문을 읽고 연 자료</h3><p class="admin-muted">질문별로 근거 원문·용어 풀이·입법 캘린더를 연 횟수입니다. 같은 독자의 반복 클릭을 포함합니다. GA4 기간에서 28일을 선택하면 최근 4주를 살펴볼 수 있습니다. — 표시는 일부 집계가 생략되어 횟수를 확인할 수 없는 경우입니다.</p><div id="pilotActions" class="admin-table-scroll" tabindex="0" role="region" aria-label="질문별 자료 열기 횟수"></div></article>
         </div>
         <div class="admin-grid">
-          <article class="admin-panel"><h3>실제 독자 화면의 속도</h3><p class="admin-muted">독자 브라우저가 보낸 LCP·INP·CLS를 Google 기준(좋음·개선 필요·나쁨)으로 나눈 횟수입니다.</p><div id="vitals"></div></article>
-          <article class="admin-panel"><h3>지면 불러오기 상태</h3><p class="admin-muted">첫 화면이 기사 자료를 읽는 데 성공한 횟수와 실패한 횟수입니다.</p><p id="loadHealth" class="admin-health">—</p></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">실제 독자 화면의 속도</h3><p class="admin-muted">독자 브라우저가 보낸 LCP·INP·CLS를 Google 기준(좋음·개선 필요·나쁨)으로 나눈 횟수입니다.</p><div id="vitals"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">지면 불러오기 상태</h3><p class="admin-muted">첫 화면이 기사 자료를 읽는 데 성공한 횟수와 실패한 횟수입니다.</p><p id="loadHealth" class="admin-health">—</p></article>
         </div>
       </section>
     </div>
 
     <section class="admin-section" aria-labelledby="searchTitle">
-      <div class="admin-section-head"><div><p class="admin-eyebrow">Google 검색 실적 · 별도 연결</p><h2 id="searchTitle">검색에서 발견되고 있나요</h2></div><span class="kj-badge kj-badge--muted" id="searchState">연결 전</span></div>
+      <div class="admin-section-head kms-section-head"><div><p class="admin-eyebrow">Google 검색 실적 · 별도 연결</p><h2 id="searchTitle">검색에서 발견되고 있나요</h2></div><span class="kms-tag" id="searchState">연결 전</span></div>
       <p class="admin-muted" id="searchMessage" role="status">Search Console 조회 권한이 있는 계정으로 연결하면 검색어·페이지별 노출과 클릭, Google의 색인 기록을 확인할 수 있습니다. GA4와 별도로 읽기 권한을 요청합니다.</p>
-      <div class="admin-actions"><button class="kj-btn kj-btn--primary" id="searchConnect" type="button" disabled>Google 검색 연결</button><button class="kj-btn kj-btn--secondary" id="searchRefresh" type="button" disabled>검색 새로고침</button><button class="kj-btn kj-btn--secondary" id="searchDisconnect" type="button" hidden disabled>Google 연결 해제</button><a id="searchConsoleLink" href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fkorea-jogan.com%2F" target="_blank" rel="noopener">Search Console 열기 ↗</a></div>
+      <div class="admin-actions"><button class="kms-btn" id="searchConnect" type="button" disabled>Google 검색 연결</button><button class="kms-btn kms-btn--secondary" id="searchRefresh" type="button" disabled>검색 새로고침</button><button class="kms-btn kms-btn--secondary" id="searchDisconnect" type="button" hidden disabled>Google 연결 해제</button><a id="searchConsoleLink" href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fkorea-jogan.com%2F" target="_blank" rel="noopener">Search Console 열기 ↗</a></div>
       <div class="admin-actions admin-search-filters">
-        <label class="admin-period" for="searchDays">검색 기간 <select id="searchDays"><option value="7">7일 · 3일 전까지</option><option value="28" selected>28일 · 3일 전까지</option></select></label>
-        <label class="admin-period" for="searchCountry">국가 <select id="searchCountry"><option value="all">전체 국가</option><option value="kor">대한민국</option></select></label>
+        <label class="admin-period" for="searchDays">검색 기간 <select class="kms-input kms-input--select" id="searchDays"><option value="7">7일 · 3일 전까지</option><option value="28" selected>28일 · 3일 전까지</option></select></label>
+        <label class="admin-period" for="searchCountry">국가 <select class="kms-input kms-input--select" id="searchCountry"><option value="all">전체 국가</option><option value="kor">대한민국</option></select></label>
       </div>
       <p class="admin-error" id="searchError" role="status"></p>
       <div id="searchData" hidden>
@@ -202,17 +203,17 @@
         <div class="admin-summary"><div class="admin-stat"><span>검색 클릭</span><strong id="searchClicks">—</strong></div><div class="admin-stat"><span>검색 노출</span><strong id="searchImpressions">—</strong></div><div class="admin-stat"><span>클릭률</span><strong id="searchCtr">—</strong></div><div class="admin-stat"><span>평균 게재순위</span><strong id="searchPosition">—</strong></div></div>
         <p class="admin-muted" id="searchTableHelp">좁은 화면에서는 표를 좌우로 움직여 클릭·노출 수치를 확인하세요.</p>
         <div class="admin-grid admin-grid--search">
-          <article class="admin-panel"><h3>어떤 검색어로 발견됐나요</h3><p class="admin-muted">클릭 기준 상위 10개 · 이름이 생략된 검색어는 표에 포함되지 않을 수 있습니다.</p><div class="admin-table-scroll admin-table-scroll--search" id="searchQueries" tabindex="0" role="region" aria-label="검색어별 실적 표" aria-describedby="searchTableHelp"></div></article>
-          <article class="admin-panel"><h3>어떤 페이지가 검색됐나요</h3><p class="admin-muted">클릭 기준 상위 10개 · 표의 행을 더해 전체 요약으로 사용하지 않습니다.</p><div class="admin-table-scroll admin-table-scroll--search" id="searchPages" tabindex="0" role="region" aria-label="검색 페이지별 실적 표" aria-describedby="searchTableHelp"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">어떤 검색어로 발견됐나요</h3><p class="admin-muted">클릭 기준 상위 10개 · 이름이 생략된 검색어는 표에 포함되지 않을 수 있습니다.</p><div class="admin-table-scroll admin-table-scroll--search" id="searchQueries" tabindex="0" role="region" aria-label="검색어별 실적 표" aria-describedby="searchTableHelp"></div></article>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">어떤 페이지가 검색됐나요</h3><p class="admin-muted">클릭 기준 상위 10개 · 표의 행을 더해 전체 요약으로 사용하지 않습니다.</p><div class="admin-table-scroll admin-table-scroll--search" id="searchPages" tabindex="0" role="region" aria-label="검색 페이지별 실적 표" aria-describedby="searchTableHelp"></div></article>
         </div>
         <div class="admin-grid">
-          <article class="admin-panel"><h3>4주 실험 · 어떤 정치 질문이 검색에서 읽혔나요</h3><p class="admin-muted">선택한 기간·국가에서 세 질문의 노출과 클릭을 집계합니다. 매체명(대한민국 조간·코리아 조간·Korea Jogan)과 코너명(오늘 정치 한 장)을 포함하는 검색어, Google이 익명 처리한 검색어는 빠집니다. 0은 이 조건에서 보고된 실적이 없다는 뜻입니다.</p><div class="admin-table-scroll" id="searchPilot" tabindex="0" role="region" aria-label="비브랜드 검색의 질문별 노출과 클릭"></div></article>
-          <article class="admin-panel">
-            <h3>대표 페이지의 Google 색인 기록</h3>
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">4주 실험 · 어떤 정치 질문이 검색에서 읽혔나요</h3><p class="admin-muted">선택한 기간·국가에서 세 질문의 노출과 클릭을 집계합니다. 매체명(대한민국 조간·코리아 조간·Korea Jogan)과 코너명(오늘 정치 한 장)을 포함하는 검색어, Google이 익명 처리한 검색어는 빠집니다. 0은 이 조건에서 보고된 실적이 없다는 뜻입니다.</p><div class="admin-table-scroll" id="searchPilot" tabindex="0" role="region" aria-label="비브랜드 검색의 질문별 노출과 클릭"></div></article>
+          <article class="kms-panel admin-panel">
+            <h3 class="kms-panel__title">대표 페이지의 Google 색인 기록</h3>
             <p class="admin-muted">Google에 기록된 수집·대표 주소 상태를 읽습니다. 현재 페이지를 새로 수집하거나 검색 등록을 요청하는 기능은 아닙니다.</p>
-            <div class="admin-field">
+            <div class="admin-field kms-field">
               <label for="searchTarget">확인할 페이지</label>
-              <select id="searchTarget">
+              <select class="kms-input kms-input--select" id="searchTarget">
                 <option value="https://korea-jogan.com/">첫 화면</option>
                 <option value="https://korea-jogan.com/politics/">오늘 정치 한 장 질문 목록</option>
                 <optgroup id="searchQuestions" label="정치 질문 해설"></optgroup>
@@ -224,61 +225,61 @@
                 <option value="https://korea-jogan.com/indicators/usd-krw/">원·달러 환율 기록</option>
               </select>
             </div>
-            <button class="kj-btn kj-btn--secondary admin-search-inspect" id="searchInspect" type="button" disabled>Google 색인 기록 조회</button>
+            <button class="kms-btn kms-btn--secondary admin-search-inspect" id="searchInspect" type="button" disabled>Google 색인 기록 조회</button>
             <p class="admin-muted" id="searchInspectMessage" role="status"></p><dl class="admin-inspect-data" id="searchInspectData"></dl>
           </article>
         </div>
         <p class="admin-muted" id="searchSitemap"></p>
       </div>
-      <details class="admin-setup"><summary>검색 연결에 필요한 설정</summary><p>기존 OAuth 클라이언트를 사용하며 Google Cloud에서 <a href="https://console.cloud.google.com/apis/library/searchconsole.googleapis.com" target="_blank" rel="noopener">Search Console API</a>를 사용 설정해야 합니다. 해당 Google 계정에도 korea-jogan.com 속성의 조회 권한이 필요합니다. Google 연결 해제는 이 화면의 검색·GA4 연결을 모두 정리합니다.</p><p>검색은 미국 태평양 시간과 Google 확정 자료를 사용하고 처리 지연을 고려해 3일 전까지 조회합니다. GA4의 하루 수치와 직접 일치시키지 않습니다. 노출이나 클릭이 0건이라는 이유만으로 색인이 안 됐다고 판단하지 않습니다.</p></details>
+      <details class="admin-setup kms-panel kms-panel--sunken"><summary>검색 연결에 필요한 설정</summary><p>기존 OAuth 클라이언트를 사용하며 Google Cloud에서 <a href="https://console.cloud.google.com/apis/library/searchconsole.googleapis.com" target="_blank" rel="noopener">Search Console API</a>를 사용 설정해야 합니다. 해당 Google 계정에도 korea-jogan.com 속성의 조회 권한이 필요합니다. Google 연결 해제는 이 화면의 검색·GA4 연결을 모두 정리합니다.</p><p>검색은 미국 태평양 시간과 Google 확정 자료를 사용하고 처리 지연을 고려해 3일 전까지 조회합니다. GA4의 하루 수치와 직접 일치시키지 않습니다. 노출이나 클릭이 0건이라는 이유만으로 색인이 안 됐다고 판단하지 않습니다.</p></details>
     </section>
 
     <section class="admin-section" aria-labelledby="publishTitle">
-      <div class="admin-section-head"><div><p class="admin-eyebrow">운영 · 공개 자료 기준</p><h2 id="publishTitle">발행 현황</h2></div><a href="https://github.com/MinsangKwak/korea-jogan/actions">배포 기록 ↗</a></div>
+      <div class="admin-section-head kms-section-head"><div><p class="admin-eyebrow">운영 · 공개 자료 기준</p><h2 id="publishTitle">발행 현황</h2></div><a href="https://github.com/MinsangKwak/korea-jogan/actions">배포 기록 ↗</a></div>
       <p id="publishMessage" role="status">공개된 최신 호를 확인하고 있습니다.</p>
-      <dl class="admin-publish" id="publishData" hidden><div><dt>최신 호</dt><dd id="latestIssue">—</dd></div><div><dt>공개 호</dt><dd id="issueCount">—</dd></div><div><dt>확인 방식</dt><dd id="reviewMode">—</dd></div><div><dt>확인 기록 시각</dt><dd id="reviewTime">—</dd></div><div><dt>발행 경로</dt><dd id="publishRoute">—</dd></div><div><dt>최근 7일 공개</dt><dd id="publishWeek">—</dd></div><div><dt>마지막 배포</dt><dd id="deployTime">—</dd></div><div><dt>원문 링크 점검</dt><dd id="linkHealth">—</dd></div></dl>
-      <button type="button" class="kj-btn kj-btn--secondary" id="retryPublish" hidden>발행 현황 다시 확인</button>
+      <dl class="admin-publish kms-facts" id="publishData" hidden><div class="kms-facts__item"><dt class="kms-facts__term">최신 호</dt><dd class="kms-facts__value" id="latestIssue">—</dd></div><div class="kms-facts__item"><dt class="kms-facts__term">공개 호</dt><dd class="kms-facts__value" id="issueCount">—</dd></div><div class="kms-facts__item"><dt class="kms-facts__term">확인 방식</dt><dd class="kms-facts__value" id="reviewMode">—</dd></div><div class="kms-facts__item"><dt class="kms-facts__term">확인 기록 시각</dt><dd class="kms-facts__value" id="reviewTime">—</dd></div><div class="kms-facts__item"><dt class="kms-facts__term">발행 경로</dt><dd class="kms-facts__value" id="publishRoute">—</dd></div><div class="kms-facts__item"><dt class="kms-facts__term">최근 7일 공개</dt><dd class="kms-facts__value" id="publishWeek">—</dd></div><div class="kms-facts__item"><dt class="kms-facts__term">마지막 배포</dt><dd class="kms-facts__value" id="deployTime">—</dd></div><div class="kms-facts__item"><dt class="kms-facts__term">원문 링크 점검</dt><dd class="kms-facts__value" id="linkHealth">—</dd></div></dl>
+      <button type="button" class="kms-btn kms-btn--secondary" id="retryPublish" hidden>발행 현황 다시 확인</button>
       <div class="admin-inline-status"><p id="catalogStatus" role="status">기사 API의 최신 호를 확인하고 있습니다.</p><a href="https://korea-jogan-backend.vercel.app/api/docs/">Python 백엔드 API 조회</a></div>
-      <button type="button" class="kj-btn kj-btn--secondary" id="retryCatalog" hidden>기사 API 다시 확인</button>
+      <button type="button" class="kms-btn kms-btn--secondary" id="retryCatalog" hidden>기사 API 다시 확인</button>
       <p class="admin-muted">발행 데이터는 공개 자료입니다. 서버 가동률이나 사람의 원문 확인을 대신하는 지표는 아닙니다.</p>
     </section>
 
     <section class="admin-section legal-ops" aria-labelledby="lawStatusTitle">
-      <div class="admin-section-head"><div><p class="admin-eyebrow">운영 · 판례면 배포 자료 기준</p><h2 id="lawStatusTitle">판례 데이터</h2></div><a href="/law/calendar/">입법 캘린더 보기</a></div>
+      <div class="admin-section-head kms-section-head"><div><p class="admin-eyebrow">운영 · 판례면 배포 자료 기준</p><h2 id="lawStatusTitle">판례 데이터</h2></div><a href="/law/calendar/">입법 캘린더 보기</a></div>
       <p id="lawStatusMessage" role="status">수록 목록을 불러오는 중입니다.</p>
       <div class="admin-kpis" id="lawStats"></div>
       <p class="admin-muted" id="lawDates"></p>
       <details id="lawDetails" hidden><summary>분야별 건수와 파일 상태</summary>
-        <div class="ops-check"><p>검사를 누르면 현재 배포 파일을 내려받아 수록 목록의 SHA-256과 대조합니다.</p><button class="kj-btn kj-btn--secondary" id="verifyLaw" type="button">배포 파일 검사</button></div>
+        <div class="ops-check"><p>검사를 누르면 현재 배포 파일을 내려받아 수록 목록의 SHA-256과 대조합니다.</p><button class="kms-btn kms-btn--secondary" id="verifyLaw" type="button">배포 파일 검사</button></div>
         <p id="lawVerification" role="status"></p>
-        <table class="law-file-table"><caption class="admin-visually-hidden">판례 및 입법 파일별 수록 항목과 검사 결과</caption><thead><tr><th scope="col">자료</th><th scope="col">수록 항목</th><th scope="col">기준일</th><th scope="col">파일 상태</th></tr></thead><tbody id="lawFileRows"></tbody></table>
+        <table class="law-file-table kms-table"><caption class="admin-visually-hidden">판례 및 입법 파일별 수록 항목과 검사 결과</caption><thead><tr><th scope="col">자료</th><th scope="col">수록 항목</th><th scope="col">기준일</th><th scope="col">파일 상태</th></tr></thead><tbody id="lawFileRows"></tbody></table>
       </details>
-      <button class="kj-btn kj-btn--secondary" id="retryLaw" type="button" hidden>수록 목록 다시 불러오기</button>
+      <button class="kms-btn kms-btn--secondary" id="retryLaw" type="button" hidden>수록 목록 다시 불러오기</button>
       <p class="ops-sources"><a href="https://www.law.go.kr/precSc.do" rel="noreferrer">국가법령정보센터 판례</a> · <a href="https://opinion.lawmaking.go.kr/gcom/nsmLmSts/out" rel="noreferrer">국회입법현황</a> · <a href="https://gwanbo.go.kr/user/pblicteNoti/tomorrowOfctt.do" rel="noreferrer">전자관보 발행예고</a></p>
     </section>
 
     <section class="admin-section" aria-labelledby="favTitle" id="favSection">
-      <div class="admin-section-head"><div><p class="admin-eyebrow">운영 · 독자 즐겨찾기(카카오 로그인 표)</p><h2 id="favTitle">독자가 올린 이슈 추적 후보</h2></div><span class="kj-badge kj-badge--muted" id="favState">확인 중</span></div>
+      <div class="admin-section-head kms-section-head"><div><p class="admin-eyebrow">운영 · 독자 즐겨찾기(카카오 로그인 표)</p><h2 id="favTitle">독자가 올린 이슈 추적 후보</h2></div><span class="kms-tag" id="favState">확인 중</span></div>
       <p id="favMessage" role="status">즐겨찾기 관리자 연결을 확인하고 있습니다.</p>
       <div class="fav-admin" id="favAdmin" hidden>
-        <form class="fav-admin__rules" id="favRules" novalidate>
+        <form class="fav-admin__rules kms-panel kms-panel--sunken" id="favRules" novalidate>
           <h3>승격 기준</h3>
-          <div class="admin-field"><label for="favThreshold">기준 표 수</label><input id="favThreshold" type="number" min="1" max="100" step="1" required><small>로그인 사용자 표가 이 수에 닿으면 승인 대기 후보가 됩니다</small></div>
-          <div class="admin-field"><label for="favWindow">집계 기간</label><select id="favWindow"><option value="7">최근 7일</option><option value="14">최근 14일</option><option value="30">최근 30일</option></select></div>
-          <div class="admin-field"><label for="favCap">한 사람 하루 표 상한</label><input id="favCap" type="number" min="1" max="100" step="1" required><small>넘긴 표는 저장만 되고 집계에서 빠집니다</small></div>
-          <button class="kj-btn kj-btn--primary" type="submit">기준 저장</button>
+          <div class="admin-field kms-field"><label class="kms-field__label" for="favThreshold">기준 표 수</label><input class="kms-input" id="favThreshold" type="number" min="1" max="100" step="1" required><small class="kms-field__hint">로그인 사용자 표가 이 수에 닿으면 승인 대기 후보가 됩니다</small></div>
+          <div class="admin-field kms-field"><label class="kms-field__label" for="favWindow">집계 기간</label><select class="kms-input kms-input--select" id="favWindow"><option value="7">최근 7일</option><option value="14">최근 14일</option><option value="30">최근 30일</option></select></div>
+          <div class="admin-field kms-field"><label class="kms-field__label" for="favCap">한 사람 하루 표 상한</label><input class="kms-input" id="favCap" type="number" min="1" max="100" step="1" required><small class="kms-field__hint">넘긴 표는 저장만 되고 집계에서 빠집니다</small></div>
+          <button class="kms-btn" type="submit">기준 저장</button>
           <p class="admin-muted" id="favRulesStatus" role="status"></p>
         </form>
         <div class="fav-admin__list">
-          <h3>후보 목록 <span class="kj-badge kj-badge--muted" id="favReached"></span></h3>
-          <div class="fav-admin__scroll"><table><caption class="admin-visually-hidden">즐겨찾기 표를 받은 기사와 처리 상태</caption><thead><tr><th scope="col">기사</th><th scope="col">표</th><th scope="col">첫 표</th><th scope="col">상태</th><th scope="col">처리</th></tr></thead><tbody id="favRows"></tbody></table></div>
+          <h3>후보 목록 <span class="kms-tag" id="favReached"></span></h3>
+          <div class="fav-admin__scroll kms-table-wrap"><table class="kms-table"><caption class="admin-visually-hidden">즐겨찾기 표를 받은 기사와 처리 상태</caption><thead><tr><th scope="col">기사</th><th scope="col">표</th><th scope="col">첫 표</th><th scope="col">상태</th><th scope="col">처리</th></tr></thead><tbody id="favRows"></tbody></table></div>
           <p class="admin-muted">"새 추적으로"는 다음 일일 초안에서 추적 카드 초안을 만들 후보로 표시하고, "기존 추적에 합치기"는 고른 추적의 관련 기사로 붙일 후보로 표시합니다. 공개는 06시 발행 때입니다. 숫자는 가입 24시간 안의 표와 하루 상한을 넘긴 표를 뺀 값입니다.</p>
-          <h3 class="fav-admin__sub">회원별 즐겨찾기 <span class="kj-badge kj-badge--muted" id="favMemberCount"></span></h3>
-          <div class="fav-admin__scroll"><table class="fav-admin__members"><caption class="admin-visually-hidden">로그인한 회원과 회원마다 즐겨찾기한 기사</caption><thead><tr><th scope="col">회원</th><th scope="col">가입</th><th scope="col">표</th><th scope="col">즐겨찾기한 기사</th></tr></thead><tbody id="favMembers"></tbody></table></div>
+          <h3 class="fav-admin__sub">회원별 즐겨찾기 <span class="kms-tag" id="favMemberCount"></span></h3>
+          <div class="fav-admin__scroll kms-table-wrap"><table class="kms-table fav-admin__members"><caption class="admin-visually-hidden">로그인한 회원과 회원마다 즐겨찾기한 기사</caption><thead><tr><th scope="col">회원</th><th scope="col">가입</th><th scope="col">표</th><th scope="col">즐겨찾기한 기사</th></tr></thead><tbody id="favMembers"></tbody></table></div>
           <p class="admin-muted">닉네임은 로그인할 때마다 카카오 동의 값으로 바뀝니다. 탈퇴한 회원은 표와 함께 바로 사라집니다.</p>
         </div>
       </div>
-      <div class="fav-admin__login" id="favLogin" hidden><button class="kj-btn kj-btn--secondary" type="button" id="favLoginBtn">카카오로 로그인</button></div>
+      <div class="fav-admin__login" id="favLogin" hidden><button class="kms-btn kms-btn--secondary" type="button" id="favLoginBtn">카카오로 로그인</button></div>
     </section>
 
     <section class="admin-section" aria-labelledby="campaignToolsTitle">
@@ -287,19 +288,19 @@
       <p class="admin-muted">주제와 게시할 채널을 고르면 질문형 제목·핵심 3줄·추적 링크가 함께 만들어집니다. 같은 실험은 캠페인 이름을 유지하고 글 구분으로 소개 문구를 나눠 비교하세요.</p>
       <form id="campaignForm" novalidate>
         <div class="admin-field-grid">
-          <div class="admin-field"><label for="campaignTopic">소개할 주제</label><select id="campaignTopic"><option value="muan">무안공항 참사 진행 기록</option><option value="exchange">원·달러 환율의 기준일·출처</option><option value="daily">대한민국 조간 전체 소개</option><option value="it">IT 브리핑 날짜별 모아보기</option></select></div>
-          <div class="admin-field"><label for="campaignChannel">게시할 채널</label><select id="campaignChannel"><option value="naver_cafe">네이버 카페</option><option value="threads">Threads</option><option value="kakao">카카오 공유</option><option value="blog">블로그</option><option value="newsletter">뉴스레터</option></select></div>
-          <div class="admin-field"><label for="campaignName">캠페인 이름</label><input id="campaignName" type="text" autocomplete="off" spellcheck="false" maxlength="64" required aria-describedby="campaignHelp campaignError"></div>
-          <div class="admin-field"><label for="campaignContent">글 구분</label><input id="campaignContent" type="text" value="timeline_a" autocomplete="off" spellcheck="false" maxlength="64" required aria-describedby="campaignHelp campaignError"></div>
+          <div class="admin-field kms-field"><label class="kms-field__label" for="campaignTopic">소개할 주제</label><select class="kms-input kms-input--select" id="campaignTopic"><option value="muan">무안공항 참사 진행 기록</option><option value="exchange">원·달러 환율의 기준일·출처</option><option value="daily">대한민국 조간 전체 소개</option><option value="it">IT 브리핑 날짜별 모아보기</option></select></div>
+          <div class="admin-field kms-field"><label class="kms-field__label" for="campaignChannel">게시할 채널</label><select class="kms-input kms-input--select" id="campaignChannel"><option value="naver_cafe">네이버 카페</option><option value="threads">Threads</option><option value="kakao">카카오 공유</option><option value="blog">블로그</option><option value="newsletter">뉴스레터</option></select></div>
+          <div class="admin-field kms-field"><label class="kms-field__label" for="campaignName">캠페인 이름</label><input class="kms-input" id="campaignName" type="text" autocomplete="off" spellcheck="false" maxlength="64" required aria-describedby="campaignHelp campaignError"></div>
+          <div class="admin-field kms-field"><label class="kms-field__label" for="campaignContent">글 구분</label><input class="kms-input" id="campaignContent" type="text" value="timeline_a" autocomplete="off" spellcheck="false" maxlength="64" required aria-describedby="campaignHelp campaignError"></div>
         </div>
         <p class="admin-muted" id="campaignHelp">영문 소문자·숫자·밑줄·하이픈으로 64자 이내 입력합니다. 영문 소문자나 숫자로 시작하세요. 예: 202611_readership / timeline_a</p>
         <p class="admin-error" id="campaignError" role="alert"></p>
-        <button class="kj-btn kj-btn--secondary" type="submit">홍보 글과 링크 만들기</button>
+        <button class="kms-btn kms-btn--secondary" type="submit">홍보 글과 링크 만들기</button>
       </form>
       <div class="admin-campaign-output">
-        <div class="admin-field"><label for="campaignUrl">홍보용 링크</label><input id="campaignUrl" type="url" readonly></div>
-        <div class="admin-field"><label for="campaignDraft">게시용 초안</label><textarea id="campaignDraft" rows="8" readonly></textarea></div>
-        <div class="admin-actions"><button class="kj-btn kj-btn--primary" id="copyCampaignDraft" type="button" disabled>글과 링크 복사</button><button class="kj-btn kj-btn--secondary" id="copyCampaignLink" type="button" disabled>링크만 복사</button></div>
+        <div class="admin-field kms-field"><label class="kms-field__label" for="campaignUrl">홍보용 링크</label><input class="kms-input" id="campaignUrl" type="url" readonly></div>
+        <div class="admin-field kms-field"><label class="kms-field__label" for="campaignDraft">게시용 초안</label><textarea class="kms-input kms-input--area" id="campaignDraft" rows="8" readonly></textarea></div>
+        <div class="admin-actions"><button class="kms-btn" id="copyCampaignDraft" type="button" disabled>글과 링크 복사</button><button class="kms-btn kms-btn--secondary" id="copyCampaignLink" type="button" disabled>링크만 복사</button></div>
         <p class="admin-muted admin-copy-status" id="campaignStatus" role="status"></p>
       </div>
       <p class="admin-muted">게시할 채널의 운영 규칙에 맞게 소개하세요. 추적 링크는 외부 소개에 사용하며, 신문 안의 메뉴·내부 링크에는 붙이지 않습니다. 게시 후 GA4의 캠페인·소스/매체에서 실제 유입을 비교할 수 있습니다.</p>

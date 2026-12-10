@@ -12,7 +12,8 @@
   --glass-shine: inset 0 1px 0 color-mix(in srgb, #fff 60%, transparent), inset 0 -1px 0 color-mix(in srgb, #fff 12%, transparent), 0 10px 30px rgb(10 30 60 / .10);
   --glass-edge: 1px solid color-mix(in srgb, #fff 45%, var(--color-border));
   --material-control-border: 1px solid var(--color-edge); --fill-strength: 100%;
-  --radius-control: 4px; --radius-box: 0; --radius-panel: 0; --radius-pill: 999px;
+  --radius-control: 6px; --radius-box: 10px; --radius-panel: 12px; --radius-pill: 999px;
+  --mark-size: .42em; --mark-radius: .14em; --mark-color: var(--color-brand);
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Jogan Korean", sans-serif;
   --shadow-float: 0 24px 48px #0d173329;
   --color-brand: #0f4c81; --color-brand-strong: #0b3a63; --color-brand-subtle: #e6eef6; --color-brand-text: #0f4c81;
@@ -58,10 +59,10 @@
   backdrop-filter: var(--material-bar-filter); -webkit-backdrop-filter: var(--material-bar-filter);
 }
 .kms-brand { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap); font-size: 20px; font-weight: 800; letter-spacing: -.03em; color: var(--color-text); text-decoration: none; white-space: nowrap; }
-.kms-section-head h2::before {
-  content: ""; display: inline-block; flex: none; width: .62em; aspect-ratio: .866;
-  background: conic-gradient(from -60deg, var(--color-brand) 0 120deg, color-mix(in srgb, var(--color-brand) 70%, black) 0 240deg, color-mix(in srgb, var(--color-brand) 55%, white) 0);
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+/* 제목 앞 표식: 디자인 가이드 목차 점과 같은 둥근 네모(주색). 옛 정육면체 무늬 대신 모든 지면이 이 모양을 쓴다 */
+.kms-section-head h2::before, .kms-eyebrow::before {
+  content: ""; display: inline-block; flex: none; width: var(--mark-size); height: var(--mark-size); aspect-ratio: 1;
+  background: var(--mark-color); border-radius: var(--mark-radius); clip-path: none;
 }
 .kms-brand img { width: 1.2em; height: 1.2em; }
 .kms-header__nav { margin-inline-start: auto; }
@@ -110,12 +111,13 @@
 .kms-subnav { flex: 0 0 calc(100% + var(--space-4) + var(--space-2)); order: 10; position: relative; display: flex; align-items: center; gap: var(--space-3); min-width: 0; margin-inline-start: calc(-1 * var(--space-4)); padding: var(--space-2) var(--space-4); border-top: 1px solid var(--color-border); }
 /* 칩은 오른쪽 끝. 왼쪽 빈자리는 지면마다 쓴다(첫 화면은 오늘 꼭 볼 소식) */
 .kms-subnav ul { display: flex; flex: 0 1 auto; gap: var(--space-2); min-width: 0; margin: 0 0 0 auto; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
+/* 오른쪽 기록 링크는 윗줄 메뉴와 같은 디자인 가이드 내비 링크(둥근 모서리, 지금 지면은 옅은 파랑) */
 .kms-subnav > ul a {
-  display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-4); border-radius: var(--radius-pill); white-space: nowrap;
-  font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); text-decoration: none; background: var(--color-sunken); transition: var(--transition-control);
+  display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-3); border-radius: var(--radius-control); white-space: nowrap;
+  font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); text-decoration: none; background: transparent; transition: var(--transition-control);
 }
-.kms-subnav > ul a:hover { color: var(--color-text); background: var(--color-brand-subtle); }
-.kms-subnav > ul a[aria-current] { color: var(--color-on-brand); background: var(--color-brand); font-weight: 700; }
+.kms-subnav > ul a:hover { color: var(--color-text); background: var(--color-sunken); }
+.kms-subnav > ul a[aria-current] { color: var(--color-brand-text); background: var(--color-brand-subtle); font-weight: 700; }
 .kms-subnav > ul a:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 @container (max-width: 400px) { .kms-subnav { flex-basis: calc(100% + var(--space-3) + var(--space-1)); margin-inline-start: calc(-1 * var(--space-3)); padding-inline: var(--space-3); } }
 /* 둘째 줄 왼쪽: 지면 안 구역 이동 칩(site.js가 옮긴다). 지금 구역은 파랑 테두리와 옅은 파랑 바탕 */
@@ -125,13 +127,15 @@
 .kms-subnav > .kms-dock { position: static; top: auto; z-index: auto; display: flex; flex: 1 1 auto; width: auto; min-width: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; clip-path: none; }
 .kms-dock .topic-tabs__list, .kms-dock.law-tabs { display: flex; flex: 1 1 auto; gap: var(--space-2); width: auto; min-width: 0; margin: -2px 0; padding: 2px; border: 0; overflow-x: auto; scrollbar-width: none; }
 .kms-dock .topic-tabs__list::-webkit-scrollbar, .kms-dock.law-tabs::-webkit-scrollbar { display: none; }
+/* 왼쪽 지면 안 구역 이동은 디자인 가이드 탭(글자 + 아래 파랑 밑줄)으로, 막대 아래 테두리에 붙는다 */
+.kms-subnav:has(> .kms-dock) { padding-block: 0; }
 .kms-subnav .kms-dock a {
-  flex: none; display: inline-flex; align-items: center; gap: var(--space-2); min-height: 36px; min-width: 0; margin: 0; padding: 0 var(--space-4);
+  flex: none; display: inline-flex; align-items: center; gap: var(--space-2); min-height: calc(36px + 2 * var(--space-2)); min-width: 0; margin: 0; padding: 0 var(--space-2);
   font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); text-decoration: none; white-space: nowrap;
-  background: transparent; border: 1px solid var(--color-border); border-radius: var(--radius-pill); box-shadow: none; transition: var(--transition-control);
+  background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0; box-shadow: none; transition: var(--transition-control);
 }
-.kms-subnav .kms-dock a:hover { color: var(--color-text); background: var(--color-sunken); border-color: var(--color-edge); }
-.kms-subnav .kms-dock a[aria-current] { color: var(--color-brand-text); background: var(--color-brand-subtle); border-color: var(--color-brand-text); font-weight: 700; }
+.kms-subnav .kms-dock a:hover { color: var(--color-text); background: transparent; border-bottom-color: var(--color-edge); }
+.kms-subnav .kms-dock a[aria-current] { color: var(--color-brand-text); background: transparent; border-bottom-color: var(--color-brand-text); font-weight: 700; }
 .kms-dock small { padding: 0 6px; border-radius: var(--radius-pill); background: var(--color-sunken); font-size: var(--text-xs); color: var(--color-text-subtle); }
 .kms-dock a[aria-current] small { background: color-mix(in srgb, var(--color-brand) 25%, transparent); color: var(--color-brand-text); }
 /* 한국어·영어 세그먼트. 두 칸 모두 같은 폭이라 언어가 바뀌어도 머리 막대 배치가 그대로다 */

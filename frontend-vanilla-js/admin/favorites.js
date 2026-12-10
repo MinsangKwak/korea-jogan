@@ -15,7 +15,7 @@ function text(tag, value, className) {
 }
 
 function button(label, onClick, secondary = true) {
-  const element = text('button', label, 'kj-btn ' + (secondary ? 'kj-btn--secondary' : 'kj-btn--primary'));
+  const element = text('button', label, 'kms-btn kms-btn--small' + (secondary ? ' kms-btn--secondary' : ''));
   element.type = 'button';
   element.addEventListener('click', onClick);
   return element;
@@ -91,7 +91,7 @@ function render() {
     }
     const statusKey = item.status === 'pending' && item.count >= state.threshold ? 'reached' : item.status;
     const status = text('td', '');
-    status.append(text('span', STATUS[statusKey] + (item.tracker_id ? ` · ${item.tracker_id}` : ''), 'kj-badge ' + (statusKey === 'reached' ? 'kj-badge--hl' : 'kj-badge--muted')));
+    status.append(text('span', STATUS[statusKey] + (item.tracker_id ? ` · ${item.tracker_id}` : ''), 'kms-tag' + (statusKey === 'reached' ? ' kms-tag--brand' : '')));
     const act = document.createElement('td');
     act.append(actions(item));
     const votes = text('td', `${item.count}/${state.threshold}`);

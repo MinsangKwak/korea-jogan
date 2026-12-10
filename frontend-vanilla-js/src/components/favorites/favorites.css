@@ -1,11 +1,11 @@
 /* 독자 즐겨찾기(favorites.js): 별 단추, 기사 창 구역, 로그인 창, 후보 줄, 알림 띠 */
-/* 사이트 원칙대로 모서리는 모두 각지게 둔다(카카오 단추 포함, 2026-12-10 결정) */
+/* 모서리는 사이트 radius 토큰을 따른다(카카오 단추 포함) */
 
 /* 별 단추: 카드 전체 링크(::after) 위로 올린다 */
 .kms-fav {
   position: relative; z-index: 1; display: inline-flex; flex: none; align-items: center; gap: 4px; min-width: 2.75rem; min-height: 2.25rem; padding: 0 var(--space-2);
   font: inherit; font-size: var(--text-xs); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-text-muted);
-  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 0; cursor: pointer; transition: var(--transition-control);
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-control); cursor: pointer; transition: var(--transition-control);
 }
 .kms-fav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
 .kms-fav:empty { visibility: hidden; }
@@ -22,26 +22,25 @@
 
 /* 진행 막대 */
 .kms-fav-meter { display: grid; gap: 4px; }
-.kms-fav-meter__bar { height: 6px; overflow: hidden; background: var(--color-sunken); }
+.kms-fav-meter__bar { height: 6px; overflow: hidden; background: var(--color-sunken); border-radius: var(--radius-pill); }
 .kms-fav-meter__bar i { display: block; height: 100%; background: var(--color-brand); }
 .kms-fav-meter__txt { display: flex; justify-content: space-between; gap: var(--space-2); margin: 0; font-size: var(--text-xs); color: var(--color-text-muted); }
 .kms-fav-meter__txt b { color: var(--color-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* 기사 창 안 구역 */
-.kms-fav-panel { order: 5; display: grid; gap: var(--space-2); padding: var(--space-3); background: var(--color-sunken); border-left: 3px solid var(--color-brand); }
+.kms-fav-panel { order: 5; display: grid; gap: var(--space-2); padding: var(--space-3); background: var(--color-sunken); border-radius: var(--radius-box); }
 .kms-fav-panel[hidden] { display: none; }
 .kms-fav-panel__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
 .kms-fav-panel__note { margin: 0; font-size: var(--text-xs); line-height: 1.6; color: var(--color-text-muted); }
 .kms-btn--sm { min-height: 2.25rem; padding: 0 var(--space-3); font-size: var(--text-sm); }
 .kms-fav-tag--ok { color: var(--color-success); background: var(--color-success-subtle); }
 .kms-fav-tag--warn { color: var(--color-warning); background: var(--color-warning-subtle); }
-.kms-fav-panel .kms-tag, .kms-fav-cands .kms-tag, .kms-fav-login .kms-tag { border-radius: 0; }
 .kms-fav-link { all: unset; font-size: var(--text-sm); color: var(--color-text-muted); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .kms-fav-panel__note .kms-fav-link { font-size: inherit; }
 .kms-fav-link:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 
 /* 로그인 창 */
-.kms-fav-login { width: min(26rem, calc(100% - var(--space-8))); border-radius: 0; }
+.kms-fav-login { width: min(26rem, calc(100% - var(--space-8))); border-radius: var(--radius-panel); }
 .kms-fav-login__top { display: flex; align-items: center; justify-content: space-between; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--color-border); }
 .kms-fav-login__body { display: grid; gap: var(--space-3); padding: var(--space-4); }
 .kms-fav-login__body h2 { margin: 0; font-size: var(--text-lg); line-height: 1.4; }
@@ -49,9 +48,9 @@
 .kms-fav-login__body ul { display: grid; gap: 2px; margin: 0; padding-left: 1.1em; font-size: var(--text-sm); color: var(--color-text-muted); }
 .kms-fav-login__body .kms-fav-link { justify-self: center; }
 .kms-fav-login__fine { font-size: var(--text-xs) !important; }
-/* 로그인 제공자 단추: 여러 개가 세로로 쌓인다. 카카오는 노란색·검은 글자, 모서리만 사이트 원칙대로 각지게 */
+/* 로그인 제공자 단추: 여러 개가 세로로 쌓인다. 카카오는 노란색·검은 글자, 둥근 모서리(카카오 가이드 radius 12px) */
 .kms-fav-providers { display: grid; gap: var(--space-2); }
-.kms-fav-provider { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; min-height: 3rem; font: inherit; font-weight: 700; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-edge); border-radius: 0; cursor: pointer; }
+.kms-fav-provider { display: flex; align-items: center; justify-content: center; gap: var(--space-2); width: 100%; min-height: 3rem; font: inherit; font-weight: 700; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-edge); border-radius: 12px; cursor: pointer; }
 .kms-fav-provider svg { width: 18px; height: 18px; }
 .kms-fav-provider:hover { filter: brightness(.96); }
 .kms-fav-provider:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }

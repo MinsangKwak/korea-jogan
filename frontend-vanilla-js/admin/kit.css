@@ -1,0 +1,795 @@
+/* design-guide CSS 키트(dist/kit/components.css, 96c8478)에서 관리자 화면이 쓰는 부품만 옮김 */
+/* 키트 파일을 고치지 말고 design-guide에서 고친 뒤 다시 옮긴다: panel·section-heading·badge·button·text-field·table·table-of-contents·description-list·notice-box */
+/* 키트가 쓰는데 site.css에 없는 토큰 */
+:root { --space-0-5: .125rem; --duration-press: 90ms; --material-filter: none; --material-press: scale(.98); --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; --color-disabled-bg: #ececea; --color-disabled-text: #77776f; --color-on-danger: #fff; }
+:root[data-theme="dark"] { --color-disabled-bg: #1b3047; --color-disabled-text: #7b8aa1; }
+
+/* panel */
+.kms-panel {
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-6);
+  background: var(--material-bg);
+  border: var(--material-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--material-shadow);
+  backdrop-filter: var(--material-filter);
+  display: grid;
+}
+
+.kms-panel__head {
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  flex-wrap: wrap;
+  display: flex;
+}
+
+.kms-panel__title {
+  font-size: var(--text-lg);
+  letter-spacing: -.02em;
+  color: var(--color-text);
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.kms-panel__body {
+  min-width: 0;
+  color: var(--color-text-muted);
+}
+
+.kms-panel__body > :first-child {
+  margin-top: 0;
+}
+
+.kms-panel__body > :last-child {
+  margin-bottom: 0;
+}
+
+.kms-panel__foot {
+  padding-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+}
+
+.kms-panel--flush {
+  padding: 0;
+  overflow: hidden;
+}
+
+.kms-panel--sunken {
+  background: color-mix(in srgb, var(--color-sunken) var(--fill-strength), transparent);
+  border-radius: var(--radius-box);
+  box-shadow: none;
+  backdrop-filter: none;
+  border-color: #0000;
+}
+
+@media (forced-colors: active) {
+  .kms-panel {
+    border: 1px solid canvastext;
+  }
+}
+
+
+/* section-heading */
+.kms-section-head {
+  gap: var(--space-3);
+  max-width: var(--measure, 42rem);
+  display: grid;
+}
+
+.kms-section-head h2 {
+  align-items: center;
+  gap: var(--space-3);
+  letter-spacing: -.03em;
+  margin: 0;
+  font-size: clamp(1.6875rem, 1.2rem + 2vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.2;
+  display: flex;
+}
+
+.kms-section-head h2:before, .kms-eyebrow:before {
+  content: "";
+  aspect-ratio: .866;
+  background: conic-gradient(from -60deg,
+    var(--kms-mark-top, var(--color-brand)) 0 120deg,
+    var(--kms-mark-right, color-mix(in srgb, var(--color-brand) 70%, black)) 0 240deg,
+    var(--kms-mark-left, color-mix(in srgb, var(--color-brand) 55%, white)) 0);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  flex: none;
+  width: .62em;
+  display: inline-block;
+}
+
+.kms-section-head p {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.65;
+}
+
+.kms-eyebrow {
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.4;
+  display: inline-flex;
+}
+
+@media (forced-colors: active) {
+  .kms-section-head h2:before, .kms-eyebrow:before {
+    background: canvastext;
+  }
+}
+
+.kms-summary {
+  max-width: 40rem;
+  font-size: var(--text-lg);
+  letter-spacing: -.01em;
+  color: var(--color-text);
+  margin: 0;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+
+/* badge */
+.kms-tags {
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+}
+
+.kms-tag {
+  --badge-bg: var(--color-sunken);
+  --badge-text: var(--color-text-muted);
+  align-items: center;
+  gap: var(--space-1);
+  max-width: 100%;
+  padding: 2px var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--badge-text);
+  background: color-mix(in srgb, var(--badge-bg) var(--fill-strength), transparent);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--material-shadow);
+  backdrop-filter: var(--material-filter);
+  font-weight: 600;
+  line-height: 1.6;
+  display: inline-flex;
+}
+
+.kms-tag--dot:before {
+  content: "";
+  background: currentColor;
+  border-radius: 50%;
+  width: .4rem;
+  height: .4rem;
+}
+
+.kms-tag--brand {
+  --badge-bg: var(--color-brand-subtle);
+  --badge-text: var(--color-brand-text);
+}
+
+.kms-tag--success {
+  --badge-bg: var(--color-success-subtle);
+  --badge-text: var(--color-success);
+}
+
+.kms-tag--warning {
+  --badge-bg: var(--color-warning-subtle);
+  --badge-text: var(--color-warning);
+}
+
+.kms-tag--danger {
+  --badge-bg: var(--color-danger-subtle);
+  --badge-text: var(--color-danger);
+}
+
+.kms-tag--solid {
+  --badge-bg: var(--color-brand);
+  --badge-text: var(--color-on-brand);
+}
+
+.kms-count {
+  top: calc(var(--space-2) * -1);
+  min-width: 1.25rem;
+  padding: 0 var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-on-danger);
+  background: var(--color-danger);
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  line-height: 1.25rem;
+  position: absolute;
+  inset-inline-end: calc(var(--space-2) * -1);
+}
+
+
+/* button */
+.kms-btn {
+  --btn-bg: color-mix(in srgb, var(--color-brand) var(--fill-strength), transparent);
+  --btn-bg-hover: color-mix(in srgb, var(--color-brand-strong) var(--fill-strength), transparent);
+  --btn-text: var(--color-on-brand);
+  --btn-border: 1px solid var(--color-brand);
+  --btn-h: var(--tap);
+  --btn-px: var(--space-6);
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--btn-h);
+  padding: 0 var(--btn-px);
+  font-size: var(--text-base);
+  color: var(--btn-text);
+  background: var(--btn-bg);
+  border: var(--btn-border);
+  border-radius: var(--radius-control);
+  box-shadow: var(--material-shadow);
+  backdrop-filter: var(--material-filter);
+  transition: transform 90ms ease-out,
+    background var(--transition-fast);
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kms-btn:hover:not([aria-disabled="true"], :disabled) {
+    background: var(--btn-bg-hover);
+  }
+}
+
+.kms-btn:active:not([aria-disabled="true"], :disabled) {
+  transform: var(--material-press);
+}
+
+.kms-btn--secondary {
+  --btn-bg: var(--material-bg);
+  --btn-bg-hover: color-mix(in srgb, var(--color-sunken) var(--fill-strength), transparent);
+  --btn-text: var(--color-text);
+  --btn-border: var(--material-control-border);
+}
+
+.kms-btn--tertiary {
+  --btn-bg: color-mix(in srgb, var(--color-brand-subtle) var(--fill-strength), transparent);
+  --btn-bg-hover: color-mix(in srgb, var(--color-brand) 22%, transparent);
+  --btn-text: var(--color-text);
+  --btn-border: 1px solid transparent;
+}
+
+.kms-btn--outline {
+  --btn-bg: transparent;
+  --btn-bg-hover: var(--material-bg);
+  --btn-text: var(--color-text);
+  --btn-border: var(--material-control-border);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.kms-btn--danger {
+  --btn-bg: var(--material-bg);
+  --btn-bg-hover: var(--color-danger);
+  --btn-text: var(--color-danger);
+  --btn-border: 1px solid var(--color-danger);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kms-btn--danger:hover:not([aria-disabled="true"], :disabled) {
+    --btn-text: var(--color-on-danger);
+  }
+}
+
+.kms-btn--small {
+  --btn-h: 2.25rem;
+  --btn-px: var(--space-3);
+  font-size: var(--text-sm);
+}
+
+.kms-btn:is([aria-disabled="true"], :disabled) {
+  --btn-bg: var(--color-disabled-bg);
+  --btn-text: var(--color-disabled-text);
+  --btn-border: 1px solid transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.kms-spinner {
+  border: 2px solid;
+  border-inline-end-color: #0000;
+  border-radius: 50%;
+  width: 1em;
+  height: 1em;
+  animation: .7s linear infinite kms-spin;
+}
+
+@keyframes kms-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kms-spinner {
+    animation-duration: 2s;
+  }
+}
+
+
+/* text-field */
+.kms-field {
+  gap: var(--space-2);
+  min-width: 0;
+  display: grid;
+}
+
+.kms-field__label {
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.kms-field__hint, .kms-field__error {
+  font-size: var(--text-sm);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.kms-field__hint {
+  color: var(--color-text-muted);
+}
+
+.kms-field__error {
+  color: var(--color-danger);
+  font-weight: 600;
+}
+
+.kms-input {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  color: var(--color-text);
+  background: var(--material-bg);
+  border: var(--material-control-border);
+  border-radius: var(--radius-control);
+  box-shadow: var(--material-shadow);
+  backdrop-filter: var(--material-filter);
+  transition: border-color var(--transition-fast);
+}
+
+.kms-input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kms-input:hover:not(:disabled) {
+    border-color: var(--color-brand-text);
+  }
+}
+
+.kms-input:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.kms-input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.kms-input:disabled {
+  color: var(--color-disabled-text);
+  background: var(--color-disabled-bg);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.kms-input--area {
+  padding-block: var(--space-3);
+  border-radius: var(--radius-box);
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.kms-input--select {
+  appearance: none;
+  background-image: linear-gradient(45deg, #0000 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, #0000 50%);
+  background-repeat: no-repeat;
+  background-position: right calc(var(--space-4) + .375rem) center,
+    right var(--space-4) center;
+  background-size: .375rem .375rem;
+  padding-inline-end: var(--space-10);
+}
+
+[dir="rtl"] .kms-input--select {
+  background-position: left var(--space-4) center,
+    left calc(var(--space-4) + .375rem) center;
+}
+
+.kms-input--code {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kms-input {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .kms-input--select {
+    appearance: auto;
+    background-image: none;
+  }
+}
+
+
+/* table */
+.kms-table-wrap {
+  background: var(--material-bg);
+  border: var(--material-border);
+  border-radius: var(--radius-box);
+  width: 100%;
+  box-shadow: var(--material-shadow);
+  backdrop-filter: var(--material-filter);
+  overflow-x: auto;
+  container-type: inline-size;
+}
+
+.kms-table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: .9375rem;
+  line-height: 1.6;
+}
+
+.kms-table__caption {
+  padding: var(--space-3) var(--space-4);
+  text-align: start;
+  font-weight: 700;
+}
+
+.kms-table th, .kms-table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: start;
+  border-top: 1px solid var(--color-border);
+}
+
+.kms-table td {
+  color: var(--color-text-muted);
+}
+
+.kms-table thead th {
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  background: color-mix(in srgb, var(--color-sunken) var(--fill-strength), transparent);
+  font-weight: 600;
+}
+
+.kms-table tbody th {
+  font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kms-table tbody tr:hover > * {
+    background: color-mix(in srgb, var(--color-brand-subtle) var(--fill-strength), transparent);
+  }
+}
+
+.kms-table .kms-table__num {
+  color: var(--color-text);
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.kms-table__sort {
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+}
+
+.kms-table__arrow {
+  font-size: var(--text-xs);
+  opacity: .4;
+}
+
+[aria-sort="ascending"] .kms-table__arrow, [aria-sort="descending"] .kms-table__arrow {
+  color: var(--color-brand-text);
+  opacity: 1;
+}
+
+@container (width <= 30rem) {
+  .kms-table thead {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    position: absolute;
+    overflow: hidden;
+  }
+
+  .kms-table tbody, .kms-table tr, .kms-table th, .kms-table td {
+    display: block;
+  }
+
+  .kms-table tbody tr {
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .kms-table tbody th, .kms-table tbody td {
+    border: 0;
+    padding: 0;
+  }
+
+  .kms-table tbody td {
+    margin-top: var(--space-1);
+  }
+
+  .kms-table .kms-table__num {
+    text-align: start;
+  }
+
+  .kms-table td[data-label]:before {
+    content: attr(data-label);
+    font-size: var(--text-xs);
+    color: var(--color-text-subtle);
+    font-weight: 600;
+    display: block;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .kms-table tbody tr:hover > * {
+      background: none;
+    }
+  }
+}
+
+
+/* table-of-contents */
+.kms-toc {
+  font-size: .9375rem;
+}
+
+.kms-toc__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+  font-weight: 600;
+}
+
+.kms-toc__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kms-toc__link {
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px var(--space-2);
+  color: var(--color-text-muted);
+  border-radius: var(--radius-control);
+  transition: var(--transition-control);
+  line-height: 1.5;
+  text-decoration: none;
+  display: flex;
+}
+
+.kms-toc__link:before {
+  content: "";
+  background: var(--color-edge);
+  border-radius: 2px;
+  flex: none;
+  width: 6px;
+  height: 6px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .kms-toc__link:hover {
+    color: var(--color-text);
+    background: color-mix(in srgb, var(--color-sunken) var(--fill-strength), transparent);
+  }
+}
+
+.kms-toc__link[aria-current] {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.kms-toc__link[aria-current]:before {
+  background: var(--color-brand);
+}
+
+
+/* description-list */
+.kms-facts {
+  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+  margin: 0;
+  display: grid;
+}
+
+.kms-facts__item {
+  padding: var(--space-3) var(--space-4);
+  background: color-mix(in srgb, var(--color-sunken) var(--fill-strength), transparent);
+  border-radius: var(--radius-control);
+  align-content: start;
+  gap: 2px;
+  display: grid;
+}
+
+.kms-facts__term {
+  font-size: var(--text-sm);
+  color: var(--color-text-subtle);
+  font-weight: 600;
+}
+
+.kms-facts__value {
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+  margin: 0;
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.6;
+  display: flex;
+}
+
+.kms-facts__status {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.kms-facts--panel {
+  background: var(--material-bg);
+  border: var(--material-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--material-shadow);
+  backdrop-filter: var(--material-filter);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0;
+  overflow: hidden;
+}
+
+.kms-facts--panel .kms-facts__item {
+  gap: var(--space-2);
+  padding: var(--space-6);
+  box-shadow: 0 0 0 1px var(--color-border);
+  background: none;
+  border-radius: 0;
+}
+
+.kms-facts--panel .kms-facts__value {
+  font-size: clamp(var(--text-base), 4.6vw, var(--text-xl));
+  letter-spacing: -.015em;
+  font-weight: 700;
+}
+
+.kms-facts--rows {
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.kms-facts--rows .kms-facts__item {
+  gap: var(--space-1);
+  background: none;
+  border-radius: 0;
+  padding: 0;
+}
+
+.kms-facts--rows .kms-facts__term {
+  font-size: var(--text-xs);
+  letter-spacing: .025em;
+  text-transform: uppercase;
+}
+
+.kms-facts--rows .kms-facts__value {
+  font-size: var(--text-sm);
+  font-weight: 400;
+  display: block;
+}
+
+@media (width >= 40rem) {
+  .kms-facts--rows .kms-facts__item {
+    gap: var(--space-4);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  }
+
+  .kms-facts--rows .kms-facts__term {
+    padding-top: 2px;
+  }
+}
+
+
+/* notice-box */
+.kms-callout {
+  --tone: var(--color-brand);
+  --tone-bg: var(--color-brand-subtle);
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  background: color-mix(in srgb, var(--tone-bg) var(--fill-strength), transparent);
+  border-radius: var(--radius-box);
+  box-shadow: var(--material-shadow);
+  backdrop-filter: var(--material-filter);
+  display: flex;
+}
+
+.kms-callout--note {
+  --tone: var(--color-text-subtle);
+  --tone-bg: var(--color-sunken);
+}
+
+.kms-callout--success {
+  --tone: var(--color-success);
+  --tone-bg: var(--color-success-subtle);
+}
+
+.kms-callout--warning {
+  --tone: var(--color-warning);
+  --tone-bg: var(--color-warning-subtle);
+}
+
+.kms-callout--danger {
+  --tone: var(--color-danger);
+  --tone-bg: var(--color-danger-subtle);
+}
+
+.kms-callout__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: var(--text-xs);
+  color: var(--color-on-brand);
+  background: var(--tone);
+  border-radius: 50%;
+  flex: none;
+  place-items: center;
+  font-weight: 700;
+  display: grid;
+}
+
+.kms-callout__content {
+  flex: 1;
+}
+
+.kms-callout__title {
+  font-size: var(--text-base);
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.kms-callout__body {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: .9375rem;
+  line-height: 1.7;
+}
+
+.kms-callout__close {
+  color: var(--color-text-muted);
+  background: none;
+  border: 0;
+  align-self: flex-start;
+  padding: 0;
+}
+
+
