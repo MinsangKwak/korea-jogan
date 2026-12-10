@@ -1,6 +1,6 @@
 'use strict';
-// 독자 즐겨찾기: 기사 카드·기사 창·이슈 추적 띠의 별 단추, 로그인 창, 독자가 올린 후보 줄
-// 즐겨찾기는 카카오로 로그인한 사람만 할 수 있다(2026-12-10 결정). 비로그인으로 누르면 로그인 창을 열고, 돌아오면 그 표를 올린다
+// 독자 추적 요청: 기사 카드·기사 창·이슈 추적 띠의 깃발 단추, 로그인 창, 독자가 올린 후보 줄
+// 추적 요청은 카카오로 로그인한 사람만 할 수 있다(2026-12-10 결정). 비로그인으로 누르면 로그인 창을 열고, 돌아오면 그 표를 올린다
 // 숫자는 배포 때 만든 data/favorites.json(하루 1회)을 읽고, 이번에 누른 표만 화면에서 바로 더한다
 // 로그인 제공자는 PROVIDERS에 한 줄씩 둔다. 구글을 붙일 때는 Worker 설정 뒤 여기에 'google'을 더한다
 // API: backend-worker/src/worker.js (jogan-api.minsangkwak.com)
@@ -20,7 +20,7 @@
   };
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const metric = (name, label) => { if (typeof window.track === 'function') window.track(name, label); };
-  // 이슈 제보 깃발. 방문자가 적은 동안은 표 숫자를 화면에 띄우지 않는다(SHOW_COUNTS)
+  // 추적 요청 깃발. 방문자가 적은 동안은 표 숫자를 화면에 띄우지 않는다(SHOW_COUNTS)
   const FLAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-1.6 4L16 12H5"/></svg>';
   const SHOW_COUNTS = false;
   const LOGO = { kakao: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>' };
@@ -84,12 +84,29 @@
     const n = shown(key);
     button.setAttribute('aria-pressed', String(on));
     const tracker = key.startsWith('t:');
-    const what = tracker ? L('이 추적 따라보기', 'Follow this tracker') : L('이 기사를 이슈로 제보', 'Report this as an issue');
+    const what = tracker ? L('이 추적 따라보기', 'Follow this tracker') : L('이 기사 이슈 추적 요청', 'Request tracking for this story');
     button.setAttribute('aria-label', `${what}${SHOW_COUNTS ? ', ' + L(`${n}표`, `${n} votes`) : ''}${loggedIn() ? '' : L(' · 로그인 필요', ' · log-in required')}`);
-    const text = tracker ? '' : on ? L('제보함', 'Reported') : L('이슈 제보', 'Report');
+    const text = tracker ? '' : on ? L('요청함', 'Requested') : L('추적 요청', 'Track');
     button.innerHTML = '<span class="kms-fav__ring" aria-hidden="true"></span>' + FLAG + (text ? `<span class="kms-fav__txt">${text}</span>` : '') + (SHOW_COUNTS ? `<span>${n}</span>` : '');
   }
-  const paintAll = (root = document) => Promise.all([...root.querySelectorAll('.kms-fav')].map(paint)).then(paintPanel);
+  const paintAll = (root = document) => Promise.all([...root.querySelectorAll('.kms-fav')].map(paint)).then(() => { paintAccount(); return paintPanel(); });
+
+  // 로그인 상태는 이름 없이 설정 창의 작은 줄로만 보인다(2026-12-10 결정)
+  function paintAccount() {
+    const settings = document.getElementById('settings');
+    if (!settings) return;
+    let row = settings.querySelector('.settings__account');
+    if (!loggedIn()) { row?.remove(); return; }
+    if (row) return;
+    row = document.createElement('div');
+    row.className = 'settings__account';
+    row.innerHTML = `<button type="button" class="kms-fav-link" data-fav-signout>${L('로그아웃', 'Log out')}</button>`
+      + `<button type="button" class="kms-fav-link" data-fav-login>${L('내 기록 지우기', 'Delete my data')}</button>`;
+    row.addEventListener('click', (event) => {
+      if (event.target.closest('[data-fav-signout]')) { signOut(); toast(L('로그아웃했어요.', 'Logged out.')); }
+    });
+    settings.append(row);
+  }
 
   // 새로 그려진 카드(분야 거르기·지역 넘김)도 칠한다
   new MutationObserver((records) => {
@@ -138,7 +155,7 @@
     if (on) { state.mine.delete(key); state.delta.set(key, (state.delta.get(key) || 0) - 1); }
     else { state.mine.add(key); state.delta.set(key, (state.delta.get(key) || 0) + 1); }
     await paintAll();
-    // 제보할 때만 깃발이 흔들리고 둥근 물결이 퍼진다
+    // 요청할 때만 깃발이 흔들리고 둥근 물결이 퍼진다
     if (!on) for (const same of document.querySelectorAll('.kms-fav')) {
       if (same.dataset.favKey !== key) continue;
       same.classList.remove('is-pop'); void same.offsetWidth; same.classList.add('is-pop');
@@ -149,14 +166,14 @@
       else {
         const result = await api('POST', '/votes', item);
         toast(result.capped
-          ? L('오늘 제보 상한을 넘어 저장만 했어요. 내일부터 다시 셉니다.', 'Saved, but today’s report limit is reached. It will count from tomorrow.')
-          : L('제보했어요. 여러 독자가 제보한 기사는 이슈 추적 후보가 됩니다.', 'Reported. Stories many readers report become issue tracker candidates.'));
+          ? L('오늘 요청 상한을 넘어 저장만 했어요. 내일부터 다시 셉니다.', 'Saved, but today’s request limit is reached. It will count from tomorrow.')
+          : L('추적을 요청했어요. 여러 독자가 요청한 기사는 이슈 추적 후보가 됩니다.', 'Requested. Stories many readers request become issue tracker candidates.'));
       }
       metric(on ? 'favorite_remove' : 'favorite_vote', tracker ? 'tracker' : 'story');
     } catch {
       if (on) { state.mine.add(key); state.delta.set(key, (state.delta.get(key) || 0) + 1); }
       else { state.mine.delete(key); state.delta.set(key, (state.delta.get(key) || 0) - 1); }
-      toast(L('제보를 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.', 'Could not save the report. Please try again.'));
+      toast(L('요청을 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.', 'Could not save the request. Please try again.'));
       paintAll();
     }
   }
@@ -167,7 +184,7 @@
     if (event.target.closest('[data-fav-login]')) openLogin();
   }, true);
 
-  // 기사 창 안의 즐겨찾기 구역: home.js가 기사를 열 때 kj:article을 알린다
+  // 기사 창 안의 추적 요청 구역: home.js가 기사를 열 때 kj:article을 알린다
   let current = null;
   function meter(key) {
     if (!SHOW_COUNTS) return '';
@@ -181,15 +198,12 @@
     const panel = document.getElementById('artFav');
     if (!panel || !current) return;
     const key = await storyKey(current.url);
-    const mine = loggedIn() && state.mine.has(key);
     panel.hidden = false;
-    panel.innerHTML = `<div class="kms-fav-panel__row"><button type="button" class="kms-fav kms-fav--lg" data-fav-url="${esc(current.url)}" data-fav-title="${esc(current.title)}"></button>`
-      + (loggedIn()
-        ? (mine ? `<span class="kms-tag kms-fav-tag--ok">${L('내 제보 반영됨', 'Your report counted')}</span>` : '')
-        : `<button type="button" class="kms-btn kms-btn--sm" data-fav-login>${L('로그인하고 이슈 제보', 'Log in to report')}</button>`)
-      + `</div>${meter(key)}<p class="kms-fav-panel__note">${loggedIn()
-        ? L('제보는 하루 한 번 모아 이슈 추적 후보를 정합니다.', 'Reports are gathered once a day to pick issue tracker candidates.') + ` <button type="button" class="kms-fav-link" data-fav-login>${esc(state.profile.name || L('로그인 정보', 'Account'))}</button>`
-        : L('이슈 제보는 카카오로 로그인한 분만 할 수 있습니다. 한 사람이 기사마다 한 번, 여러 독자가 제보한 기사는 이슈 추적 후보가 됩니다.', 'Reporting needs a Kakao log-in. One report per person per story; stories many readers report become issue tracker candidates.')}</p>`;
+    // 기사 창 아래 구역: 요청 단추(디자인 가이드 외곽선 작은 단추) | 안내, 로그인 전이면 단추가 로그인 창을 연다
+    panel.innerHTML = `<button type="button" class="kms-fav kms-fav--btn kms-btn kms-btn--outline kms-btn--sm" data-fav-url="${esc(current.url)}" data-fav-title="${esc(current.title)}"></button>`
+      + `${meter(key)}<p class="kms-fav-panel__note">${loggedIn()
+        ? L('추적 요청은 하루 한 번 모아 이슈 추적 후보를 정합니다.', 'Requests are gathered once a day to pick issue tracker candidates.')
+        : L('추적 요청은 카카오로 로그인한 분만 할 수 있습니다. 한 사람이 기사마다 한 번, 여러 독자가 요청한 기사는 이슈 추적 후보가 됩니다.', 'Requesting needs a Kakao log-in. One request per person per story; stories many readers request become issue tracker candidates.')}</p>`;
     const button = panel.querySelector('.kms-fav');
     button.dataset.favKey = key;
     paint(button);
@@ -230,33 +244,25 @@
     });
     return box;
   }
-  // 로그인한 사람 표시: 사진을 동의했으면 사진, 아니면 이름 첫 글자
-  function avatar() {
-    const name = state.profile.name || '';
-    const letter = esc(Array.from(name)[0] || '?');
-    const image = /^https:\/\//.test(state.profile.image || '') ? state.profile.image : '';
-    return `<span class="kms-fav-avatar" aria-hidden="true">${image ? `<img src="${esc(image)}" alt="" width="40" height="40" referrerpolicy="no-referrer" data-letter="${letter}">` : letter}</span>`;
-  }
   function openLogin() {
     const box = dialog();
     const close = `<button class="kms-icon-btn" type="button" data-fav-close aria-label="${L('닫기', 'Close')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
     const providerName = (id) => (id === 'kakao' ? L('카카오', 'Kakao') : id === 'google' ? 'Google' : id);
     box.innerHTML = loggedIn()
       ? `<div class="kms-fav-login__top"><span class="kms-tag">${L('로그인됨', 'Logged in')}</span>${close}</div><div class="kms-fav-login__body">`
-        + `<div class="kms-fav-who">${avatar()}<div><h2 id="favDlgTitle">${esc(state.profile.name || L('이름 없음', 'No name'))}</h2>`
+        + `<div class="kms-fav-who"><div><h2 id="favDlgTitle">${L('내 계정', 'My account')}</h2>`
         + `<p>${L(`${providerName(state.profile.provider || 'kakao')} 계정으로 로그인됨 · 내 표 ${state.mine.size}개`, `Logged in with ${providerName(state.profile.provider || 'kakao')} · ${state.mine.size} votes`)}</p></div></div>`
-        + `<p>${L('표는 한 사람이 기사마다 한 번만 셉니다. 닉네임과 즐겨찾기 기록은 운영 관리에만 쓰고 공개하지 않으며, 사진은 저장하지 않습니다.', 'Each person counts once per story. Your nickname and votes are used only to run the site and never published. Your photo is not stored.')}</p>`
+        + `<p>${L('표는 한 사람이 기사마다 한 번만 셉니다. 닉네임과 추적 요청 기록은 운영 관리에만 쓰고 공개하지 않으며, 사진은 저장하지 않습니다.', 'Each person counts once per story. Your nickname and votes are used only to run the site and never published. Your photo is not stored.')}</p>`
         + `<button class="kms-btn kms-btn--outline" type="button" data-fav-logout>${L('로그아웃', 'Log out')}</button>`
         + `<button class="kms-btn kms-btn--outline kms-fav-danger" type="button" data-fav-delete>${L('로그인 정보·표 모두 지우기', 'Delete account and votes')}</button>`
         + `<p class="kms-fav-login__fine"><a href="/about/privacy/">${L('개인정보 처리방침', 'Privacy policy')}</a></p></div>`
       : `<div class="kms-fav-login__top"><span class="kms-tag">${L('로그인', 'Log in')}</span>${close}</div><div class="kms-fav-login__body">`
-        + `<h2 id="favDlgTitle">${L('로그인하고 즐겨찾기하세요', 'Log in to save favorites')}</h2>`
-        + `<p>${L('즐겨찾기는 로그인한 분만 할 수 있습니다. 즐겨찾기가 기준 수에 닿은 기사는 관리자 확인을 거쳐 이슈 추적에 올라갑니다.', 'Favorites need a log-in. Stories that reach the vote threshold go to issue tracking after an editor reviews them.')}</p>`
+        + `<h2 id="favDlgTitle">${L('로그인하고 추적 요청하세요', 'Log in to request tracking')}</h2>`
+        + `<p>${L('추적 요청은 로그인한 분만 할 수 있습니다. 요청이 기준 수에 닿은 기사는 관리자 확인을 거쳐 이슈 추적에 올라갑니다.', 'Requests need a log-in. Stories that reach the vote threshold go to issue tracking after an editor reviews them.')}</p>`
         + `<ul><li>${L('저장하는 정보: 계정을 구분하는 내부 번호, 닉네임, 내가 준 표', 'Stored: an internal account number, your nickname and your votes')}</li><li>${L('누가 어떤 기사에 표를 줬는지는 운영자만 보고 공개하지 않습니다. 사진은 저장하지 않습니다', 'Only the site operator sees who voted for what. Your photo is not stored')}</li></ul>`
         + `<div class="kms-fav-providers">${PROVIDERS.map((p) => `<button class="kms-fav-provider kms-fav-provider--${p.id}" type="button" data-fav-start="${p.id}">${LOGO[p.id] || ''}${L(p.ko, p.en)}</button>`).join('')}</div>`
         + `<p class="kms-fav-login__fine">${L('로그인하면 <a href="/about/privacy/">개인정보 처리방침</a>에 동의하는 것으로 봅니다. 언제든 이 창에서 로그인 정보와 표를 지울 수 있습니다.', 'By logging in you agree to the <a href="/about/privacy/">privacy policy</a>. You can delete your account and votes here at any time.')}</p>`
         + `<button class="kms-fav-link" type="button" data-fav-close>${L('다음에 할게요', 'Not now')}</button></div>`;
-    for (const img of box.querySelectorAll('.kms-fav-avatar img')) img.addEventListener('error', () => { img.parentElement.textContent = img.dataset.letter; }, { once: true });
     if (!box.open) box.showModal();
     box.querySelector('[data-fav-start], [data-fav-logout]')?.focus();
   }
@@ -301,7 +307,7 @@
       if (pending && typeof pending.key === 'string') {
         await api('POST', '/votes', pending);
         state.delta.set(pending.key, (state.delta.get(pending.key) || 0) + 1);
-        toast(L('로그인하고 누르신 즐겨찾기를 표로 올렸어요.', 'Logged in and added your vote.'));
+        toast(L('로그인하고 누르신 추적 요청을 올렸어요.', 'Logged in and added your vote.'));
       } else toast(L('로그인했어요. 이제 별을 누르면 이슈 추적 표로 셉니다.', 'Logged in. Stars now count as votes.'));
     } catch {
       toast(L('로그인하지 못했어요. 잠시 뒤 다시 시도해 주세요.', 'Login failed. Please try again.'));

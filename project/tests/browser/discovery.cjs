@@ -223,14 +223,15 @@ async function sweep(state, visit) {
       })),
     ]);
 
-    await check('한국어·영어 세그먼트로 영어 지면과 화면 번역 오가기', { width: 390 }, async ({ page }) => {
+    await check('읽기 설정의 영어 스위치로 영어 지면과 화면 번역 오가기', { width: 390 }, async ({ page }) => {
       await page.route('**/data/live.json', (route) => route.fulfill({ json: { items: [] } }));
       await page.goto(origin + '/en/');
       await page.locator('html[data-load-state="ready"]').waitFor({ state: 'attached' });
       assert.equal(await page.locator('html').getAttribute('lang'), 'en');
       assert.equal(await page.locator('#itTitle').textContent(), 'IT Briefing');
       assert.match(await page.locator('#leadToday').textContent(), /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), /);
-      assert.equal(await page.locator('.kms-header__tools .kms-lang__opt[aria-current="true"]').textContent(), 'EN');
+      assert.equal(await page.locator('.kms-header__tools .kms-lang').count(), 0);
+      assert.equal(await page.locator('#langToggle').getAttribute('aria-checked'), 'true');
       // 영어를 고른 독자는 한국어 첫 화면에 와도 영어 지면으로 옮긴다
       await page.goto(origin + '/');
       await page.waitForURL(origin + '/en/');
@@ -239,8 +240,9 @@ async function sweep(state, visit) {
       await page.locator('.kj-lang-bar').waitFor();
       assert.equal(await page.locator('#catNav a[href="/archive/"]').textContent(), 'Past Issues');
       assert.match(await page.locator('.kj-lang-bar a').getAttribute('href'), /^https:\/\/translate\.google\.com\/translate\?sl=ko&tl=en&u=/);
-      // KO를 누르면 한국어로 돌아오고 고른 언어를 기억한다
-      await page.locator('.kms-header__tools .kms-lang__opt[data-lang="ko"]').click();
+      // 읽기 설정 창에서 영어 스위치를 끄면 한국어로 돌아오고 고른 언어를 기억한다
+      await page.locator('#settingsBtn').click();
+      await page.locator('#langToggle').click();
       await page.waitForURL(origin + '/archive/');
       assert.equal(await page.locator('#catNav a[href="/archive/"]').textContent(), '지난 호');
       assert.equal(await page.locator('.kj-lang-bar').count(), 0);

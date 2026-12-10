@@ -77,6 +77,16 @@
     if (option.dataset.lang === want) option.setAttribute('aria-current', 'true');
     else option.removeAttribute('aria-current');
   }
+  // 읽기 설정 창의 영어 스위치: 켜짐 = 영어. 누르면 숨겨 둔 반대 언어 링크(영어 정적 지면이면 짝 주소)로 옮긴다
+  for (const toggle of document.querySelectorAll('[data-lang-toggle]')) {
+    toggle.setAttribute('aria-checked', String(want === 'en'));
+    toggle.disabled = false;
+    toggle.addEventListener('click', () => {
+      const to = document.querySelector(`.kms-lang__opt[data-lang="${want === 'en' ? 'ko' : 'en'}"]`);
+      toggle.setAttribute('aria-checked', String(want !== 'en'));
+      if (to) location.assign(to.href);
+    });
+  }
   if (want === 'en' && pageLang === 'ko' && !location.pathname.startsWith('/admin/')) {
     // 첫 화면·호별 지면은 home.js가 영어 번역본(data/issues/en)으로 그리도록 문서 언어를 먼저 영어로 둔다
     if (document.getElementById('issue-data')) { root.lang = 'en'; root.dataset.enEdition = 'home'; }
@@ -120,3 +130,30 @@ document.addEventListener('change', (event) => {
   const box = event.target.closest?.('[data-issue-jump]');
   if (box && /^\/\d{4}-\d{2}-\d{2}$/.test(box.value)) location.assign(box.value);
 });
+
+// 설명 툴팁: 누르면 열고 닫는다(터치 화면). Esc는 연 단추로 포커스를 남긴 채 닫고, 바깥을 누르면 닫는다
+(() => {
+  'use strict';
+  const close = (tip) => { tip.classList.remove('is-open'); tip.querySelector('.kms-tip__btn')?.setAttribute('aria-expanded', 'false'); };
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('.kms-tip__btn');
+    for (const tip of document.querySelectorAll('.kms-tip.is-open')) if (!button || !tip.contains(button)) close(tip);
+    if (!button) return;
+    const tip = button.closest('.kms-tip');
+    const open = !tip.classList.contains('is-open');
+    tip.classList.toggle('is-open', open);
+    tip.classList.remove('is-closed');
+    button.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    for (const tip of document.querySelectorAll('.kms-tip')) {
+      if (!tip.matches('.is-open, :hover, :focus-within')) continue;
+      close(tip);
+      // 마우스·포커스가 남아 있어도 Esc 뒤에는 숨긴다(WCAG 1.4.13)
+      tip.classList.add('is-closed');
+      tip.addEventListener('mouseleave', () => tip.classList.remove('is-closed'), { once: true });
+      tip.addEventListener('focusout', () => tip.classList.remove('is-closed'), { once: true });
+    }
+  });
+})();

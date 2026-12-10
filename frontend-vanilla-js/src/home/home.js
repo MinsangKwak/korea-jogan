@@ -147,7 +147,7 @@
   let current = null;
   const read = new Set((() => { try { return JSON.parse(store.get('yz-read') || '[]'); } catch { return []; } })());
 
-  // 이슈 제보 뱃지. 사진 오른쪽 위에 두고 눌림 상태는 favorites.js가 칠한다. 원문 주소가 없으면 두지 않는다
+  // 추적 요청 뱃지. 사진 오른쪽 위에 두고 눌림 상태는 favorites.js가 칠한다. 원문 주소가 없으면 두지 않는다
   const favButton = (a) => (safeHref(a.url) ? `<button type="button" class="kms-fav kms-fav--photo" data-fav-url="${esc(a.url)}" data-fav-title="${esc(a.title)}" aria-pressed="false" aria-label="${L('이 기사를 이슈로 제보', 'Report this as an issue')}"></button>` : '');
 
   // 카드 한 장. 3열에서 빈칸이 남지 않을 때만 첫 카드를 넓게 둔다
@@ -326,6 +326,14 @@
   // 기사 창
   const dialog = $('artDlg');
   let opener = null;
+  // 사실 한 줄을 이름과 값으로 나눈다: 숫자가 없는 앞 낱말들이 이름(굵게), 첫 숫자 낱말부터 값
+  //   예) '발의 의원 180명' → ['발의 의원', '180명'], '87개 노선' → ['', '87개 노선']
+  function factParts(text) {
+    const words = text.split(' ');
+    const at = words.findIndex((w) => /\d/.test(w));
+    if (at <= 0) return ['', text];
+    return [words.slice(0, at).join(' '), words.slice(at).join(' ')];
+  }
   function openArticle(n, from) {
     const a = ALL[n];
     if (!a) return;
@@ -336,8 +344,12 @@
     $('artTitle').textContent = a.title;
     $('artMeta').textContent = L(`${a.outlet} · ${shortDate(a.date)} 보도`, `${tr(a.outlet)} · reported ${shortDate(a.date)}`);
     const parts = sentences(a.summary);
-    $('artText').innerHTML = `<p>${esc(parts[0])}</p>` + (parts.length > 1 ? `<p>${esc(parts.slice(1).join(''))}</p>` : '');
-    $('artFigs').innerHTML = (a.figures || []).map((f) => `<li class="kms-tag">${esc(f)}</li>`).join('');
+    // 첫 문장은 굵은 머리글, 나머지는 세 문장씩 문단으로 나눈다
+    const rest = parts.slice(1);
+    const paras = [];
+    for (let i = 0; i < rest.length; i += 3) paras.push(rest.slice(i, i + 3).join(''));
+    $('artText').innerHTML = `<p>${esc(parts[0])}</p>` + paras.map((t) => `<p>${esc(t)}</p>`).join('');
+    $('artFigs').innerHTML = (a.figures || []).map((f) => { const [k, v] = factParts(String(f)); return `<li>${k ? `<b>${esc(k)}</b> ` : ''}${esc(v)}</li>`; }).join('');
     $('artFigs').hidden = !(a.figures || []).length;
     const href = safeHref(a.url);
     $('artLink').hidden = !href;
@@ -525,7 +537,7 @@
   prog.addEventListener('pointercancel', () => { prog.classList.remove('is-dragging'); hideTip(); });
   prog.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') hideTip(); });
   // 화면 아래 가운데 고정 화살표: 지금 읽는 구역의 다음 구역 이름을 보이고, 누르면 그 구역으로 내려간다
-  const STOPS = ['it', 'agendaBand', 'general', 'issues', 'regions'];
+  const STOPS = ['it', 'general', 'issues', 'regions'];
   const nextDesk = $('nextDesk');
   let nextTimer = 0;
   const updateNext = () => {
@@ -574,7 +586,7 @@
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !briefPanel.hidden) { setBrief(false); briefBtn.focus(); } });
   document.addEventListener('click', (event) => { if (!briefPanel.hidden && !briefDrop.contains(event.target)) setBrief(false); });
 
-  // 맨 위로 단추 위의 … 단추: 바로가기·오늘의 숫자·뉴스레터를 한 판에 모아 연다
+  // 맨 위로 단추 위의 … 단추: 바로가기·오늘의 경제 지표·뉴스레터를 한 판에 모아 연다
   const quickBtn = $('quickBtn');
   const quick = $('quickPanel');
   const setQuick = (open) => {
@@ -701,7 +713,7 @@
       return `<li><span class="kms-numbered__num">${String(i + 1).padStart(2, '0')}</span>${title}<p>${esc(b.m)}</p></li>`;
     }).join('');
     $('briefPeek').textContent = d.briefs?.[0]?.k ? `01 ${d.briefs[0].k}` : '';
-    $('briefDrop').hidden = !(d.briefs || []).length;
+    $('briefDrop').hidden = !(d.briefs || []).length && !(d.agenda || []).length;
 
 
     $('itFlow').textContent = sentences((d.it?.flow || [])[0])[0];
@@ -717,9 +729,10 @@
     $('agenda').innerHTML = (d.agenda || []).slice(0, 6).map((x) => {
       const href = agendaHref(x.t, agendaLinks);
       const text = href ? `<a class="agenda__link" href="${esc(href)}" target="_blank" rel="noopener">${esc(x.t)}</a>` : esc(x.t);
-      return `<li class="kms-entry agenda__item"><p class="kms-entry__date">${esc(x.day)} ${esc(tr(x.dow))}<span>${esc(tr(x.cat))}</span></p><h3>${text}</h3></li>`;
+      return `<li class="agenda__item"><span class="agenda__when">${esc(x.day)} ${esc(tr(x.dow))}<i>${esc(tr(x.cat))}</i></span><span class="agenda__what">${text}</span></li>`;
     }).join('');
-    $('agendaBand').hidden = !(d.agenda || []).length;
+    // 일정은 따로 띠를 두지 않고 '오늘 꼭 볼 소식' 펼침 아래에 모은다(사용자 지시 2026-12-10)
+    $('briefAgendaBox').hidden = !(d.agenda || []).length;
     // … 빠른 메뉴에서도 이슈 추적을 계속 볼 수 있게 발행 때 채운 목록을 옮겨 담는다
     $('quickThemes').innerHTML = [...$('themes').children].map((li) => {
       const link = li.querySelector('a');

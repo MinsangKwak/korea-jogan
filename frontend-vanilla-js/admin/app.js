@@ -29,7 +29,7 @@ let searchController;
 
 // 신문 화면의 섹션 id → 메뉴 이름. 이벤트 이름은 section_<id>로 들어온다
 // 2026-12-09 프로토타입 개편부터 front·it·general·regions·numbers·issues, 그 앞의 id는 지난 기록 이름표로 남긴다
-const SECTION_NAMES = { front: '머리기사', it: 'IT 브리핑', general: '종합뉴스', numbers: '오늘의 숫자', issues: '이슈 추적', itBriefing: 'IT 브리핑(옛)', home: '종합 1면', track: '추적', media: '언론', national: '전국', regions: '지역', politics: '정치', economy: '경제', industry: '산업', fiscal: '재정' };
+const SECTION_NAMES = { front: '머리기사', it: 'IT 브리핑', general: '종합뉴스', numbers: '오늘의 경제 지표', issues: '이슈 추적', itBriefing: 'IT 브리핑(옛)', home: '종합 1면', track: '추적', media: '언론', national: '전국', regions: '지역', politics: '정치', economy: '경제', industry: '산업', fiscal: '재정' };
 const LIST_IDS = ['devices', 'topPages', 'channels', 'sections', 'regions', 'sources', 'campaigns', 'landings', 'returning', 'readerActions', 'pilotActions', 'lawEntryActions', 'lawEditionRate', 'sourceGroups', 'heatmap', 'pageDepth', 'features', 'vitals'];
 const DELTA_IDS = ['reportUsersDelta', 'reportViewsDelta', 'reportSessionsDelta', 'reportTimeDelta'];
 // 오늘·최근 7일 칸의 기본 설명. 조회 뒤에는 '고유 사용자' 자리에 조회수가 들어간다

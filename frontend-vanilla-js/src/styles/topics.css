@@ -311,3 +311,7 @@
 .discovery-main .topic-card .topic-progress, .discovery-main .topic-card > .topic-card__body { width: auto; align-self: stretch; }
 @media (hover: hover) and (pointer: fine) { .discovery-main .topic-card:hover { border-color: var(--color-brand-text); transform: none; } }
 .discovery-main .topic-card .topic-card__latest { width: auto; padding: var(--space-3) 0 0; background: none; border-top: 1px solid var(--color-border); }
+
+/* 카드 제목과 요약은 두 줄까지, 넘치면 … (첫 화면 카드와 같은 규칙) */
+.discovery-main .topic-card__title, .discovery-main .archive-card .topic-card__title, .discovery-main .topic-source__title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.discovery-main .topic-card__summary, .discovery-main .archive-card .topic-card__summary, .discovery-main .topic-card__latest p:last-child, .discovery-main .topic-source__summary { -webkit-line-clamp: 2; }

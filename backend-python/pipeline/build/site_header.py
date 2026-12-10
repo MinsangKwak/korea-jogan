@@ -28,8 +28,12 @@ LANG_SWITCH = ('<div class="kms-lang" role="group" aria-label="언어 Language">
                '<a class="kms-lang__opt" href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a>'
                '<a class="kms-lang__opt" href="?lang=ko" hreflang="ko" lang="ko" aria-current="true" data-lang="ko">KO</a></div>')
 
-# 320px처럼 좁은 화면에서는 머리 막대 대신 읽기 설정 창 맨 위에 같은 세그먼트를 둔다
-LANG_ROW = f'<div class="settings__lang"><span class="kms-switch__label">언어 Language</span>{LANG_SWITCH}</div>'
+# 언어는 읽기 설정 창 안의 스위치로 바꾼다(사용자 요청: 머리 막대 세그먼트 대신 같은 스위치 UI)
+# 위 두 링크는 검색 로봇·영어 정적 지면의 짝 주소용으로 숨겨 두고, 스위치를 누르면 site.js가 반대 언어 링크로 옮긴다
+LANG_ROW = ('<button class="kms-switch" type="button" id="langToggle" role="switch" aria-checked="false" data-lang-toggle>'
+            '<span class="kms-switch__label">영어로 보기 <small class="kms-switch__en" lang="en">English</small></span>'
+            '<span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button>'
+            + LANG_SWITCH.replace('<div class="kms-lang"', '<div class="kms-lang" hidden', 1))
 
 
 def markup(section="", *, edition=False, label="", subscribe_here=False):
@@ -57,12 +61,11 @@ def markup(section="", *, edition=False, label="", subscribe_here=False):
   <a class="kms-brand" href="/"><img src="/assets/images/jogan-symbol.svg" width="24" height="24" alt=""><span class="kms-brand__name"><b>대한민국 조간</b><small lang="en" aria-hidden="true">KOREA JOGAN</small></span></a>
   <nav class="kms-header__nav" id="mainNav" aria-label="주요 지면"><ul class="kms-nav" id="catNav">{"".join(links)}</ul></nav>
   <div class="kms-header__tools">
-    {LANG_SWITCH}
     {search}
     <button class="kms-header__tool" id="settingsBtn" type="button" aria-label="읽기 설정" aria-expanded="false" aria-controls="settings">{SETTINGS_ICON}</button>
     <button class="kms-header__tool kms-header__menu" id="menuBtn" type="button" aria-label="지면 메뉴" aria-expanded="false" aria-controls="mainNav">{MENU_ICON}</button>
   </div>
-  <div class="settings" id="settings" role="group" aria-label="읽기 설정" hidden>{LANG_ROW}{theme}{big}</div>
+  <div class="settings" id="settings" role="group" aria-label="읽기 설정" hidden>{theme}{big}{LANG_ROW}</div>
   <nav class="kms-subnav" aria-label="기록 모아보기"><ul>{"".join(subs)}</ul></nav>
 </header>
 </div>

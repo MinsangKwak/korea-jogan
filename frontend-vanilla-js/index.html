@@ -150,12 +150,11 @@ window.kjLoadTimer = setTimeout(() => {
   <a class="kms-brand" href="/"><img src="/assets/images/jogan-symbol.svg" width="24" height="24" alt=""><span class="kms-brand__name"><b>대한민국 조간</b><small lang="en" aria-hidden="true">KOREA JOGAN</small></span></a>
   <nav class="kms-header__nav" id="mainNav" aria-label="주요 지면"><ul class="kms-nav" id="catNav"><li><a href="#it">IT 브리핑</a></li><li><a href="#general">종합뉴스</a></li><li><a href="#regions">지역</a></li><li><a href="#issues">이슈 추적</a></li><li><a href="/law/">판례·입법</a></li><li><a href="/archive/">지난 호</a></li></ul></nav>
   <div class="kms-header__tools">
-    <div class="kms-lang" role="group" aria-label="언어 Language"><a class="kms-lang__opt" href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a><a class="kms-lang__opt" href="?lang=ko" hreflang="ko" lang="ko" aria-current="true" data-lang="ko">KO</a></div>
     <button class="kms-header__tool" id="searchBtn" type="button" aria-label="기사 찾기 (/)" aria-haspopup="dialog" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     <button class="kms-header__tool" id="settingsBtn" type="button" aria-label="읽기 설정" aria-expanded="false" aria-controls="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
     <button class="kms-header__tool kms-header__menu" id="menuBtn" type="button" aria-label="지면 메뉴" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
-  <div class="settings" id="settings" role="group" aria-label="읽기 설정" hidden><div class="settings__lang"><span class="kms-switch__label">언어 Language</span><div class="kms-lang" role="group" aria-label="언어 Language"><a class="kms-lang__opt" href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a><a class="kms-lang__opt" href="?lang=ko" hreflang="ko" lang="ko" aria-current="true" data-lang="ko">KO</a></div></div><button class="kms-switch" type="button" id="themeToggle" role="switch" aria-checked="false" data-theme-toggle disabled><span class="kms-switch__label">어두운 화면</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button><button class="kms-switch" type="button" id="bigBtn" role="switch" aria-checked="false" data-big-toggle disabled><span class="kms-switch__label">글자 크게</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button></div>
+  <div class="settings" id="settings" role="group" aria-label="읽기 설정" hidden><button class="kms-switch" type="button" id="themeToggle" role="switch" aria-checked="false" data-theme-toggle disabled><span class="kms-switch__label">어두운 화면</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button><button class="kms-switch" type="button" id="bigBtn" role="switch" aria-checked="false" data-big-toggle disabled><span class="kms-switch__label">글자 크게</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button><button class="kms-switch" type="button" id="langToggle" role="switch" aria-checked="false" data-lang-toggle><span class="kms-switch__label">영어로 보기 <small class="kms-switch__en" lang="en">English</small></span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button><div class="kms-lang" hidden role="group" aria-label="언어 Language"><a class="kms-lang__opt" href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a><a class="kms-lang__opt" href="?lang=ko" hreflang="ko" lang="ko" aria-current="true" data-lang="ko">KO</a></div></div>
 </header>
 </div>
 <!-- /site-header -->
@@ -169,6 +168,7 @@ window.kjLoadTimer = setTimeout(() => {
     </button>
     <div class="brief-drop__panel" id="briefPanel" role="region" aria-labelledby="briefTitle">
       <ol class="kms-numbered brief-drop__list" id="briefs"></ol>
+      <div class="brief-drop__agenda" id="briefAgendaBox" hidden><p class="brief-drop__sub" id="briefAgendaTitle">다가오는 일정</p><ul class="brief-drop__agenda-list" id="agenda" aria-labelledby="briefAgendaTitle"></ul></div>
     </div>
   </div>
 
@@ -191,7 +191,7 @@ window.kjLoadTimer = setTimeout(() => {
 
 
   <section class="band band--nums wrap" id="numbers" aria-labelledby="numTitle">
-    <div class="band__head"><h2 class="band__title" id="numTitle">오늘의 숫자</h2><a class="band__more" href="/indicators/">지표 기록 보기</a></div>
+    <div class="band__head"><h2 class="band__title" id="numTitle">오늘의 경제 지표</h2><a class="band__more" href="/indicators/">지표 기록 보기</a></div>
     <dl class="kms-facts band__nums" id="nums"></dl>
   </section>
 
@@ -208,10 +208,6 @@ window.kjLoadTimer = setTimeout(() => {
         <div class="static-summary" id="itStatic"><!-- it-summary --><!-- /it-summary --></div>
       </section>
 
-      <section class="band" id="agendaBand" aria-labelledby="agTitle">
-        <div class="band__head"><h2 class="band__title" id="agTitle">이번 주 일정</h2></div>
-        <ul class="kms-entries band__row" id="agenda"></ul>
-      </section>
 
       <section class="block" id="general" aria-labelledby="natTitle">
         <div class="kms-section-head">
@@ -224,7 +220,7 @@ window.kjLoadTimer = setTimeout(() => {
       </section>
 
       <section class="band" id="issues" aria-labelledby="thTitle">
-        <div class="band__head"><h2 class="band__title" id="thTitle">이슈 추적</h2><a class="band__more" href="/topics/">이슈 진행 기록 보기</a></div>
+        <div class="band__head"><div class="band__titlebar"><h2 class="band__title" id="thTitle">이슈 추적</h2><span class="kms-tip"><button type="button" class="kms-tip__btn" aria-label="이슈 추적 선별 기준" aria-expanded="false" aria-describedby="thTip">i</button><span class="kms-tip__bubble" role="tooltip" id="thTip">이 목록은 독자의 추적 요청을 기준으로 선별한 이슈입니다.</span></span></div><a class="band__more" href="/topics/">이슈 진행 기록 보기</a></div>
         <ul class="themes band__row" id="themes"></ul>
       </section>
 
@@ -317,7 +313,7 @@ window.kjLoadTimer = setTimeout(() => {
   <div class="quick__head"><h2 class="quick__title" id="quickTitle">빠른 메뉴</h2><button class="kms-icon-btn" type="button" id="quickClose" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <nav class="quick__nav" aria-label="지면 바로가기"><a href="#it">IT 브리핑</a><a href="#general">종합뉴스</a><a href="#regions">지역</a><a href="/topics/">이슈 추적</a><a href="/law/">판례·입법</a><a href="/archive/">지난 호</a></nav>
   <section class="quick__box" aria-labelledby="quickThTitle"><h3 id="quickThTitle">이슈 추적</h3><ul class="quick__themes" id="quickThemes"></ul><a href="/topics/">이슈 진행 기록 보기</a></section>
-  <section class="quick__box" aria-labelledby="quickNumTitle"><h3 id="quickNumTitle">오늘의 숫자</h3><ul class="quick__nums" id="quickNums"></ul><a href="#numbers">전체 숫자 보기</a></section>
+  <section class="quick__box" aria-labelledby="quickNumTitle"><h3 id="quickNumTitle">오늘의 경제 지표</h3><ul class="quick__nums" id="quickNums"></ul><a href="#numbers">전체 숫자 보기</a></section>
   <div class="quick__row"><a class="quick__cta" href="#readerNewsletterTitle">뉴스레터 받아보기</a><a class="quick__cta quick__cta--ghost" href="#issues">이슈 추적</a></div>
 </div>
 <button class="kms-to-top" id="toTop" type="button" aria-label="맨 위로" hidden>
@@ -326,18 +322,20 @@ window.kjLoadTimer = setTimeout(() => {
 
 <dialog class="kms-dialog article" id="artDlg" aria-labelledby="artTitle">
   <div class="article__body">
-    <div class="article__art" id="artArt" aria-hidden="true"></div>
-    <div class="article__main">
-      <div class="article__top">
-        <p class="kms-tag kms-tag--brand" id="artCat"></p>
-        <button class="kms-icon-btn" type="button" id="artClose" aria-label="닫기">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-        </button>
+    <button class="kms-icon-btn article__close" type="button" id="artClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="article__head">
+      <div class="article__headline">
+        <p class="article__cat" id="artCat"></p>
+        <h2 class="kms-dialog__title" id="artTitle" tabindex="-1"></h2>
+        <p class="article__meta" id="artMeta"></p>
       </div>
-      <h2 class="kms-dialog__title" id="artTitle" tabindex="-1"></h2>
-      <p class="article__meta" id="artMeta"></p>
+      <div class="article__art" id="artArt" aria-hidden="true"></div>
+    </div>
+    <div class="article__main">
       <div class="article__text" id="artText"></div>
-      <ul class="kms-tags" id="artFigs" aria-label="핵심 숫자"></ul>
+      <ul class="article__facts" id="artFigs" aria-label="핵심 숫자"></ul>
       <div class="kms-fav-panel" id="artFav" hidden></div>
       <div class="kms-dialog__actions">
         <button class="kms-btn kms-btn--outline" type="button" id="artPrev">이전 기사</button>

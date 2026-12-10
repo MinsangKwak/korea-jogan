@@ -22,7 +22,7 @@ Python이 발행 전에 IT 브리핑·종합 뉴스·정치 질문과 IT 기사�
 | 기사 저장·조회 | [백엔드 API](article-api.md) · [첫 화면 찾기 창](../../../frontend-vanilla-js/src/home/home.js) | 발행일과 원문 보도일을 분리해 SQLite에 기록하고, 지면과 함께 배포한 JSON을 날짜별 검색에 사용 |
 | 수집 | [RSS·ECOS](../../../backend-python/pipeline/collect/) · [판례·입법](../../../backend-python/pipeline/law/) | RSS 중복 제거·피드별 실패 기록, ECOS 본문 오류 확인, 법률 수록본과 검수 목록 생성 |
 | 생성·발행 | [빌드](../../../backend-python/pipeline/build/) · [검사와 발행](../../../backend-python/pipeline/publish/) | 호별 HTML·IT 기사별 고정 페이지(`/it/`)·RSS·사이트맵 생성, 일일 데이터 선별, 배포 뒤 공개된 호와 소스 버전 대조 |
-| 이슈 제보 | [Cloudflare Worker + D1](../../../backend-worker/) · [지면 단추](../../../frontend-vanilla-js/src/core/favorites.js) | 카카오 로그인으로 한 사람 한 표를 받고, 기준을 넘은 기사를 관리자 승인 대기 후보로 올림. 지면은 배포 때 `/tally`를 한 번 읽은 `favorites.json`만 씀 |
+| 추적 요청 | [Cloudflare Worker + D1](../../../backend-worker/) · [지면 단추](../../../frontend-vanilla-js/src/core/favorites.js) | 카카오 로그인으로 한 사람 한 표를 받고, 기준을 넘은 기사를 관리자 승인 대기 후보로 올림. 지면은 배포 때 `/tally`를 한 번 읽은 `favorites.json`만 씀 |
 
 ## 데이터 지도
 
@@ -38,7 +38,7 @@ Python이 발행 전에 IT 브리핑·종합 뉴스·정치 질문과 IT 기사�
 | `corrections.json` | 전체 호의 정정 이력 | 운영자 | `footer.js`, `validate.py` |
 | `live.json` | ECOS 최신 일별 확정값. Git에 없음 | `build_live.py`(배포 시) | 공개 읽기 API·지표 페이지(첫 화면은 호 JSON의 숫자만 씀) |
 | `visits.json`(Actions 아티팩트) | GA4 지난 30일 날짜별 조회수·사용자·방문, 어제 많이 본 주소 5개, 최근 14일 많이 본 주소 20개, 최근·직전 7일 유입 경로별 방문. Git과 공개 사이트에 없음 | `build_visits.py`(배포 시, 하루 1회만 조회) | Actions 아티팩트 `visits`(GitHub 로그인 사용자만 내려받기). 실행 로그에는 기준일만 남김 |
-| `favorites.json`(배포 때 생성, Git에 없음) | 기사별 이슈 제보 수와 추적 후보 상태 | `build_favorites.py`가 Worker `/tally`를 읽음 | 지면 이슈 제보 단추, 관리자 독자 후보 |
+| `favorites.json`(배포 때 생성, Git에 없음) | 기사별 추적 요청 수와 추적 후보 상태 | `build_favorites.py`가 Worker `/tally`를 읽음 | 지면 추적 요청 단추, 관리자 독자 후보 |
 | `it-glossary.json` | IT 용어 풀이. 편집자가 직접 씀 | 편집자 | `insights.js`(기사별 용어 풀이) |
 | `it-insights.json` | 키워드 흐름·관련 지난 기사·복습 문제·끊긴 원문 주소. Git에 없음 | `build_it_extras.py`(배포 시, 링크 확인은 `--check-links`로 한 번) | `insights.js` |
 | `llms.txt`·`llms-full.txt`·`feed.json`·`it/today.json`·`it/*/index.md`·`embed/it/` | AI 도구·피드·위젯용 정적 파일. Git에 없음 | `build_it_extras.py`(배포 시) | AI 검색·답변 도구, 블로그·노션 위젯. [AI 수집](../planning/ai-discovery.md) |
