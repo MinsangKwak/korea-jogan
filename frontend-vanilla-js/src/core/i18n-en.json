@@ -80,7 +80,6 @@
   "지역 소식": "Regional News",
   "시도를 고르면 오늘 그 지역의 요약과 기사를 보여 줍니다.": "Pick a province or city to see today's summary and stories from there.",
   "지표 기록 보기": "See indicator history",
-  "이번 주 일정": "This Week",
   "이슈 진행 기록 보기": "See issue timelines",
   "질문으로 읽는 정치 뉴스": "Politics news by question",
   "이슈별 진행 상황": "Progress by issue",
@@ -475,7 +474,17 @@
   "안내": "About",
   "받아보기": "Subscribe",
   "코드 MIT · 글 CC BY 4.0": "Code MIT · Text CC BY 4.0",
-  "사이트 지도": "Site map"
+  "사이트 지도": "Site map",
+  "이슈 추적 선별 기준": "How tracked issues are picked",
+  "이 목록은 독자의 추적 요청을 기준으로 선별한 이슈입니다.": "These issues are picked from readers' tracking requests.",
+  "추적 요청과 이슈 추적": "Tracking requests and tracked issues",
+  "독자가 기사 카드의 ‘추적 요청’을 누릅니다.": "A reader presses “Track” on a story card.",
+  "기준(지금은 14일 안 5명)을 넘으면 후보가 됩니다.": "Once it passes the bar (now 5 readers in 14 days), it becomes a candidate.",
+  "운영자가 승인하면 이 페이지에 이슈 추적으로 올라와 결론까지 기록합니다.": "When the editor approves it, it appears here as a tracked issue and is followed to its conclusion.",
+  "영어로 보기": "English",
+  "다가오는 일정": "Coming Up",
+  "이번 주 일정": "This Week",
+  "오늘의 경제 지표": "Today's Economic Indicators"
  },
  "patterns": [
   [

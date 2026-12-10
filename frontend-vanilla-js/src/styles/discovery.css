@@ -60,7 +60,7 @@
 /* 질문을 끝까지 읽을 수 있는 본문 폭과 출처 간격 */
 .discovery-main[data-question-id]{max-width:68rem}
 .discovery-main[data-question-id] .discovery-head{border-bottom:2px solid var(--brand)}
-.discovery-main[data-question-id] .discovery-lead{max-width:54ch;font-size:clamp(1.15rem,2vw,1.45rem);font-weight:700}
+.discovery-main[data-question-id] .discovery-lead{max-width:none;font-size:clamp(1.15rem,2vw,1.45rem);font-weight:700}
 .discovery-main[data-question-id] .question-related{padding:1rem 1.4rem;background:var(--surface);border-inline-start:3px solid var(--brand);margin-block:2rem}
 .discovery-main[data-question-id] .question-related h2{margin-top:0}
 .discovery-main[data-question-id] li a[data-question-action],.question-related a{display:inline-block;padding-block:.4rem}
@@ -102,3 +102,6 @@
 .discovery-next span{color:var(--brand);font-size:.82rem;font-weight:700}
 .discovery-next strong{font-size:1.05rem;line-height:1.5}
 .discovery-footer .reader-tools__cols{display:grid;margin:0}.discovery-footer .reader-tools__cols a{text-decoration:none}
+.discovery-titlebar{display:flex;align-items:center;gap:14px}
+.discovery-titlebar h1{margin:0}
+.discovery-main .discovery-head p{max-width:none}

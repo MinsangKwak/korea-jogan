@@ -89,10 +89,24 @@ def page(path: str, title: str, summary: str, content: str, modified: str, kind:
     }
 
 
-def heading(kicker: str, title: str, lead: str, meta: str = "") -> str:
+# 이슈 추적과 추적 요청의 관계를 제목 오른쪽 툴팁으로 알린다(site.css .kms-tip, site.js)
+TRACK_TIP = (
+    '<span class="kms-tip"><button type="button" class="kms-tip__btn" aria-label="추적 요청과 이슈 추적" aria-expanded="false" aria-describedby="trackTip">i</button>'
+    '<span class="kms-tip__bubble" role="tooltip" id="trackTip"><b>추적 요청과 이슈 추적</b>'
+    '<ol><li>독자가 기사 카드의 ‘추적 요청’을 누릅니다.</li>'
+    '<li>기준(지금은 14일 안 5명)을 넘으면 후보가 됩니다.</li>'
+    '<li>운영자가 승인하면 이 페이지에 이슈 추적으로 올라와 결론까지 기록합니다.</li></ol></span></span>'
+)
+
+
+def heading(kicker: str, title: str, lead: str, meta: str = "", tip: str = "") -> str:
+    # tip: 제목 오른쪽 설명 툴팁의 HTML(이미 이스케이프한 조각)
+    h1 = f"<h1>{esc(title)}</h1>"
+    if tip:
+        h1 = f'<div class="discovery-titlebar">{h1}{tip}</div>'
     return (
         '<header class="discovery-head">'
-        f'<p class="discovery-kicker">{esc(kicker)}</p><h1>{esc(title)}</h1>'
+        f'<p class="discovery-kicker">{esc(kicker)}</p>{h1}'
         f'<p class="discovery-lead">{esc(lead)}</p>'
         + (f'<p class="discovery-meta">{meta}</p>' if meta else "")
         + "</header>"
@@ -246,7 +260,7 @@ def topic_card(item: dict, updated: str, compact: bool = False) -> str:
 
 def topic_cards(items: list[dict], updated: str) -> dict:
     lead = "현재 상황과 다음 확인 과제를 먼저 읽고, 날짜별 진행 기록과 근거 기사를 함께 확인합니다."
-    content = heading("이슈 추적", "끝까지 확인할 이슈", lead, f'추적 사안 {len(items)}건 · 기록 갱신 {date_html(updated)}')
+    content = heading("이슈 추적", "끝까지 확인할 이슈", lead, f'추적 사안 {len(items)}건 · 기록 갱신 {date_html(updated)}', TRACK_TIP)
     cards = '<ul class="topic-cards topic-cards--two">' + "".join(topic_card(item, updated) for item in items) + "</ul>"
     if len(items) >= 3:
         # 3건 이상이면 한 화면 2장 스와이퍼. 넘기기 단추는 스크립트가 켤 때만 보인다
@@ -824,9 +838,9 @@ def how(issues: list[dict]) -> dict:
 
 
 def privacy(issues: list[dict]) -> dict:
-    """독자 즐겨찾기(카카오 로그인)를 위해 받는 정보와 지우는 방법. 로그인 창이 이 주소를 가리킨다."""
+    """독자 추적 요청(카카오 로그인)을 위해 받는 정보와 지우는 방법. 로그인 창이 이 주소를 가리킨다."""
     latest = issues[0]["date"] if issues else ""
-    lead = "대한민국 조간은 회원 가입이 없습니다. 즐겨찾기를 이슈 추적 표로 세고 싶을 때만 카카오 로그인을 씁니다."
+    lead = "대한민국 조간은 회원 가입이 없습니다. 기사에 이슈 추적을 요청하고 싶을 때만 카카오 로그인을 씁니다."
     content = heading("안내", "개인정보 처리방침", lead, "시행 2026년 12월 10일")
     content += (
         '<section aria-labelledby="collect"><h2 id="collect">받는 정보와 목적</h2><dl class="discovery-facts">'
@@ -834,13 +848,13 @@ def privacy(issues: list[dict]) -> dict:
         '<div><dt>서버에 저장하는 정보</dt><dd>회원번호를 비밀 값으로 변환(HMAC)한 식별자, 사이트 내부 번호, 닉네임, 가입 시각. 회원번호 원문은 저장하지 않습니다</dd></div>'
         '<div><dt>저장하지 않는 정보</dt><dd>프로필 사진은 로그인 상태 화면에 보이려고 이 브라우저에만 두고 서버에 저장하지 않습니다. 이메일·전화번호는 받지 않습니다</dd></div>'
         '<div><dt>함께 남는 기록</dt><dd>내가 표를 준 기사(원문 주소·제목)와 표를 준 시각</dd></div>'
-        '<div><dt>목적</dt><dd>한 사람이 기사마다 한 번만 표를 주도록 해 이슈 추적 후보를 정하고, 관리자가 회원별 즐겨찾기 기록을 관리하는 데 씁니다. 광고·제3자 제공에 쓰지 않습니다</dd></div>'
+        '<div><dt>목적</dt><dd>한 사람이 기사마다 한 번만 표를 주도록 해 이슈 추적 후보를 정하고, 관리자가 회원별 추적 요청 기록을 관리하는 데 씁니다. 광고·제3자 제공에 쓰지 않습니다</dd></div>'
         '<div><dt>공개 범위</dt><dd>기사별 표 수만 공개합니다. 누가 어떤 기사에 표를 줬는지는 공개하지 않고, 운영자만 관리자 화면에서 닉네임과 함께 봅니다</dd></div>'
         '</dl></section>'
         '<section aria-labelledby="keep"><h2 id="keep">보관과 삭제</h2><ul>'
-        '<li>탈퇴하기 전까지 보관합니다. 즐겨찾기 창의 "로그인 정보·표 모두 지우기"를 누르면 식별자·닉네임·표가 바로 지워집니다.</li>'
+        '<li>탈퇴하기 전까지 보관합니다. 로그인 정보 창의 "로그인 정보·표 모두 지우기"를 누르면 식별자·닉네임·표가 바로 지워집니다.</li>'
         '<li>카카오 계정의 연결 해제는 카카오 계정 설정의 연결된 서비스 관리에서 할 수 있습니다.</li>'
-        '<li>즐겨찾기는 로그인한 회원만 쓸 수 있고, 로그인하지 않은 방문자의 정보는 받지 않습니다.</li>'
+        '<li>추적 요청은 로그인한 회원만 쓸 수 있고, 로그인하지 않은 방문자의 정보는 받지 않습니다.</li>'
         '</ul></section>'
         '<section aria-labelledby="where"><h2 id="where">처리 위탁과 저장 위치</h2><ul>'
         '<li>Cloudflare(Workers·D1): 표 저장과 로그인 처리. 데이터는 아시아·태평양 지역에 두며 국외 서버일 수 있습니다.</li>'

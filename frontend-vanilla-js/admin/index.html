@@ -52,12 +52,11 @@
   <a class="kms-brand" href="/"><img src="/assets/images/jogan-symbol.svg" width="24" height="24" alt=""><span class="kms-brand__name"><b>대한민국 조간</b><small lang="en" aria-hidden="true">KOREA JOGAN</small></span></a>
   <nav class="kms-header__nav" id="mainNav" aria-label="주요 지면"><ul class="kms-nav" id="catNav"><li><a href="/#it">IT 브리핑</a></li><li><a href="/#general">종합뉴스</a></li><li><a href="/#regions">지역</a></li><li><a href="/#issues">이슈 추적</a></li><li><a href="/law/">판례·입법</a></li><li><a href="/archive/">지난 호</a></li></ul></nav>
   <div class="kms-header__tools">
-    <div class="kms-lang" role="group" aria-label="언어 Language"><a class="kms-lang__opt" href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a><a class="kms-lang__opt" href="?lang=ko" hreflang="ko" lang="ko" aria-current="true" data-lang="ko">KO</a></div>
     <a class="kms-header__tool" href="/#search" aria-label="오늘 기사 찾기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
     <button class="kms-header__tool" id="settingsBtn" type="button" aria-label="읽기 설정" aria-expanded="false" aria-controls="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
     <button class="kms-header__tool kms-header__menu" id="menuBtn" type="button" aria-label="지면 메뉴" aria-expanded="false" aria-controls="mainNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
-  <div class="settings" id="settings" role="group" aria-label="읽기 설정" hidden><div class="settings__lang"><span class="kms-switch__label">언어 Language</span><div class="kms-lang" role="group" aria-label="언어 Language"><a class="kms-lang__opt" href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a><a class="kms-lang__opt" href="?lang=ko" hreflang="ko" lang="ko" aria-current="true" data-lang="ko">KO</a></div></div><button class="kms-switch" type="button" id="discoveryTheme" role="switch" aria-checked="false" data-theme-toggle disabled><span class="kms-switch__label">어두운 화면</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button><button class="kms-switch" type="button" id="discoveryBig" role="switch" aria-checked="false" data-big-toggle disabled><span class="kms-switch__label">글자 크게</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button></div>
+  <div class="settings" id="settings" role="group" aria-label="읽기 설정" hidden><button class="kms-switch" type="button" id="discoveryTheme" role="switch" aria-checked="false" data-theme-toggle disabled><span class="kms-switch__label">어두운 화면</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button><button class="kms-switch" type="button" id="discoveryBig" role="switch" aria-checked="false" data-big-toggle disabled><span class="kms-switch__label">글자 크게</span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button><button class="kms-switch" type="button" id="langToggle" role="switch" aria-checked="false" data-lang-toggle><span class="kms-switch__label">영어로 보기 <small class="kms-switch__en" lang="en">English</small></span><span class="kms-switch__track" aria-hidden="true"><span class="kms-switch__thumb"></span></span></button><div class="kms-lang" hidden role="group" aria-label="언어 Language"><a class="kms-lang__opt" href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a><a class="kms-lang__opt" href="?lang=ko" hreflang="ko" lang="ko" aria-current="true" data-lang="ko">KO</a></div></div>
 </header>
 </div>
 <!-- /site-header -->
@@ -259,8 +258,8 @@
     </section>
 
     <section class="admin-section" aria-labelledby="favTitle" id="favSection">
-      <div class="admin-section-head kms-section-head"><div><p class="admin-eyebrow">운영 · 독자 즐겨찾기(카카오 로그인 표)</p><h2 id="favTitle">독자가 올린 이슈 추적 후보</h2></div><span class="kms-tag" id="favState">확인 중</span></div>
-      <p id="favMessage" role="status">즐겨찾기 관리자 연결을 확인하고 있습니다.</p>
+      <div class="admin-section-head kms-section-head"><div><p class="admin-eyebrow">운영 · 독자 추적 요청(카카오 로그인 표)</p><h2 id="favTitle">독자가 올린 이슈 추적 후보</h2></div><span class="kms-tag" id="favState">확인 중</span></div>
+      <p id="favMessage" role="status">추적 요청 관리자 연결을 확인하고 있습니다.</p>
       <div class="fav-admin" id="favAdmin" hidden>
         <form class="fav-admin__rules kms-panel kms-panel--sunken" id="favRules" novalidate>
           <h3>승격 기준</h3>
@@ -272,10 +271,10 @@
         </form>
         <div class="fav-admin__list">
           <h3>후보 목록 <span class="kms-tag" id="favReached"></span></h3>
-          <div class="fav-admin__scroll kms-table-wrap"><table class="kms-table"><caption class="admin-visually-hidden">즐겨찾기 표를 받은 기사와 처리 상태</caption><thead><tr><th scope="col">기사</th><th scope="col">표</th><th scope="col">첫 표</th><th scope="col">상태</th><th scope="col">처리</th></tr></thead><tbody id="favRows"></tbody></table></div>
+          <div class="fav-admin__scroll kms-table-wrap"><table class="kms-table"><caption class="admin-visually-hidden">추적 요청을 받은 기사와 처리 상태</caption><thead><tr><th scope="col">기사</th><th scope="col">표</th><th scope="col">첫 표</th><th scope="col">상태</th><th scope="col">처리</th></tr></thead><tbody id="favRows"></tbody></table></div>
           <p class="admin-muted">"새 추적으로"는 다음 일일 초안에서 추적 카드 초안을 만들 후보로 표시하고, "기존 추적에 합치기"는 고른 추적의 관련 기사로 붙일 후보로 표시합니다. 공개는 06시 발행 때입니다. 숫자는 가입 24시간 안의 표와 하루 상한을 넘긴 표를 뺀 값입니다.</p>
-          <h3 class="fav-admin__sub">회원별 즐겨찾기 <span class="kms-tag" id="favMemberCount"></span></h3>
-          <div class="fav-admin__scroll kms-table-wrap"><table class="kms-table fav-admin__members"><caption class="admin-visually-hidden">로그인한 회원과 회원마다 즐겨찾기한 기사</caption><thead><tr><th scope="col">회원</th><th scope="col">가입</th><th scope="col">표</th><th scope="col">즐겨찾기한 기사</th></tr></thead><tbody id="favMembers"></tbody></table></div>
+          <h3 class="fav-admin__sub">회원별 추적 요청 <span class="kms-tag" id="favMemberCount"></span></h3>
+          <div class="fav-admin__scroll kms-table-wrap"><table class="kms-table fav-admin__members"><caption class="admin-visually-hidden">로그인한 회원과 회원마다 추적 요청한 기사</caption><thead><tr><th scope="col">회원</th><th scope="col">가입</th><th scope="col">표</th><th scope="col">추적 요청한 기사</th></tr></thead><tbody id="favMembers"></tbody></table></div>
           <p class="admin-muted">닉네임은 로그인할 때마다 카카오 동의 값으로 바뀝니다. 탈퇴한 회원은 표와 함께 바로 사라집니다.</p>
         </div>
       </div>

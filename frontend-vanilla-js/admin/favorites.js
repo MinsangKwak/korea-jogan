@@ -165,7 +165,7 @@ async function load() {
 async function start() {
   const fav = window.KJFavorites;
   if (!fav) {
-    $('favMessage').textContent = '즐겨찾기 스크립트를 불러오지 못했습니다.';
+    $('favMessage').textContent = '추적 요청 스크립트를 불러오지 못했습니다.';
     $('favState').textContent = '연결 실패';
     return;
   }

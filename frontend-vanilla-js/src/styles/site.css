@@ -155,13 +155,7 @@
 .kms-lang__opt:hover { color: var(--color-text); }
 .kms-lang__opt[aria-current="true"] { color: var(--color-brand-text); background: var(--color-surface); box-shadow: 0 1px 2px rgb(0 0 0 / .12); }
 .kms-lang__opt:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 1px; }
-.settings__lang { display: none; align-items: center; justify-content: space-between; gap: var(--space-6); min-height: var(--tap); font-size: var(--text-sm); font-weight: 700; color: var(--color-text); white-space: nowrap; }
-.settings__lang .kms-lang { margin: 0; }
-/* 360px 이하는 세그먼트를 읽기 설정 창으로 옮겨 제호와 도구 세 개가 한 줄에 남게 한다 */
-@container (max-width: 360px) {
-  .kms-header__tools > .kms-lang { display: none; }
-  .settings__lang { display: flex; }
-}
+.kms-lang[hidden] { display: none; }
 .kms-brand { flex: 0 1 auto; min-width: 0; overflow: hidden; }
 /* 모바일은 머리 막대가 좁아 심벌만 보인다. 이름은 화면 낭독기용으로 남긴다 */
 @media (max-width: 600px) {
@@ -221,3 +215,39 @@
 @media (hover: hover) and (pointer: fine) { .has-cube:hover > .kj-cube .kj-cube__body { animation: kj-cube-spin .9s cubic-bezier(.5, 0, .2, 1); } }
 @keyframes kj-cube-spin { from { transform: rotateX(-24deg) rotateY(36deg); } to { transform: rotateX(-24deg) rotateY(396deg); } }
 @media (prefers-reduced-motion: reduce) { .kj-cube .kj-cube__body { animation: none !important; } }
+
+/* 설명 툴팁(kms-tip): 제목 옆 ⓘ 단추에 마우스·포커스를 두거나 누르면 말풍선이 열린다. Esc·바깥 누르기로 닫는다(site.js) */
+.kms-tip { position: relative; display: inline-flex; align-items: center; vertical-align: middle; font-family: var(--font-sans); }
+.kms-tip__btn { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text-subtle); font: 700 13px/1 var(--font-sans); cursor: help; transition: color .15s, border-color .15s, background .15s; }
+.kms-tip__btn::before { content: ""; position: absolute; inset: -8px; }
+.kms-tip__btn:hover, .kms-tip.is-open .kms-tip__btn { color: var(--color-brand-text); border-color: var(--color-brand-text); background: var(--color-brand-subtle); }
+.kms-tip__btn:focus-visible { outline: var(--focus-ring, 3px solid var(--color-focus)); outline-offset: 2px; }
+.kms-tip__bubble { position: absolute; z-index: 30; top: 50%; left: calc(100% + 12px); width: max-content; max-width: min(320px, 70vw); padding: 12px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-box); background: var(--color-surface); box-shadow: var(--shadow-float); color: var(--color-text-muted); font: 500 13.5px/1.6 var(--font-sans); letter-spacing: 0; text-align: left; white-space: normal; opacity: 0; visibility: hidden; transform: translate(-4px, -50%); transition: opacity .15s, transform .15s, visibility .15s; pointer-events: none; }
+.kms-tip__bubble::before { content: ""; position: absolute; top: 50%; left: -6px; width: 10px; height: 10px; border-left: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); background: inherit; transform: translateY(-50%) rotate(45deg); }
+.kms-tip__bubble b { display: block; margin-bottom: 4px; color: var(--color-text); font-size: 14px; font-weight: 800; }
+.kms-tip__bubble ol { margin: 6px 0 0; padding-left: 1.2em; }
+.kms-tip__bubble li + li { margin-top: 2px; }
+.kms-tip:hover .kms-tip__bubble, .kms-tip:focus-within .kms-tip__bubble, .kms-tip.is-open .kms-tip__bubble { opacity: 1; visibility: visible; transform: translate(0, -50%); pointer-events: auto; }
+.kms-tip.is-closed .kms-tip__bubble { opacity: 0; visibility: hidden; }
+/* 좁은 화면은 오른쪽 자리가 없어 단추 아래로 연다 */
+@media (max-width: 760px) {
+  .kms-tip__bubble { top: calc(100% + 10px); left: auto; right: -8px; transform: translateY(-4px); max-width: min(300px, calc(100vw - 32px)); }
+  .kms-tip__bubble::before { top: -6px; left: auto; right: 16px; transform: rotate(135deg); }
+  .kms-tip:hover .kms-tip__bubble, .kms-tip:focus-within .kms-tip__bubble, .kms-tip.is-open .kms-tip__bubble { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .kms-tip__bubble, .kms-tip__btn { transition: none; } }
+
+/* 영어 스위치 이름 옆 작은 English: 영어 화면에서는 이름이 이미 영어라 숨긴다 */
+.kms-switch__en { margin-left: 4px; font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--color-text-subtle); }
+:root[lang="en"] .kms-switch__en { display: none; }
+
+/* 사이트 전체 명조(2026-12-10 사용자 결정): Noto Serif KR 보통·굵게 두 벌, KS X 1001 한글 2350자+라틴으로 줄여 직접 둔다(약 635KB) */
+/* 글꼴이 오기 전에는 고딕으로 보이다 바뀐다(swap), 그 밖의 글자는 아래 고딕 목록으로 */
+@font-face { font-family: "Jogan Serif"; src: url("/assets/fonts/serif-ko-400.2522cf49a0b3.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+AC00-D7A3, U+3131-318E, U+00B7, U+2018-201D, U+2026; }
+@font-face { font-family: "Jogan Serif"; src: url("/assets/fonts/serif-ko-700.56e76b5b185a.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+AC00-D7A3, U+3131-318E, U+00B7, U+2018-201D, U+2026; }
+@font-face { font-family: "Jogan Serif"; src: url("/assets/fonts/serif-latin-400.e5c284fcd196.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0020-007E, U+00A0-00FF; }
+@font-face { font-family: "Jogan Serif"; src: url("/assets/fonts/serif-latin-700.0d57ff411b2d.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0020-007E, U+00A0-00FF; }
+:root { --font-serif: "Jogan Serif", "Noto Serif KR", "AppleMyungjo", "Batang", serif; --font-sans: var(--font-serif), "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Jogan Korean", sans-serif; }
+body, button, input, select, textarea { font-family: var(--font-sans); font-synthesis: none; }
+/* 옛 지면 글꼴 변수(press·paper)도 같은 명조로, 뒤에 실리는 파일보다 앞서도록 html:root */
+html:root { --press-serif: var(--font-sans); --paper-font: var(--font-sans); }
