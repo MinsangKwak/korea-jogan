@@ -350,13 +350,19 @@ def with_discovery_links(page: str, issue: dict, index: dict) -> str:
              ('<a href="/archive/">날짜별 뉴스 모아보기</a>'),
              ('<a href="/law/">판례 자료실</a>'),
              ('<a href="/about/how/">작동 원리</a>')]
-    if position + 1 < len(dates):
-        date = dates[position + 1]
-        links.append(f'<a href="/{esc(date)}" rel="prev">이전 호 · {esc(long_date(date))}</a>')
-    if position > 0:
-        date = dates[position - 1]
-        links.append(f'<a href="/{esc(date)}" rel="next">다음 호 · {esc(long_date(date))}</a>')
-    block = '<!-- kj:discovery -->\n<nav class="kms-footer__links" aria-label="주제와 지난 호">' + "".join(links) + '</nav>\n<!-- /kj:discovery -->'
+    # 지난 호는 고르는 상자 하나로. site.js가 고르면 그 호로 옮기고, 링크 목록은 /archive/가 맡는다
+    options = "".join(
+        f'<option value="/{esc(date)}"{" selected" if date == issue["date"] else ""}>{esc(long_date(date))}{" · 최신 호" if i == 0 else ""}</option>'
+        for i, date in enumerate(dates))
+    # 상자 양옆 화살표는 한 호씩 넘기는 링크(검색 로봇도 따라간다)
+    prev_link = (f'<a class="kms-footer__step" href="/{esc(dates[position + 1])}" rel="prev" aria-label="이전 호 · {esc(long_date(dates[position + 1]))}">‹</a>'
+                 if position + 1 < len(dates) else '')
+    next_link = (f'<a class="kms-footer__step" href="/{esc(dates[position - 1])}" rel="next" aria-label="다음 호 · {esc(long_date(dates[position - 1]))}">›</a>'
+                 if position > 0 else '')
+    jump = (f'<div class="kms-footer__jump"><label for="issueJump">지난 호</label>{prev_link}'
+            f'<select id="issueJump" data-issue-jump>{options}</select>{next_link}</div>')
+    block = ('<!-- kj:discovery -->\n<div class="kms-footer__discovery"><nav class="kms-footer__links" aria-label="주제별 지면">'
+             + "".join(links) + '</nav>' + jump + '</div>\n<!-- /kj:discovery -->')
     return DISCOVERY.sub(lambda _: block, page, count=1)
 
 

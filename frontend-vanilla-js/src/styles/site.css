@@ -1,7 +1,7 @@
 /* 2026-12-09 프로토타입 개편: 모든 지면이 함께 쓰는 디자인 가이드 토큰과 머리 막대·스위치 */
 /* 토큰 값은 design-guide.minsangkwak.com(Solid Neon)과 같다 */
 :root {
-  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-6: 1.5rem;
+  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem;
   --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem; --space-16: 4rem;
   --text-xs: .8125rem; --text-sm: .875rem; --text-base: 1rem; --text-lg: 1.125rem; --text-xl: 1.25rem;
   --tap: 2.75rem; --focus-ring: 3px solid var(--color-focus);
@@ -64,7 +64,12 @@
   content: ""; display: inline-block; flex: none; width: var(--mark-size); height: var(--mark-size); aspect-ratio: 1;
   background: var(--mark-color); border-radius: var(--mark-radius); clip-path: none;
 }
-.kms-brand img { width: 1.2em; height: 1.2em; }
+.kms-brand img { width: 30px; height: 30px; }
+/* 제호: 굵은 한글 이름 아래 자간을 넓힌 파란 영문(영어 화면은 한글 자리가 영문이 되므로 숨김) */
+.kms-brand__name { display: grid; line-height: 1.05; }
+.kms-brand__name b { font-size: 19px; font-weight: 900; letter-spacing: -.05em; color: var(--color-text); }
+.kms-brand__name small { margin-top: 3px; font-size: 9.5px; font-weight: 700; letter-spacing: .24em; color: var(--color-brand-text); }
+:root[lang="en"] .kms-brand__name small { display: none; }
 .kms-header__nav { margin-inline-start: auto; }
 .kms-nav { display: flex; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
 .kms-nav a {
@@ -197,3 +202,22 @@
 :root :is(.kms-header, .kms-to-top, .next-desk, .read-progress__tip) { border: var(--glass-edge); box-shadow: var(--glass-shine); }
 :root .brief-drop__btn { background: var(--material-bar-bg); }
 :root[data-theme="dark"] { --glass-edge: 1px solid color-mix(in srgb, #fff 14%, var(--color-border)); --glass-shine: inset 0 1px 0 color-mix(in srgb, #fff 14%, transparent), 0 10px 30px rgb(0 0 0 / .35); }
+
+/* 제목 앞 정육면체(site.js가 넣는다): 평소엔 기울어 멈춰 있고, 구역에 처음 들어오거나 마우스를 올리면 한 바퀴 돈다 */
+.has-cube::before { display: none !important; }
+.kj-cube { --s: var(--mark-size); display: inline-block; flex: none; width: var(--s); height: var(--s); margin-inline: .06em .12em; perspective: 4em; vertical-align: .05em; }
+.kj-cube__body { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(36deg); }
+.kj-cube i { position: absolute; inset: 0; border-radius: var(--mark-radius); backface-visibility: hidden; }
+.kj-cube i:nth-child(1), .kj-cube i:nth-child(4) { background: var(--mark-color); }
+.kj-cube i:nth-child(2), .kj-cube i:nth-child(5) { background: color-mix(in srgb, var(--mark-color) 72%, #000); }
+.kj-cube i:nth-child(3), .kj-cube i:nth-child(6) { background: color-mix(in srgb, var(--mark-color) 58%, #fff); }
+.kj-cube i:nth-child(1) { transform: translateZ(calc(var(--s) / 2)); }
+.kj-cube i:nth-child(2) { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
+.kj-cube i:nth-child(3) { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
+.kj-cube i:nth-child(4) { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
+.kj-cube i:nth-child(5) { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+.kj-cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
+.is-spin > .kj-cube .kj-cube__body { animation: kj-cube-spin .9s cubic-bezier(.5, 0, .2, 1); }
+@media (hover: hover) and (pointer: fine) { .has-cube:hover > .kj-cube .kj-cube__body { animation: kj-cube-spin .9s cubic-bezier(.5, 0, .2, 1); } }
+@keyframes kj-cube-spin { from { transform: rotateX(-24deg) rotateY(36deg); } to { transform: rotateX(-24deg) rotateY(396deg); } }
+@media (prefers-reduced-motion: reduce) { .kj-cube .kj-cube__body { animation: none !important; } }

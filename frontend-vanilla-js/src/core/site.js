@@ -86,3 +86,37 @@
     document.head.append(script);
   }
 })();
+
+// 제목 앞 표식을 정육면체로 바꾸고, 제목이 화면에 처음 들어올 때 한 바퀴 돌린다
+(function () {
+  'use strict';
+  const HEADS = '.kms-section-head h2, .band__title, .news-edition .kj-sechead h2, .discovery-main .topic-head h2, .law-paper .desk-sidebar h2, .law-paper .desk-result-head h2, .cal-page .cal-sources h2';
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seen = typeof IntersectionObserver === 'function' && !still ? new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      seen.unobserve(entry.target);
+      entry.target.classList.add('is-spin');
+      entry.target.addEventListener('animationend', () => entry.target.classList.remove('is-spin'), { once: true });
+    }
+  }, { rootMargin: '0px 0px -20% 0px' }) : null;
+  function cube(head) {
+    if (head.classList.contains('has-cube')) return;
+    const box = document.createElement('span');
+    box.className = 'kj-cube';
+    box.setAttribute('aria-hidden', 'true');
+    box.innerHTML = '<span class="kj-cube__body"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
+    head.prepend(box);
+    head.classList.add('has-cube');
+    if (seen) seen.observe(head);
+  }
+  const run = () => document.querySelectorAll(HEADS).forEach(cube);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
+  else run();
+})();
+
+// 바닥글 지난 호 상자: 고르면 그 호 지면으로 옮긴다
+document.addEventListener('change', (event) => {
+  const box = event.target.closest?.('[data-issue-jump]');
+  if (box && /^\/\d{4}-\d{2}-\d{2}$/.test(box.value)) location.assign(box.value);
+});

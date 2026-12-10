@@ -1,20 +1,37 @@
 /* 독자 즐겨찾기(favorites.js): 별 단추, 기사 창 구역, 로그인 창, 후보 줄, 알림 띠 */
 /* 모서리는 사이트 radius 토큰을 따른다(카카오 단추 포함) */
 
-/* 별 단추: 카드 전체 링크(::after) 위로 올린다 */
+/* 이슈 제보 뱃지(디자인 가이드 배지 모양 단추): 카드 전체 링크(::after) 위로 올린다 */
 .kms-fav {
-  position: relative; z-index: 1; display: inline-flex; flex: none; align-items: center; gap: 4px; min-width: 2.75rem; min-height: 2.25rem; padding: 0 var(--space-2);
-  font: inherit; font-size: var(--text-xs); font-weight: 700; font-variant-numeric: tabular-nums; color: var(--color-text-muted);
-  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-control); cursor: pointer; transition: var(--transition-control);
+  position: relative; z-index: 1; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 5px; min-width: 2.25rem; min-height: 2.25rem; padding: 0 var(--space-3);
+  font: inherit; font-size: var(--text-xs); font-weight: 700; color: var(--color-text-muted);
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-pill); cursor: pointer; transition: var(--transition-control), transform .2s ease;
 }
-.kms-fav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.kms-fav svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transform-origin: 5px 21px; }
 .kms-fav:empty { visibility: hidden; }
-.kms-fav:hover { color: var(--color-text); border-color: var(--color-edge); }
+.kms-fav:hover { color: var(--color-brand-text); border-color: var(--color-brand-text); }
 .kms-fav:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
-.kms-fav[aria-pressed="true"] { color: var(--color-brand-text); background: var(--color-brand-subtle); border-color: var(--color-brand); }
+.kms-fav[aria-pressed="true"] { color: var(--color-on-brand); background: var(--color-brand); border-color: var(--color-brand); }
 .kms-fav[aria-pressed="true"] svg { fill: currentColor; }
+.kms-fav__ring { position: absolute; inset: -1px; border: 2px solid var(--color-brand); border-radius: inherit; opacity: 0; pointer-events: none; }
+/* 사진 오른쪽 위: 유리 바탕 알약 */
+.kms-card__thumb { position: relative; }
+.kms-fav--photo {
+  position: absolute; top: var(--space-2); right: var(--space-2); z-index: 2; min-height: 30px; padding: 0 11px 0 9px; color: var(--color-text);
+  background: color-mix(in srgb, var(--color-surface) 84%, transparent); border-color: color-mix(in srgb, #fff 55%, var(--color-border));
+  backdrop-filter: blur(12px) saturate(160%); -webkit-backdrop-filter: blur(12px) saturate(160%); box-shadow: 0 4px 14px rgb(10 30 60 / .16);
+}
+.kms-fav--photo:hover { transform: translateY(-1px); }
+/* 누르면 뱃지가 튀고 깃발이 흔들리며 물결이 퍼진다 */
+.kms-fav.is-pop { animation: kms-fav-pop .45s cubic-bezier(.3, 1.6, .5, 1); }
+.kms-fav.is-pop svg { animation: kms-fav-flag .6s ease-in-out; }
+.kms-fav.is-pop .kms-fav__ring { animation: kms-fav-ring .6s ease-out; }
+@keyframes kms-fav-pop { 0% { transform: scale(.86); } 55% { transform: scale(1.14); } 100% { transform: scale(1); } }
+@keyframes kms-fav-flag { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 55% { transform: rotate(10deg); } 80% { transform: rotate(-4deg); } }
+@keyframes kms-fav-ring { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.6, 2); } }
+@media (prefers-reduced-motion: reduce) { .kms-fav.is-pop, .kms-fav.is-pop svg, .kms-fav.is-pop .kms-fav__ring { animation: none; } }
 .kms-fav--lg { min-height: var(--tap); padding: 0 var(--space-3); font-size: var(--text-sm); }
-.kms-fav--corner { position: absolute; top: var(--space-3); right: 0; }
+.kms-fav--corner { position: absolute; top: var(--space-3); right: var(--space-3); }
 .kms-fav-host { position: relative; padding-right: 3.5rem !important; }
 
 .kms-card__foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); width: 100%; margin-top: auto; }
@@ -78,3 +95,9 @@
 .kms-fav-toast[hidden], .kms-fav-toast__act[hidden] { display: none; }
 .kms-fav-toast__act { all: unset; font-weight: 700; color: #9cc3eb; white-space: nowrap; cursor: pointer; }
 .kms-fav-toast__act:focus-visible { outline: 2px solid #9cc3eb; outline-offset: 2px; }
+
+/* 모바일은 사진 위 뱃지를 깃발만 */
+@media (max-width: 600px) {
+  .kms-fav--photo { width: 34px; min-width: 34px; min-height: 34px; padding: 0; }
+  .kms-fav--photo .kms-fav__txt { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
