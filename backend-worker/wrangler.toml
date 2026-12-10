@@ -11,7 +11,7 @@ SITE_ORIGIN = "https://korea-jogan.com"
 API_ORIGIN = "https://jogan-api.minsangkwak.com"
 ALLOWED_ORIGINS = "https://korea-jogan.com"
 KAKAO_REST_KEY = "6e4f728e7d6d8094267f5f9061d48db2"
-ADMIN_UIDS = ""
+ADMIN_UIDS = "e6XcbQt9H8cCSFy_TJAY8g"
 
 [[d1_databases]]
 binding = "DB"
