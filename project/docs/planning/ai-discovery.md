@@ -15,6 +15,8 @@
 | `/it/<발행일>-<번호>/index.md` | AI 도구 | IT 기사 고정 페이지와 같은 내용의 마크다운. HTML이 `rel="alternate" type="text/markdown"`으로 가리킴 |
 | `/it/<발행일>-<번호>/` | 검색엔진·AI | `NewsArticle` 구조화 데이터. `isBasedOn`·`citation`에 원문 주소와 매체, 보도일, CC BY 4.0 |
 | `/feed.json` | 피드 리더·AI | JSON Feed 1.1, 최근 7개 호 IT 기사 |
+| `/it/feed.xml` | 네이버 서치어드바이저·피드 리더 | RSS 2.0, 최근 7개 호 IT 기사. 링크는 원문이 아니라 고정 주소라 검색엔진이 피드로 새 기사 페이지를 찾음 |
+| `/news-sitemap.xml` | Google | 최근 이틀 안에 공개한 호와 그 호의 IT 기사 고정 페이지 |
 | `/it/today.json` | 블로그·노션·AI | 오늘의 IT 한 줄 공개 API(제목·한 줄 요약·분야·매체·원문·고정 주소). GitHub Pages가 CORS를 허용 |
 | `/embed/it/` | 블로그·노션 | 오늘의 IT 3줄 위젯. 스크립트 없이 링크만, 검색 색인 제외 |
 
@@ -41,7 +43,7 @@
 ### 네이버 서치어드바이저
 
 1. [서치어드바이저](https://searchadvisor.naver.com/) → 웹마스터 도구에서 사이트를 엽니다(이미 인증됨).
-2. 요청 → 사이트맵 제출에 `https://korea-jogan.com/sitemap.xml`, RSS 제출에 `https://korea-jogan.com/feed.xml`을 넣습니다.
+2. 요청 → 사이트맵 제출에 `https://korea-jogan.com/sitemap.xml`과 `https://korea-jogan.com/news-sitemap.xml`, RSS 제출에 `https://korea-jogan.com/it/feed.xml`을 넣습니다. RSS는 사이트당 하나라 기사마다 고정 주소가 있는 IT 피드를 씁니다(예전 `feed.xml`은 호별 머리기사뿐).
 3. 요청 → 웹 페이지 수집에 `https://korea-jogan.com/it/`을 넣습니다.
 
 ### Bing 웹마스터 도구
@@ -50,7 +52,7 @@ ChatGPT 검색과 Microsoft Copilot이 Bing 색인을 쓰므로 AI 답변 노출
 
 1. [Bing Webmaster Tools](https://www.bing.com/webmasters)에 Microsoft 계정으로 로그인합니다.
 2. "Google Search Console에서 가져오기"를 고르면 인증과 사이트맵이 그대로 넘어옵니다. 따로 인증하려면 Bing이 주는 `msvalidate.01` 메타 태그를 [index.html](../../../frontend-vanilla-js/index.html)의 Google·네이버 인증 태그 옆에 넣습니다. 배포 때 모든 검색 도착 페이지에 같이 복사됩니다.
-3. 사이트맵에 `sitemap.xml`이 있는지 확인합니다. 새 주소는 배포 뒤 [IndexNow](../../../backend-python/pipeline/publish/indexnow.py)로 이미 알립니다.
+3. 사이트맵에 `sitemap.xml`이 있는지 확인합니다. 새 주소는 배포 뒤 [IndexNow](../../../backend-python/pipeline/publish/indexnow.py)로 이미 알립니다. 2026-12-14부터 첫 화면·최근 두 호·모음 페이지에 더해 `/it/`, 최근 두 호의 IT 기사 고정 페이지, `/en/`과 영어 호도 알립니다(Bing·네이버·Yandex가 같은 알림을 나눠 받음).
 
 ## 효과 확인
 

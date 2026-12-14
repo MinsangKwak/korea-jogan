@@ -462,6 +462,7 @@ def discovery_page(template: str, item: dict) -> str:
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v={ICON_VERSION}">
 <link rel="alternate" type="application/rss+xml" title="대한민국 조간" href="/feed.xml">
 <link rel="alternate" type="application/feed+json" title="대한민국 조간 IT 브리핑" href="/feed.json">
+<link rel="alternate" type="application/rss+xml" title="대한민국 조간 IT 브리핑 RSS" href="/it/feed.xml">
 {alternate}
 {verification}
 {theme}

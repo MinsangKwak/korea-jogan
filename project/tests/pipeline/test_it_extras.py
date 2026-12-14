@@ -81,6 +81,12 @@ class ItExtrasTest(unittest.TestCase):
             feed = json.loads((public / "feed.json").read_text(encoding="utf-8"))
             self.assertEqual(feed["version"], "https://jsonfeed.org/version/1.1")
             self.assertEqual(len(feed["items"]), 6)
+            import xml.dom.minidom
+            rss = xml.dom.minidom.parseString((public / "it/feed.xml").read_bytes())
+            links = [n.firstChild.data for n in rss.getElementsByTagName("link")]
+            self.assertEqual(links[:2], ["https://korea-jogan.com/it/", "https://korea-jogan.com/it/2026-11-30-01/"])
+            self.assertEqual(len(rss.getElementsByTagName("item")), 6)
+            self.assertIn("https://korea-jogan.com/it/feed.xml", llms)
             embed = (public / "embed/it/index.html").read_text(encoding="utf-8")
             self.assertIn('http-equiv="Content-Security-Policy"', embed)
             self.assertIn("noindex", embed)

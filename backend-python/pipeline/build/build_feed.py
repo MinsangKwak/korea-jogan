@@ -2,7 +2,7 @@
 
 승인 전 초안(draft)은 넣지 않는다. RSS는 호마다 머리기사, 요약, 그날 갈린 숫자의 질문을 담는다.
 사이트맵은 첫 화면과 호별 페이지 주소(/YYYY-MM-DD, build_pages.py가 만든다)를 담는다.
-뉴스 사이트맵은 구글 뉴스 규격대로 최근 이틀 안에 공개한 호만 담아 새 호를 빨리 찾게 한다.
+뉴스 사이트맵은 구글 뉴스 규격대로 최근 이틀 안에 공개한 호와 그 호의 IT 기사 고정 페이지를 담아 새 기사를 빨리 찾게 한다.
 """
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 import re
 from xml.sax.saxutils import escape as xml_escape
+import build_it_extras
 import build_politics
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -120,18 +121,22 @@ def build_news_sitemap(now: dt.datetime | None = None) -> str:
         if not now - NEWS_WINDOW <= at <= now:
             continue
         title = (issue.get("lead") or {}).get("headline") or issue.get("headline") or issue["date"] + "호"
-        rows += (
+        # 호 페이지 다음에 그 호 IT 기사 고정 페이지(/it/<발행일-번호>/)를 같은 공개 시각으로 싣는다
+        entries = [(SITE + issue["date"], title)]
+        entries += [(f"{SITE}it/{slug}/", item["title"]) for _, item, slug in build_it_extras.it_rows([issue])]
+        rows += "".join(
             "  <url>\n"
-            f"    <loc>{escape(SITE + issue['date'])}</loc>\n"
+            f"    <loc>{escape(loc)}</loc>\n"
             "    <news:news>\n"
             "      <news:publication>\n"
             "        <news:name>대한민국 조간</news:name>\n"
             "        <news:language>ko</news:language>\n"
             "      </news:publication>\n"
             f"      <news:publication_date>{at.isoformat(timespec='seconds')}</news:publication_date>\n"
-            f"      <news:title>{escape(title)}</news:title>\n"
+            f"      <news:title>{escape(name)}</news:title>\n"
             "    </news:news>\n"
             "  </url>\n"
+            for loc, name in entries
         )
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -151,7 +156,7 @@ def build() -> str:
         "  <channel>\n"
         "    <title>대한민국 조간</title>\n"
         f"    <link>{SITE}</link>\n"
-        "    <description>정치와 생활 정책을 질문으로 읽는 광고 없는 신문. 매일 아침 주요 뉴스와 경제 숫자를 원문·기준일과 함께 전합니다.</description>\n"
+        "    <description>광고 없는 IT·시사 데이터 신문. 매일 아침 6시 IT 브리핑과 전국 뉴스, 경제 지표를 원문·기준일과 함께 전합니다. IT 기사별 피드는 https://korea-jogan.com/it/feed.xml</description>\n"
         "    <language>ko</language>\n"
         f"    <lastBuildDate>{built}</lastBuildDate>\n"
         f'    <atom:link href="{SITE}feed.xml" rel="self" type="application/rss+xml"/>\n'
