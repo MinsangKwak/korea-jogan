@@ -47,7 +47,7 @@
 | `favorites.json`(배포 때 생성, Git에 없음) | 기사별 추적 요청 수와 추적 후보 상태 | `build_favorites.py`가 Worker `/tally`를 읽음 | 지면 추적 요청 단추, 관리자 독자 후보 |
 | `it-glossary.json` | IT 용어 풀이. 편집자가 직접 씀 | 편집자 | `insights.js`(기사별 용어 풀이) |
 | `it-insights.json` | 키워드 흐름·관련 지난 기사·복습 문제·끊긴 원문 주소. Git에 없음 | `build_it_extras.py`(배포 시, 링크 확인은 `--check-links`로 한 번) | `insights.js` |
-| `llms.txt`·`llms-full.txt`·`feed.json`·`it/today.json`·`it/*/index.md`·`embed/it/` | AI 도구·피드·위젯용 정적 파일. Git에 없음 | `build_it_extras.py`(배포 시) | AI 검색·답변 도구, 블로그·노션 위젯. [AI 수집](../planning/ai-discovery.md) |
+| `llms.txt`·`llms-full.txt`·`feed.json`·`it/feed.xml`·`it/today.json`·`it/*/index.md`·`embed/it/` | AI 도구·피드·위젯용 정적 파일. Git에 없음 | `build_it_extras.py`(배포 시) | AI 검색·답변 도구, 블로그·노션 위젯. [AI 수집](../planning/ai-discovery.md) |
 | `build-info.json` | 실제 배포 소스. Git에 없음 | `build_info.py`(배포 시) | `verify_publication.py`, 관리자, 복구 확인 |
 
 [법률 수록본](../../../frontend-vanilla-js/law/data/)은 판례면을 열 때 불러옵니다. 판례 보관함은 선택한 식별번호와 분야를 현재 도메인의 브라우저 저장소에 보관하고, 판결 내용은 해당 분야 파일에서 다시 읽습니다. [보관함 구현](../../../frontend-vanilla-js/law/library.js) · [자료의 범위와 갱신 방법](../planning/law-data.md)

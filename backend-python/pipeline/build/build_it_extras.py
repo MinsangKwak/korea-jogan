@@ -7,6 +7,7 @@
 - it/<발행일-번호>/index.md: 기사별 마크다운(AI 수집용)
 - llms.txt, llms-full.txt: AI 검색·답변 도구용 사이트 안내와 최근 요약 전문
 - feed.json: JSON Feed 1.1(최근 IT 기사)
+- it/feed.xml: IT 기사 RSS 2.0(네이버 서치어드바이저 RSS 제출·피드 리더용, 기사마다 고정 주소)
 
 원문 링크 상태는 --check-links로 배포 때 한 번만 확인하고, 실패해도 배포를 막지 않는다.
 """
@@ -14,6 +15,8 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import datetime as dt
+import email.utils
 import hashlib
 import html
 import json
@@ -22,6 +25,7 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 import build_security
 
@@ -41,6 +45,11 @@ RELATED_MIN = 0.08
 FULL_ISSUES = 7
 EMBED_ITEMS = 3
 LINK_TIMEOUT = 6
+# 피드가 바뀌면 알려 주는 공개 허브(WebSub). build_feed.HUB와 같은 주소다
+HUB = "https://pubsubhubbub.appspot.com/"
+KST = dt.timezone(dt.timedelta(hours=9))
+# XML 1.0이 허용하지 않는 제어 문자가 섞이면 구독기가 피드 전체를 버린다
+XML_UNSAFE = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]")
 # 이 상태 코드만 끊긴 링크로 본다. 403·429 같은 봇 차단은 원문이 살아 있을 수 있어 표시하지 않는다
 BROKEN_STATUS = {404, 410}
 TOKEN = re.compile(r"[가-힣A-Za-z0-9][가-힣A-Za-z0-9+]*")
@@ -248,8 +257,9 @@ def llms(issues: list[dict]) -> str:
 
 ## 데이터와 피드
 
+- [IT RSS]({SITE}it/feed.xml): 최근 IT 기사, 기사마다 고정 주소
 - [JSON Feed]({SITE}feed.json): 최근 IT 기사
-- [RSS]({SITE}feed.xml): 호별 머리기사
+- [호별 RSS]({SITE}feed.xml): 호별 머리기사
 - [공개 읽기 API 색인]({SITE}api/v1/index.json): 호별 전국·지역 기사 JSON
 - [OpenAPI 명세]({SITE}api/openapi.json)
 - [사이트맵]({SITE}sitemap.xml)
@@ -293,6 +303,40 @@ def json_feed(issues: list[dict]) -> dict:
             "feed_url": SITE + "feed.json", "description": "매일 아침 IT 뉴스 요약과 원문 링크", "language": "ko-KR", "items": items}
 
 
+def it_rss(issues: list[dict]) -> str:
+    """최근 IT 기사를 RSS 2.0으로. 링크는 원문이 아니라 고정 주소라 검색엔진이 피드로 새 기사 페이지를 찾는다."""
+    def esc_xml(value) -> str:
+        return xml_escape(XML_UNSAFE.sub("", str(value or "")))
+
+    items = []
+    for issue, item, slug in it_rows(issues[:FULL_ISSUES]):
+        page = f"{SITE}it/{slug}/"
+        at = dt.datetime.combine(dt.date.fromisoformat(issue["date"]), dt.time(6, 0), KST)
+        items.append(
+            "    <item>\n"
+            f"      <title>{esc_xml(item['title'])}</title>\n"
+            f"      <link>{page}</link>\n"
+            f'      <guid isPermaLink="true">{page}</guid>\n'
+            f"      <pubDate>{email.utils.format_datetime(at)}</pubDate>\n"
+            f"      <category>{esc_xml(item.get('cat') or 'IT')}</category>\n"
+            f"      <description>{esc_xml(item['summary'])} (원문: {esc_xml(item.get('outlet') or '')} {esc_xml(item['url'])})</description>\n"
+            "    </item>\n")
+    built = email.utils.format_datetime(
+        dt.datetime.combine(dt.date.fromisoformat(issues[0]["date"]), dt.time(6, 0), KST)) if issues else ""
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+            "  <channel>\n"
+            "    <title>대한민국 조간 · IT 브리핑</title>\n"
+            f"    <link>{SITE}it/</link>\n"
+            "    <description>매일 아침 6시 AI·반도체·보안·플랫폼 IT 뉴스 요약과 원문 링크. 광고 없음, 요약문 CC BY 4.0</description>\n"
+            "    <language>ko</language>\n"
+            + (f"    <lastBuildDate>{built}</lastBuildDate>\n" if built else "")
+            + f'    <atom:link href="{SITE}it/feed.xml" rel="self" type="application/rss+xml"/>\n'
+            f'    <atom:link href="{HUB}" rel="hub"/>\n'
+            + "".join(items)
+            + "  </channel>\n</rss>\n")
+
+
 def write(public: Path, issues: list[dict]) -> list[Path]:
     """독자·AI용 정적 파일을 쓴다. 이전 배포의 링크 상태는 같은 날짜일 때만 이어 쓴다."""
     target = public / INSIGHTS
@@ -312,6 +356,7 @@ def write(public: Path, issues: list[dict]) -> list[Path]:
         public / "llms.txt": llms(issues),
         public / "llms-full.txt": llms_full(issues),
         public / "feed.json": json.dumps(json_feed(issues), ensure_ascii=False, indent=1) + "\n",
+        public / "it/feed.xml": it_rss(issues),
     }
     for issue, item, slug in it_rows(issues):
         outputs[public / f"it/{slug}/index.md"] = markdown(issue, item, slug)

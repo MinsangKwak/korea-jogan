@@ -304,6 +304,7 @@ def page(ko_page: str, issue: dict, en: dict | None, *, home: bool, dates: list[
     for alt in re.findall(r'<meta (?:property|name)="(?:og|twitter):image:alt" content="([^"]*)">', p):
         p = p.replace(f'content="{alt}"', f'content="{esc(words.get(html.unescape(alt), "Korea Jogan"))}"')
     p = p.replace('title="대한민국 조간" href="feed.xml"', 'title="Korea Jogan (Korean)" href="feed.xml"')
+    p = p.replace('title="대한민국 조간 IT 브리핑" href="/it/feed.xml"', 'title="Korea Jogan IT briefing (Korean)" href="/it/feed.xml"')
     p = p.replace("연결이 지연되고 있습니다. 새로 고침하거나 아래 요약을 읽어 주세요.", "The connection is slow. Refresh, or read the summary below.")
     p = english_ld(p, merged, url, title, desc, translated)
     p = re.sub(r"<!-- kj:digest -->.*?<!-- /kj:digest -->",

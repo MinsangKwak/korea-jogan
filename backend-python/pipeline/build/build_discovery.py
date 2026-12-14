@@ -831,7 +831,7 @@ def how(issues: list[dict]) -> dict:
     content += (
         '<section aria-labelledby="open"><h2 id="open">가져다 쓰기</h2><ul>'
         '<li><a href="/it/today.json">오늘의 IT 한 줄 JSON</a> · 블로그 위젯 <code>&lt;iframe src="https://korea-jogan.com/embed/it/" width="100%" height="260" title="대한민국 조간 IT 브리핑" loading="lazy"&gt;&lt;/iframe&gt;</code></li>'
-        '<li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">최근 IT 요약 전문</a> · <a href="/feed.json">JSON Feed</a> · <a href="/feed.xml">RSS</a></li>'
+        '<li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">최근 IT 요약 전문</a> · <a href="/feed.json">JSON Feed</a> · <a href="/it/feed.xml">IT RSS</a> · <a href="/feed.xml">호별 RSS</a></li>'
         '<li><a href="/api/v1/index.json">공개 읽기 API</a> · <a href="/api/openapi.json">OpenAPI 명세</a></li>'
         f'<li><a href="{REPO}">저장소</a> · 코드 MIT, 글 CC BY 4.0</li></ul></section>')
     return page("about/how/index.html", "작동 원리 · 수집부터 공개까지", lead, content, latest, "about")

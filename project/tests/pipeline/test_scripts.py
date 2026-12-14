@@ -315,6 +315,21 @@ class FeedTest(CopiedSiteTestCase):
         self.edit(lambda i: i.update(status="draft"))
         self.assertEqual(locs(dt.datetime.combine(day, dt.time(12, 0), build_feed.KST))[1], [])
 
+    def test_news_sitemap_adds_it_article_pages_of_recent_issues(self):
+        article = {"title": "AI & 칩", "outlet": "매체", "url": "https://example.org/a", "date": DATE, "summary": "요약", "cat": "AI"}
+
+        def change(issue):
+            issue.update(status="published", review={"at": f"{DATE}T06:00+09:00", "auto": True},
+                         it={"flow": ["흐름"], "items": [article, {**article, "url": "javascript:alert(1)"}]})
+
+        self.edit(change)
+        text = build_feed.build_news_sitemap(dt.datetime.combine(dt.date.fromisoformat(DATE), dt.time(12, 0), build_feed.KST))
+        doc = xml.dom.minidom.parseString(text.encode("utf-8"))
+        locs = [n.firstChild.data for n in doc.getElementsByTagName("loc")]
+        # 안전하지 않은 원문 링크를 가진 기사는 고정 페이지가 없으므로 싣지 않는다
+        self.assertEqual(locs, [build_feed.SITE + DATE, build_feed.SITE + f"it/{DATE}-01/"])
+        self.assertIn("<news:title>AI &amp; 칩</news:title>", text)
+
     def test_news_sitemap_escapes_titles(self):
         def change(issue):
             issue.update(status="published", review={"at": f"{DATE}T06:00+09:00", "auto": True})

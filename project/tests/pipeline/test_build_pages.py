@@ -249,6 +249,14 @@ class IndexNowTest(unittest.TestCase):
         self.assertEqual(body["urlList"], [site, site + "2026-10-22", site + "2026-10-21"])
         self.assertEqual(body["keyLocation"], site + "abc12345.txt")
 
+    def test_payload_adds_recent_it_and_english_pages_only(self):
+        site = indexnow.build_feed.SITE
+        found = [site + "it/", site + "it/2026-10-22-01/", site + "it/2026-10-21-12/", site + "it/2026-10-20-01/",
+                 site + "en/", site + "en/2026-10-22", site + "en/2026-10-20", site + "about/how/"]
+        body = indexnow.payload("abc12345", [{"date": "2026-10-22"}, {"date": "2026-10-21"}, {"date": "2026-10-20"}], found)
+        self.assertEqual(body["urlList"][3:], [site + "it/", site + "it/2026-10-22-01/", site + "it/2026-10-21-12/",
+                                               site + "en/", site + "en/2026-10-22"])
+
     def test_hub_notification_names_only_our_feed_and_never_raises(self):
         seen = []
 
