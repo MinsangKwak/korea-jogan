@@ -122,6 +122,7 @@ class PagesTest(unittest.TestCase):
         headline = self.issue["lead"]["headline"]
         self.assertIn(f'<link rel="canonical" href="{url}">', page)
         self.assertIn(f'<meta name="kj-date" content="{DATE}">', page)
+        self.assertIn(f'<link rel="alternate" type="text/markdown" href="https://korea-jogan.com/{DATE}.md">', page)
         items = build_pages.it_items(self.issue)
         # 첫 화면이 IT 브리핑이라 IT 기사가 있으면 그 머리기사가 호의 제목이 된다
         expected = (build_pages.build_discovery.short_title(items[0]["title"]) + " 외 IT 뉴스") if items else headline

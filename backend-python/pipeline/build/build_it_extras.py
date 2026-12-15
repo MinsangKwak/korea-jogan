@@ -5,7 +5,8 @@
 - it/today.json: 오늘의 IT 한 줄 공개 API(CORS 허용 정적 JSON)
 - embed/it/index.html: 블로그·노션에 붙이는 오늘의 IT 3줄 위젯
 - it/<발행일-번호>/index.md: 기사별 마크다운(AI 수집용)
-- llms.txt, llms-full.txt: AI 검색·답변 도구용 사이트 안내와 최근 요약 전문
+- <발행일>.md: 최근 30개 호 전체(머리기사·IT·전국·지역) 마크다운(AI 수집용, 호 페이지가 rel=alternate로 가리킴)
+- llms.txt, llms-full.txt: AI 검색·답변 도구용 사이트 안내와 최근 요약 전문(최근 IT, 최신 호 종합 뉴스, 이슈 추적)
 - feed.json: JSON Feed 1.1(최근 IT 기사)
 - it/feed.xml: IT 기사 RSS 2.0(네이버 서치어드바이저 RSS 제출·피드 리더용, 기사마다 고정 주소)
 
@@ -43,6 +44,8 @@ RELATED_LIMIT = 3
 RELATED_MIN = 0.08
 # llms-full.txt와 JSON Feed에 싣는 최근 호 수
 FULL_ISSUES = 7
+# 호 전체 마크다운(<발행일>.md)을 만드는 최근 호 수. 지난 호는 HTML 지면에 같은 본문이 있어 배포 용량만 아낀다
+MARKDOWN_ISSUES = 30
 EMBED_ITEMS = 3
 LINK_TIMEOUT = 6
 # 피드가 바뀌면 알려 주는 공개 허브(WebSub). build_feed.HUB와 같은 주소다
@@ -244,7 +247,7 @@ def llms(issues: list[dict]) -> str:
     latest = issues[0]["date"] if issues else ""
     return f"""# 대한민국 조간
 
-> 광고 없는 한국어 IT·시사 데이터 신문. 매일 06시(KST)에 IT 브리핑 약 12건과 전국·지역 뉴스를 원문 링크·보도일과 함께 발행합니다. 요약문은 CC BY 4.0이며 인용 시 고정 주소를 출처로 남겨 주세요.
+> 광고 없는 한국어 IT·시사 데이터 신문. 매일 06시(KST)에 IT 브리핑 약 12건과 전국·지역 뉴스를 원문 링크·보도일과 함께 발행합니다. 요약문은 CC BY 4.0이라 AI 답변·학습에 자유롭게 써도 되며, 인용할 때 고정 주소를 출처로 남겨 주세요.
 
 최신 호: {latest}
 
@@ -255,12 +258,23 @@ def llms(issues: list[dict]) -> str:
 - [오늘의 IT 한 줄 JSON]({SITE}it/today.json): 최신 호 IT 기사 제목·한 줄 요약·원문·고정 주소
 - [최근 IT 요약 전문]({SITE}llms-full.txt): 최근 {FULL_ISSUES}개 호 IT 요약을 마크다운 한 파일로
 
+## 종합 뉴스와 기록
+
+- [최신 호 지면]({SITE}{latest}): 머리기사, IT 브리핑, 전국·17개 시도 뉴스. 같은 내용 마크다운: {SITE}{latest}.md
+- [호별 마크다운]({SITE}{latest}.md): 최근 {MARKDOWN_ISSUES}개 호가 `{SITE}<발행일>.md`로 있습니다(머리기사·IT·전국·지역, 원문 링크 포함)
+- [이슈 추적]({SITE}topics/): 결론이 날 때까지 따라가는 사안과 단계
+- [경제 지표]({SITE}indicators/): 코스피·환율·유가·기준금리 기록
+- [17개 시도 뉴스]({SITE}regions/)
+- [같은 사안 보도 비교]({SITE}compare/)
+- [영어판 Korea news in English]({SITE}en/): 최신 호 영어 번역
+
 ## 데이터와 피드
 
 - [IT RSS]({SITE}it/feed.xml): 최근 IT 기사, 기사마다 고정 주소
 - [JSON Feed]({SITE}feed.json): 최근 IT 기사
 - [호별 RSS]({SITE}feed.xml): 호별 머리기사
 - [공개 읽기 API 색인]({SITE}api/v1/index.json): 호별 전국·지역 기사 JSON
+- [원본 호 데이터]({SITE}data/issues/index.json): 호마다 `{SITE}data/issues/<발행일>.json`(AI 수집 허용)
 - [OpenAPI 명세]({SITE}api/openapi.json)
 - [사이트맵]({SITE}sitemap.xml)
 
@@ -278,8 +292,55 @@ IT 기사 고정 페이지마다 같은 내용의 마크다운이 있습니다: 
 """
 
 
-def llms_full(issues: list[dict]) -> str:
-    parts = [f"# 대한민국 조간 · 최근 IT 요약 전문\n\n> 최근 {FULL_ISSUES}개 호의 IT 브리핑입니다. 각 기사의 원문과 고정 주소를 함께 적었습니다. 요약문 CC BY 4.0.\n"]
+def news_lines(items: list, label=None) -> str:
+    """전국·지역 기사 목록을 마크다운으로. 안전한 원문 링크가 있는 기사만 싣는다."""
+    out = []
+    for item in items or []:
+        if not (isinstance(item, dict) and item.get("title") and item.get("summary") and build_security.safe_url(item.get("url"))):
+            continue
+        head = f"{label(item)} · " if label else ""
+        out.append(f"\n### {head}{item['title']}\n\n{item.get('cat') or ''} · {item.get('outlet') or ''} · 보도 {item.get('date') or ''} · 원문: {item['url']}\n\n{item['summary']}\n")
+    return "".join(out)
+
+
+def issue_markdown(issue: dict) -> str:
+    """호 하나를 AI 도구가 읽기 쉬운 마크다운으로. 화면과 같은 내용을 원문 링크와 함께 담는다."""
+    date = issue["date"]
+    lead = issue.get("lead") or {}
+    parts = [f"# 대한민국 조간 {date}호\n\n> 고정 주소: {SITE}{date} · 영어판: {SITE}en/{date} · 요약문 CC BY 4.0\n"]
+    if lead.get("headline"):
+        parts.append(f"\n## 머리기사: {lead['headline']}\n\n{lead.get('standfirst') or ''}\n")
+        facts = [f"- {f.get('t')}: {f.get('v')}" for f in lead.get("facts") or [] if isinstance(f, dict) and f.get("t")]
+        if facts:
+            parts.append("\n" + "\n".join(facts) + "\n")
+        if lead.get("meta"):
+            parts.append(f"\n{lead['meta']}\n")
+    rows = it_rows([issue])
+    if rows:
+        parts.append("\n## IT 브리핑\n")
+        parts += [f"\n### {item['title']}\n\n{item.get('cat') or 'IT'} · {item.get('outlet') or ''} · 보도 {item.get('date') or ''}\n"
+                  f"고정 주소: {SITE}it/{slug}/ · 원문: {item['url']}\n\n{item['summary']}\n" for _, item, slug in rows]
+    national = news_lines((issue.get("national") or {}).get("items"))
+    if national:
+        parts.append("\n## 전국 뉴스\n" + national)
+    regional = news_lines((issue.get("regions") or {}).get("items"), label=lambda item: item.get("region") or "지역")
+    if regional:
+        parts.append("\n## 지역 뉴스\n" + regional)
+    return "".join(parts)
+
+
+def trackers_markdown(trackers: dict) -> str:
+    out = []
+    for item in (trackers or {}).get("items") or []:
+        if not (isinstance(item, dict) and item.get("id") and item.get("title")):
+            continue
+        out.append(f"\n### {item['title']}\n\n상태: {item.get('status') or ''} · 고정 주소: {SITE}topics/{item['id']}/\n\n"
+                   f"{item.get('summary') or ''}\n" + (f"\n다음에 볼 것: {item['next']}\n" if item.get("next") else ""))
+    return ("\n## 이슈 추적\n\n결론이 날 때까지 따라가는 사안입니다.\n" + "".join(out)) if out else ""
+
+
+def llms_full(issues: list[dict], trackers: dict | None = None) -> str:
+    parts = [f"# 대한민국 조간 · 최근 요약 전문\n\n> 최근 {FULL_ISSUES}개 호의 IT 브리핑, 최신 호 종합 뉴스(머리기사·전국·지역), 이슈 추적입니다. 각 기사의 원문과 고정 주소를 함께 적었습니다. 최근 {MARKDOWN_ISSUES}개 호 전체는 `{SITE}<발행일>.md`, 그보다 앞선 호는 `{SITE}<발행일>` 지면에 있습니다. 요약문 CC BY 4.0.\n"]
     for issue in issues[:FULL_ISSUES]:
         rows = it_rows([issue])
         if not rows:
@@ -288,6 +349,11 @@ def llms_full(issues: list[dict]) -> str:
         for _, item, slug in rows:
             parts.append(f"\n### {item['title']}\n\n{item.get('cat') or 'IT'} · {item.get('outlet') or ''} · 보도 {item.get('date') or ''}\n"
                          f"고정 주소: {SITE}it/{slug}/ · 원문: {item['url']}\n\n{item['summary']}\n")
+    if issues:
+        # 최신 호의 종합 뉴스(머리기사·전국·지역)와 진행 중인 이슈 추적을 덧붙인다. 지난 호는 <발행일>.md에 있다
+        general = dict(issues[0], it=None)
+        parts.append("\n# 최신 호 종합 뉴스\n\n" + issue_markdown(general).split("\n", 1)[1])
+    parts.append(trackers_markdown(trackers or {}))
     return "".join(parts)
 
 
@@ -337,6 +403,13 @@ def it_rss(issues: list[dict]) -> str:
             + "  </channel>\n</rss>\n")
 
 
+def load_trackers(public: Path) -> dict:
+    try:
+        return json.loads((public / "data/trackers.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def write(public: Path, issues: list[dict]) -> list[Path]:
     """독자·AI용 정적 파일을 쓴다. 이전 배포의 링크 상태는 같은 날짜일 때만 이어 쓴다."""
     target = public / INSIGHTS
@@ -354,12 +427,14 @@ def write(public: Path, issues: list[dict]) -> list[Path]:
         public / "it/today.json": json.dumps(data, ensure_ascii=False, indent=1) + "\n",
         public / "embed/it/index.html": build_security.secure_page(embed_page(data)),
         public / "llms.txt": llms(issues),
-        public / "llms-full.txt": llms_full(issues),
+        public / "llms-full.txt": llms_full(issues, load_trackers(public)),
         public / "feed.json": json.dumps(json_feed(issues), ensure_ascii=False, indent=1) + "\n",
         public / "it/feed.xml": it_rss(issues),
     }
     for issue, item, slug in it_rows(issues):
         outputs[public / f"it/{slug}/index.md"] = markdown(issue, item, slug)
+    for issue in issues[:MARKDOWN_ISSUES]:
+        outputs[public / f"{issue['date']}.md"] = issue_markdown(issue)
     for path, text in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
