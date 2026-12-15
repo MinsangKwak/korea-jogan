@@ -93,6 +93,29 @@ class ItExtrasTest(unittest.TestCase):
             self.assertNotIn("<script", embed.split("</head>")[1])
             self.assertLess(sum(path.stat().st_size for path in written), 60_000)
 
+    def test_issue_markdown_and_llms_full_carry_general_news_and_trackers(self):
+        general = dict(ISSUES[0], lead={"headline": "머리기사 제목", "standfirst": "머리기사 요약", "facts": [{"t": "시각", "v": "15일"}]},
+                       national={"items": [item("전국 기사", "전국 요약", "https://example.com/n", cat="정치"),
+                                           item("위험 링크", "요약", "javascript:alert(1)")]},
+                       regions={"items": [dict(item("서울 기사", "서울 요약", "https://example.com/r"), region="서울")]})
+        text = extras.issue_markdown(general)
+        self.assertTrue(text.startswith("# 대한민국 조간 2026-11-30호"))
+        for part in ("## 머리기사: 머리기사 제목", "- 시각: 15일", "## IT 브리핑", "https://korea-jogan.com/it/2026-11-30-01/",
+                     "## 전국 뉴스", "원문: https://example.com/n", "### 서울 · 서울 기사"):
+            self.assertIn(part, text)
+        self.assertNotIn("javascript:", text)
+        trackers = {"items": [{"id": "muan-airport", "title": "무안공항 참사", "status": "진행 중", "summary": "조사 중", "next": "결과 발표"}]}
+        full = extras.llms_full([general, ISSUES[1]], trackers)
+        self.assertIn("# 최신 호 종합 뉴스", full)
+        self.assertIn("원문: https://example.com/n", full)
+        self.assertIn("고정 주소: https://korea-jogan.com/topics/muan-airport/", full)
+        with tempfile.TemporaryDirectory() as folder:
+            public = Path(folder)
+            extras.write(public, [general, ISSUES[1]])
+            self.assertIn("## 전국 뉴스", (public / "2026-11-30.md").read_text(encoding="utf-8"))
+            self.assertTrue((public / "2026-11-29.md").is_file())
+            self.assertIn("https://korea-jogan.com/2026-11-30.md", (public / "llms.txt").read_text(encoding="utf-8"))
+
     def test_link_check_marks_only_gone_pages_and_survives_errors(self):
         states = {"https://example.com/a": 404, "https://example.com/b": 403, "https://example.com/c": None, "https://example.com/d": 410}
         with tempfile.TemporaryDirectory() as folder:

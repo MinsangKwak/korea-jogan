@@ -330,6 +330,9 @@ def issue_page(template: str, issue: dict, index: dict) -> str:
     page = set_attr(page, r'(<meta name="twitter:description" content=")[^"]*(">)', desc)
     # 화면 스크립트가 이 날짜의 호를 열게 하고, 기사 발행 시각을 알린다
     extra = f'<meta name="kj-date" content="{esc(date)}">\n<meta property="article:published_time" content="{esc(published_at(issue))}">\n'
+    # 최근 호는 AI 도구용으로 같은 호를 마크다운으로도 둔다(build_it_extras.issue_markdown)
+    if date in index["issues"][:build_it_extras.MARKDOWN_ISSUES]:
+        extra += f'<link rel="alternate" type="text/markdown" href="{esc(url)}.md">\n'
     page = page.replace('<link rel="canonical"', extra + '<link rel="canonical"', 1)
     page = with_today_line(page, f"{month_day(date)} 한국 뉴스 요약")
     page = with_lead_heading(DIGEST.sub(lambda _: digest(issue), page, count=1), issue)

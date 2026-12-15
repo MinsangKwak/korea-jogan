@@ -11,7 +11,8 @@
 | 주소 | 누가 읽나 | 내용 |
 | --- | --- | --- |
 | `/llms.txt` | AI 검색·답변 도구 | 사이트 소개, 최신 호, 피드·API·기사별 마크다운 위치 |
-| `/llms-full.txt` | AI 도구 | 최근 7개 호 IT 요약 전문(원문·고정 주소 포함) |
+| `/llms-full.txt` | AI 도구 | 최근 7개 호 IT 요약, 최신 호 종합 뉴스(머리기사·전국·지역), 이슈 추적 전문(원문·고정 주소 포함) |
+| `/<발행일>.md` | AI 도구 | 최근 30개 호 전체(머리기사·IT·전국·지역)를 마크다운으로. 호 페이지가 `rel="alternate" type="text/markdown"`으로 가리킴 |
 | `/it/<발행일>-<번호>/index.md` | AI 도구 | IT 기사 고정 페이지와 같은 내용의 마크다운. HTML이 `rel="alternate" type="text/markdown"`으로 가리킴 |
 | `/it/<발행일>-<번호>/` | 검색엔진·AI | `NewsArticle` 구조화 데이터. `isBasedOn`·`citation`에 원문 주소와 매체, 보도일, CC BY 4.0 |
 | `/feed.json` | 피드 리더·AI | JSON Feed 1.1, 최근 7개 호 IT 기사 |
@@ -28,7 +29,7 @@
 
 ## 크롤러 정책
 
-[robots.txt](../../../frontend-vanilla-js/robots.txt)에서 검색엔진, AI 검색·답변 봇(OAI-SearchBot·Claude-SearchBot·PerplexityBot 등), 주요 AI 학습 봇(GPTBot·ClaudeBot·Google-Extended·Applebot-Extended·CCBot 등)에 공개 본문을 엽니다. 관리자·원본 데이터·스크립트는 계속 막고, 과도하게 긁어 가는 Bytespider·Diffbot과 SEO 분석 봇은 차단합니다. robots.txt는 권고라 지키지 않는 봇까지 막지는 못합니다.
+[robots.txt](../../../frontend-vanilla-js/robots.txt)에서 검색엔진과 모든 AI 봇(답변용 OAI-SearchBot·ChatGPT-User·Claude-SearchBot·PerplexityBot·DuckAssistBot, 학습용 GPTBot·ClaudeBot·Google-Extended·Applebot-Extended·CCBot·Bytespider·Diffbot 등)에 관리자 화면을 뺀 전부를 엽니다. 2026년 12월 15일부터는 AI 답변·학습으로 널리 퍼지는 것을 목표로, 예전에 막던 대량 수집 봇과 원본 호 데이터(`/data/issues/*.json`)도 열었습니다. SEO 분석 봇만 계속 막습니다. robots.txt는 권고라 지키지 않는 봇까지 막지는 못합니다.
 
 ## 직접 해야 하는 검색 등록
 
