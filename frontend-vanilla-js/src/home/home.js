@@ -151,9 +151,9 @@
   const favButton = (a) => (safeHref(a.url) ? `<button type="button" class="kms-fav kms-fav--photo" data-fav-url="${esc(a.url)}" data-fav-title="${esc(a.title)}" aria-pressed="false" aria-label="${L('이 기사를 이슈로 제보', 'Report this as an issue')}"></button>` : '');
 
   // 카드 한 장. 3열에서 빈칸이 남지 않을 때만 첫 카드를 넓게 둔다
-  function card(a, wide, tag = '') {
-    return `<li data-cat="${esc(a.cat)}"${wide ? ' class="is-wide"' : ''}><article class="kms-card${read.has(a.url) ? ' is-read' : ''}" data-n="${a.n}">`
-      + `<div class="kms-card__thumb">${thumb(a, wide ? 640 : 320, wide ? 324 : 200)}${favButton(a)}</div>`
+  function card(a, tag = '') {
+    return `<li data-cat="${esc(a.cat)}"><article class="kms-card${read.has(a.url) ? ' is-read' : ''}" data-n="${a.n}">`
+      + `<div class="kms-card__thumb">${thumb(a, 320, 200)}${favButton(a)}</div>`
       + `<div class="kms-card__body"><p class="kms-tag kms-tag--brand">${esc(tag || tr(a.cat))}</p>`
       + `<h3 class="kms-card__title"><button type="button" class="kms-card__link" aria-haspopup="dialog">${esc(a.title)}</button></h3>`
       + `<p class="kms-card__desc">${esc(sentences(a.summary)[0])}</p>`
@@ -179,9 +179,8 @@
 
   function renderDesk(key, box, list, items) {
     groups[key] = items;
-    // 넓은 화면은 한 줄에 네 장. 첫 장을 두 칸으로 넓혀 마지막 줄이 비지 않을 때만 쓴다
-    const wide = (items.length + 1) % 4 === 0;
-    list.innerHTML = items.map((a, i) => card(a, wide && i === 0)).join('');
+    // 모든 카드는 같은 크기로 한 칸씩 놓는다
+    list.innerHTML = items.map((a) => card(a)).join('');
     chips(box, list, items, key);
   }
 
@@ -243,7 +242,7 @@
       // 고른 지역의 요약은 제목 아래 안내 문장 자리에 바로 보인다
       $('regLead').textContent = name && summary[name] ? summary[name] : leadDefault;
       $('regLead').classList.toggle('is-summary', !!(name && summary[name]));
-      trackBox.innerHTML = own.map((a) => card(a, false, name ? '' : `${tr(a.region)} · ${tr(a.cat)}`)).join('');
+      trackBox.innerHTML = own.map((a) => card(a, name ? '' : `${tr(a.region)} · ${tr(a.cat)}`)).join('');
       $('regSwiper').classList.toggle('is-single', own.length < 2);
       $('regPause').hidden = !!name;
       trackBox.scrollLeft = 0;
