@@ -32,6 +32,8 @@ function countLawPage(event) {
 }
 
 // 독립 실행과 쿼리·해시가 붙은 측정 문서는 태그를 시작하지 않는다
-if (window !== window.top && window.parent === window.top && location.href === production + '/src/core/law-pageview.html') {
+// Cloudflare Pages는 .html을 뗀 주소로 넘기므로 두 주소를 모두 인정한다
+const helpers = ['/src/core/law-pageview.html', '/src/core/law-pageview'].map((path) => production + path);
+if (window !== window.top && window.parent === window.top && helpers.includes(location.href)) {
   window.addEventListener('message', countLawPage);
 }
