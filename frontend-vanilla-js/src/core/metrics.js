@@ -113,12 +113,16 @@ function trackSections() {
       window.gtag('event', 'dwell_' + id, { value: seconds, issue_date: D ? D.date : '', transport_type: 'beacon' });
     }
   };
-  // 화면 가운데 띠에 걸친 섹션을 지금 읽는 섹션으로 본다. 나간 섹션을 먼저 처리해 순서가 섞여도 맞게 바꾼다
+  // 화면 가운데 띠에 걸친 섹션을 지금 읽는 섹션으로 본다. 둘이 함께 걸리면 나중에 들어온 쪽을 고르고,
+  // 그쪽이 나가면 아직 걸려 있는 섹션으로 돌아간다. 느린 기기에서 여러 프레임의 변화가 한꺼번에 와도 마지막 상태를 따른다
+  const inBand = new Set();
   const observer = new IntersectionObserver((entries) => {
-    entries.sort((a, b) => a.isIntersecting - b.isIntersecting).forEach((entry) => {
-      if (entry.isIntersecting) enter(entry.target.id);
-      else if (entry.target.id === current) enter('');
+    entries.forEach(({ target, isIntersecting }) => {
+      inBand.delete(target.id);
+      if (isIntersecting) inBand.add(target.id);
     });
+    const next = [...inBand].pop() || '';
+    if (next !== current) enter(next);
   }, { rootMargin: '-45% 0px -45% 0px' });
   SECTIONS.forEach(([id]) => { const el = document.getElementById(id); if (el) observer.observe(el); });
   ['scroll', 'wheel', 'pointerdown', 'keydown', 'touchstart'].forEach((type) => window.addEventListener(type, () => {

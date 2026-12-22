@@ -807,7 +807,7 @@ def how_diagram() -> str:
 
 
 def how(issues: list[dict]) -> dict:
-    """채용 담당자와 AI 도구가 3분 안에 구조를 파악하도록 수집에서 공개까지를 한 장에 정리한다."""
+    """처음 온 사람과 AI 도구가 3분 안에 구조를 파악하도록 수집에서 공개까지를 한 장에 정리한다."""
     rows = it_rows(issues)
     latest = issues[0]["date"] if issues else ""
     first = issues[-1]["date"] if issues else ""
@@ -838,12 +838,12 @@ def how(issues: list[dict]) -> dict:
 
 
 def privacy(issues: list[dict]) -> dict:
-    """독자 추적 요청(카카오 로그인)을 위해 받는 정보와 지우는 방법. 로그인 창이 이 주소를 가리킨다."""
+    """카카오 로그인·방문 측정·이메일 구독으로 받는 정보와 지우는 방법. 로그인 창이 이 주소를 가리킨다."""
     latest = issues[0]["date"] if issues else ""
     lead = "대한민국 조간은 회원 가입이 없습니다. 기사에 이슈 추적을 요청하고 싶을 때만 카카오 로그인을 씁니다."
-    content = heading("안내", "개인정보 처리방침", lead, "시행 2026년 12월 10일")
+    content = heading("안내", "개인정보 처리방침", lead, "시행 2026년 12월 10일 · 2026년 12월 22일 방문 측정과 이메일 구독 항목 추가")
     content += (
-        '<section aria-labelledby="collect"><h2 id="collect">받는 정보와 목적</h2><dl class="discovery-facts">'
+        '<section aria-labelledby="collect"><h2 id="collect">로그인할 때 받는 정보와 목적</h2><dl class="discovery-facts">'
         '<div><dt>받는 정보</dt><dd>카카오 회원번호, 닉네임, 프로필 사진(선택 동의)</dd></div>'
         '<div><dt>서버에 저장하는 정보</dt><dd>회원번호를 비밀 값으로 변환(HMAC)한 식별자, 사이트 내부 번호, 닉네임, 가입 시각. 회원번호 원문은 저장하지 않습니다</dd></div>'
         '<div><dt>저장하지 않는 정보</dt><dd>프로필 사진은 로그인 상태 화면에 보이려고 이 브라우저에만 두고 서버에 저장하지 않습니다. 이메일·전화번호는 받지 않습니다</dd></div>'
@@ -854,11 +854,24 @@ def privacy(issues: list[dict]) -> dict:
         '<section aria-labelledby="keep"><h2 id="keep">보관과 삭제</h2><ul>'
         '<li>탈퇴하기 전까지 보관합니다. 로그인 정보 창의 "로그인 정보·표 모두 지우기"를 누르면 식별자·닉네임·표가 바로 지워집니다.</li>'
         '<li>카카오 계정의 연결 해제는 카카오 계정 설정의 연결된 서비스 관리에서 할 수 있습니다.</li>'
-        '<li>추적 요청은 로그인한 회원만 쓸 수 있고, 로그인하지 않은 방문자의 정보는 받지 않습니다.</li>'
+        '<li>추적 요청은 로그인한 회원만 쓸 수 있습니다. 로그인하지 않으면 위의 로그인 정보는 받지 않습니다.</li>'
+        '</ul></section>'
+        '<section aria-labelledby="visit"><h2 id="visit">방문 측정(Google Analytics)</h2><ul>'
+        '<li>로그인 여부와 관계없이 Google Analytics 4로 방문을 셉니다. 본 화면 주소, 유입 경로, 브라우저·기기 종류, 대략적인 지역, 화면에서 누른 기능이 Google로 전송됩니다.</li>'
+        '<li>방문자를 구분하려고 이 브라우저에 쿠키(_ga로 시작)를 둡니다. 로그인 정보와 연결하지 않고, 어떤 기사와 기능이 쓰이는지 파악하는 데만 씁니다.</li>'
+        '<li>원하지 않으면 브라우저에서 쿠키를 지우거나 막고, <a href="https://tools.google.com/dlpage/gaoptout?hl=ko" rel="noopener">Google Analytics 차단 부가기능</a>을 쓸 수 있습니다. 막아도 신문은 그대로 읽을 수 있습니다.</li>'
+        '</ul></section>'
+        '<section aria-labelledby="mail"><h2 id="mail">이메일 구독</h2><ul>'
+        '<li>이메일 구독을 신청한 경우에만 이메일 주소를 받으며, 아침 신문을 보내는 데만 씁니다.</li>'
+        '<li>주소 보관과 발송은 Buttondown이 맡습니다. 받은 메일의 구독 해지 링크로 언제든 그만둘 수 있습니다.</li>'
         '</ul></section>'
         '<section aria-labelledby="where"><h2 id="where">처리 위탁과 저장 위치</h2><ul>'
         '<li>Cloudflare(Workers·D1): 표 저장과 로그인 처리. 데이터는 아시아·태평양 지역에 두며 국외 서버일 수 있습니다.</li>'
         '<li>카카오: 로그인 인증.</li>'
-        '</ul><p>방문 측정(GA4)은 로그인과 연결하지 않습니다. 문의는 '
-        f'<a href="{REPO}/issues">GitHub 저장소 이슈</a>로 남겨 주세요. 서비스 구조는 <a href="/about/how/">작동 원리</a>에 있습니다.</p></section>')
+        '<li>Google(Google Analytics): 방문 측정. 데이터는 국외 서버에 저장될 수 있습니다.</li>'
+        '<li>Buttondown: 이메일 구독자 관리와 발송. 데이터는 국외 서버에 저장될 수 있습니다.</li>'
+        '</ul></section>'
+        '<section aria-labelledby="contact"><h2 id="contact">문의와 삭제 요청</h2><p>개인정보 문의와 기사·사진의 수정이나 삭제 요청은 '
+        '<a href="mailto:minsangwork0821@gmail.com">minsangwork0821@gmail.com</a>이나 '
+        f'<a href="{REPO}/issues">GitHub 저장소 이슈</a>로 보내 주세요. 이슈는 누구나 볼 수 있으니 개인정보는 메일로 보내 주세요. 서비스 구조는 <a href="/about/how/">작동 원리</a>에 있습니다.</p></section>')
     return page("about/privacy/index.html", "개인정보 처리방침", lead, content, latest, "about")
