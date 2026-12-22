@@ -305,6 +305,25 @@ jobs:
       - id: deployment_retry
         if: steps.gate.outputs.run == 'true' && steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
+      # Cloudflare Pages로도 같은 배포 폴더를 올린다. 토큰이 없으면 건너뛴다
+      - id: cloudflare
+        name: Cloudflare Pages 토큰 확인
+        if: steps.gate.outputs.run == 'true'
+        env:
+          TOKEN_CONFIGURED: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && 'present' || 'absent' }}
+        run: echo "token=$TOKEN_CONFIGURED" >> "$GITHUB_OUTPUT"
+      - if: steps.cloudflare.outputs.token == 'present'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Cloudflare Pages 배포
+        if: steps.cloudflare.outputs.token == 'present'
+        working-directory: ${{ runner.temp }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 58d5a33e8ea62fa57c85d03d1ce87cc9
+          SOURCE_SHA: ${{ steps.source.outputs.sha }}
+        run: npx --yes wrangler@4.176.2 pages deploy jogan-pages --project-name=korea-jogan --branch=main --commit-hash="$SOURCE_SHA" --commit-message="deploy $SOURCE_SHA"
       - name: 실제 공개 날짜·호 JSON·홈·빌드 SHA와 시각 확인
         if: steps.gate.outputs.run == 'true'
         run: python3 backend-python/pipeline/publish/verify_publication.py
