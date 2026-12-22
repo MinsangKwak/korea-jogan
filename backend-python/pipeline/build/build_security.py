@@ -1,6 +1,6 @@
 """정적 HTML의 CSP를 실제 인라인 스크립트 해시와 함께 만든다.
 
-GitHub Pages에서는 응답 헤더를 설정할 수 없어 HTML 메타 정책을 쓴다.
+배포 대상에 기대지 않고 같은 정책이 적용되도록 HTML 메타 정책을 쓴다.
 frame-ancestors·보고·HSTS처럼 응답 헤더가 필요한 기능을 흉내 내지 않는다.
 """
 from __future__ import annotations

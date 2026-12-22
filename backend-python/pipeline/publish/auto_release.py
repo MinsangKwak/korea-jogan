@@ -1,4 +1,4 @@
-"""main 단일 브랜치의 원격 기준 확인과 GitHub Pages 배포 요청을 맡는다.
+"""main 단일 브랜치의 원격 기준 확인과 Cloudflare Pages 배포 요청을 맡는다.
 
 기능 코드는 PR의 verify-ci로 확인한 뒤 main에 병합하면 deploy-pages.yml이 바로 배포한다.
 이 모듈은 일일 발행(publish_pending.py)이 GITHUB_TOKEN으로 main에 반영한 뒤

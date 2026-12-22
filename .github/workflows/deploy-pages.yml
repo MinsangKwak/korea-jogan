@@ -1,4 +1,4 @@
-# main이 곧 운영이다. 배포할 main SHA는 전체 검사 성공 증거(같은 SHA, 또는 같은 파일 내용을 검사한 PR)가 있거나 이 실행에서 다시 검사를 통과해야 Pages로 나간다
+# main이 곧 운영이다. 배포할 main SHA는 전체 검사 성공 증거(같은 SHA, 또는 같은 파일 내용을 검사한 PR)가 있거나 이 실행에서 다시 검사를 통과해야 Cloudflare Pages로 나간다
 # 일일 발행은 GITHUB_TOKEN push라 push 이벤트가 생기지 않아 publish_pending.py가 같은 SHA로 수동 실행을 요청한다
 # 평일 17:17(KST) 하루 1회 같은 main 커밋을 다시 배포하면서 ECOS 최신 숫자(live.json)만 새로 만든다. 커밋은 하지 않는다
 name: 사이트 배포
@@ -23,8 +23,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -127,12 +125,7 @@ jobs:
     # actions: read는 직전 실행의 방문 숫자 아티팩트를 읽는 데만 쓴다
     permissions:
       contents: read
-      pages: write
-      id-token: write
       actions: read
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - name: 고정 배포 입력 확인
         env:
@@ -241,7 +234,7 @@ jobs:
         env:
           ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
         run: python backend-python/pipeline/build/build_live.py
-      # 방문 숫자(visits.json)는 운영 지표라 Pages와 실행 로그에 싣지 않고 Actions 아티팩트(7일)로만 남긴다
+      # 방문 숫자(visits.json)는 운영 지표라 공개 지면과 실행 로그에 싣지 않고 Actions 아티팩트(7일)로만 남긴다
       # 공개 저장소의 아티팩트는 GitHub에 로그인한 사용자가 내려받을 수 있어 날짜별 합계만 담는다
       # GA4는 하루 한 번만 묻는다. 직전 아티팩트가 어제까지면 그대로 다시 쓴다
       - id: visits
@@ -288,36 +281,13 @@ jobs:
       - name: 발행 지면 리소스를 배포 폴더에 묶기
         if: steps.gate.outputs.run == 'true'
         run: python3 backend-python/pipeline/build/build_edition_assets.py frontend-vanilla-js "$RUNNER_TEMP/jogan-pages"
+      # 배포에 실패하면 retry 작업이 같은 소스로 다시 실행한다
       - if: steps.gate.outputs.run == 'true'
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
-      - if: steps.gate.outputs.run == 'true'
-        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
-        with:
-          path: ${{ runner.temp }}/jogan-pages
-      # 업로드 직후 아티팩트 조회가 0건으로 실패하는 경우가 있어(2026.11.21 3회) 잠시 기다려 같은 실행에서 한 번 더 배포한다
-      - id: deployment
-        if: steps.gate.outputs.run == 'true'
-        continue-on-error: true
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
-      - name: 아티팩트 조회 지연 대기
-        if: steps.gate.outputs.run == 'true' && steps.deployment.outcome == 'failure'
-        run: sleep 30
-      - id: deployment_retry
-        if: steps.gate.outputs.run == 'true' && steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
-      # Cloudflare Pages로도 같은 배포 폴더를 올린다. 토큰이 없으면 건너뛴다
-      - id: cloudflare
-        name: Cloudflare Pages 토큰 확인
-        if: steps.gate.outputs.run == 'true'
-        env:
-          TOKEN_CONFIGURED: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && 'present' || 'absent' }}
-        run: echo "token=$TOKEN_CONFIGURED" >> "$GITHUB_OUTPUT"
-      - if: steps.cloudflare.outputs.token == 'present'
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
       - name: Cloudflare Pages 배포
-        if: steps.cloudflare.outputs.token == 'present'
+        if: steps.gate.outputs.run == 'true'
         working-directory: ${{ runner.temp }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -92,7 +92,7 @@ def wait_until_live(date: str, seconds: int, opener=urllib.request.urlopen, paus
     deadline = time.monotonic() + seconds
     while True:
         try:
-            with opener(urllib.request.Request(SITE + date, method="HEAD"), timeout=15) as response:
+            with opener(urllib.request.Request(SITE + date, method="HEAD", headers={"User-Agent": "korea-jogan-publish"}), timeout=15) as response:
                 if response.status == 200:
                     return True
         except (urllib.error.URLError, OSError, ValueError):

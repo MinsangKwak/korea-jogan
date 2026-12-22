@@ -17,6 +17,8 @@ from check_release import SHA
 
 KST = dt.timezone(dt.timedelta(hours=9))
 SITE = "https://korea-jogan.com/"
+# Cloudflare가 파이썬 기본 User-Agent를 403으로 막아 이름을 밝힌다
+HEADERS = {"Cache-Control": "no-cache", "User-Agent": "korea-jogan-publish"}
 
 
 def snapshot_matches(index, info, issue, html: str, sha: str, date: str, built_at: str | None = None) -> bool:
@@ -61,7 +63,7 @@ def check_once(sha: str, date: str, built_at: str | None = None, deadline: float
         remaining = 10 if deadline is None else min(10, deadline - time.monotonic())
         if remaining <= 0:
             raise TimeoutError("공개 확인 제한 시간 경과")
-        request = urllib.request.Request(SITE + path + "?verify=" + sha + "-" + str(time.time_ns()), headers={"Cache-Control": "no-cache"})
+        request = urllib.request.Request(SITE + path + "?verify=" + sha + "-" + str(time.time_ns()), headers=HEADERS)
         with urllib.request.urlopen(request, timeout=remaining) as response:
             value = response.read().decode("utf-8")
             return json.loads(value) if as_json else value
@@ -102,7 +104,7 @@ def release_sha(root: Path = ROOT) -> str:
 
 def public_build_info() -> str:
     try:
-        request = urllib.request.Request(SITE + "build-info.json?verify=" + str(time.time_ns()), headers={"Cache-Control": "no-cache"})
+        request = urllib.request.Request(SITE + "build-info.json?verify=" + str(time.time_ns()), headers=HEADERS)
         with urllib.request.urlopen(request, timeout=10) as response:
             info = json.loads(response.read().decode("utf-8"))
         return f"{info.get('issueDate')}호 · {info.get('sourceSha')} · {info.get('builtAt')}"
