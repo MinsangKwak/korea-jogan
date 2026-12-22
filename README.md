@@ -27,7 +27,7 @@
 | 수집 · 발행 | Python 3.12(RSS·한국은행 ECOS 수집, 데이터 검사, 호별 HTML·RSS·사이트맵 생성) |
 | 기사 API | Python WSGI + SQLite(읽기 전용), OpenAPI 3.1 · Swagger UI, Vercel(API만) |
 | 추적 요청 | Cloudflare Workers + D1(무료 범위), 카카오 로그인, 지면에는 배포 때 집계 JSON만 |
-| 자동화 · 배포 | GitHub Actions, GitHub Pages, 매일 00:20·05:55 예약 작업 |
+| 자동화 · 배포 | GitHub Actions, Cloudflare Pages, 매일 00:20·05:55 예약 작업 |
 | 측정 | GA4(관리자 화면에서 Google 읽기 권한으로 조회), 방문 수는 공개하지 않음 |
 | 테스트 | `unittest` · hypothesis, Node.js 22 · fast-check, Playwright · axe-core |
 
@@ -47,7 +47,7 @@ flowchart LR
     R["00:20 조사·초안"] --> D["daily/날짜 브랜치 · verify-ci"]
     D -->|"06:00 publish.yml · 오늘 데이터만"| M["main"]
     F["작업 브랜치 · PR verify-ci"] -->|"병합"| M
-    M -->|"검사 증거 확인 → 생성"| P["GitHub Pages · korea-jogan.com"]
+    M -->|"검사 증거 확인 → 생성"| P["Cloudflare Pages · korea-jogan.com"]
     P --> V["build-info.json으로 날짜·커밋 대조"]
     V --> N["이메일·텔레그램 알림"]
 ```
@@ -56,7 +56,7 @@ flowchart LR
 
 ## 설계에서 지킨 것
 
-- **서버와 비용을 늘리지 않습니다.** 지면은 GitHub Pages 정적 파일이고, 수집은 하루 1회, 지표 갱신 배포도 평일 하루 1회입니다. 새 기능은 배포 때 만드는 정적 파일로 해결합니다.
+- **서버와 비용을 늘리지 않습니다.** 지면은 Cloudflare Pages 정적 파일이고, 수집은 하루 1회, 지표 갱신 배포도 평일 하루 1회입니다. 새 기능은 배포 때 만드는 정적 파일로 해결합니다.
 - **검사를 통과한 커밋만 공개합니다.** 배포할 `main` 커밋에 전체 검사 성공 증거(같은 커밋, 또는 파일 트리가 같은 PR 검사)가 없으면 다시 검사한 뒤 배포합니다.
 - **일일 발행은 데이터만 옮깁니다.** `daily/날짜` 브랜치에서 오늘 호 JSON·색인·추적 자료만 가져오고, 코드·과거 호가 섞이면 멈춥니다. 공개 뒤 `build-info.json`의 날짜와 커밋을 대조해야 완료로 봅니다.
 - **사람 확인과 자동 발행을 구분합니다.** 06시까지 원문 대조가 없으면 `review.auto`로 표시해 공개하고, 확인자 이름을 만들지 않습니다. 공개 뒤 오류는 정정 기록에 전후 값과 이유를 남깁니다.

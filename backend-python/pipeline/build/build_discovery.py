@@ -780,7 +780,7 @@ HOW_STEPS = (
      [("validate.py", "backend-python/pipeline/publish/validate.py"), ("check_editorial.py", "backend-python/pipeline/publish/check_editorial.py")]),
     ("발행", "06:00", "검사를 통과한 오늘 호와 색인만 골라 main에 반영합니다. 사람이 대조하지 않은 호는 자동 발행으로 표시합니다.",
      [("publish.yml", ".github/workflows/publish.yml"), ("publish_pending.py", "backend-python/pipeline/publish/publish_pending.py")]),
-    ("배포", "06:04", "호별 HTML·사이트맵·피드·AI용 파일을 만들고 CSP를 계산한 뒤 GitHub Pages에 올립니다.",
+    ("배포", "06:04", "호별 HTML·사이트맵·피드·AI용 파일을 만들고 CSP를 계산한 뒤 Cloudflare Pages에 올립니다.",
      [("deploy-pages.yml", ".github/workflows/deploy-pages.yml"), ("build_pages.py", "backend-python/pipeline/build/build_pages.py"), ("build_it_extras.py", "backend-python/pipeline/build/build_it_extras.py")]),
     ("공개 확인", "06:07", "운영 주소에서 오늘 호가 열리고 공개 빌드의 커밋이 배포 대상과 같은지 확인합니다.",
      [("verify_publication.py", "backend-python/pipeline/publish/verify_publication.py"), ("build-info.json", "")]),
@@ -811,7 +811,7 @@ def how(issues: list[dict]) -> dict:
     rows = it_rows(issues)
     latest = issues[0]["date"] if issues else ""
     first = issues[-1]["date"] if issues else ""
-    lead = "서버·DB 없이 GitHub Actions와 Pages만으로 매일 06시 신문을 만들고 확인하는 과정입니다."
+    lead = "서버·DB 없이 GitHub Actions와 Cloudflare Pages만으로 매일 06시 신문을 만들고 확인하는 과정입니다."
     content = heading("작동 원리", "대한민국 조간은 이렇게 만들어집니다", lead,
                       f'공개 {len(issues)}개 호 · IT 기사 {len(rows)}건 · 첫 호 {date_html(first)} · 최신 {date_html(latest)}')
     content += how_diagram()
@@ -823,7 +823,7 @@ def how(issues: list[dict]) -> dict:
     content += f'<section aria-labelledby="steps"><h2 id="steps">단계별 코드</h2><ol class="how-steps">{steps}</ol></section>'
     content += (
         '<section aria-labelledby="cost"><h2 id="cost">비용과 한계</h2><dl class="discovery-facts">'
-        '<div><dt>운영 비용</dt><dd>GitHub Pages·Actions 무료 범위, 이메일은 무료 한도(100명) 안에서 운영</dd></div>'
+        '<div><dt>운영 비용</dt><dd>Cloudflare Pages·GitHub Actions 무료 범위, 이메일은 무료 한도(100명) 안에서 운영</dd></div>'
         '<div><dt>수집 횟수</dt><dd>하루 1회. 원문 링크 상태도 배포 때 한 번만 확인</dd></div>'
         '<div><dt>독자 설정</dt><dd>읽음 표시·저장·관심 분야는 서버 없이 이 브라우저에만 저장</dd></div>'
         '<div><dt>한계</dt><dd>자동 발행 호는 사람이 원문을 대조하기 전이므로 정정 기록으로 바로잡습니다</dd></div>'

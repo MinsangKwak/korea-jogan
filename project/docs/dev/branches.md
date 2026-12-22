@@ -1,6 +1,6 @@
 # 브랜치·환경·배포
 
-장기 브랜치는 `main` 하나이고, `main`에 병합하면 곧바로 GitHub Pages 운영 배포가 시작됩니다.
+장기 브랜치는 `main` 하나이고, `main`에 병합하면 곧바로 Cloudflare Pages 운영 배포가 시작됩니다.
 
 - **기능 변경** — 작업 브랜치에서 `main` 대상 PR을 열고 `verify-ci`를 확인한 뒤 병합합니다. 화면은 로컬에서 지면 폴더를 띄워 확인합니다.
 - **일일 발행** — `main`에서 만든 `daily/YYYY-MM-DD` 브랜치에서 발행 데이터만 선별합니다.
@@ -25,7 +25,7 @@
 flowchart LR
     F["작업 브랜치"] -->|"PR"| P["check.yml(verify-ci)"]
     P -->|"병합"| M["main"]
-    M -->|"push · PR과 같은 내용이면 검사 재사용"| G["GitHub Pages 운영"]
+    M -->|"push · PR과 같은 내용이면 검사 재사용"| G["Cloudflare Pages 운영"]
     M -->|"00시 생성"| Y["daily/YYYY-MM-DD"]
     Y -->|"06시 데이터만 · publish.yml"| M
 ```
@@ -35,10 +35,12 @@ flowchart LR
 1. 최신 `main`에서 작업 브랜치를 만들고 목적·폴더·역할별 커밋을 나눕니다. PR은 기능 하나로 묶습니다.
 2. `main` 대상 PR을 엽니다. `check.yml`이 [공통 검사 작업](../../../.github/actions/verify/action.yml)(`verify-ci`)을 돌리고, 성공하면 검사한 병합 결과의 트리 해시를 `verified-tree-<해시>` 아티팩트(7일 보관)로 남깁니다.
 3. `verify-ci`가 성공이면 병합합니다. 화면을 봐야 하면 [화면 확인](#화면-확인)을 먼저 거칩니다.
-4. `main` push로 `deploy-pages.yml`이 시작됩니다. 병합 커밋의 트리가 같은 저장소 PR 검사가 남긴 트리와 같으면(파일 내용이 바이트 단위로 같으면) 그 검사를 증거로 쓰고, 다르면(PR 검사 뒤 `main`이 바뀐 경우) 병합 커밋을 다시 전체 검사합니다. 통과한 경우에만 Pages에 배포하고 공개 `build-info.json`의 `sourceSha`·날짜를 대조합니다.
+4. `main` push로 `deploy-pages.yml`이 시작됩니다. 병합 커밋의 트리가 같은 저장소 PR 검사가 남긴 트리와 같으면(파일 내용이 바이트 단위로 같으면) 그 검사를 증거로 쓰고, 다르면(PR 검사 뒤 `main`이 바뀐 경우) 병합 커밋을 다시 전체 검사합니다. 통과한 경우에만 Cloudflare Pages에 배포하고(`CLOUDFLARE_API_TOKEN` 비밀값) 공개 `build-info.json`의 `sourceSha`·날짜를 대조합니다.
 5. Pages 성공과 공개 `build-info.json`을 확인한 뒤 완료로 기록합니다. 병합만으로 완료라고 하지 않습니다.
 
 병합 전 검사를 필수로 만들려면 GitHub 저장소 설정의 `main` 보호 규칙(Require status checks)에 `verify-ci`를 지정합니다. 이 규칙은 저장소 설정이라 이 문서의 변경으로 켜지지 않습니다.
+
+문제가 있는 배포는 Cloudflare 대시보드의 `korea-jogan` Pages 프로젝트에서 직전 배포로 되돌립니다. Cloudflare는 `Python-urllib` 기본 User-Agent를 403으로 막으므로 공개본을 읽는 스크립트는 User-Agent를 지정합니다.
 
 ### 화면 확인
 
