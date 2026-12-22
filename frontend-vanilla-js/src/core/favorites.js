@@ -261,7 +261,7 @@
         + `<p>${L('추적 요청은 로그인한 분만 할 수 있습니다. 요청이 기준 수에 닿은 기사는 관리자 확인을 거쳐 이슈 추적에 올라갑니다.', 'Requests need a log-in. Stories that reach the vote threshold go to issue tracking after an editor reviews them.')}</p>`
         + `<ul><li>${L('저장하는 정보: 계정을 구분하는 내부 번호, 닉네임, 내가 준 표', 'Stored: an internal account number, your nickname and your votes')}</li><li>${L('누가 어떤 기사에 표를 줬는지는 운영자만 보고 공개하지 않습니다. 사진은 저장하지 않습니다', 'Only the site operator sees who voted for what. Your photo is not stored')}</li></ul>`
         + `<div class="kms-fav-providers">${PROVIDERS.map((p) => `<button class="kms-fav-provider kms-fav-provider--${p.id}" type="button" data-fav-start="${p.id}">${LOGO[p.id] || ''}${L(p.ko, p.en)}</button>`).join('')}</div>`
-        + `<p class="kms-fav-login__fine">${L('로그인하면 <a href="/about/privacy/">개인정보 처리방침</a>에 동의하는 것으로 봅니다. 언제든 이 창에서 로그인 정보와 표를 지울 수 있습니다.', 'By logging in you agree to the <a href="/about/privacy/">privacy policy</a>. You can delete your account and votes here at any time.')}</p>`
+        + `<p class="kms-fav-login__fine">${L('받는 정보와 지우는 방법은 <a href="/about/privacy/">개인정보 처리방침</a>에 있습니다. 언제든 이 창에서 로그인 정보와 표를 지울 수 있습니다.', 'See the <a href="/about/privacy/">privacy policy</a> for what is stored and how to delete it. You can delete your account and votes here at any time.')}</p>`
         + `<button class="kms-fav-link" type="button" data-fav-close>${L('다음에 할게요', 'Not now')}</button></div>`;
     if (!box.open) box.showModal();
     box.querySelector('[data-fav-start], [data-fav-logout]')?.focus();
