@@ -4,7 +4,7 @@
 
 조사·편집부터 검사·배포·공개 확인까지 매일 자동으로 돌아가는 1인 프로젝트입니다.
 
-**[오늘 신문 보기](https://korea-jogan.com/)** · [IT 기사 모음](https://korea-jogan.com/it/) · [작동 원리](https://korea-jogan.com/about/how/) · [기사 API · Swagger](https://korea-jogan-backend.vercel.app/api/docs/) · [Notion 소개](https://app.notion.com/p/3ffcbbdd109b8167a28dd65769e55676)
+**[오늘 신문 보기](https://korea-jogan.com/)** · [IT 기사 모음](https://korea-jogan.com/it/) · [작동 원리](https://korea-jogan.com/about/how/) · [기사 API · Swagger](https://korea-jogan-backend.vercel.app/api/docs/) · [프로젝트 소개](https://minsangkwak.com/projects/korea-jogan.html)
 
 ## 할 수 있는 일
 
@@ -94,7 +94,7 @@ cd project/tests/browser && npm ci && npx playwright install chromium && npm tes
 
 **곽민상** · 서비스 기획, 반응형 UI 설계·퍼블리싱, 프론트엔드 구현, 발행 자동화와 배포
 
-[포트폴리오](https://kwakminsang.notion.site/overview) · [GitHub](https://github.com/MinsangKwak) · minsangwork0821@gmail.com
+[포트폴리오](https://minsangkwak.com/) · [GitHub](https://github.com/MinsangKwak) · minsangwork0821@gmail.com
 
 ## 문서
 
