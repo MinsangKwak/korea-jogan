@@ -369,8 +369,32 @@ def check_english(dates: list[str]) -> list[str]:
         for key in ("briefs", "nums", "agenda"):
             if not isinstance(data.get(key, []), list):
                 errors.append(f"{name}: {key}는 배열이어야 함(한국어 호와 같은 순서)")
+        errors.extend(check_english_pair(name, data, ISSUES / path.name))
         if not isinstance((data.get("regions") or {}).get("summary", {}), dict):
             errors.append(f"{name}: regions.summary는 시도 이름 → 요약 객체여야 함")
+    return errors
+
+
+def check_english_pair(name: str, data: dict, korean: Path) -> list[str]:
+    """번역본은 순서와 원문 주소로 한국어 호에 덧씌운다. 어긋나면 다른 항목의 글이 보이므로 막는다."""
+    try:
+        issue = json.loads(korean.read_text(encoding="utf-8"))
+        urls = {a["url"] for t in issue["themes"] for a in t["articles"]}
+        urls |= {a["url"] for part in ("it", "national", "regions") for a in (issue.get(part) or {}).get("items", [])}
+        sizes = {key: len(issue[key]) for key in ("briefs", "nums", "agenda")}
+        facts = len(issue["lead"]["facts"])
+    except (OSError, ValueError, KeyError, TypeError):
+        # 한국어 호의 문제는 check_issue가 알린다
+        return []
+    errors = []
+    unknown = sorted(set(data.get("articles") or {}) - urls)
+    if unknown:
+        errors.append(f"{name}: articles에 이 호에 없는 원문 주소 {len(unknown)}개 (예: {unknown[0]})")
+    english_facts = (data.get("lead") or {}).get("facts") or []
+    for key, size, rows in [*((key, size, data.get(key) or []) for key, size in sizes.items()), ("lead.facts", facts, english_facts)]:
+        # 비워 두면 한국어가 보이므로 허용하고, 개수가 다른 것만 막는다
+        if isinstance(rows, list) and rows and len(rows) != size:
+            errors.append(f"{name}: {key} 개수가 한국어 호와 다름 ({len(rows)} != {size})")
     return errors
 
 
