@@ -77,7 +77,8 @@ def verify_source(sha: str) -> None:
             prepare_daily.require_checks(checks, sha)
             return
         except prepare_daily.PreparationError:
-            active = any(item.get('name') == 'verify-ci' and item.get('head_sha') == sha and item.get('status') != 'completed' for item in checks.get('check_runs', []))
+            # verify-ci는 검사 묶음(test (…))이 모두 끝난 뒤에야 생기므로 묶음이 도는 중도 진행 중으로 본다
+            active = any(str(item.get('name', '')).startswith(('verify-ci', 'test (')) and item.get('head_sha') == sha and item.get('status') != 'completed' for item in checks.get('check_runs', []))
             if not active:
                 break
             if time.monotonic() >= deadline:
@@ -100,7 +101,7 @@ def verify_source(sha: str) -> None:
             (tests / 'node_modules').symlink_to(current / 'node_modules', target_is_directory=True)
         else:
             run('npm', 'ci', '--prefix', str(tests), root=temporary)
-        run('npm', 'test', '--prefix', str(tests), root=temporary, timeout=240)
+        run('npm', 'test', '--prefix', str(tests), root=temporary, timeout=900)
         outcome = 'success'
     finally:
         write_api('check-runs/' + str(proof['id']), {'status': 'completed', 'conclusion': outcome, 'output': {'title': '일일 원본 SHA 전체 검사', 'summary': '고정된 원본 커밋에서 데이터·토큰·Python·전체 브라우저 검사를 수행했습니다. 실패한 검사는 성공으로 대체하지 않습니다.'}}, 'PATCH')

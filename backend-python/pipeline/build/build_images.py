@@ -129,25 +129,33 @@ def collect(issue: dict, cache: dict | None = None, fetch=get, extra: list[str] 
     known = (cache or {}).get("images", {})
     urls = list(dict.fromkeys(article_urls(issue) + list(extra or [])))
     todo = [url for url in urls if url not in known]
+    # 읽었지만 사진이 없던 주소는 다음 배포에서 다시 읽지 않는다. 통신 실패는 남기지 않아 다시 시도한다
+    absent = set((cache or {}).get("none", []))
+    todo = [url for url in todo if url not in absent]
     robots = Robots(fetch)
-    hosts = sorted({urllib.parse.urlsplit(url).netloc for url in todo})
-    for host in hosts:
-        robots.allows(next(url for url in todo if urllib.parse.urlsplit(url).netloc == host))
+    # robots.txt는 호스트마다 한 번씩 동시에 읽는다
+    first = {urllib.parse.urlsplit(url).netloc: url for url in todo}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        list(pool.map(robots.allows, first.values()))
 
     def one(url: str) -> tuple[str, str]:
         if not robots.allows(url):
+            absent.add(url)
             return url, ""
         try:
             page = fetch(url, HEAD_BYTES).decode("utf-8", "replace")
         except Exception:
             return url, ""
-        return url, image_from_html(page, url)
+        image = image_from_html(page, url)
+        if not image:
+            absent.add(url)
+        return url, image
 
     with ThreadPoolExecutor(max_workers=8) as pool:
         fresh = dict(pool.map(one, todo))
     images = {url: (known.get(url) if url in known else fresh.get(url, "")) for url in urls}
     return {"date": issue["date"], "images": {url: image for url, image in images.items() if image},
-            "checked": len(urls)}
+            "checked": len(urls), "none": sorted(absent & set(urls))}
 
 
 def latest_issue() -> dict:

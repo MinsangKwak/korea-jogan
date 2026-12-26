@@ -16,17 +16,41 @@ permissions:
   contents: read
 
 jobs:
-  verify:
-    name: verify-ci
+  # 검사를 묶음으로 나눠 실행기 여러 대에서 동시에 돌린다(공개 저장소라 비용 없음)
+  test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [core, smoke, pages, discovery-0, discovery-1]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ inputs.source_sha || github.sha }}
           fetch-depth: 0
+          persist-credentials: false
       - uses: ./.github/actions/verify
+        with:
+          part: ${{ matrix.part }}
+
+  # 발행·배포가 증거로 읽는 검사 이름은 verify-ci 하나다. 모든 묶음이 성공해야 성공한다
+  verify:
+    name: verify-ci
+    needs: test
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 모든 검사 묶음 성공 확인
+        env:
+          TEST_RESULT: ${{ needs.test.result }}
+        run: test "$TEST_RESULT" = success
       # PR 검사는 GitHub가 만든 병합 결과를 검사한다. 그 파일 내용(트리 해시)을 남겨 병합 직후 배포가 같은 내용을 다시 검사하지 않게 한다
+      - if: github.event_name == 'pull_request'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - id: tree
         if: github.event_name == 'pull_request'
         name: 검사한 파일 내용 기록

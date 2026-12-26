@@ -16,6 +16,8 @@ python3 project/tests/run_python.py                          # 속성 검사 포
 
 예제는 매번 같은 값으로 재현됩니다(`derandomize`, 고정 시드). 예제 수는 `JOGAN_PROPERTY_EXAMPLES`(기본 200)로 바꿉니다. 전체 검사(`verify-ci`)는 `JOGAN_REQUIRE_PROPERTIES=1`로 도구가 없으면 실패하고, 일일 발행의 대체 검사는 도구가 없으면 속성 검사만 건너뜁니다.
 
+전체 검사는 CI에서 다섯 묶음을 실행기 다섯 대가 동시에 맡습니다. 로컬에서 한 묶음만 돌리려면 `JOGAN_BROWSER_GROUP=smoke|pages|discovery-0|discovery-1 npm test`를 씁니다. 생성 페이지는 날마다 늘어 순회(`discovery`)가 가장 느리므로, 다시 느려지면 조각 수를 늘립니다.
+
 ## 고친 버그를 속성으로
 
 | 원래 수정 | 속성 |

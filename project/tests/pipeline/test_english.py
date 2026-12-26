@@ -51,6 +51,15 @@ class EnglishTest(unittest.TestCase):
         (self.issues / "en" / f"{DATE}.json").write_text(json.dumps(en, ensure_ascii=False), encoding="utf-8")
         return first
 
+    def test_translation_that_does_not_line_up_with_korean_issue_is_rejected(self):
+        self.translate()
+        self.assertEqual(validate.check_english([DATE]), [])
+        en = build_english.skeleton(self.issue)
+        self.translate(briefs=en["briefs"][:-1], articles={"https://elsewhere.example/x": {"title": "t", "summary": "s"}})
+        errors = " ".join(validate.check_english([DATE]))
+        self.assertIn("briefs 개수", errors)
+        self.assertIn("없는 원문 주소", errors)
+
     def test_english_home_without_translation_keeps_english_chrome_and_pairs_with_korean_home(self):
         build_pages.build()
         home = (self.public / "index.html").read_text(encoding="utf-8")

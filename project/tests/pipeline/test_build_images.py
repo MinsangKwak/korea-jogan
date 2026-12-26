@@ -64,6 +64,26 @@ class ImagesTest(unittest.TestCase):
         self.assertEqual(result["images"]["https://open.example/t"], "https://cdn.example/t.jpg")
         self.assertNotIn("https://open.example/a", fetched)
 
+    def test_pages_without_a_photo_are_remembered_but_failures_are_retried(self):
+        issue = {"date": "2026-12-09", "it": {"items": [{"url": "https://open.example/none"}, {"url": "https://open.example/down"}]}}
+
+        def fetch(url, limit=None):
+            if url.endswith("down"):
+                raise OSError("timeout")
+            return b""
+
+        first = build_images.collect(issue, None, fetch)
+        self.assertEqual(first["none"], ["https://open.example/none"])
+        fetched = []
+
+        def again(url, limit=None):
+            fetched.append(url)
+            return fetch(url, limit)
+
+        build_images.collect(issue, first, again)
+        self.assertNotIn("https://open.example/none", fetched)
+        self.assertIn("https://open.example/down", fetched)
+
     def test_lead_photo_comes_from_lead_url_not_first_article(self):
         issue = {"date": "2026-12-26", "lead": {"url": "https://open.example/theme"},
                  "national": {"items": [{"url": "https://open.example/first"}]}}

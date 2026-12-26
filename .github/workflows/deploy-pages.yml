@@ -99,24 +99,40 @@ jobs:
           PY
 
   # 증거가 없는 SHA(PR 검사 뒤 main이 바뀐 병합, 일일 발행 커밋, 새 main의 첫 예약 실행)는 전체 검사를 통과해야 배포한다
-  verify:
+  # 검사는 묶음으로 나눠 동시에 돌린다
+  test:
     needs: plan
     if: needs.plan.outputs.run == 'true' && needs.plan.outputs.proven != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions:
-      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [core, smoke, pages, discovery-0, discovery-1]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           ref: ${{ needs.plan.outputs.sha }}
           fetch-depth: 0
+          persist-credentials: false
       - uses: ./.github/actions/verify
+        with:
+          part: ${{ matrix.part }}
+
+  # 다음 배포가 증거로 읽는 검사 이름은 verify 하나다
+  verify:
+    needs: [plan, test]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.run == 'true' && needs.plan.outputs.proven != 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 모든 검사 묶음 성공 확인
+        env:
+          TEST_RESULT: ${{ needs.test.result }}
+        run: test "$TEST_RESULT" = success
 
   deploy:
     needs: [plan, verify]
-    outputs:
-      source_sha: ${{ steps.source.outputs.sha }}
     if: >-
       always() && needs.plan.result == 'success' && needs.plan.outputs.run == 'true' &&
       (needs.verify.result == 'success' || (needs.verify.result == 'skipped' && needs.plan.outputs.proven == 'true'))
@@ -142,6 +158,7 @@ jobs:
         with:
           ref: ${{ needs.plan.outputs.sha }}
           fetch-depth: 0
+          persist-credentials: false
       - id: source
         name: 실제 배포 소스와 main 일치 확인
         env:
@@ -304,9 +321,10 @@ jobs:
         run: python backend-python/pipeline/publish/indexnow.py
 
   retry:
-    needs: deploy
+    needs: [plan, verify, deploy]
+    # 검사 작업이 흔들려 실패해도 다시 시도한다(2026-12-13 발행 지연 원인). 검사를 건너뛰지는 않는다
     if: >-
-      always() && needs.deploy.result == 'failure' && needs.deploy.outputs.source_sha != '' &&
+      always() && needs.plan.outputs.sha != '' && (needs.verify.result == 'failure' || needs.deploy.result == 'failure') &&
       (inputs.retry_attempt == '' || inputs.retry_attempt == '0' || inputs.retry_attempt == '1')
     runs-on: ubuntu-latest
     permissions:
@@ -315,7 +333,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      SOURCE_SHA: ${{ needs.deploy.outputs.source_sha }}
+      SOURCE_SHA: ${{ needs.plan.outputs.sha }}
       PREVIOUS_ATTEMPT: ${{ inputs.retry_attempt || '0' }}
     steps:
       - name: 같은 소스의 배포·검사를 최대 두 번 자동 재시도
