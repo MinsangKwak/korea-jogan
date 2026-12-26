@@ -326,6 +326,34 @@ async function check(name, options, run) {
     assert.equal(await cards.nth(1).locator('.art img').count(), 1);
     assert.equal(await cards.nth(2).locator('.photo-img').count(), 0);
   });
+  // 머리기사의 사진·출처·원문 주소는 lead.url 기사에서만 온다. 목록 첫 기사에 사진이 있어도 끌어오지 않는다
+  const leadTheme = latest.themes[0].articles.find((a) => a.url.startsWith('https://'));
+  const firstItem = (latest.it?.items?.length ? latest.it.items : latest.national.items)[0];
+  const leadImages = { date: latest.date, images: { [leadTheme.url]: 'https://jogan.test/assets/images/icon-192.png', [firstItem.url]: 'https://jogan.test/assets/images/icon-512.png', [latest.national.items[0].url]: 'https://jogan.test/assets/images/icon-512.png' } };
+  await check('머리기사 사진·출처·원문은 lead.url 기사와 맞음', { width: 1280, images: leadImages, transformIssue: (issue) => { issue.lead.url = leadTheme.url; } }, async (page) => {
+    await page.goto('http://jogan.test/');
+    await ready(page);
+    await page.waitForFunction(() => document.querySelector('#leadArt .photo-img'));
+    assert.equal(await page.locator('#leadArt .photo-img').getAttribute('src'), 'https://jogan.test/assets/images/icon-192.png');
+    assert.ok((await page.locator('#leadCap').textContent()).length > 0);
+    assert.equal(await page.locator('#leadActions a').getAttribute('href'), leadTheme.url);
+    await page.locator('#leadOpen').click();
+    await page.waitForFunction(() => document.getElementById('artDlg').open);
+    assert.equal(await page.locator('#artTitle').textContent(), await page.locator('#leadOpen').textContent());
+    assert.equal(await page.locator('#artLink').getAttribute('href'), leadTheme.url);
+  });
+  await check('lead.url이 없는 호의 머리기사는 패턴 그림만 보임', { width: 1280, images: leadImages, transformIssue: (issue) => { delete issue.lead.url; } }, async (page) => {
+    await page.goto('http://jogan.test/');
+    await ready(page);
+    await page.waitForFunction(() => document.querySelector('.kms-card .photo-img'));
+    assert.equal(await page.locator('#leadArt .photo-img').count(), 0);
+    assert.equal(await page.locator('#leadArt .art').count(), 1);
+    assert.equal(await page.locator('#leadCap').textContent(), '');
+    assert.equal(await page.locator('#leadActions a').count(), 0);
+    await page.locator('.lead__read').click();
+    await page.waitForFunction(() => document.getElementById('artDlg').open);
+    assert.equal(await page.locator('#artLink').isHidden(), true);
+  });
   await check('다른 날짜의 사진 목록은 쓰지 않음', { images: { date: '1999-01-01', images: { [(latest.it?.items || latest.national.items)[0].url]: 'https://jogan.test/assets/images/icon-192.png' } } }, async (page) => {
     await page.goto('http://jogan.test/');
     await ready(page);

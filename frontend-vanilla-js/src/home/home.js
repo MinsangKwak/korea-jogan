@@ -108,7 +108,7 @@
       const photo = box.querySelector('.photo');
       if (a && photo && photos.has(a.url) && !photo.querySelector('.photo-img')) photo.insertAdjacentHTML('beforeend', photoImg(photos.get(a.url), 640, 400));
     }
-    const lead = ALL[Number($('leadOpen')?.dataset.n)];
+    const lead = LEAD;
     if (lead && photos.has(lead.url) && !$('leadArt').querySelector('.photo-img')) $('leadArt').firstElementChild.insertAdjacentHTML('beforeend', photoImg(photos.get(lead.url), 1200, 525));
     markLoaded();
   }
@@ -145,6 +145,8 @@
   const ALL = [];
   const groups = {};
   let current = null;
+  // 머리기사 창에 띄울 항목. 기사 목록(ALL)과 따로 둬 사진·출처가 다른 기사로 어긋나지 않게 한다
+  let LEAD = null;
   const read = new Set((() => { try { return JSON.parse(store.get('yz-read') || '[]'); } catch { return []; } })());
 
   // 추적 요청 뱃지. 사진 오른쪽 위에 두고 눌림 상태는 favorites.js가 칠한다. 원문 주소가 없으면 두지 않는다
@@ -334,14 +336,14 @@
     return [words.slice(0, at).join(' '), words.slice(at).join(' ')];
   }
   function openArticle(n, from) {
-    const a = ALL[n];
+    const a = n === -1 ? LEAD : ALL[n];
     if (!a) return;
     current = a;
     if (from) opener = from;
     $('artArt').innerHTML = thumb(a, 640, 360);
     $('artCat').textContent = a.region ? `${tr(a.region)} · ${tr(a.cat)}` : tr(a.cat);
     $('artTitle').textContent = a.title;
-    $('artMeta').textContent = L(`${a.outlet} · ${shortDate(a.date)} 보도`, `${tr(a.outlet)} · reported ${shortDate(a.date)}`);
+    $('artMeta').textContent = a.outlet ? L(`${a.outlet} · ${shortDate(a.date)} 보도`, `${tr(a.outlet)} · reported ${shortDate(a.date)}`) : '';
     const parts = sentences(a.summary);
     // 첫 문장은 굵은 머리글, 나머지는 세 문장씩 문단으로 나눈다
     const rest = parts.slice(1);
@@ -364,9 +366,9 @@
     dialog.scrollTop = 0;
     dialog.querySelector('.article__main').scrollTop = 0;
     $('artTitle').focus();
-    read.add(a.url);
+    if (a.url) read.add(a.url);
     store.set('yz-read', JSON.stringify([...read].slice(-300)));
-    document.querySelector(`.kms-card[data-n="${a.n}"]`)?.classList.add('is-read');
+    if (a.n >= 0) document.querySelector(`.kms-card[data-n="${a.n}"]`)?.classList.add('is-read');
     track('article_open', a.group);
   }
   const step = (delta) => {
@@ -697,14 +699,20 @@
     $('leadArt').innerHTML = `<span class="photo">${art(lead.headline || d.headline, '#1f6fb2', 800, 350)}</span>`;
     $('leadKicker').textContent = lead.kicker || '';
     $('leadKicker').hidden = !lead.kicker;
-    const leadArticle = nat[0] || it[0];
-    $('leadH').innerHTML = `<button type="button" class="lead__link" id="leadOpen" aria-haspopup="dialog"${leadArticle ? ` data-n="${leadArticle.n}"` : ''}>${esc(lead.headline || d.headline)}</button>`;
+    // 머리기사의 사진·출처·원문 주소는 호가 적어 둔 lead.url 기사에서만 가져온다. 없으면 패턴 그림만 보인다
+    const leadSource = lead.url ? [...(d.themes || []).flatMap((t) => t.articles || []), ...ALL].find((a) => a.url === lead.url) : null;
+    const leadSrc = leadSource ? safeHref(leadSource.url) : '';
+    LEAD = {
+      n: -1, group: 'lead', cat: lead.kicker || '', title: lead.headline || d.headline,
+      summary: String(lead.standfirst || '').split('\n').join(' '),
+      outlet: leadSrc ? leadSource.outlet : '', date: leadSrc ? leadSource.date : '', url: leadSrc ? leadSource.url : '',
+    };
+    $('leadH').innerHTML = `<button type="button" class="lead__link" id="leadOpen" aria-haspopup="dialog" data-n="-1">${esc(lead.headline || d.headline)}</button>`;
     $('leadStand').textContent = String(lead.standfirst || '').split('\n')[0];
     $('leadFacts').innerHTML = (lead.facts || []).slice(0, 3).map((f) => `<li><span>${esc(f.t)}</span><b>${esc(f.v)}</b></li>`).join('');
     $('leadFacts').hidden = !(lead.facts || []).length;
-    $('leadCap').textContent = leadArticle ? `${tr(leadArticle.outlet)} · ${shortDate(leadArticle.date)}` : '';
-    const leadSrc = leadArticle ? safeHref(leadArticle.url) : '';
-    $('leadActions').innerHTML = (leadArticle ? `<button type="button" class="kms-btn lead__read" data-n="${leadArticle.n}" aria-haspopup="dialog">${L('요약 읽기', 'Read summary')}</button>` : '')
+    $('leadCap').textContent = leadSrc ? `${tr(leadSource.outlet)} · ${shortDate(leadSource.date)}` : '';
+    $('leadActions').innerHTML = (lead.standfirst ? `<button type="button" class="kms-btn lead__read" data-n="-1" aria-haspopup="dialog">${L('요약 읽기', 'Read summary')}</button>` : '')
       + (leadSrc ? `<a class="kms-btn kms-btn--outline" href="${esc(leadSrc)}" target="_blank" rel="noopener">${L('원문 보기', 'Original')} <span aria-hidden="true">↗</span></a>` : '');
     $('briefs').innerHTML = (d.briefs || []).map((b, i) => {
       const href = safeHref(b.href);

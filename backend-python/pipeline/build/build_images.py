@@ -83,13 +83,14 @@ class Robots:
 
 
 def article_urls(issue: dict) -> list[str]:
-    urls = []
+    # 머리기사 원문은 주제 기사일 수 있어 목록과 따로 넣는다
+    urls = [str((issue.get("lead") or {}).get("url") or "")]
     for part in ("it", "national", "regions"):
         for item in (issue.get(part) or {}).get("items", []):
             url = item.get("url", "")
             if url.startswith("https://") or url.startswith("http://"):
                 urls.append(url)
-    return list(dict.fromkeys(urls))
+    return [url for url in dict.fromkeys(urls) if url]
 
 
 def tracker_urls(trackers: dict | None, per_item: int = 50) -> list[str]:
@@ -102,7 +103,10 @@ def tracker_urls(trackers: dict | None, per_item: int = 50) -> list[str]:
 
 
 def lead_url(issue: dict) -> str:
-    """호의 머리기사 원문 주소(종합 첫 기사, 없으면 IT 첫 기사). 지난 호 목록의 사진 칸이 쓴다."""
+    """호의 머리기사 원문 주소. 호가 적어 둔 lead.url을 쓰고, 없는 지난 호만 종합 첫 기사(없으면 IT 첫 기사)로 대신한다."""
+    own = str((issue.get("lead") or {}).get("url") or "")
+    if own.startswith("https://"):
+        return own
     for part in ("national", "it"):
         for item in (issue.get(part) or {}).get("items", [])[:1]:
             url = str(item.get("url") or "")

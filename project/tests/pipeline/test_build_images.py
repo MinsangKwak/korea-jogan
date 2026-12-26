@@ -64,6 +64,16 @@ class ImagesTest(unittest.TestCase):
         self.assertEqual(result["images"]["https://open.example/t"], "https://cdn.example/t.jpg")
         self.assertNotIn("https://open.example/a", fetched)
 
+    def test_lead_photo_comes_from_lead_url_not_first_article(self):
+        issue = {"date": "2026-12-26", "lead": {"url": "https://open.example/theme"},
+                 "national": {"items": [{"url": "https://open.example/first"}]}}
+        self.assertEqual(build_images.lead_url(issue), "https://open.example/theme")
+        self.assertEqual(build_images.article_urls(issue), ["https://open.example/theme", "https://open.example/first"])
+        # lead.url이 없는 지난 호는 종합 첫 기사로 대신하고, 빈 주소는 목록에 넣지 않는다
+        del issue["lead"]
+        self.assertEqual(build_images.lead_url(issue), "https://open.example/first")
+        self.assertEqual(build_images.article_urls(issue), ["https://open.example/first"])
+
 
 if __name__ == "__main__":
     unittest.main()

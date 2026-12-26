@@ -101,7 +101,7 @@ def check_structure(issue: object, name: str) -> list[str]:
     news = record({"title": text, "outlet": text, "url": text, "date": date, "summary": text, "cat": text, "figures?": array(text)})
     obj(issue, "issue", {
         "date": date,
-        "lead": record({"kicker": text, "headline": text, "standfirst": text, "meta": text, "facts": array(record({"t": text, "v": text, "m": text}), 1)}),
+        "lead": record({"kicker": text, "headline": text, "standfirst": text, "meta": text, "url?": text, "facts": array(record({"t": text, "v": text, "m": text}), 1)}),
         "briefs": array(record({"k": text, "m": text, "href": text, "dday?": date}), 1),
         "nums": array(record({"k": text, "v": text, "dir": text, "d": text, "ref": text, "grade": text, "src": source}), 1),
         "themes": array(theme, 1),
@@ -122,6 +122,13 @@ def check_structure(issue: object, name: str) -> list[str]:
     })
     if errors:
         return errors
+    # 머리기사 원문 주소는 이 호가 실은 기사여야 한다(다른 기사의 사진·출처가 붙지 않게)
+    lead_url = issue["lead"].get("url")
+    if lead_url is not None:
+        listed = {a["url"] for t in issue["themes"] for a in t["articles"]}
+        listed |= {a["url"] for part in ("national", "it") for a in (issue.get(part) or {}).get("items", [])}
+        if not lead_url.startswith("https://") or lead_url not in listed:
+            errors.append(f"{name}: lead.url은 이 호의 주제·종합·IT 기사 주소여야 함")
     ids = [t["id"] for t in issue["themes"]]
     if len(ids) != len(set(ids)):
         errors.append(f"{name}: themes.id 중복")
