@@ -33,7 +33,7 @@ flowchart LR
 ## 기능 반영 순서
 
 1. 최신 `main`에서 작업 브랜치를 만들고 목적·폴더·역할별 커밋을 나눕니다. PR은 기능 하나로 묶습니다.
-2. `main` 대상 PR을 엽니다. `check.yml`이 [공통 검사 작업](../../../.github/actions/verify/action.yml)(`verify-ci`)을 돌리고, 성공하면 검사한 병합 결과의 트리 해시를 `verified-tree-<해시>` 아티팩트(7일 보관)로 남깁니다.
+2. `main` 대상 PR을 엽니다. `check.yml`이 [공통 검사 작업](../../../.github/actions/verify/action.yml)을 묶음(`core`·`smoke`·`pages`·`discovery-0`·`discovery-1`)별로 동시에 돌립니다. 모두 성공하면 `verify-ci`가 성공하고 검사한 병합 결과의 트리 해시를 `verified-tree-<해시>` 아티팩트(7일 보관)로 남깁니다.
 3. `verify-ci`가 성공이면 병합합니다. 화면을 봐야 하면 [화면 확인](#화면-확인)을 먼저 거칩니다.
 4. `main` push로 `deploy-pages.yml`이 시작됩니다. 병합 커밋의 트리가 같은 저장소 PR 검사가 남긴 트리와 같으면(파일 내용이 바이트 단위로 같으면) 그 검사를 증거로 쓰고, 다르면(PR 검사 뒤 `main`이 바뀐 경우) 병합 커밋을 다시 전체 검사합니다. 통과한 경우에만 Cloudflare Pages에 배포하고(`CLOUDFLARE_API_TOKEN` 비밀값) 공개 `build-info.json`의 `sourceSha`·날짜를 대조합니다.
 5. Pages 성공과 공개 `build-info.json`을 확인한 뒤 완료로 기록합니다. 병합만으로 완료라고 하지 않습니다.
@@ -56,13 +56,13 @@ python3 -m http.server -d frontend-vanilla-js 8001
 | --- | --- | --- |
 | [check.yml](../../../.github/workflows/check.yml) | `main` 대상 PR, `daily/**` push | 쓰기 권한 없이 [공통 검사 작업](../../../.github/actions/verify/action.yml) 실행 = `verify-ci` |
 | Vercel Git 연동(기사 API `korea-jogan-backend`) | `main` push만 | [backend-python/vercel.json](../../../backend-python/vercel.json)의 `git.deploymentEnabled`로 운영 기사 API·Swagger만 갱신. 지면은 Vercel을 쓰지 않으며 새 기능도 Vercel에 의존하지 않음 |
-| [deploy-pages.yml](../../../.github/workflows/deploy-pages.yml) | `main` push, 수동(고정 SHA), 평일 KST 17:17 하루 1회 | 배포 SHA 고정 → 같은 SHA 또는 같은 트리의 PR 전체 검사 성공 증거가 없으면 전체 검사 → `validate --deploy` → RSS·사이트맵·호별 HTML·`live.json`·`build-info.json` 생성, 비공개 `visits.json`(하루 1회)은 아티팩트로 보관 → Pages → 공개 확인. 실패 시 같은 소스로 최대 두 번 재시도 |
+| [deploy-pages.yml](../../../.github/workflows/deploy-pages.yml) | `main` push, 수동(고정 SHA), 평일 KST 17:17 하루 1회 | 배포 SHA 고정 → 같은 SHA 또는 같은 트리의 PR 전체 검사 성공 증거가 없으면 전체 검사 → `validate --deploy` → RSS·사이트맵·호별 HTML·`live.json`·`build-info.json` 생성, 비공개 `visits.json`(하루 1회)은 아티팩트로 보관 → Pages → 공개 확인. 검사나 배포가 실패하면 같은 소스로 최대 두 번 재시도 |
 | [publish.yml](../../../.github/workflows/publish.yml) | KST 06:00·06:07·06:37·07:17·08:17 (`main` 참조) | 오늘 `daily` SHA의 CI 확인 → 허용 데이터만 준비 → 자동 승인 → `main` 반영 → Pages 호출 → 공개 `build-info.json` 오늘 호·SHA 대조 → 반영을 마친 `daily/*` 삭제 |
 | [daily.yml](../../../.github/workflows/daily.yml) | 매일 04:30 KST·수동 | RSS 원자료·이슈 추적 편집 후보. ECOS는 수동 실행 시 수집 |
 
 공통 검사 작업은 데이터 검사·토큰 CSS 일치·Python 시험·PR 커밋 제목·브라우저 검사를 한 실행 환경에서 수행합니다. 검사를 삭제하거나 경로 필터로 건너뛰지 않습니다.
 
-`GITHUB_TOKEN` push는 후속 Actions를 자동 시작하지 않으므로 일일 발행은 `main` 반영 뒤 같은 SHA로 `deploy-pages.yml`을 명시적으로 호출합니다([auto_release.py](../../../backend-python/pipeline/publish/auto_release.py)). `deploy-pages.yml`은 이벤트 종류와 상관없이 배포할 `main` SHA에 성공한 `verify`·`verify-ci`도, 같은 트리를 검사한 같은 저장소 PR의 성공 기록도 없으면 그 SHA를 다시 전체 검사한 뒤에만 배포합니다(2026.11.30 사용자 결정으로 트리 일치 재사용 추가, 병합 배포 약 5분 → 1분). 그래서 병합 push의 검사가 실패한 코드가 다음 예약이나 수동 실행으로 공개되지 않고, 일일 발행 커밋도 배포 전에 한 번 검사합니다(약 3분 추가). 예약 배포는 SHA가 같아도 `builtAt`이 이번 결과와 같아야 공개 완료로 봅니다([verify_publication.py](../../../backend-python/pipeline/publish/verify_publication.py)).
+`GITHUB_TOKEN` push는 후속 Actions를 자동 시작하지 않으므로 일일 발행은 `main` 반영 뒤 같은 SHA로 `deploy-pages.yml`을 명시적으로 호출합니다([auto_release.py](../../../backend-python/pipeline/publish/auto_release.py)). `deploy-pages.yml`은 이벤트 종류와 상관없이 배포할 `main` SHA에 성공한 `verify`·`verify-ci`도, 같은 트리를 검사한 같은 저장소 PR의 성공 기록도 없으면 그 SHA를 다시 전체 검사한 뒤에만 배포합니다(2026.11.30 사용자 결정으로 트리 일치 재사용 추가, 병합 배포 약 5분 → 1분). 그래서 병합 push의 검사가 실패한 코드가 다음 예약이나 수동 실행으로 공개되지 않고, 일일 발행 커밋도 배포 전에 한 번 검사합니다(묶음 동시 실행, 약 2~3분 추가). 예약 배포는 SHA가 같아도 `builtAt`이 이번 결과와 같아야 공개 완료로 봅니다([verify_publication.py](../../../backend-python/pipeline/publish/verify_publication.py)).
 
 2026.11.21 이전의 `dev` 통합 → `integration.yml`·`promote.yml`의 태그·`main`·`deploy` 자동 승격 경로는 브랜치 정리와 함께 없앴습니다. 기존 `release-*` 태그는 당시 기록으로 남깁니다.
 
