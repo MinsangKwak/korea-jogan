@@ -69,9 +69,9 @@ class ImagesTest(unittest.TestCase):
                  "national": {"items": [{"url": "https://open.example/first"}]}}
         self.assertEqual(build_images.lead_url(issue), "https://open.example/theme")
         self.assertEqual(build_images.article_urls(issue), ["https://open.example/theme", "https://open.example/first"])
-        # lead.url이 없는 지난 호는 종합 첫 기사로 대신하고, 빈 주소는 목록에 넣지 않는다
+        # lead.url이 없는 지난 호는 다른 기사 사진으로 대신하지 않고, 빈 주소는 목록에 넣지 않는다
         del issue["lead"]
-        self.assertEqual(build_images.lead_url(issue), "https://open.example/first")
+        self.assertEqual(build_images.lead_url(issue), "")
         self.assertEqual(build_images.article_urls(issue), ["https://open.example/first"])
 
 
