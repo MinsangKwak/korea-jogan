@@ -103,16 +103,9 @@ def tracker_urls(trackers: dict | None, per_item: int = 50) -> list[str]:
 
 
 def lead_url(issue: dict) -> str:
-    """호의 머리기사 원문 주소. 호가 적어 둔 lead.url을 쓰고, 없는 지난 호만 종합 첫 기사(없으면 IT 첫 기사)로 대신한다."""
+    """호가 적어 둔 머리기사 원문 주소(lead.url). 없는 지난 호는 빈 값이라 사진 대신 패턴 그림이 나온다."""
     own = str((issue.get("lead") or {}).get("url") or "")
-    if own.startswith("https://"):
-        return own
-    for part in ("national", "it"):
-        for item in (issue.get(part) or {}).get("items", [])[:1]:
-            url = str(item.get("url") or "")
-            if url.startswith("https://"):
-                return url
-    return ""
+    return own if own.startswith("https://") else ""
 
 
 def archive_urls() -> list[str]:
