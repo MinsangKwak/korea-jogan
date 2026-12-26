@@ -52,6 +52,15 @@ class CopiedSiteTestCase(unittest.TestCase):
         fn(issue)
         path.write_text(json.dumps(issue, ensure_ascii=False), encoding="utf-8")
 
+    def test_lead_url_must_be_an_article_of_the_issue(self):
+        issue = json.loads((REPO / f"frontend-vanilla-js/data/issues/{DATE}.json").read_text(encoding="utf-8"))
+        self.assertEqual(validate.check_structure(issue, DATE), [])
+        issue["lead"]["url"] = issue["themes"][0]["articles"][0]["url"]
+        self.assertEqual(validate.check_structure(issue, DATE), [])
+        for wrong in ("https://elsewhere.example/a", ""):
+            issue["lead"]["url"] = wrong
+            self.assertTrue(any("lead.url" in error for error in validate.check_structure(issue, DATE)), wrong)
+
     def test_tracker_unknown_period_and_phase_validation(self):
         path = self.tmp / "frontend-vanilla-js/data/trackers.json"
         data = json.loads(path.read_text())
