@@ -1,11 +1,14 @@
 """발행 지면의 리소스 순서·주소·캐시 버전을 검사한다."""
 import re
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
 from build_edition_assets import package_editions
+import build_security
 
+PUBLIC = Path(__file__).resolve().parents[3] / "frontend-vanilla-js"
 MODULE = '<script type="module" src="src/reader.js"></script>'
 EDITION = f"""<link rel="stylesheet" href="src/css/base.css">
 <link rel="stylesheet" href="src/css/print.css" media="print">
@@ -16,6 +19,22 @@ EDITION = f"""<link rel="stylesheet" href="src/css/base.css">
 
 
 class EditionAssetTest(unittest.TestCase):
+    def test_real_home_is_bundled_after_version_queries_are_added(self):
+        """2026-12-09~26에 ?v=가 붙은 주소를 못 읽어 묶음이 조용히 풀렸다. 실제 첫 화면 틀로 확인한다."""
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "web"
+            shutil.copytree(PUBLIC, root)
+            home = root / "index.html"
+            stamped = build_security.with_asset_versions(home.read_text(encoding="utf-8"))
+            self.assertIn("src/home/home.js?v=", stamped)
+            for page in [home, *root.glob("20??-??-??.html")]:
+                page.write_text(stamped, encoding="utf-8")
+            package_editions(root)
+            packed = home.read_text(encoding="utf-8")
+            self.assertIn('href="/assets/edition-1.css?v=', packed)
+            self.assertIn('src="/assets/edition-1.js?v=', packed)
+            self.assertNotIn('src="src/home/home.js', packed)
+
     def test_shared_versions_preserve_order_media_and_module_boundary(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

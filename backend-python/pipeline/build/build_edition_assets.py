@@ -8,8 +8,9 @@ import re
 import shutil
 from urllib.parse import urljoin
 
-STYLE = re.compile(r'<link rel="stylesheet" href="(?P<path>src/[\w./-]+\.css)"(?: media="(?P<media>[^"]+)")?>')
-SCRIPT = re.compile(r'<script src="(?P<path>src/[\w./-]+\.js)" defer></script>')
+# 지면 빌드(build_security)가 주소에 ?v=해시를 붙이므로 있어도 없어도 같은 자원으로 읽는다
+STYLE = re.compile(r'<link rel="stylesheet" href="(?P<path>src/[\w./-]+\.css)(?:\?v=[0-9a-f]+)?"(?: media="(?P<media>[^"]+)")?>')
+SCRIPT = re.compile(r'<script src="(?P<path>src/[\w./-]+\.js)(?:\?v=[0-9a-f]+)?" defer></script>')
 CSS_URL = re.compile(r"""url\(\s*(['"]?)([^)'"]+)\1\s*\)""")
 BETWEEN = re.compile(r'(?:\s|<!--(?:(?!-->)[\s\S])*-->)*')
 

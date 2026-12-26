@@ -1,8 +1,9 @@
 'use strict';
 const assert = require('node:assert/strict');
+const { execFileSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
-const { MIME, buildPages, contentType, copySite, openBrowser, siteFile } = require('./browser.cjs');
+const { BUILD, MIME, buildPages, contentType, copySite, openBrowser, siteFile } = require('./browser.cjs');
 const { temp, web } = copySite('jogan-browser-');
 buildPages(web);
 // 화면이 실제로 쓰는 목록은 생성한 index.html에 실린 것이다.
@@ -39,7 +40,7 @@ async function pageFor(options = {}) {
       transformIssue(data);
       return route.fulfill({ json: data });
     }
-    const file = siteFile(web, url.pathname);
+    const file = siteFile(options.root || web, url.pathname);
     try {
       let body = fs.readFileSync(file);
       if (path.extname(file) === '.html') {
@@ -419,6 +420,21 @@ async function check(name, options, run) {
     await page.goto('http://jogan.test/?kj-internal=0');
     await ready(page);
     assert.equal(await page.evaluate(() => Array.isArray(window.dataLayer)), true);
+  });
+  // 운영은 CSS·JS를 묶어 올린다. 원본 파일로만 검사하면 묶음에서만 생기는 오류를 놓친다
+  const packed = path.join(temp, 'packed');
+  execFileSync('python3', [path.join(BUILD, 'build_edition_assets.py'), web, packed]);
+  await check('배포 묶음 첫 화면이 오류 없이 그려지고 기사 창이 열림', { root: packed, width: 1280 }, async (page) => {
+    const requests = [];
+    page.on('request', (request) => requests.push(new URL(request.url()).pathname));
+    await page.goto('http://jogan.test/');
+    await ready(page);
+    assert.ok(requests.includes('/assets/edition-1.css'));
+    assert.ok(requests.includes('/assets/edition-1.js'));
+    assert.equal(requests.includes('/src/home/home.js'), false);
+    await page.locator('#leadOpen').click();
+    await page.waitForFunction(() => document.getElementById('artDlg').open);
+    assert.equal(await events(page, 'app_ready'), 1);
   });
   await check('메뉴로 고른 구역은 한 번만 읽음으로 셈', { width: 1280 }, async (page) => {
     await page.goto('http://jogan.test/');
