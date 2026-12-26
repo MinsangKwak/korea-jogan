@@ -9,6 +9,9 @@ const pages = buildPages(web);
 const origin = 'http://jogan.test';
 let browser;
 let checks = 0;
+// 생성 페이지는 날마다 늘어 CI는 번호/조각수(JOGAN_DISCOVERY_SHARD)로 순회를 나눈다. 순회가 아닌 검사는 0번만 돌린다
+const [shardIndex, shardCount] = (process.env.JOGAN_DISCOVERY_SHARD || '0/1').split('/').map(Number);
+const swept = pages.filter((_, index) => index % shardCount === shardIndex);
 
 async function surface(options = {}) {
   const context = await browser.newContext({ locale: options.locale || 'ko-KR', viewport: { width: options.width || 390, height: 844 }, reducedMotion: 'reduce', colorScheme: options.dark ? 'dark' : 'light', javaScriptEnabled: options.javaScriptEnabled !== false });
@@ -36,7 +39,8 @@ async function surface(options = {}) {
   return { page, context, errors, missing, external };
 }
 
-async function check(name, options, run) {
+async function check(name, options, run, everyShard = false) {
+  if (shardIndex !== 0 && !everyShard) return;
   const state = await surface(options);
   try {
     await run(state);
@@ -59,7 +63,7 @@ async function sweep(state, visit) {
   }
   let next = 0;
   await Promise.all(tabs.map(async (page) => {
-    while (next < pages.length) await visit(page, pages[next++]);
+    while (next < swept.length) await visit(page, swept[next++]);
   }));
 }
 
@@ -67,7 +71,15 @@ async function sweep(state, visit) {
   browser = await openBrowser();
   try {
     assert.ok(pages.length >= 3, '검색 도착 페이지가 생성되지 않음');
-    await checkQuestionRecall(check, origin);
+    if (shardIndex === 0) await checkQuestionRecall(check, origin);
+    // 제목 중복은 조각을 나누면 서로 못 보므로 파일에서 전체를 한 번에 대조한다
+    const fileTitles = new Map();
+    for (const routePath of pages) {
+      const title = fs.readFileSync(siteFile(web, routePath), 'utf8').match(/<title>([^<]*)<\/title>/)?.[1];
+      assert.ok(title, '제목 없음: ' + routePath);
+      assert.ok(!fileTitles.has(title), '중복 제목: ' + title + ' ' + fileTitles.get(title) + ' ' + routePath);
+      fileTitles.set(title, routePath);
+    }
     await check('고른 언어가 없으면 브라우저 언어로: 한국어 아니면 영어, ?lang=ko는 기억', { locale: 'en-US', width: 1280 }, async ({ page }) => {
       await page.goto(origin + '/');
       await page.waitForFunction(() => document.documentElement.dataset.uiLang === 'en');
@@ -162,7 +174,6 @@ async function sweep(state, visit) {
       assert.ok(await page.locator('main h1').isVisible());
     });
     // 생성 페이지 전체 순회는 가장 느린 검사라 네 조건을 동시에 돌리고 한 페이지의 확인을 한 번의 evaluate로 묶는다
-    const titles = new Map();
     await Promise.all([
       check('전체 검색 페이지의 본문·근거가 JavaScript 없이 밝게 읽힘', { javaScriptEnabled: false, dark: true }, (state) => sweep(state, async (page, routePath) => {
         const response = await page.goto(origin + routePath);
@@ -190,8 +201,6 @@ async function sweep(state, visit) {
         assert.ok(facts.h1Text, routePath);
         assert.equal(facts.h1Visible, true, routePath);
         assert.equal(facts.canonical, 'https://korea-jogan.com' + routePath);
-        assert.ok(!titles.has(facts.title), '중복 제목: ' + facts.title + ' ' + titles.get(facts.title) + ' ' + routePath);
-        titles.set(facts.title, routePath);
         assert.ok(facts.internal, '내부 링크 없음: ' + routePath);
         if (facts.kind === 'topic') {
           assert.equal(facts.timeline, true, routePath);
@@ -204,7 +213,7 @@ async function sweep(state, visit) {
           assert.match(facts.mainText, /실시간 시세가 아닌 호별 수록 기록/);
           assert.match(facts.head, /자료 기준·발표/);
         }
-      })),
+      }), true),
       // 너비마다 새로 여는 대신 한 번 연 페이지의 창 너비만 바꿔 같은 확인을 한다
       check('전체 검색 페이지의 모바일·PC 너비 320·390·1440', { width: 320 }, (state) => sweep(state, async (page, routePath) => {
         await page.setViewportSize({ width: 320, height: 844 });
@@ -220,7 +229,7 @@ async function sweep(state, visit) {
           assert.ok(size.scroll <= size.width + 1, JSON.stringify({ routePath, width, size }));
           assert.equal(size.h1, true, routePath + ' ' + width);
         }
-      })),
+      }), true),
     ]);
 
     await check('읽기 설정의 영어 스위치로 영어 지면과 화면 번역 오가기', { width: 390 }, async ({ page }) => {
@@ -310,7 +319,7 @@ async function sweep(state, visit) {
       assert.equal(events.filter((event) => event.name === 'discovery_open').length, 1);
       assert.ok(external.some((endpoint) => endpoint.startsWith('https://www.googletagmanager.com/gtag/js?id=')));
     });
-    console.log('검색 페이지 브라우저 검사 ' + checks + '개 통과 · 생성 페이지 ' + pages.length + '개');
+    console.log('검색 페이지 브라우저 검사 ' + checks + '개 통과 · 생성 페이지 ' + swept.length + '/' + pages.length + '개');
   } finally {
     await browser.close();
     fs.rmSync(temp, { recursive: true, force: true });

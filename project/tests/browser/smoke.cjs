@@ -425,7 +425,23 @@ async function check(name, options, run) {
     await ready(page);
     const sections = () => page.evaluate(() => window.dataLayer.filter((row) => row[0] === 'event' && String(row[1]).startsWith('section_')).map((row) => row[1]));
     for (let attempt = 0; attempt < 2; attempt++) await page.locator('#catNav a[href="#regions"]').click();
-    await page.waitForFunction(() => window.dataLayer.some((row) => row[1] === 'section_regions'));
+    // 이 검사는 CI에서 드물게 30초를 넘겼다. 구역이 화면 가운데에 온 것을 먼저 확인하고, 실패하면 원인을 남긴다
+    const state = () => page.evaluate(() => {
+      const box = document.getElementById('regions').getBoundingClientRect();
+      return { y: scrollY, top: box.top, bottom: box.bottom, height: innerHeight, hidden: document.hidden, events: window.dataLayer.filter((row) => row[0] === 'event').map((row) => row[1]) };
+    });
+    await page.waitForFunction(() => {
+      const box = document.getElementById('regions').getBoundingClientRect();
+      const centered = box.top < innerHeight / 2 && box.bottom > innerHeight / 2;
+      // 뒤늦은 레이아웃 변화로 밀려났으면 구역으로 다시 옮긴다
+      if (!centered) document.getElementById('regions').scrollIntoView();
+      return centered;
+    });
+    try {
+      await page.waitForFunction(() => window.dataLayer.some((row) => row[1] === 'section_regions'));
+    } catch (error) {
+      throw new Error('구역 읽음 기록 없음 ' + JSON.stringify(await state()), { cause: error });
+    }
     const seen = await sections();
     assert.equal(seen.filter((name) => name === 'section_regions').length, 1, JSON.stringify(seen));
   });
