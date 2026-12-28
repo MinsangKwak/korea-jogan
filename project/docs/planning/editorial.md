@@ -72,6 +72,8 @@
 | `regions.summary.<기존 시도명>` | 시도별 전체 요약 |
 | `regions.items[i].summary` | 지역 기사 설명 |
 
+`lead.headline`은 사건 하나만 담습니다. 여러 주체의 움직임을 이어 붙이지 말고, 나머지는 `lead.standfirst`에 둡니다. 첫 화면 머리기사 칸에서 세 줄 안에 읽히도록 40자 안팎으로 씁니다.
+
 `regions.flow`는 현재 스키마에 없습니다. 새 필드를 만들어 대신 쓰지 않습니다. 배열 길이·순서, 객체 키, 기사·주제의 추가·삭제·교체는 허용하지 않습니다. 원문 기사 제목 `articles[].title`·`national.items[].title`·`regions.items[].title`과 편집 제목 `lead.headline`은 구분합니다.
 
 허용 경로 밖의 데이터는 구조·값 모두 같아야 합니다. 특히 다음 내용은 자동 편집에서 바꾸지 않습니다.
