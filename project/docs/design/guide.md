@@ -63,7 +63,7 @@
 
 머리 막대의 설정 단추(좁은 화면은 ☰ 안의 ‘읽기 설정’)가 ‘어두운 화면’·‘글자 크게’·‘영어로 보기’ 스위치 세 개를 담은 작은 창을 엽니다. 상태는 `aria-checked`로 알리고, Esc나 바깥을 누르면 닫습니다. 기기 설정과 관계없이 처음에는 밝은 화면이고, 어두운 화면을 켰을 때만 `jogan-theme`에 저장합니다. 글자 크게는 `jg_big`에 저장하고 뿌리 글자 크기를 17px에서 20px로 키웁니다. 머리 막대는 지면마다 위치가 같도록 간격·글자를 px로 고정합니다. 작은 초기 코드가 CSS 전에 모드만 적용하고 비동기 `core/theme.js`가 조작·저장을 연결합니다.
 
-하위 지면(이슈·지표·판례·입법 캘린더·지난 호·관리자)은 같은 머리 막대·색·모서리를 쓰고 본문은 각 지면의 읽기 폭을 유지합니다. 상세 페이지 문단은 본문 폭(`--measure`, 42rem)으로 읽고 비교 표처럼 열이 많은 자료만 전체 폭을 씁니다. 2026-12-28부터 이슈·비교·지표·지난 호·IT·지역·정치 질문·안내 지면은 [pages.css](../../../frontend-vanilla-js/src/styles/pages.css) 한 장을 씁니다. 목록은 왼쪽 막대 라벨과 제목·한 줄 설명으로 만들고 사진 카드와 자동 넘김은 두지 않습니다.
+하위 지면(이슈·지표·판례·입법 캘린더·지난 호·관리자)은 같은 머리 막대·색·모서리를 쓰고 본문은 각 지면의 읽기 폭을 유지합니다. 상세 페이지 문단은 본문 폭(`--measure`, 42rem)으로 읽고 비교 표처럼 열이 많은 자료만 전체 폭을 씁니다. 2026-12-28부터 이슈·비교·지표·지난 호·IT·지역·정치 질문·안내·판례·입법 지면은 [pages.css](../../../frontend-vanilla-js/src/styles/pages.css) 한 장을 씁니다. 목록은 왼쪽 막대 라벨과 제목·한 줄 설명으로 만들고 사진 카드와 자동 넘김은 두지 않습니다.
 
 ## 문구와 숫자의 표현
 
@@ -77,7 +77,7 @@
 
 첫 화면은 2026-12-28 A안의 먹색 토큰([ink.css](../../../frontend-vanilla-js/src/styles/ink.css))을 쓰고 모서리는 5px입니다. 제목은 명조 700, 본문은 기기 고딕이며, 명조는 지면 제목 글자만 담은 부분 글꼴을 발행 때 만들고 나머지는 빈도순 조각 글꼴([serif.css](../../../frontend-vanilla-js/src/styles/serif.css))로 받습니다.
 
-아래는 판례·입법·관리자 지면 기준입니다. 2026-12-09부터 지면 전체를 [디자인 가이드](https://design-guide.minsangkwak.com/)의 모서리·컴포넌트(`kms-` 접두사)에 맞춘 카드형으로 바꿨습니다. 1px 구분선과 둥근 판·카드로 구역을 나누고, 섹션 제목 앞에는 화면에 들어올 때 한 번 도는 작은 정육면체(`.kj-cube`)를 붙입니다. 움직임 줄이기 설정에서는 돌지 않습니다. 공통 토큰과 머리 막대는 [site.css](../../../frontend-vanilla-js/src/styles/site.css), 하위 지면의 개편 규칙은 [magazine.css](../../../frontend-vanilla-js/src/styles/magazine.css)에 있습니다.
+아래는 관리자 지면 기준입니다. 2026-12-09부터 지면 전체를 [디자인 가이드](https://design-guide.minsangkwak.com/)의 모서리·컴포넌트(`kms-` 접두사)에 맞춘 카드형으로 바꿨습니다. 1px 구분선과 둥근 판·카드로 구역을 나누고, 섹션 제목 앞에는 화면에 들어올 때 한 번 도는 작은 정육면체(`.kj-cube`)를 붙입니다. 움직임 줄이기 설정에서는 돌지 않습니다. 공통 토큰과 머리 막대는 [site.css](../../../frontend-vanilla-js/src/styles/site.css), 하위 지면의 개편 규칙은 [magazine.css](../../../frontend-vanilla-js/src/styles/magazine.css)에 있습니다.
 
 2026-12-10부터 제목과 본문 모두 명조(Noto Serif KR 보통 400·굵게 700, SIL OFL)를 씁니다. KS X 1001 한글 2,350자와 라틴만 남긴 부분 글꼴 네 개(약 635KB)를 같은 출처에 두고 `font-display: swap`으로 불러, 글꼴이 오기 전과 그 밖의 글자는 고딕(Pretendard → Apple SD Gothic Neo → 맑은 고딕 → `Jogan Korean`)으로 보입니다. 굵기는 400과 700 두 단계만 쓰고 가짜 굵게(`font-synthesis`)는 끕니다. 숫자는 `tabular-nums`로 자리를 맞춥니다. 글꼴 이름표와 변수는 [site.css](../../../frontend-vanilla-js/src/styles/site.css) 끝의 `--font-serif`·`--font-sans`입니다.
 

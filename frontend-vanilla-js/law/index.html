@@ -3,21 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0a1a2b">
+  <meta name="theme-color" content="#fafaf8">
   <meta name="description" content="대한민국 조간 판례 자료실. 15개 분야의 공개 대법원 판례를 생활 속 표현·사건번호로 찾고, 판시사항과 공식 원문을 확인하세요.">
   <title>판례 자료실 | 대한민국 조간</title>
   <link rel="canonical" href="https://korea-jogan.com/law/">
   <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/src/styles/korean-fallback.css">
-  <link rel="stylesheet" href="/src/styles/press.css">
+  <link rel="stylesheet" href="/src/styles/pages.css">
+  <link rel="stylesheet" href="/src/styles/serif.css">
   <link rel="stylesheet" href="/law/desk.css">
   <link rel="stylesheet" href="/law/legal-reading.css">
   <script src="/src/core/theme.js"></script>
   <script src="/src/core/metrics.js" data-law-pageview defer></script>
   <script type="module" src="/law/desk.js"></script>
-  <link rel="stylesheet" href="/src/styles/paper.css">
-  <link rel="stylesheet" href="/src/styles/magazine.css">
-<link rel="stylesheet" href="/src/styles/site.css">
   <script src="/src/core/site.js" defer></script>
 </head>
 <body class="law-paper">
@@ -41,20 +38,15 @@
     </nav>
   <main class="press-inner" id="lawMain" tabindex="-1">
     <div id="lawSearchPage">
-      <header class="law-hero">
-        <div class="law-hero__photo" aria-hidden="true"><img src="/law/court-archive.webp" alt="" width="1200" height="800" decoding="async"></div>
-        <div class="law-hero__body">
-          <ul class="kms-tags"><li class="kms-tag kms-tag--brand">판례·입법</li><li class="kms-tag">공개 대법원 판례</li></ul>
-          <h1>판례 자료실</h1>
-          <p class="law-hero__lead">판결문에 남은 질문과 판단을 찾아 읽습니다. 생활 속 표현이나 사건번호로 찾고, 판시사항과 공식 원문을 함께 확인하세요.</p>
-          <a class="law-hero__link" href="/law/calendar/">입법 캘린더에서 시행 예정 법률 보기 <span aria-hidden="true">→</span></a>
-        </div>
+      <header class="law-head">
+        <h1>판례 검색</h1>
+        <p class="law-head__lead">생활 속 표현이나 사건번호로 찾고, 판시사항과 공식 원문을 함께 확인하세요.</p>
+        <dl class="law-facts desk-stats" aria-label="수록 범위">
+          <div><dt>수록 판례</dt><dd><strong id="lawUniqueCount">18,460</strong>건</dd></div>
+          <div><dt>분야</dt><dd><strong id="lawThemeCount">15</strong>개</dd></div>
+          <div><dt>자료 기준</dt><dd id="lawSourceDate">2026.10 공개자료 기준</dd></div>
+        </dl>
       </header>
-      <dl class="law-facts desk-stats" aria-label="수록 범위">
-        <div><dt>수록 판례</dt><dd><strong id="lawUniqueCount">18,460</strong>건</dd></div>
-        <div><dt>분야</dt><dd><strong id="lawThemeCount">15</strong>개</dd></div>
-        <div><dt>자료 기준</dt><dd id="lawSourceDate">2026.10 공개자료 기준</dd></div>
-      </dl>
       <div class="desk-layout">
         <aside class="desk-sidebar" aria-label="판례 검색 분야">
           <h2>분야 색인</h2>
@@ -63,7 +55,7 @@
         </aside>
         <div class="desk-work">
           <form id="lawSearch" role="search" class="desk-search">
-            <h2><label for="lawQuery">판례 검색</label></h2>
+            <h2><label for="lawQuery">검색어 또는 사건번호</label></h2>
             <p id="lawHelp">사건번호나 생활 속 표현을 입력하세요. 입력한 문장은 이 브라우저에서만 검색합니다.</p>
             <div class="desk-input"><input id="lawQuery" type="search" placeholder="예: 전세보증금 반환, 2024마8598" autocomplete="off" maxlength="8000" aria-describedby="lawHelp"><button type="submit">검색</button></div>
             <p id="lawError" role="alert" hidden></p>
