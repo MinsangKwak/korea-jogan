@@ -139,3 +139,5 @@ button, input, select {color: inherit;}
   .press-nav.law-tabs {gap: 0 18px; padding: 0 12px;}
   .cal-page .cal-intro h1 {font-size: 1.6875rem;}
 }
+/* 목록을 스크립트가 채우는 동안 꼬리말이 밀리지 않게 자리를 잡아 둔다 */
+#lawResults {min-height: 80vh;}
