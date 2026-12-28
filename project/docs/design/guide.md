@@ -1,6 +1,6 @@
 # 현재 지면과 공통 UI 기준
 
-첫 화면에서는 머리기사와 분야별 카드로 오늘의 뉴스를 고르고, 기사 창에서 본문을 읽습니다. 이 문서는 2026년 12월 9일 승인한 시안을 바탕으로 화면별 배치, 조작 방식, 공통 디자인 토큰을 정리합니다.
+첫 화면에서는 머리기사와 분야별 목록으로 오늘의 뉴스를 고르고, 기사 창에서 요약을 읽습니다. 첫 화면과 머리 막대·바닥글은 2026년 12월 28일 A안(먹색과 흰 여백, 선과 활자)을 따르고, 하위 지면은 아직 2026년 12월 9일 시안을 씁니다.
 
 [첫 화면](https://korea-jogan.com/) · [판례 검색](https://korea-jogan.com/law/) · [입법 캘린더](https://korea-jogan.com/law/calendar/) · [지난 호](https://korea-jogan.com/archive/)
 
@@ -8,15 +8,18 @@
 
 | 순서 | 구역 | 넓은 화면 | 좁은 화면 |
 | --- | --- | --- | --- |
-| 1 | 머리 막대(`#top`) | 제호(심벌 + "대한민국 조간"·"KOREA JOGAN" 두 줄)·지면 메뉴·찾기·읽기 설정. 둘째 줄 왼쪽은 "오늘 꼭 볼 소식" 펼침(아래에 다가오는 일정 세 칸), 오른쪽은 이슈 추적·판례·입법·지난 호 링크 | 심벌·찾기·설정·메뉴 단추. 메뉴는 단추로 펼침 |
-| 2 | 머리기사(`#front`) | 원문 사진·제목 패널과 사실 타일 | 같은 순서로 한 열 |
-| 3 | 오늘의 경제 지표(`#numbers`) | 머리기사 아래 띠 | 가로로 넘김 |
-| 4 | IT 브리핑(`#it`) | 분야 칩으로 거르는 한 줄 4장 카드 격자, 사진 오른쪽 위 추적 요청 뱃지 | 왼쪽 작은 사진 + 제목 목록 |
-| 5 | 종합뉴스(`#general`)·이슈 추적(`#issues`) | 같은 카드 격자, 이어서 이슈 추적 사진 카드 띠(제목 옆 선별 기준 툴팁) | 한 열 |
-| 6 | 지역(`#regions`) | 시도 경계 지도 위 시도 고르기와 그 지역 요약·카드 넘김 | 지도 아래 카드 |
-| 7 | 바닥글(`.kms-footer`) | 받아보기와 사이트 지도 5열 → 링크 줄과 지난 호 선택 상자 → 제호·발행 정보 | 열이 한 줄씩 쌓임 |
+| 1 | 머리 막대(`#top`) | 제호·큰 메뉴(오늘·이슈·자료실·지난 호)·찾기·읽기 설정·☰(전체 지면) | 제호·찾기·☰. 읽기 설정은 ☰ 안 |
+| 2 | 머리기사(`#front`) | 제목·요약, 사진, 주요 소식 3건의 세 열 | 한 열 |
+| 3 | 경제 지표(`#numbers`) | 코스피·코스닥·환율·기준금리 띠 | 두 칸 격자 |
+| 4 | IT 브리핑(`#it`) | 분야 탭, 3열 목록, 6건 뒤는 펼치기 | 작은 그림 + 제목 |
+| 5 | 종합뉴스(`#general`) | 큰 기사 3건과 번호 목록 | 한 열 |
+| 6 | 이슈 추적(`#issues`) | 상태·제목·기록 수 표 | 쌓기 |
+| 7 | 지역(`#regions`)·보도 비교(`#compare`) | 두 열. 지도는 ‘지도에서 고르기’를 펼칠 때 받음 | 한 열 |
+| 8 | 판례 검색(`#law`)·입법 캘린더(`#calendar`) | 두 열 | 한 열 |
+| 9 | 지난 호(`#archive`) | 3열 | 한 열 |
+| 10 | 바닥글 | 구독 띠·RSS → 링크 → 확인하지 못한 항목 | 한 열 |
 
-IT 기사가 없는 지난 호는 전국 뉴스의 과학·IT 기사를 IT 브리핑에 보이고, 그것도 없으면 IT 구역을 숨깁니다. 머리 메뉴는 스크롤 위치에 따라 지금 구역을 `aria-current="location"`으로 표시합니다. 화면 왼쪽에는 세로 읽기 진행 막대가 지금 구역 이름을 보이고(누르면 그 구역으로 이동), 화면 아래 가운데에는 다음 구역 화살표, 한 화면 이상 내려가면 맨 위로 단추가 나옵니다. 첫 화면 코드는 [home.js](../../../frontend-vanilla-js/src/home/home.js)·[home.css](../../../frontend-vanilla-js/src/home/home.css), 모든 지면이 함께 쓰는 머리 막대와 토큰은 [site.css](../../../frontend-vanilla-js/src/styles/site.css)·[site.js](../../../frontend-vanilla-js/src/core/site.js)·[site_header.py](../../../backend-python/pipeline/build/site_header.py)입니다.
+본문은 발행할 때 HTML로 만듭니다([build_front.py](../../../backend-python/pipeline/build/build_front.py)). 기사 제목은 원문 링크이고, 스크립트가 있으면 눌렀을 때 기사 창을 엽니다. 화면 스크립트는 [front.js](../../../frontend-vanilla-js/src/home/front.js), 첫 화면 모양은 [ink.css](../../../frontend-vanilla-js/src/styles/ink.css), 모든 지면이 함께 쓰는 머리 막대와 구독 띠는 [shell.css](../../../frontend-vanilla-js/src/styles/shell.css)·[site.js](../../../frontend-vanilla-js/src/core/site.js)·[site_header.py](../../../backend-python/pipeline/build/site_header.py)입니다.
 
 ## 카드 사진
 
@@ -24,7 +27,7 @@ IT 기사가 없는 지난 호는 전국 뉴스의 과학·IT 기사를 IT 브�
 
 - robots.txt가 막은 기사는 읽지 않고, 로고·기본 공유 그림으로 보이는 주소는 버립니다.
 - 사진은 `loading="lazy"`·`referrerpolicy="no-referrer"`로 불러오고 카드마다 원문 링크를 둡니다.
-- 사진이 없거나 열리지 않으면 제목으로 정한 기하학 무늬(분야 색)가 그대로 보입니다. 무늬는 `data:` SVG 한 장이라 요소 수를 늘리지 않습니다.
+- 사진이 없거나 열리지 않으면 분야별 삽화(`assets/images/thumb/`)를 보입니다. 머리기사 사진은 호의 `lead.url` 기사에서만 가져옵니다.
 - 첫 화면과 호별 지면의 CSP `img-src`만 `https:`를 허용합니다.
 
 ## 추적 요청
@@ -44,7 +47,7 @@ IT 기사가 없는 지난 호는 전국 뉴스의 과학·IT 기사를 IT 브�
 
 ### 기사 읽기
 
-카드 제목, 머리기사 제목, 지역 기사는 같은 기사 창(`dialog#artDlg`)을 엽니다. 카드의 제목과 요약은 두 줄을 넘으면 말줄임표로 줄입니다.
+기사 제목, 머리기사의 ‘요약 읽기’, 지역 기사는 같은 기사 창(`dialog#artDlg`)을 엽니다.
 
 1. **제목과 출처** — 분야·제목·언론사를 왼쪽에, 작은 사진을 오른쪽에 놓습니다.
 2. **본문과 핵심 사실** — 구분선 아래에 첫 문장을 굵게 표시하고, 나머지 본문은 세 문장씩 나눕니다. 핵심 사실은 두 칸 목록으로 놓고, 숫자 앞의 항목명을 굵게 표시합니다.
@@ -58,7 +61,7 @@ IT 기사가 없는 지난 호는 전국 뉴스의 과학·IT 기사를 IT 브�
 
 ## 읽기 설정
 
-머리 막대의 설정 단추가 ‘어두운 화면’·‘글자 크게’·‘영어로 보기’ 스위치 세 개를 담은 작은 창을 엽니다. 상태는 `aria-checked`로 알리고, Esc나 바깥을 누르면 닫습니다. 기기 설정과 관계없이 처음에는 밝은 화면이고, 어두운 화면을 켰을 때만 `jogan-theme`에 저장합니다. 글자 크게는 `jg_big`에 저장하고 뿌리 글자 크기를 17px에서 20px로 키웁니다. 머리 막대는 지면마다 위치가 같도록 간격·글자를 px로 고정합니다. 작은 초기 코드가 CSS 전에 모드만 적용하고 비동기 `core/theme.js`가 조작·저장을 연결합니다.
+머리 막대의 설정 단추(좁은 화면은 ☰ 안의 ‘읽기 설정’)가 ‘어두운 화면’·‘글자 크게’·‘영어로 보기’ 스위치 세 개를 담은 작은 창을 엽니다. 상태는 `aria-checked`로 알리고, Esc나 바깥을 누르면 닫습니다. 기기 설정과 관계없이 처음에는 밝은 화면이고, 어두운 화면을 켰을 때만 `jogan-theme`에 저장합니다. 글자 크게는 `jg_big`에 저장하고 뿌리 글자 크기를 17px에서 20px로 키웁니다. 머리 막대는 지면마다 위치가 같도록 간격·글자를 px로 고정합니다. 작은 초기 코드가 CSS 전에 모드만 적용하고 비동기 `core/theme.js`가 조작·저장을 연결합니다.
 
 하위 지면(이슈·지표·판례·입법 캘린더·지난 호·관리자)은 같은 머리 막대·색·모서리를 쓰고 본문은 각 지면의 읽기 폭을 유지합니다. 상세 페이지 문단은 본문 폭(`--measure`, 42rem)으로 읽고 비교 표처럼 열이 많은 자료만 전체 폭을 씁니다. [discovery.css](../../../frontend-vanilla-js/src/styles/discovery.css)
 
@@ -72,7 +75,9 @@ IT 기사가 없는 지난 호는 전국 뉴스의 과학·IT 기사를 IT 브�
 
 ## 시각 기준과 토큰
 
-2026-12-09부터 지면 전체를 [디자인 가이드](https://design-guide.minsangkwak.com/)의 모서리·컴포넌트(`kms-` 접두사)에 맞춘 카드형으로 바꿨습니다. 1px 구분선과 둥근 판·카드로 구역을 나누고, 섹션 제목 앞에는 화면에 들어올 때 한 번 도는 작은 정육면체(`.kj-cube`)를 붙입니다. 움직임 줄이기 설정에서는 돌지 않습니다. 공통 토큰과 머리 막대는 [site.css](../../../frontend-vanilla-js/src/styles/site.css), 하위 지면의 개편 규칙은 [magazine.css](../../../frontend-vanilla-js/src/styles/magazine.css)에 있습니다.
+첫 화면은 2026-12-28 A안의 먹색 토큰([ink.css](../../../frontend-vanilla-js/src/styles/ink.css))을 쓰고 모서리는 5px입니다. 제목은 명조 700, 본문은 기기 고딕이며, 명조는 지면 제목 글자만 담은 부분 글꼴을 발행 때 만들고 나머지는 빈도순 조각 글꼴([serif.css](../../../frontend-vanilla-js/src/styles/serif.css))로 받습니다.
+
+아래는 하위 지면 기준입니다. 2026-12-09부터 지면 전체를 [디자인 가이드](https://design-guide.minsangkwak.com/)의 모서리·컴포넌트(`kms-` 접두사)에 맞춘 카드형으로 바꿨습니다. 1px 구분선과 둥근 판·카드로 구역을 나누고, 섹션 제목 앞에는 화면에 들어올 때 한 번 도는 작은 정육면체(`.kj-cube`)를 붙입니다. 움직임 줄이기 설정에서는 돌지 않습니다. 공통 토큰과 머리 막대는 [site.css](../../../frontend-vanilla-js/src/styles/site.css), 하위 지면의 개편 규칙은 [magazine.css](../../../frontend-vanilla-js/src/styles/magazine.css)에 있습니다.
 
 2026-12-10부터 제목과 본문 모두 명조(Noto Serif KR 보통 400·굵게 700, SIL OFL)를 씁니다. KS X 1001 한글 2,350자와 라틴만 남긴 부분 글꼴 네 개(약 635KB)를 같은 출처에 두고 `font-display: swap`으로 불러, 글꼴이 오기 전과 그 밖의 글자는 고딕(Pretendard → Apple SD Gothic Neo → 맑은 고딕 → `Jogan Korean`)으로 보입니다. 굵기는 400과 700 두 단계만 쓰고 가짜 굵게(`font-synthesis`)는 끕니다. 숫자는 `tabular-nums`로 자리를 맞춥니다. 글꼴 이름표와 변수는 [site.css](../../../frontend-vanilla-js/src/styles/site.css) 끝의 `--font-serif`·`--font-sans`입니다.
 
@@ -139,6 +144,6 @@ RSS 주소는 첫 화면과 지난 호, 주제·지표 기록에서 펼쳐 볼 �
 
 ## 이메일 구독 폼과 메일 본문
 
-구독 폼은 아이디 칸과 메일 서비스 선택(국내 주요 10곳 + 직접 입력)으로 주소를 받고, 제출할 때 원래 `email` 칸 하나로 합쳐 보냅니다. 자바스크립트를 끄면 한 칸짜리 주소 입력이 그대로 보입니다. [구독 영역 생성](../../../backend-python/pipeline/build/reader_panel.py) · [폼 동작](../../../frontend-vanilla-js/src/core/reader.js)
+구독 폼은 이메일 주소 한 칸으로 받습니다. [구독 영역 생성](../../../backend-python/pipeline/build/reader_panel.py) · [폼 동작](../../../frontend-vanilla-js/src/core/reader.js)
 
 **메일 본문은 표와 인라인 여백으로만 배치합니다.** 네이버 메일·Gmail 앱은 `flex`·`grid`·`<style>`·CSS 변수를 지우거나 무시하고, `<p>` 기본 여백과 `a`의 `padding`·`inline-block`도 앱마다 다르게 그립니다. 그래서 블록마다 `<tr><td>` 한 줄을 쓰고 간격은 `td`의 `padding`으로 잡습니다. 버튼은 배경색을 `td`의 `bgcolor`로 칠하고 `a`에는 글자만 둡니다. 화면 가장자리와 본문 사이에는 8px 여백을 두고, 본문 폭은 최대 600px, 한글은 `word-break:keep-all`로 어절 단위로 줄바꿈합니다. 색은 사이트 토큰 값을 그대로 적습니다. 메일에는 `<style>`·자바스크립트를 한 줄도 넣지 않고, 발송 직전에 `script`·`style` 태그와 `class`·`on*` 속성을 한 번 더 걷어 냅니다. [메일 본문 생성](../../../backend-python/pipeline/publish/notify_email.py)

@@ -28,18 +28,18 @@ from edition_api import API_ROOT
 DAYS = st.dates(min_value=date(2024, 1, 1), max_value=date(2035, 12, 31))
 # 지면 이름표·질문 제목처럼 사람이 쓰는 글: 한글·영문·기호·HTML 특수문자를 섞는다
 TEXT = st.text(st.characters(codec="utf-8", exclude_categories=("Cs", "Cc")), max_size=40)
-SECTION_KEYS = [key for key, _href, _name in site_header.SECTIONS]
+SECTION_KEYS = sorted(site_header.CURRENT)
 
 
 class HeaderLabelTest(unittest.TestCase):
     """2a4b131: 반복 변수가 위치 표시 label 인자를 덮어써 모든 페이지가 마지막 지면 이름(지난 호)을 보였다."""
 
     @given(section=st.sampled_from(SECTION_KEYS + ["", "unknown"]), label=TEXT, edition=st.booleans())
-    def test_location_shows_given_label_and_index_keeps_every_section_name(self, section, label, edition):
+    def test_location_label_never_replaces_menu_names(self, section, label, edition):
         page = site_header.markup(section, edition=edition, label=label)
-        # 어떤 label을 줘도 메뉴는 모든 지면 이름을 그대로 담는다
-        index = page.split('<ul class="kms-nav" id="catNav">', 1)[1].split("</ul>", 1)[0]
-        for _key, _href, name in site_header.SECTIONS:
+        # 어떤 label을 줘도 큰 메뉴는 모든 지면 이름을 그대로 담는다
+        index = page.split('<ul id="catNav">', 1)[1].split("</ul>", 1)[0]
+        for _key, _href, name in site_header.PRIMARY:
             self.assertIn(f">{name}</a></li>", index)
         # 현재 지면 표시는 알려진 지면일 때만 정확히 한 번
         self.assertEqual(index.count('aria-current="page"'), 1 if section in SECTION_KEYS else 0)

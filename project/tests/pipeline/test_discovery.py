@@ -143,11 +143,11 @@ class DiscoveryTest(unittest.TestCase):
                 self.assertTrue(path.exists(), f"사이트맵 주소에 HTML이 없음: {url}")
                 self.assertEqual(PageOutline(path.read_text()).canonical, [url])
 
-    def test_main_links_survive_digest_removal_and_reach_archive_and_topics(self):
+    def test_main_links_reach_archive_and_topics(self):
         build_pages.build()
         for path in (self.public / "index.html", self.public / f"{DATES[-1]}.html"):
             with self.subTest(page=path.name):
-                source = build_pages.DIGEST.sub("", path.read_text())
+                source = path.read_text()
                 paths = {urlsplit(href).path for href in PageOutline(source).links}
                 self.assertIn("/archive/", paths)
                 self.assertIn("/topics/", paths)
@@ -164,7 +164,7 @@ class DiscoveryTest(unittest.TestCase):
                 continue
             visited.add(url)
             path = self.local_path(url)
-            source = build_pages.DIGEST.sub("", path.read_text())
+            source = path.read_text()
             for href in PageOutline(source).links:
                 parts = urlsplit(href)
                 if parts.netloc and parts.netloc != "korea-jogan.com":
@@ -361,7 +361,7 @@ class DiscoveryTest(unittest.TestCase):
         self.assertFalse((self.public / f"{DRAFT}.html").exists())
         self.assertFalse(list((self.public / "compare").glob(f"{DRAFT}-*")))
         self.assertNotIn(SITE + "/" + DRAFT, build_feed.build_sitemap())
-        home = PageOutline(build_pages.DIGEST.sub("", (self.public / "index.html").read_text()))
+        home = PageOutline((self.public / "index.html").read_text())
         self.assertNotIn("/" + DRAFT, home.links)
 
     def test_data_text_cannot_inject_markup(self):

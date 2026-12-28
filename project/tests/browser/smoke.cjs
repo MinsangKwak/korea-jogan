@@ -13,11 +13,14 @@ const embedded = (id) => JSON.parse(fs.readFileSync(path.join(web, 'index.html')
 const index = embedded('issue-index');
 const latestPath = '/data/issues/' + index.latest + '.json';
 const latest = JSON.parse(fs.readFileSync(path.join(web, latestPath)));
+const itItems = latest.it?.items?.length ? latest.it.items : latest.national.items.filter((a) => a.cat === '과학·IT');
+fs.writeFileSync(path.join(web, 'data/images.json'), JSON.stringify({ date: latest.date, images: {
+  [itItems[0].url]: 'https://jogan.test/assets/images/icon-192.png', [itItems[1].url]: 'https://elsewhere.test/broken.jpg' } }));
+buildPages(web);
 let browser;
 let checks = 0;
 async function pageFor(options = {}) {
-  const transformIssue = options.transformIssue || options.bad;
-  const context = await browser.newContext({ locale: 'ko-KR', viewport: { width: options.width || 390, height: options.height || 844 }, reducedMotion: 'reduce', colorScheme: options.dark ? 'dark' : 'light' });
+  const context = await browser.newContext({ locale: 'ko-KR', viewport: { width: options.width || 390, height: options.height || 844 }, reducedMotion: 'reduce', javaScriptEnabled: !options.noScript });
   // 측정은 자동화 브라우저에서 꺼지므로, 사람 브라우저처럼 보이게 한 뒤 시험한다. automation 옵션이면 그대로 둔다
   if (!options.automation) await context.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => false }));
   if (options.blockStorage) await context.addInitScript(() => Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked', 'SecurityError'); } }));
@@ -27,28 +30,17 @@ async function pageFor(options = {}) {
   await page.route('**/*', async (route) => {
     const url = new URL(route.request().url());
     if (url.hostname !== 'jogan.test') return route.abort();
-    if (options.missingMain && url.pathname === '/src/home/home.js') return route.abort();
-    if (options.images && url.pathname === '/data/images.json') return route.fulfill({ json: options.images });
     if (options.slowTheme && url.pathname === '/src/core/theme.js') await new Promise((resolve) => setTimeout(resolve, 2500));
-    if (options.delay && url.pathname === '/data/issues/index.json') await new Promise((resolve) => setTimeout(resolve, options.delay));
     // 배포본에는 공개 전 초안이 올라가지 않는다. 페이지에 실린 목록과 같은 것을 돌려줘 아침에도 같은 경로를 시험한다
     if (url.pathname === '/data/issues/index.json') return route.fulfill({ json: index });
-    if (options.hung && url.pathname === latestPath) return;
-    if (options.missing && url.pathname === latestPath) return route.fulfill({ status: 404, body: '' });
-    if (transformIssue && url.pathname === latestPath) {
-      const data = structuredClone(latest);
-      transformIssue(data);
-      return route.fulfill({ json: data });
-    }
     const file = siteFile(options.root || web, url.pathname);
     try {
       let body = fs.readFileSync(file);
-      if (path.extname(file) === '.html') {
-        body = body.toString();
-        if (options.missing || options.delay || options.hung) body = body.replace(/(<script type="application\/json" id="issue-(?:data|index)">).*?(<\/script>)/gs, '$1null$2');
-        if (transformIssue) body = body.replace(/(<script type="application\/json" id="issue-data">)(.*?)(<\/script>)/s, (_all, open, json, close) => {
+      if (options.transformIssue && path.extname(file) === '.html') {
+        // 본문은 발행 때 구워져 있어 실린 호 자료만 바꾼다(기사 창·찾기가 읽는 값)
+        body = body.toString().replace(/(<script type="application\/json" id="issue-data">)(.*?)(<\/script>)/s, (_all, open, json, close) => {
           const data = JSON.parse(json);
-          transformIssue(data);
+          options.transformIssue(data);
           return open + JSON.stringify(data).replace(/</g, '\\u003c') + close;
         });
       }
@@ -58,11 +50,15 @@ async function pageFor(options = {}) {
   });
   return { page, context, errors };
 }
-async function ready(page, state = 'ready') {
-  await page.waitForFunction((expected) => document.documentElement.dataset.loadState === expected, state);
+async function ready(page) {
+  await page.waitForFunction(() => document.documentElement.dataset.loadState === 'ready');
 }
 async function openSettings(page) {
-  if (await page.locator('#settings').isHidden()) await page.locator('#settingsBtn').click();
+  if (await page.locator('#settings').isHidden()) {
+    // 좁은 화면은 설정 단추 대신 ☰ 안의 '읽기 설정'으로 연다
+    if (await page.locator('#settingsBtn').isVisible()) await page.locator('#settingsBtn').click();
+    else { await page.locator('#menuBtn').click(); await page.locator('#mainNav .hd-set button').click(); }
+  }
   await page.locator('#settings').waitFor();
 }
 async function setSwitch(page, id, on) {
@@ -92,16 +88,15 @@ async function check(name, options, run) {
     await check('첫 화면 구성·가로 넘침 없음 ' + width, { width }, async (page) => {
       await page.goto('http://jogan.test/');
       await ready(page);
-      // 스크립트 없이 읽는 요약은 화면이 그려지면 지운다
-      assert.equal(await page.locator('#seoDigest').count(), 0);
-      assert.equal(await page.locator('#itStatic').count(), 0);
+      await page.waitForFunction(() => window.dataLayer.some((row) => row[1] === 'app_ready'));
       assert.equal(await events(page, 'app_ready'), 1);
       assert.equal(await page.locator('h1').count(), 1);
-      assert.ok(await page.locator('#leadOpen').isVisible());
+      assert.ok(await page.locator('.lead .btn').isVisible());
       assert.ok(await page.locator('#briefs li').count() > 0);
-      assert.ok(await page.locator('#itCards .kms-card, #natCards .kms-card').count() > 0);
-      assert.ok(await page.locator('#nums .kms-facts__item').count() > 0);
-      assert.match(await page.locator('#leadToday').textContent(), /오전 6시 발행 · 기사 \d+건$/);
+      assert.ok(await page.locator('#itCards > li').count() > 0);
+      assert.ok(await page.locator('#natCards > li').count() > 0);
+      assert.ok(await page.locator('#nums > div').count() > 0);
+      assert.match(await page.locator('#leadToday').textContent(), /오전 6시 자동 발행 · 기사 \d+건$/);
       for (const big of [false, true]) {
         if (big) { await setSwitch(page, 'bigBtn', true); await page.keyboard.press('Escape'); }
         assert.ok(await noOverflow(page), JSON.stringify({ width, big }));
@@ -121,12 +116,10 @@ async function check(name, options, run) {
       }
     });
   }
-  await check('어두운 화면 기본·설정 창 키보드 전환·저장', {}, async (page) => {
+  await check('기본 밝은 화면·설정 창 키보드 전환·저장', { width: 1280 }, async (page) => {
     await page.goto('http://jogan.test/');
     await ready(page);
     const root = page.locator('html');
-    // 기기 설정이 밝은 화면이어도 처음에는 어두운 화면이다
-    assert.equal(await page.evaluate(() => matchMedia('(prefers-color-scheme: dark)').matches), false);
     assert.equal(await root.getAttribute('data-theme'), 'light');
     assert.equal(await page.locator('#settings').isHidden(), true);
     await page.locator('#settingsBtn').focus();
@@ -154,7 +147,7 @@ async function check(name, options, run) {
     await page.mouse.click(5, 600);
     assert.equal(await page.locator('#settings').isHidden(), true);
   });
-  await check('느린 테마 조작 스크립트가 본문 표시를 막지 않음', { slowTheme: true }, async (page) => {
+  await check('느린 테마 조작 스크립트가 본문 표시를 막지 않음', { slowTheme: true, width: 1280 }, async (page) => {
     await page.goto('http://jogan.test/', { waitUntil: 'domcontentloaded' });
     await ready(page);
     assert.equal(await page.locator('#themeToggle').isDisabled(), true);
@@ -170,15 +163,20 @@ async function check(name, options, run) {
     await setSwitch(page, 'themeToggle', false);
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
   });
+  await check('스크립트 없이도 본문과 원문 링크를 읽음', { noScript: true }, async (page) => {
+    await page.goto('http://jogan.test/');
+    assert.equal(await page.locator('#leadH').isVisible(), true);
+    assert.ok(await page.locator('#itCards a.open[href^="http"]').count() > 0);
+    assert.ok(await page.locator('#natCards a.open[href^="http"]').count() > 0);
+  });
   await check('기사 창 열기·앞뒤 이동·닫고 포커스 복귀·읽음 표시', { width: 1280 }, async (page) => {
     await page.goto('http://jogan.test/');
     await ready(page);
-    const cards = page.locator('#itCards .kms-card');
+    const cards = page.locator('#itCards > li');
     const count = await cards.count();
-    const first = cards.first().locator('.kms-card__link');
+    const first = cards.first().locator('.open');
     const title = await first.textContent();
     await first.click();
-    const dialog = page.locator('#artDlg');
     await page.waitForFunction(() => document.getElementById('artDlg').open);
     assert.equal(await page.locator('#artTitle').textContent(), title);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'artTitle');
@@ -189,9 +187,10 @@ async function check(name, options, run) {
     assert.match(await link.getAttribute('rel'), /noopener/);
     if (count > 1) {
       await page.locator('#artNext').click();
-      assert.equal(await page.locator('#artTitle').textContent(), await cards.nth(1).locator('.kms-card__link').textContent());
+      await page.waitForFunction((t) => document.getElementById('artTitle').textContent !== t, title);
+      assert.equal(await page.locator('#artTitle').textContent(), await cards.nth(1).locator('.open').textContent());
       await page.keyboard.press('k');
-      assert.equal(await page.locator('#artTitle').textContent(), title);
+      await page.waitForFunction((t) => document.getElementById('artTitle').textContent === t, title);
     }
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !document.getElementById('artDlg').open);
@@ -200,60 +199,53 @@ async function check(name, options, run) {
     assert.ok(await events(page, 'article_open') >= 1);
     await page.reload();
     await ready(page);
-    assert.equal(await cards.first().evaluate((node) => node.classList.contains('is-read')), true);
-    // 머리기사 제목도 같은 창을 연다
-    await page.locator('#leadOpen').click();
+    await page.waitForFunction(() => document.querySelector('#itCards > li').classList.contains('is-read'));
+    // 머리기사 요약 단추도 같은 창을 연다
+    await page.locator('.lead .btn').click();
     await page.waitForFunction(() => document.getElementById('artDlg').open);
-    assert.equal(await dialog.locator('#artTitle').isVisible(), true);
+    assert.equal(await page.locator('#artTitle').isVisible(), true);
   });
-  await check('분야 칩으로 카드 거르기', { width: 1280 }, async (page) => {
+  await check('분야 탭으로 거르기와 펼치기', { width: 1280 }, async (page) => {
     await page.goto('http://jogan.test/');
     await ready(page);
-    for (const id of ['itChips', 'natChips']) {
-      const box = page.locator('#' + id);
-      if (await box.isHidden()) continue;
-      const list = page.locator(id === 'itChips' ? '#itCards' : '#natCards');
+    for (const id of ['itCards', 'natCards']) {
+      const box = page.locator(`[data-tabs="${id}"]`);
+      if (!await box.count()) continue;
+      const list = page.locator('#' + id);
       const total = await list.locator('> li').count();
-      const chip = box.locator('.chip').nth(1);
-      const cat = await chip.getAttribute('data-cat');
-      const expected = Number(await chip.locator('small').textContent());
-      await chip.click();
-      assert.equal(await chip.getAttribute('aria-pressed'), 'true');
-      assert.equal(await list.locator('> li:not([hidden])').count(), expected);
-      assert.ok(await list.locator('> li:not([hidden])').evaluateAll((nodes, c) => nodes.every((node) => node.dataset.cat === c), cat));
-      await box.locator('.chip').first().click();
+      const tab = box.locator('.tab').nth(1);
+      const cat = await tab.getAttribute('data-cat');
+      await tab.click();
+      assert.equal(await tab.getAttribute('aria-pressed'), 'true');
+      assert.ok(await list.locator('> li:not([hidden])').evaluateAll((nodes, c) => nodes.length > 0 && nodes.every((node) => node.dataset.cat === c && node.offsetParent), cat));
+      await box.locator('.tab').first().click();
       assert.equal(await list.locator('> li:not([hidden])').count(), total);
     }
+    const expand = page.locator('[data-expand="natCards"]');
+    if (await expand.count()) {
+      await expand.click();
+      assert.equal(await expand.isVisible(), false);
+      assert.equal(await page.locator('#natCards > li:not(:visible)').count(), 0);
+    }
   });
-  await check('지역 시도 고르기 목록·지도·스와이퍼', { width: 390 }, async (page) => {
+  await check('지역 시도 고르기와 지도', { width: 390 }, async (page) => {
     await page.goto('http://jogan.test/');
     await ready(page);
-    const options = page.locator('#regList [role=option]');
-    const count = await options.count();
-    assert.ok(count > 2);
-    // 처음은 전국: 요약 없이 모든 지역 기사가 스와이퍼에 들어 있다
-    const lead = await page.locator('#regLead').textContent();
-    assert.equal(await page.locator('#regLead.is-summary').count(), 0);
-    const all = await page.locator('#regTrack .kms-card').count();
-    assert.ok(all > 1);
-    await page.locator('#regBtn').click();
-    assert.equal(await page.locator('#regBtn').getAttribute('aria-expanded'), 'true');
-    await page.keyboard.press('ArrowDown');
-    await page.keyboard.press('Enter');
-    assert.equal(await page.locator('#regList').isHidden(), true);
-    const name = await options.nth(1).getAttribute('data-region');
-    assert.equal(await options.nth(1).getAttribute('aria-selected'), 'true');
-    assert.ok((await page.locator('#regTitle').textContent()).includes(name));
-    // 고른 지역의 요약이 제목 아래 안내 문장 자리를 대신한다
-    assert.notEqual(await page.locator('#regLead').textContent(), lead);
-    assert.ok(await page.locator('#regTrack .kms-card').count() < all);
-    assert.equal(await page.evaluate(() => document.activeElement.id), 'regBtn');
-    // 지도에서 다른 시도를 누르면 바뀌고, 같은 시도를 한 번 더 누르면 전국으로 돌아간다
-    const other = await options.nth(2).getAttribute('data-region');
-    await page.locator(`.kmap__area[data-region="${other}"]`).dispatchEvent('click');
-    assert.ok((await page.locator('#regTitle').textContent()).includes(other));
-    await page.locator(`.kmap__area[data-region="${other}"]`).dispatchEvent('click');
-    assert.equal(await page.locator('#regTrack .kms-card').count(), all);
+    const visible = () => page.locator('#regTrack > li:visible').evaluateAll((nodes) => nodes.map((node) => node.dataset.region));
+    const first = await visible();
+    assert.ok(first.length > 1 && new Set(first).size === first.length, JSON.stringify(first));
+    const name = await page.locator('#regSelect option').nth(2).getAttribute('value');
+    await page.locator('#regSelect').selectOption(name);
+    assert.ok((await visible()).every((region) => region === name));
+    await page.waitForFunction(() => !document.getElementById('regLead').hidden);
+    await page.locator('.tab[data-region=""]').click();
+    assert.deepEqual(await visible(), first);
+    // 지도는 펼칠 때만 받는다
+    assert.equal(await page.locator('.kmap__area').count(), 0);
+    await page.locator('#regMap summary').click();
+    await page.locator('.kmap__area').first().waitFor({ state: 'attached' });
+    await page.locator(`.kmap__area[data-region="${name}"]`).dispatchEvent('click');
+    assert.ok((await visible()).every((region) => region === name));
     assert.ok(await noOverflow(page));
   });
   await check('찾기 창 단축키·결과·없음 안내·기사 열기', { width: 1280 }, async (page) => {
@@ -263,7 +255,7 @@ async function check(name, options, run) {
     await page.keyboard.press('/');
     await page.waitForFunction(() => document.getElementById('searchDlg').open);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'q');
-    const word = (await page.locator('#itCards .kms-card__link, #natCards .kms-card__link').first().textContent()).slice(0, 4);
+    const word = (await page.locator('#itCards .open').first().textContent()).slice(0, 4);
     await page.locator('#q').fill(word);
     assert.ok(await page.locator('#results [data-n]').count() > 0);
     assert.match(await page.locator('#searchStatus').textContent(), /\d+건 찾음/);
@@ -279,103 +271,62 @@ async function check(name, options, run) {
     await ready(page);
     await page.waitForFunction(() => document.getElementById('searchDlg').open);
   });
-  await check('좁은 화면 메뉴 열고 닫기·Esc·포커스 복귀', { width: 390, dark: true }, async (page) => {
+  await check('좁은 화면 메뉴 열고 닫기·Esc·포커스 복귀·읽기 설정', { width: 390 }, async (page) => {
     await page.goto('http://jogan.test/');
     await ready(page);
     const menu = page.locator('#menuBtn');
+    const general = page.locator('#mainNav a[href="#general"]');
     assert.equal(await menu.isVisible(), true);
-    assert.equal(await page.locator('#catNav a').first().isVisible(), false);
+    assert.equal(await general.isVisible(), false);
     await menu.click();
     assert.equal(await menu.getAttribute('aria-expanded'), 'true');
-    assert.equal(await page.locator('#catNav a').first().isVisible(), true);
+    assert.equal(await general.isVisible(), true);
     await page.keyboard.press('Escape');
     assert.equal(await menu.getAttribute('aria-expanded'), 'false');
     assert.equal(await page.evaluate(() => document.activeElement.id), 'menuBtn');
     await menu.click();
-    await page.locator('#catNav a[href="#general"]').click();
+    await general.click();
     assert.equal(await menu.getAttribute('aria-expanded'), 'false');
     await page.waitForFunction(() => document.getElementById('general').getBoundingClientRect().top < 200);
+    await openSettings(page);
+    assert.equal(await page.locator('#settings').isVisible(), true);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'menuBtn');
   });
-  await check('넓은 화면은 메뉴 단추 없이 지면 메뉴를 보이고 스크롤 위치를 표시', { width: 1440 }, async (page) => {
+  await check('넓은 화면은 큰 메뉴 4개와 고정 머리말', { width: 1440 }, async (page) => {
     await page.goto('http://jogan.test/');
     await ready(page);
-    assert.equal(await page.locator('#menuBtn').isVisible(), false);
-    assert.equal(await page.locator('#catNav a').count(), 6);
+    assert.deepEqual(await page.locator('#catNav a:visible').allTextContents(), ['오늘', '이슈', '자료실', '지난 호']);
     await page.locator('#general').scrollIntoViewIfNeeded();
     await page.evaluate(() => window.scrollBy(0, 40));
-    await page.waitForFunction(() => document.querySelector('#catNav a[href="#general"]').getAttribute('aria-current') === 'location');
-    // 머리 막대는 내려도 위에 붙어 있다
-    assert.ok(await page.locator('.kms-header-bar').evaluate((node) => node.getBoundingClientRect().top <= 1));
-    await page.waitForFunction(() => !document.getElementById('toTop').hidden);
-    await page.locator('#toTop').click();
-    await page.waitForFunction(() => scrollY === 0);
+    assert.ok(await page.locator('.hd-bar').evaluate((node) => node.getBoundingClientRect().top <= 1));
   });
-  await check('원문 대표 사진을 쓰고 깨지면 기하학 패턴만 남김', {
-    width: 1280,
-    images: { date: latest.date, images: Object.fromEntries((latest.it?.items?.length ? latest.it.items : latest.national.items).slice(0, 2)
-      .map((item, i) => [item.url, i ? 'https://elsewhere.test/broken.jpg' : 'https://jogan.test/assets/images/icon-192.png'])) },
-  }, async (page) => {
+  await check('원문 대표 사진을 쓰고 깨지면 분야 삽화로 바꿈', { width: 1280 }, async (page) => {
     await page.goto('http://jogan.test/');
     await ready(page);
-    const cards = page.locator('#itCards .kms-card');
-    await page.waitForFunction(() => document.querySelector('#itCards .kms-card .photo-img')?.complete);
-    const first = cards.first().locator('.photo-img');
+    const cards = page.locator('#itCards > li');
+    await cards.nth(1).scrollIntoViewIfNeeded();
+    const first = cards.first().locator('.pic');
     assert.equal(await first.getAttribute('referrerpolicy'), 'no-referrer');
     assert.equal(await first.getAttribute('loading'), 'lazy');
-    assert.ok(await first.evaluate((img) => img.naturalWidth > 0));
-    await page.waitForFunction(() => !document.querySelectorAll('#itCards .kms-card')[1].querySelector('.photo-img'));
-    assert.equal(await cards.nth(1).locator('.art img').count(), 1);
-    assert.equal(await cards.nth(2).locator('.photo-img').count(), 0);
-  });
-  // 머리기사의 사진·출처·원문 주소는 lead.url 기사에서만 온다. 목록 첫 기사에 사진이 있어도 끌어오지 않는다
-  const leadTheme = latest.themes[0].articles.find((a) => a.url.startsWith('https://'));
-  const firstItem = (latest.it?.items?.length ? latest.it.items : latest.national.items)[0];
-  const leadImages = { date: latest.date, images: { [leadTheme.url]: 'https://jogan.test/assets/images/icon-192.png', [firstItem.url]: 'https://jogan.test/assets/images/icon-512.png', [latest.national.items[0].url]: 'https://jogan.test/assets/images/icon-512.png' } };
-  await check('머리기사 사진·출처·원문은 lead.url 기사와 맞음', { width: 1280, images: leadImages, transformIssue: (issue) => { issue.lead.url = leadTheme.url; } }, async (page) => {
-    await page.goto('http://jogan.test/');
-    await ready(page);
-    await page.waitForFunction(() => document.querySelector('#leadArt .photo-img'));
-    assert.equal(await page.locator('#leadArt .photo-img').getAttribute('src'), 'https://jogan.test/assets/images/icon-192.png');
-    assert.ok((await page.locator('#leadCap').textContent()).length > 0);
-    assert.equal(await page.locator('#leadActions a').getAttribute('href'), leadTheme.url);
-    await page.locator('#leadOpen').click();
-    await page.waitForFunction(() => document.getElementById('artDlg').open);
-    assert.equal(await page.locator('#artTitle').textContent(), await page.locator('#leadOpen').textContent());
-    assert.equal(await page.locator('#artLink').getAttribute('href'), leadTheme.url);
-  });
-  await check('lead.url이 없는 호의 머리기사는 패턴 그림만 보임', { width: 1280, images: leadImages, transformIssue: (issue) => { delete issue.lead.url; } }, async (page) => {
-    await page.goto('http://jogan.test/');
-    await ready(page);
-    await page.waitForFunction(() => document.querySelector('.kms-card .photo-img'));
-    assert.equal(await page.locator('#leadArt .photo-img').count(), 0);
-    assert.equal(await page.locator('#leadArt .art').count(), 1);
-    assert.equal(await page.locator('#leadCap').textContent(), '');
-    assert.equal(await page.locator('#leadActions a').count(), 0);
-    await page.locator('.lead__read').click();
-    await page.waitForFunction(() => document.getElementById('artDlg').open);
-    assert.equal(await page.locator('#artLink').isHidden(), true);
-  });
-  await check('다른 날짜의 사진 목록은 쓰지 않음', { images: { date: '1999-01-01', images: { [(latest.it?.items || latest.national.items)[0].url]: 'https://jogan.test/assets/images/icon-192.png' } } }, async (page) => {
-    await page.goto('http://jogan.test/');
-    await ready(page);
-    await page.waitForTimeout(300);
-    assert.equal(await page.locator('.photo-img').count(), 0);
-    assert.ok(await page.locator('.kms-card .art img').count() > 0);
+    await page.waitForFunction(() => document.querySelector('#itCards .pic').naturalWidth > 0);
+    await page.waitForFunction(() => document.querySelectorAll('#itCards .pic')[1].getAttribute('src').startsWith('/assets/images/thumb/'));
+    assert.match(await cards.nth(2).locator('.pic').getAttribute('src'), /^\/assets\/images\/thumb\//);
   });
   await check('지난 호 주소와 표시', {}, async (page) => {
     const past = index.issues.at(-1);
     await page.goto('http://jogan.test/' + past);
     await ready(page);
-    assert.match(await page.locator('#leadToday').textContent(), / · 지난 호$/);
+    assert.match(await page.locator('.dateline time').textContent(), / · 지난 호$/);
     assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), 'https://korea-jogan.com/' + past);
-    assert.equal(await page.locator('#catNav a').first().getAttribute('href'), '#it');
+    assert.equal(await page.locator('#mainNav a').first().getAttribute('href'), '#it');
   });
   for (const date of index.issues.slice(1, -1)) {
     await check('지난 호 렌더링 ' + date, {}, async (page) => {
       await page.goto('http://jogan.test/' + date);
       await ready(page);
       assert.equal(await page.locator('meta[name="kj-date"]').getAttribute('content'), date);
-      assert.ok(await page.locator('.kms-card').count() > 0);
+      assert.ok(await page.locator('#front .open, #natCards > li').count() > 0);
     });
   }
   await check('배포본은 본문 JSON을 다시 요청하지 않음', {}, async (page) => {
@@ -383,6 +334,7 @@ async function check(name, options, run) {
     page.on('request', (request) => requests.push(new URL(request.url()).pathname));
     await page.goto('http://jogan.test/');
     await ready(page);
+    await page.waitForFunction(() => window.dataLayer.some((row) => row[1] === 'app_ready'));
     assert.equal(requests.some((url) => url.startsWith('/data/issues/')), false);
   });
   await check('기존 날짜 쿼리 주소는 호별 주소로 옮김', {}, async (page) => {
@@ -395,14 +347,8 @@ async function check(name, options, run) {
     await page.goto('http://jogan.test/?d=1999-01-01');
     await ready(page);
     assert.match(page.url(), /\?d=1999-01-01$/);
-    assert.doesNotMatch(await page.locator('#leadToday').textContent(), /지난 호/);
     await page.goto('http://jogan.test/?d=' + past + '&kj-internal=1#general');
     await page.waitForURL('http://jogan.test/' + past + '?kj-internal=1#general');
-  });
-  await check('느린 목록 응답에서도 첫 화면 완성', { delay: 700 }, async (page) => {
-    await page.goto('http://jogan.test/');
-    await ready(page);
-    assert.ok(await page.locator('.kms-card').count() > 0);
   });
   await check('자동화·내부 브라우저는 측정하지 않음', { automation: true }, async (page) => {
     await page.goto('http://jogan.test/');
@@ -431,16 +377,16 @@ async function check(name, options, run) {
     await ready(page);
     assert.ok(requests.includes('/assets/edition-1.css'));
     assert.ok(requests.includes('/assets/edition-1.js'));
-    assert.equal(requests.includes('/src/home/home.js'), false);
-    await page.locator('#leadOpen').click();
+    assert.equal(requests.includes('/src/home/front.js'), false);
+    await page.locator('.lead .btn').click();
     await page.waitForFunction(() => document.getElementById('artDlg').open);
-    assert.equal(await events(page, 'app_ready'), 1);
+    await page.waitForFunction(() => window.dataLayer.some((row) => row[1] === 'app_ready'));
   });
   await check('메뉴로 고른 구역은 한 번만 읽음으로 셈', { width: 1280 }, async (page) => {
     await page.goto('http://jogan.test/');
     await ready(page);
     const sections = () => page.evaluate(() => window.dataLayer.filter((row) => row[0] === 'event' && String(row[1]).startsWith('section_')).map((row) => row[1]));
-    for (let attempt = 0; attempt < 2; attempt++) await page.locator('#catNav a[href="#regions"]').click();
+    for (let attempt = 0; attempt < 2; attempt++) { await page.locator('#menuBtn').click(); await page.locator('#mainNav a[href="#regions"]').click(); }
     // 이 검사는 CI에서 드물게 30초를 넘겼다. 구역이 화면 가운데에 온 것을 먼저 확인하고, 실패하면 원인을 남긴다
     const state = () => page.evaluate(() => {
       const box = document.getElementById('regions').getBoundingClientRect();
@@ -450,7 +396,7 @@ async function check(name, options, run) {
       const box = document.getElementById('regions').getBoundingClientRect();
       const centered = box.top < innerHeight / 2 && box.bottom > innerHeight / 2;
       // 뒤늦은 레이아웃 변화로 밀려났으면 구역으로 다시 옮긴다
-      if (!centered) document.getElementById('regions').scrollIntoView();
+      if (!centered) document.getElementById('regions').scrollIntoView({ block: 'center' });
       return centered;
     });
     try {
@@ -461,49 +407,20 @@ async function check(name, options, run) {
     const seen = await sections();
     assert.equal(seen.filter((name) => name === 'section_regions').length, 1, JSON.stringify(seen));
   });
-  await check('응답 무한 대기 시 12초 제한', { hung: true }, async (page) => {
-    await page.clock.install();
-    const pending = page.waitForRequest('**' + latestPath);
-    await page.goto('http://jogan.test/');
-    await pending;
-    await page.clock.runFor(12500);
-    await ready(page, 'error');
-    assert.match(await page.locator('#leadToday').textContent(), /불러오지 못했습니다/);
-    assert.equal(await page.locator('#seoDigest').isVisible(), true);
-  });
-  await check('호 자료가 없으면 오류 안내와 정적 요약 유지', { missing: true }, async (page) => {
-    await page.goto('http://jogan.test/');
-    await ready(page, 'error');
-    assert.equal(await page.locator('#seoDigest').isVisible(), true);
-    assert.equal(await page.locator('#searchBtn').isDisabled(), true);
-  });
-  await check('스크립트 누락 시 로딩 종료·정적 요약', { missingMain: true }, async (page) => {
-    await page.clock.install();
-    await page.goto('http://jogan.test/');
-    await page.clock.runFor(21000);
-    await ready(page, 'error');
-    assert.equal(await page.locator('#seoDigest').isVisible(), true);
-    assert.match(await page.locator('#leadToday').textContent(), /연결이 지연/);
-  });
   await check('위험한 원문 주소는 링크로 만들지 않음', { transformIssue: (data) => {
     const list = data.it?.items?.length ? data.it.items : data.national.items;
     list[0].url = 'javascript:alert(1)';
-    if (data.briefs?.[0]) data.briefs[0].href = 'javascript:alert(2)';
   } }, async (page) => {
     await page.goto('http://jogan.test/');
     await ready(page);
-    await page.locator('#itCards .kms-card__link, #natCards .kms-card__link').first().click();
+    await page.locator('#itCards .open').first().click();
     await page.waitForFunction(() => document.getElementById('artDlg').open);
     assert.equal(await page.locator('#artLink').isHidden(), true);
-    assert.equal(await page.locator('#briefs a[href^="javascript"]').count(), 0);
   });
   await check('첫 화면의 받아보기 RSS 복사와 행동 기록', { width: 1440 }, async (page) => {
     await page.goto('http://jogan.test/');
     await ready(page);
     assert.equal(await page.locator('[data-reader-tools]').count(), 1);
-    // 바닥글 사이트 지도는 PC에서 분야별 열이 한 줄로 나란히 선다(세로로 쌓이지 않음)
-    const cols = await page.locator('.kms-footer .reader-tools__col').evaluateAll((nodes) => nodes.map((node) => Math.round(node.getBoundingClientRect().top)));
-    assert.ok(cols.length >= 4 && new Set(cols).size === 1, JSON.stringify(cols));
     await page.locator('#readerSubscribe > summary').click();
     assert.equal(await page.locator('#readerFeed').inputValue(), 'https://korea-jogan.com/feed.xml');
     await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (value) => { window.readerCopied = value; } } }));

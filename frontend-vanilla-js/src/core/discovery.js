@@ -45,7 +45,7 @@ document.addEventListener('auxclick', countSourceOpen);
 
 // 이슈 추적 상세: 구역 이동 탭은 머리 막대 바로 아래에 붙는다. 머리 막대 높이(두 줄·글자 크기)에 맞춰 잰다
 {
-  const bar = document.querySelector('.kms-header-bar');
+  const bar = document.querySelector('.hd-bar');
   const root = document.documentElement;
   if (bar && document.querySelector('.topic-tabs')) {
     const place = () => {

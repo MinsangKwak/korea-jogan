@@ -74,7 +74,7 @@ async function axe(page, label, exclude = []) {
     await check('기사 창·찾기 창·어두운 화면 접근성(axe)', { axe: true }, async (page) => {
       await page.goto(origin + '/');
       await ready(page);
-      await page.locator('.kms-card__link').first().click();
+      await page.locator('#itCards .open').first().click();
       await page.waitForFunction(() => document.getElementById('artDlg').open);
       await axe(page, '기사 창');
       await page.keyboard.press('Escape');

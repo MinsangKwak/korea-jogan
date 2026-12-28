@@ -20,6 +20,7 @@ import sys
 from pathlib import Path
 
 from build_it_extras import esc
+import build_front
 from build_security import secure_page
 import build_discovery
 
@@ -94,7 +95,7 @@ def text(value) -> str | None:
 
 
 def localize(issue: dict, en: dict | None) -> dict:
-    """번역본 글을 한국어 호에 덧씌운다. home.js의 localize와 같은 규칙이다."""
+    """번역본 글을 한국어 호에 덧씌운다. front.js의 localize와 같은 규칙이다."""
     d = copy.deepcopy(issue)
     if not en:
         return d
@@ -172,41 +173,6 @@ def heading(issue: dict, translated: bool, home: bool) -> tuple[str, str]:
     return clip(title, 120), clip(f"South Korea news in English for {long_date(date)}. " + (flow[0] if flow else lead.get("standfirst") or ""))
 
 
-def digest(issue: dict, words: dict) -> str:
-    """JavaScript 없이도 읽히는 영어 요약. 번역본이 있는 호만 부른다."""
-    w = lambda v: words.get(v, v)  # noqa: E731
-    lead = issue.get("lead") or {}
-    parts = ['<section class="kj-wrap kj-digest" id="seoDigest" aria-label="Issue summary">',
-             f'  <p class="kj-digest__date"><time datetime="{esc(issue["date"])}">{esc(long_date(issue["date"]))}</time> {BRAND}</p>',
-             f"  <h2>{esc(lead.get('headline') or issue.get('headline'))}</h2>",
-             f"  <p>{esc(lead.get('standfirst'))}</p>"]
-    if issue.get("briefs"):
-        parts.append("  <h3>Must-read today</h3><ul>" + "".join(f"<li><b>{esc(b['k'])}</b> {esc(b['m'])}</li>" for b in issue["briefs"]) + "</ul>")
-    news = (issue.get("national") or {}).get("items") or []
-    if news:
-        parts.append("  <h3>Top stories across Korea</h3><ul>" + "".join(
-            f"<li>[{esc(w(n.get('cat')))}] {build_discovery.source_link(n['url'], n['title'], new_window=False)} · {esc(w(n.get('outlet')))} — {esc(n.get('summary'))}</li>"
-            for n in news[:12]) + "</ul>")
-    summary = (issue.get("regions") or {}).get("summary") or {}
-    if summary:
-        parts.append("  <h3>News from 17 provinces and cities</h3><ul>" + "".join(
-            f"<li>{esc(w(name))}: {esc(clip(value, 200))}</li>" for name, value in summary.items()) + "</ul>")
-    parts.append("</section>")
-    return "<!-- kj:digest -->\n  " + "\n  ".join(parts) + "\n  <!-- /kj:digest -->"
-
-
-def it_summary(issue: dict, words: dict) -> str:
-    items = it_items(issue)
-    if not items:
-        return '<p class="paper-width">No IT stories in this issue. <a href="#general">Read general news</a></p>'
-    rows = "".join(
-        f'<li><h3>{build_discovery.source_link(i["url"], i["title"], new_window=False)}</h3>'
-        f'<small>{esc(words.get(i.get("cat"), i.get("cat")))} · {esc(words.get(i.get("outlet"), i.get("outlet")))}</small><p>{esc(i.get("summary"))}</p></li>'
-        for i in items)
-    return (f'<section class="paper-width it-summary" aria-label="IT Briefing"><h2>IT Briefing</h2>'
-            f'<p>{esc(long_date(issue["date"]))} · {len(items)} stories</p><ol>{rows}</ol></section>')
-
-
 def set_meta(page: str, pattern: str, value: str) -> str:
     rx = re.compile(pattern)
     if not rx.search(page):
@@ -279,7 +245,7 @@ def discovery(issue_date: str, ko_href: str, dates: list[str], available: set[st
 
 
 def page(ko_page: str, issue: dict, en: dict | None, *, home: bool, dates: list[str], available: set[str],
-         words: dict, patterns: list) -> str:
+         words: dict, patterns: list, options: dict | None = None) -> str:
     """한국어로 만든 지면을 영어 지면으로 옮긴다."""
     date = issue["date"]
     url = SITE + ("en/" if home else f"en/{date}")
@@ -307,25 +273,18 @@ def page(ko_page: str, issue: dict, en: dict | None, *, home: bool, dates: list[
     p = p.replace('title="대한민국 조간 IT 브리핑" href="/it/feed.xml"', 'title="Korea Jogan IT briefing (Korean)" href="/it/feed.xml"')
     p = p.replace("연결이 지연되고 있습니다. 새로 고침하거나 아래 요약을 읽어 주세요.", "The connection is slow. Refresh, or read the summary below.")
     p = english_ld(p, merged, url, title, desc, translated)
-    p = re.sub(r"<!-- kj:digest -->.*?<!-- /kj:digest -->",
-               lambda _: digest(merged, words) if translated else "<!-- kj:digest -->\n<!-- /kj:digest -->", p, count=1, flags=re.S)
-    p = re.sub(r"<!-- it-summary -->.*?<!-- /it-summary -->",
-               lambda _: "<!-- it-summary -->" + (it_summary(merged, words) if translated else "") + "<!-- /it-summary -->", p, count=1, flags=re.S)
+    p = build_front.apply(p, merged, lang="en", words=words, original=issue, **(options or {}))
     p = re.sub(r"<!-- kj:discovery -->.*?<!-- /kj:discovery -->", lambda _: discovery(date, ko_href, dates, available), p, count=1, flags=re.S)
-    lead = (merged.get("lead") or {}).get("headline") or merged.get("headline") or ""
-    p = re.sub(r'(<h1 id="leadH">).*?(</h1>)', lambda m: m[1] + esc(lead) + m[2], p, count=1, flags=re.S)
-    line = f"South Korea news in English · {long_date(date)}" if translated else f"{long_date(date)} · English translation is not ready yet"
-    p = re.sub(r'(<p class="issue-line" id="leadToday">).*?(</p>)', lambda m: m[1] + esc(line) + m[2], p, count=1, flags=re.S)
-    p = re.sub(r'(<p class="kms-footer__copy" id="footEdition">).*?(</p>)', lambda m: m[1] + f"{BRAND} · {esc(long_date(date))} issue" + m[2], p, count=1)
+    p = re.sub(r'(<span id="footEdition">).*?(</span>)', lambda m: m[1] + f"{BRAND} · {esc(long_date(date))} issue" + m[2], p, count=1)
     limits = merged.get("limits") or []
     p = re.sub(r'<ul id="limits">.*?</ul>', lambda _: ('<ul id="limits">' if translated and en.get("limits") else '<ul id="limits" lang="ko">')
                + "".join(f"<li>{esc(x)}</li>" for x in limits) + "</ul>", p, count=1, flags=re.S)
     p = re.sub(r'(<span id="footLimitCount">).*?(</span>)', lambda m: m[1] + f"({len(limits)})" + m[2], p, count=1)
-    p = re.sub(r'<p class="kms-footer__meta">카드 사진은.*?</p>',
-               lambda _: ('<p class="kms-footer__meta">Card photos are loaded straight from each outlet\'s own lead image; copyright stays with the outlet. '
+    p = re.sub(r'<p class="ft-meta ft-photo">사진은.*?</p>',
+               lambda _: ('<p class="ft-meta ft-photo">Card photos are loaded straight from each outlet\'s own lead image; copyright stays with the outlet. '
                           'Summaries are machine-assisted condensations of Korean reporting translated into English, so please check the original before relying on them. '
                           'Send corrections via <a href="https://github.com/MinsangKwak/korea-jogan/issues">GitHub issues</a>.</p>'), p, count=1, flags=re.S)
-    p = p.replace('<a class="kms-brand" href="/">', '<a class="kms-brand" href="/en/">', 1)
+    p = p.replace('<a class="hd-brand" href="/">', '<a class="hd-brand" href="/en/">', 1).replace("logo-ko-", "logo-en-")
     p = lang_switch(p, ko_href, "/en/" if home else f"/en/{date}")
     # 하위 폴더(/en/)에서도 자원을 찾게 상대 주소를 사이트 기준 주소로 바꾼다
     p = RELATIVE.sub(lambda m: f'{m[1]}="/{m[2]}"', p)
@@ -336,7 +295,7 @@ def page(ko_page: str, issue: dict, en: dict | None, *, home: bool, dates: list[
     return secure_page(p)
 
 
-def write(public: Path, issues: list[dict], index: dict, built: dict[str, str]) -> list[Path]:
+def write(public: Path, issues: list[dict], index: dict, built: dict[str, str], options=lambda issue: {}) -> list[Path]:
     """built: 날짜(첫 화면은 'home') → 이미 만든 한국어 지면 HTML. 만든 영어 파일 목록을 돌려준다."""
     if not issues:
         return []
@@ -352,13 +311,13 @@ def write(public: Path, issues: list[dict], index: dict, built: dict[str, str]) 
     written = []
     latest = issues[0]
     out = folder / "index.html"
-    out.write_text(page(built["home"], latest, english[latest["date"]], home=True, dates=dates, available=available, words=words, patterns=patterns), encoding="utf-8")
+    out.write_text(page(built["home"], latest, english[latest["date"]], home=True, dates=dates, available=available, words=words, patterns=patterns, options=options(latest)), encoding="utf-8")
     written.append(out)
     for issue in issues:
         if issue["date"] not in available:
             continue
         out = folder / f"{issue['date']}.html"
-        out.write_text(page(built[issue["date"]], issue, english[issue["date"]], home=False, dates=dates, available=available, words=words, patterns=patterns), encoding="utf-8")
+        out.write_text(page(built[issue["date"]], issue, english[issue["date"]], home=False, dates=dates, available=available, words=words, patterns=patterns, options=options(issue)), encoding="utf-8")
         written.append(out)
     return written
 

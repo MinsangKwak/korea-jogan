@@ -52,14 +52,7 @@ async function surface(options = {}) {
     }
     const file = siteFile(web, url.pathname);
     try {
-      let body = fs.readFileSync(file);
-      if (options.brokenRender && path.extname(file) === '.html') {
-        body = body.toString().replace(/(<script type="application\/json" id="issue-data">)(.*?)(<\/script>)/s, (_all, start, json, end) => {
-          const broken = JSON.parse(json);
-          broken.briefs = {};
-          return start + JSON.stringify(broken).replace(/</g, '\\u003c') + end;
-        });
-      }
+      const body = fs.readFileSync(file);
       return route.fulfill({ body, contentType: contentType(file) });
     } catch {
       // 원문 사진 목록은 배포 때 만든다. 없으면 패턴만 보인다
@@ -95,25 +88,19 @@ async function check(name, options, run) {
     browser = await openBrowser();
     await check('후보의 실제 날짜·머리기사와 첫 화면 구역 전체 초기화', {}, async (page) => {
       await candidateReady(page);
-      assert.deepEqual(await page.evaluate(() => D), candidate);
-      assert.equal(await page.evaluate(() => INDEX.latest), candidate.date);
       assert.equal(await page.locator('meta[name="kj-date"]').count(), 0);
-      assert.equal(await page.locator('#leadOpen').textContent(), candidate.lead.headline);
-      assert.equal(await page.locator('#leadStand').textContent(), candidate.lead.standfirst.split('\n')[0]);
-      assert.equal(await page.locator('#leadFacts > li').count(), Math.min(3, candidate.lead.facts.length));
-      assert.equal(await page.locator('#briefs > li').count(), (candidate.briefs || []).length);
+      assert.equal(await page.locator('.dateline time').getAttribute('datetime'), candidate.date);
+      assert.equal(await page.locator('#leadH').textContent(), candidate.lead.headline);
       const it = candidate.it?.items?.length ? candidate.it.items : candidate.national.items.filter((item) => item.cat === '과학·IT');
-      assert.equal(await page.locator('#itCards .kms-card').count(), it.length);
-      assert.equal(await page.locator('#natCards .kms-card').count(), candidate.national.items.length);
+      assert.equal(await page.locator('#itCards > li').count(), it.length);
+      assert.equal(await page.locator('#natCards > li').count(), candidate.national.items.length);
       assert.ok((await page.locator('#natCards').textContent()).includes(candidate.national.items[0].title));
-      assert.equal(await page.locator('#regList [role=option]').count(), Object.keys(candidate.regions.summary || {}).length + 1);
-      assert.equal(await page.locator('#agenda > li').count(), Math.min(6, (candidate.agenda || []).length));
-      assert.deepEqual(await page.locator('#nums dd:not(.dir)').allTextContents(), candidate.nums.map((item) => item.v));
-      // 오른쪽 이슈 추적 카드는 호 자료가 아니라 추적 기록(trackers.json)으로 발행 때 채운다
+      assert.equal(await page.locator('#regSelect option').count(), new Set(candidate.regions.items.map((item) => item.region)).size + 1);
+      for (const item of candidate.nums.slice(0, 1)) assert.ok((await page.locator('#nums').textContent()).includes(item.v));
+      // 이슈 추적은 호 자료가 아니라 추적 기록(trackers.json)으로 발행 때 채운다
       assert.equal(await page.locator('#themes > li').count(), JSON.parse(fs.readFileSync(path.join(web, 'data', 'trackers.json'), 'utf8')).items.length);
       assert.equal(await page.locator('#themes a[href^="/topics/"]').count(), await page.locator('#themes > li').count());
-      for (const id of ['front', 'it', 'general', 'regions', 'numbers', 'issues']) assert.equal(await page.locator('#' + id).isVisible(), true, id);
-      assert.equal(await page.locator('#seoDigest').count(), 0);
+      for (const id of ['front', 'it', 'general', 'regions', 'numbers', 'issues']) assert.equal(await page.locator('#' + id).count(), 1, id);
       assert.equal(await page.evaluate(() => typeof window.gtag), 'undefined');
     });
 
@@ -126,11 +113,6 @@ async function check(name, options, run) {
       });
     }
 
-    await check('JSON을 읽어도 렌더링이 깨진 후보는 성공 판정하지 않음', { brokenRender: true }, async (page) => {
-      await assert.rejects(candidateReady(page), /후보 호 렌더링 실패/);
-      assert.match(await page.locator('#leadToday').textContent(), /불러오지 못했습니다/);
-      assert.equal(await page.locator('#seoDigest').count(), 1);
-    });
     console.log('일일 후보 브라우저 검사 ' + checks + '개 통과 · ' + (actualDraft ? '실제 초안' : '모의 초안 경로') + ' · 원본 JSON 변경 없음');
   } finally {
     if (browser) await browser.close();

@@ -2,10 +2,6 @@
 // 모든 지면의 머리 막대: 읽기 설정 창과 좁은 화면 메뉴를 열고 닫는다
 // 스위치 자체(어두운 화면·글자 크게)는 theme.js가 맡는다
 (function () {
-  // 지면 안 구역 이동 칩(이슈 상세·지난 호·판례·입법)은 머리 막대 둘째 줄 왼쪽 빈자리로 옮겨 모든 지면이 같은 자리에서 쓴다
-  const dock = document.querySelector('[data-dock]');
-  const subnav = document.querySelector('.kms-subnav');
-  if (dock && subnav) { subnav.prepend(dock); dock.classList.add('kms-dock'); }
   const settings = document.getElementById('settings');
   const settingsBtn = document.getElementById('settingsBtn');
   const nav = document.getElementById('mainNav');
@@ -20,7 +16,8 @@
     nav.classList.toggle('is-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
   };
-  settingsBtn.addEventListener('click', () => {
+  settingsBtn.addEventListener('click', (event) => {
+    event.stopPropagation();
     setMenu(false);
     setSettings(settings.hidden);
   });
@@ -29,13 +26,22 @@
     setMenu(!nav.classList.contains('is-open'));
   });
   nav?.addEventListener('click', (event) => { if (event.target.closest('a')) setMenu(false); });
+  const list = nav?.querySelector('ul');
+  if (list) {
+    const row = document.createElement('li');
+    row.className = 'hd-set';
+    row.innerHTML = '<button type="button" class="hd-tool">읽기 설정</button>';
+    row.firstChild.addEventListener('click', (event) => { event.stopPropagation(); setMenu(false); setSettings(true); settings.querySelector('button')?.focus(); });
+    list.append(row);
+  }
   document.addEventListener('click', (event) => {
     if (!settings.hidden && !event.target.closest('#settings, #settingsBtn')) setSettings(false);
     if (nav?.classList.contains('is-open') && !event.target.closest('#mainNav, #menuBtn')) setMenu(false);
   });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    if (!settings.hidden) { setSettings(false); settingsBtn.focus(); }
+    // 좁은 화면은 설정 단추가 숨어 있어 메뉴 단추로 돌아간다
+    if (!settings.hidden) { setSettings(false); (settingsBtn.offsetParent ? settingsBtn : menuBtn)?.focus(); }
     if (nav?.classList.contains('is-open')) { setMenu(false); menuBtn.focus(); }
   });
 })();
@@ -67,8 +73,8 @@
     const rest = params.toString();
     history.replaceState(history.state, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
   }
-  // 영어는 주소를 /en/으로 바꾸지 않고 지금 페이지에서 바꾼다. 영어 정적 지면에서 한국어를 고르면 한국어 주소로 간다
-  if (want === 'ko' && pageLang === 'en') {
+  // 고른 언어의 짝 지면이 있으면 그 주소로 옮긴다. 짝이 없는 지면은 lang.js가 화면 문구만 바꾼다
+  if (want !== pageLang) {
     const twin = document.querySelector(`link[rel="alternate"][hreflang="${want}"]`);
     // 짝 주소는 운영 도메인 절대 주소라 경로만 써서 지금 사이트 안에서 옮긴다
     if (twin) { location.replace(new URL(twin.href).pathname + location.hash); return; }
@@ -88,41 +94,11 @@
     });
   }
   if (want === 'en' && pageLang === 'ko' && !location.pathname.startsWith('/admin/')) {
-    // 첫 화면·호별 지면은 home.js가 영어 번역본(data/issues/en)으로 그리도록 문서 언어를 먼저 영어로 둔다
-    if (document.getElementById('issue-data')) { root.lang = 'en'; root.dataset.enEdition = 'home'; }
     const script = document.createElement('script');
     script.src = '/src/core/lang.js';
     script.defer = true;
     document.head.append(script);
   }
-})();
-
-// 제목 앞 표식을 정육면체로 바꾸고, 제목이 화면에 처음 들어올 때 한 바퀴 돌린다
-(function () {
-  'use strict';
-  const HEADS = '.kms-section-head h2, .band__title, .news-edition .kj-sechead h2, .discovery-main .topic-head h2, .law-paper .desk-sidebar h2, .law-paper .desk-result-head h2, .cal-page .cal-sources h2';
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const seen = typeof IntersectionObserver === 'function' && !still ? new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      seen.unobserve(entry.target);
-      entry.target.classList.add('is-spin');
-      entry.target.addEventListener('animationend', () => entry.target.classList.remove('is-spin'), { once: true });
-    }
-  }, { rootMargin: '0px 0px -20% 0px' }) : null;
-  function cube(head) {
-    if (head.classList.contains('has-cube')) return;
-    const box = document.createElement('span');
-    box.className = 'kj-cube';
-    box.setAttribute('aria-hidden', 'true');
-    box.innerHTML = '<span class="kj-cube__body"><i></i><i></i><i></i><i></i><i></i><i></i></span>';
-    head.prepend(box);
-    head.classList.add('has-cube');
-    if (seen) seen.observe(head);
-  }
-  const run = () => document.querySelectorAll(HEADS).forEach(cube);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true });
-  else run();
 })();
 
 // 바닥글 지난 호 상자: 고르면 그 호 지면으로 옮긴다
