@@ -87,42 +87,6 @@ document.addEventListener('auxclick', countSourceOpen);
   }
 }
 
-// 긴 상세 페이지에도 첫 화면처럼 맨 위로 단추를 둔다. 한 화면 넘게 내려가면 보인다
-{
-  const up = document.createElement('button');
-  up.type = 'button';
-  up.className = 'kms-to-top';
-  up.hidden = true;
-  up.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Back to top' : '맨 위로');
-  up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
-  document.body.append(up);
-  let queued = false;
-  // 보일 때는 부드럽게 떠오르고, 숨을 때는 가라앉은 뒤 숨긴다
-  let shown = false;
-  let timer = 0;
-  const sync = () => {
-    queued = false;
-    const on = scrollY >= innerHeight;
-    if (on === shown) return;
-    shown = on;
-    clearTimeout(timer);
-    if (on) {
-      up.hidden = false;
-      requestAnimationFrame(() => requestAnimationFrame(() => up.classList.add('is-in')));
-    } else {
-      up.classList.remove('is-in');
-      timer = setTimeout(() => { if (!shown) up.hidden = true; }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 320);
-    }
-  };
-  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(sync); } }, { passive: true });
-  up.addEventListener('click', () => {
-    scrollTo({ top: 0 });
-    const main = document.getElementById('main');
-    if (main) { main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); }
-  });
-  sync();
-}
-
 // 긴 목록(보도 비교·지표 기록)은 data-paged 수만큼 나눠 보인다. 줄은 모두 HTML에 있어 검색과 링크는 그대로다
 // 주소의 ?page=N에 쪽을 남겨 상세에서 돌아오면 같은 쪽이 열린다
 {
