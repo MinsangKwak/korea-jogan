@@ -3,7 +3,8 @@
   --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif}
 :root[data-theme="dark"] .hd-bar{--paper:#232629;--ink:#fafaf8;--sub:#c3c5c6;--act:#e6e6e4;--rule:#e6e6e4;--hair:#45494c;--field:#1d2022}
 .hd-bar *,.signup *{box-sizing:border-box}
-.hd-bar .wrap,.hd.wrap{width:min(1200px,100% - 56px);margin-inline:auto}
+:root{--jogan-width:min(1200px,100% - 56px)}
+.hd-bar .wrap,.hd.wrap{width:var(--jogan-width);margin-inline:auto}
 .hd-bar [hidden]{display:none!important}
 .hd-bar :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .hd-bar button{font:inherit;color:inherit;letter-spacing:inherit}
@@ -36,18 +37,19 @@
 :root[data-theme="dark"] .reader-tools .signup{background:#141617}
 .signup h2{font-size:1.75rem}
 .signup p{color:#d9e2ee;font-size:1rem}
-.signup>div:last-child{width:44%}
+.signup>div:first-child{min-width:0;flex:1}
+.signup>div:last-child{width:44%;min-width:0;flex:none}
 .signup form{display:flex;flex-wrap:wrap;gap:8px}
-.signup .reader-tools__whole{flex:1;min-width:220px}
+.signup .reader-tools__whole{flex:1;min-width:0}
 .signup .reader-tools__status{width:100%;font-size:.875rem}
 .signup label{position:absolute;left:-999px}
 .signup .reader-tools__whole{display:flex}
-.signup input[type="email"]{flex:1;min-width:0;min-height:48px;border:0;border-radius:5px;padding:0 16px;font:inherit;font-size:1rem}
+.signup input[type="email"]{width:100%;flex:1;min-width:0;min-height:48px;border:0;border-radius:5px;padding:0 16px;font:inherit;font-size:1rem}
 .signup button.btn{background:#fff;color:#232629;border-color:#fff}
 .signup h2{font-family:"Jogan Serif Page","Jogan Serif","Noto Serif KR",serif;font-weight:700;line-height:1.4;margin:0;color:#fff}
 .signup button.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid #fff;border-radius:5px;font-weight:700;cursor:pointer}
 @media (max-width:767px){
-  .hd-bar .wrap,.hd.wrap{width:calc(100% - 32px)}
+  :root{--jogan-width:calc(100% - 32px)}
   .logo{width:178px}
   .hd-bar .hd{grid-template-columns:1fr auto;height:62px}
   .hd-nav,.hd-tool--set{display:none}
@@ -64,3 +66,19 @@
 }
 @media (min-width:768px){.hd-bar .hd-menu{display:inline-flex}}
 @media print{.hd-bar,.signup{display:none!important}}
+
+@media (min-width:768px) and (max-width:999px){
+  .hd-bar .logo{width:185px}
+  .hd-nav ul{gap:18px}
+  .signup .reader-tools__whole,.signup button.btn{flex-basis:100%}
+}
+@media (max-width:359px){
+  .hd-bar .logo{width:150px}
+  .hd-tools{gap:0}
+}
+.hd-bar .hd-pop{max-width:100%;max-height:calc(100dvh - 105px);overflow:auto}
+.hd-bar .hd-pop .kms-switch{white-space:normal}
+:is(.law-paper .hd-bar,.hd-bar:has(.hd-nav a[href="/law/"][aria-current="page"])){--paper:#193e60;--ink:#fff;--sub:#deebf6;--hair:#65809a;--act:#c3dff7;--rule:#65809a;--field:#183751;background:var(--paper);color:var(--ink)}
+:root[data-theme="dark"] :is(.law-paper .hd-bar,.hd-bar:has(.hd-nav a[href="/law/"][aria-current="page"])){--paper:#122e47;--ink:#fff;--sub:#deebf6;--hair:#58738b;--act:#b1d6f4;--rule:#58738b;--field:#102536}
+:is(.law-paper .hd-bar,.hd-bar:has(.hd-nav a[href="/law/"][aria-current="page"])) .logo--light{display:none}
+:is(.law-paper .hd-bar,.hd-bar:has(.hd-nav a[href="/law/"][aria-current="page"])) .logo--dark{display:block}

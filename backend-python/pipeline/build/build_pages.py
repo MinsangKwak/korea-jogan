@@ -488,6 +488,9 @@ def build() -> list[Path]:
         written.append(out)
     # AI 수집·위젯·독자 기능이 읽는 정적 파일(llms.txt, feed.json, it/today.json, 기사별 .md 등)
     build_it_extras.write(PUBLIC, issues)
+    missing = PUBLIC / "404.html"
+    if missing.exists():
+        missing.write_text(secure_page(site_header.apply(missing.read_text(encoding="utf-8"))), encoding="utf-8")
     admin = PUBLIC / "admin" / "index.html"
     if admin.exists():
         admin.write_text(secure_page(site_header.apply(admin.read_text(encoding="utf-8")), "admin"), encoding="utf-8")

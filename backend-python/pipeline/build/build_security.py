@@ -119,7 +119,7 @@ def policy(page: str, kind: str = "reader") -> str:
 
 
 # 지면 CSS·JS 주소에 내용 해시를 붙인다. 배포 뒤 브라우저가 옛 파일을 캐시에서 쓰며 화면이 깨지는 것을 막는다
-ASSET = re.compile(r'((?:href|src)=")(/?src/[\w./-]+\.(?:css|js))(")')
+ASSET = re.compile(r'((?:href|src)=")(/?src/[\w./-]+\.(?:css|js)|/(?:law|admin)/[\w./-]+\.css)(?:\?v=[a-f0-9]+)?(")')
 
 
 def asset_version(path: str) -> str:

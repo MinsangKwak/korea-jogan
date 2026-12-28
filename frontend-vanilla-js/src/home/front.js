@@ -104,7 +104,7 @@
       list.classList.toggle('is-filtered', !!cat);
       for (const li of list.children) li.hidden = !!cat && li.dataset.cat !== cat;
       const expand = document.querySelector(`[data-expand="${list.id}"]`);
-      if (expand) expand.hidden = !!cat;
+      if (expand) expand.hidden = !!cat || list.classList.contains('is-open');
       track(`chip_${list.id === 'itCards' ? 'it' : 'national'}`, cat || '전체');
     });
   }
@@ -113,7 +113,7 @@
       const open = $(button.dataset.expand).classList.toggle('is-open');
       button.setAttribute('aria-expanded', String(open));
       button.hidden = open;
-      if (open) $(button.dataset.expand).querySelector('.more button')?.focus({ preventScroll: true });
+      if (open) $(button.dataset.expand).querySelector('.more .open')?.focus({ preventScroll: true });
     });
   }
 
@@ -127,21 +127,39 @@
       for (const area of regions.querySelectorAll('.kmap__area')) area.classList.toggle('is-on', area.dataset.region === name);
       const lead = $('regLead');
       lead.hidden = true;
-      if (name) load().then((d) => { lead.textContent = d.regions?.summary?.[name] || ''; lead.hidden = !lead.textContent; });
+      if (name) load().then((d) => { if ($('regSelect').value !== name) return; lead.textContent = d.regions?.summary?.[name] || ''; lead.hidden = !lead.textContent; });
       track('region_pick', name || '전국');
     };
     regions.querySelector('.tabs').addEventListener('click', (event) => { const tab = event.target.closest('.tab'); if (tab) pick(tab.dataset.region); });
     $('regSelect').addEventListener('change', () => pick($('regSelect').value));
-    // 지도는 펼칠 때만 받는다
     const map = $('regMap');
+    const box = map.querySelector('div');
+    const desktop = matchMedia('(min-width: 768px)');
     map.addEventListener('toggle', async () => {
-      const box = map.querySelector('div');
-      if (!map.open || box.firstChild) return;
-      box.innerHTML = await (await fetch('/assets/images/korea-map.svg')).text();
+      if (!map.open || box.querySelector('svg') || box.dataset.loading) return;
+      box.dataset.loading = '1';
+      try {
+        const response = await fetch('/assets/images/korea-map.svg');
+        if (!response.ok) throw new Error('map');
+        const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
+        if (svg.localName !== 'svg') throw new Error('map');
+        box.replaceChildren(svg);
+        for (const area of box.querySelectorAll('.kmap__area')) {
+          area.classList.toggle('is-on', area.dataset.region === $('regSelect').value);
+        }
+      } catch {
+        box.textContent = L('지도를 불러오지 못했습니다. 위에서 지역을 선택하세요.', 'Map unavailable. Choose a region above.');
+      } finally {
+        delete box.dataset.loading;
+      }
     });
+    map.open = desktop.matches;
+    desktop.addEventListener('change', (event) => { map.open = event.matches; });
     map.addEventListener('click', (event) => {
       const area = event.target.closest('.kmap__area');
-      if (area && [...$('regSelect').options].some((o) => o.value === area.dataset.region)) pick(area.dataset.region);
+      if (area && [...$('regSelect').options].some((o) => o.value === area.dataset.region)) {
+        pick($('regSelect').value === area.dataset.region ? '' : area.dataset.region);
+      }
     });
   }
 
@@ -162,14 +180,28 @@
       if (a && read.has(a.url)) button.closest('li')?.classList.add('is-read');
     }
   };
+  function articleGroup(article) {
+    const list = opener?.closest('#itCards, #natCards, #regTrack');
+    if (!list) return ALL.filter((item) => item.group === article.group);
+    return [...list.children].filter((li) => !li.hidden &&
+      (!li.classList.contains('more') || list.matches('.is-open, .is-filtered')))
+      .map((li) => ALL[Number(li.querySelector('.open').dataset.n)]).filter(Boolean);
+  }
   async function openArticle(n, from) {
     await load();
     const a = n === -1 ? LEAD : ALL[n];
     if (!a) return;
     current = a;
     if (from) opener = from;
-    const shown = document.querySelector(`main .open[data-n="${n}"]`)?.closest('li, .lead')?.querySelector('.pic');
-    $('artArt').innerHTML = shown ? shown.outerHTML.replace(' loading="lazy"', '').replace(' fetchpriority="high"', '') : '';
+    const photo = n === -1 ? document.querySelector('.lead-pic img')
+      : document.querySelector(`.story-card .open[data-n="${n}"]`)?.closest('.story-card').querySelector('.pic');
+    const copy = photo?.cloneNode();
+    $('artArt').replaceChildren();
+    if (copy) {
+      copy.loading = 'eager';
+      copy.removeAttribute('fetchpriority');
+      $('artArt').append(copy);
+    }
     $('artCat').textContent = a.region ? `${tr(a.region)} · ${tr(a.cat)}` : tr(a.cat);
     $('artTitle').textContent = a.title;
     $('artMeta').textContent = a.outlet ? L(`${a.outlet} · ${shortDate(a.date)} 보도 · 자동 요약`, `${tr(a.outlet)} · reported ${shortDate(a.date)} · machine summary`) : '';
@@ -183,7 +215,7 @@
     $('artLink').hidden = !href;
     if (href) $('artLink').href = href;
     $('artLink').setAttribute('aria-label', L(`${a.outlet} 원문 보기 (새 창)`, `Read the source at ${tr(a.outlet)} (new window)`));
-    const group = ALL.filter((x) => x.group === a.group);
+    const group = articleGroup(a);
     const i = group.indexOf(a);
     $('artPrev').disabled = i <= 0;
     $('artNext').disabled = i < 0 || i >= group.length - 1;
@@ -196,7 +228,7 @@
     track('article_open', a.group);
   }
   const step = (delta) => {
-    const group = ALL.filter((x) => x.group === current?.group);
+    const group = articleGroup(current);
     const next = group[group.indexOf(current) + delta];
     if (next) openArticle(next.n);
   };

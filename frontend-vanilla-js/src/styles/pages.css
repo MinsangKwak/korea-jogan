@@ -17,14 +17,15 @@ button,input{font:inherit;color:inherit}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:8px;top:8px;z-index:50;background:var(--paper);padding:8px 12px}
 
-.discovery-main,.discovery-footer{width:min(960px,100% - 56px);margin-inline:auto}
+.discovery-main,.discovery-footer{width:var(--jogan-width,min(1200px,100% - 56px));margin-inline:auto}
 .discovery-main{padding:32px 0 56px;min-height:60vh}
 .discovery-head{padding-bottom:18px}
 .discovery-kicker,.topic-head__eyebrow{font-size:.875rem;font-weight:700;color:var(--sub)}
 h1{font:700 2.25rem/1.38 var(--serif);letter-spacing:-.04em;margin:6px 0 12px}
 h2{font:700 1.375rem/1.45 var(--serif);letter-spacing:-.035em}
 h3{font-size:1.125rem;line-height:1.5}
-.discovery-lead{color:var(--sub)}
+.discovery-lead{color:var(--sub);max-width:76ch}
+.discovery-main section>p,.discovery-main .row__body>p{max-width:72ch}
 .discovery-meta,.row__meta,.discovery-note{font-size:.875rem;color:var(--sub);line-height:1.6}
 .discovery-note{background:var(--well);border-radius:5px;padding:12px 16px;margin:16px 0}
 .discovery-main section{margin-top:40px}

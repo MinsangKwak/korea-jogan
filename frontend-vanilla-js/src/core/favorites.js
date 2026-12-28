@@ -87,6 +87,11 @@
     const what = tracker ? L('이 추적 따라보기', 'Follow this tracker') : L('이 기사 이슈 추적 요청', 'Request tracking for this story');
     button.setAttribute('aria-label', `${what}${SHOW_COUNTS ? ', ' + L(`${n}표`, `${n} votes`) : ''}${loggedIn() ? '' : L(' · 로그인 필요', ' · log-in required')}`);
     const text = tracker ? '' : on ? L('요청함', 'Requested') : L('추적 요청', 'Track');
+    // 목록에서는 숨겨진 지역 기사까지 아이콘 요소를 반복 생성하지 않는다
+    if (button.closest('.story-card')) {
+      button.textContent = SHOW_COUNTS ? text + ' ' + n : text;
+      return;
+    }
     button.innerHTML = '<span class="kms-fav__ring" aria-hidden="true"></span>' + FLAG + (text ? `<span class="kms-fav__txt">${text}</span>` : '') + (SHOW_COUNTS ? `<span>${n}</span>` : '');
   }
   const paintAll = (root = document) => Promise.all([...root.querySelectorAll('.kms-fav')].map(paint)).then(() => { paintAccount(); return paintPanel(); });

@@ -5,11 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>없는 주소입니다 | 대한민국 조간</title>
-  <style>body{margin:0;padding:64px 20px;font:16px/1.7 serif;text-align:center}a{color:#0f4c81}</style>
+  <link rel="stylesheet" href="/src/styles/pages.css">
+  <link rel="stylesheet" href="/src/styles/serif.css">
+  <link rel="stylesheet" href="/src/styles/shell.css">
+  <script src="/src/core/theme.js" defer></script>
+  <script src="/src/core/metrics.js" defer></script>
+  <script src="/src/core/discovery.js" defer></script>
+  <script src="/src/core/site.js" defer></script>
 </head>
-<body>
-  <h1>없는 주소입니다</h1>
-  <p>Page not found</p>
-  <p><a href="/">대한민국 조간 첫 화면으로</a></p>
+<body class="discovery-page">
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <!-- site-header --><!-- /site-header -->
+  <main id="main" class="discovery-main">
+    <p>404 · Page not found</p>
+    <h1>페이지를 찾을 수 없습니다</h1>
+    <p>주소를 확인하거나 지난 호에서 날짜별 기사를 찾아보세요.</p>
+    <nav aria-label="다른 지면으로 이동"><a href="/">대한민국 조간 첫 화면으로</a> · <a href="/archive/">지난 호 보기</a></nav>
+  </main>
 </body>
 </html>

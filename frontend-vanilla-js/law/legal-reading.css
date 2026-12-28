@@ -21,6 +21,7 @@
 .law-reading-actions {display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap;}
 .law-reading-actions a, .law-saved-row a {padding-block: .5rem;}
 .law-save, .law-clear, .law-reading-primary {font: inherit; font-size: .9rem; font-weight: 700; min-height: 2.75rem; border-radius: 3px; padding: .45rem .85rem; line-height: 1.4; cursor: pointer;}
+.law-save {flex: none; white-space: nowrap;}
 .law-save, .law-clear {border: 1px solid var(--muted); color: var(--ink); background: var(--panel);}
 .law-save[aria-pressed=true] {color: var(--panel); background: var(--ink); border-color: var(--ink);}
 .law-reading-primary {display: inline-flex; align-items: center; text-decoration: none; color: var(--accent-ink); background: var(--accent); box-sizing: border-box;}

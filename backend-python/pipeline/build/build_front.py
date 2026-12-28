@@ -186,14 +186,26 @@ class Front:
         return (f'<section class="ticket" id="numbers" aria-labelledby="numTitle"><div class="ticket-head"><h2 id="numTitle">{self.L("경제 지표", "Markets")}</h2>'
                 f'<a href="/indicators/">{self.L("기록 보기", "History")} <span aria-hidden="true">→</span></a></div><dl id="nums">{"".join(cells)}</dl></section>')
 
+    def story_card(self, n: int, article: dict, *, more=False, region="") -> str:
+        url = safe_url(article.get("url"))
+        category = article.get("cat") or ""
+        label = " · ".join(esc(self.tr(v)) for v in (region, category) if v)
+        attrs = f'data-cat="{esc(category)}"'
+        if region:
+            attrs = f'data-region="{esc(region)}"' + (" hidden" if more else " data-default")
+        classes = "story-card more" if more and not region else "story-card"
+        title = esc(article["title"])
+        picture = self.img(url, category, 380, 200)
+        request = (f'<button type="button" class="kms-fav kms-fav--btn" data-fav-url="{esc(url)}" '
+                   f'data-fav-title="{title}"></button>' if url else "")
+        return (f'<li class="{classes}" {attrs}><div class="story-media">{picture}</div>'
+                f'<div class="story-copy"><b>{label}</b><h3 class="serif">{self.open(n, title, url=url)}</h3>'
+                f'<div class="story-meta"><small>{self.source(article)}</small>{request}</div></div></li>')
+
     def briefing(self) -> str:
         if not self.it:
             return ""
-        rows = []
-        for i, (n, a) in enumerate(self.it):
-            pic = self.img(a.get("url"), a.get("cat"), 118, 115) if i < 3 else ""
-            rows.append(f'<li class="row{" more" if i >= 6 else ""}" data-cat="{esc(a.get("cat"))}">{pic}<div><b>{esc(self.tr(a.get("cat")))}</b>'
-                        f'<h3>{self.open(n, esc(a["title"]), url=a.get("url"))}</h3><small>{self.source(a)}</small></div></li>')
+        rows = [self.story_card(n, a, more=i >= 6) for i, (n, a) in enumerate(self.it)]
         rest = len(self.it) - 6
         more = (f'<button type="button" class="expand" data-expand="itCards" aria-expanded="false">{self.L(f"나머지 {rest}건 펼치기", f"Show {rest} more")} <span aria-hidden="true">＋</span></button>'
                 if rest > 0 else "")
@@ -203,18 +215,10 @@ class Front:
     def general(self) -> str:
         if not self.national:
             return ""
-        rows = []
-        for i, (n, a) in enumerate(self.national):
-            cat = f'<b>{esc(self.tr(a.get("cat")))}</b>'
-            if i < 3:
-                rows.append(f'<li class="feature" data-cat="{esc(a.get("cat"))}">{self.img(a.get("url"), a.get("cat"), 380, 200)}{cat}'
-                            f'<h3 class="serif">{self.open(n, esc(a["title"]), url=a.get("url"))}</h3><p>{esc(sentences(a.get("summary"))[0].strip())}</p></li>')
-            else:
-                rows.append(f'<li class="line{" more" if i >= 7 else ""}" data-cat="{esc(a.get("cat"))}"><span class="num" aria-hidden="true">{i - 2:02d}</span>'
-                            f'<h3>{self.open(n, esc(a["title"]), url=a.get("url"))}</h3></li>')
+        rows = [self.story_card(n, a, more=i >= 6) for i, (n, a) in enumerate(self.national)]
         total = len(self.national)
         more = (f'<button type="button" class="expand" data-expand="natCards" aria-expanded="false">{self.L(f"종합뉴스 {total}건 모두 보기", f"Show all {total} stories")} <span aria-hidden="true">＋</span></button>'
-                if total > 7 else "")
+                if total > 6 else "")
         return (f'<section class="sec" id="general" aria-labelledby="natTitle">{self.title("natTitle", self.L("종합뉴스", "General news"), "/compare/", self.L("보도 비교", "Coverage compared"))}'
                 f'{self.tabs("natCards", self.national, self.L("종합뉴스 분야 거르기", "Filter news topics"))}<ol class="news" id="natCards">{"".join(rows)}</ol>{more}</section>')
 
@@ -243,15 +247,16 @@ class Front:
         for n, a in self.regions:
             name = a.get("region")
             shown = name in default and first[name] == n
-            rows.append(f'<li class="line" data-region="{esc(name)}"{" data-default" if shown else " hidden"}><span class="place">{esc(self.tr(name))}</span><h3>{self.open(n, esc(a["title"]), url=a.get("url"))}</h3></li>')
+            rows.append(self.story_card(n, a, more=not shown, region=name))
         tabs = f'<button type="button" class="tab" aria-pressed="true" data-region="">{self.L("전국", "All")}</button>'
         tabs += "".join(f'<button type="button" class="tab" aria-pressed="false" data-region="{esc(n)}">{esc(self.tr(n))}</button>' for n in main)
         options = "".join(f'<option value="{esc(n)}">{esc(self.tr(n))}</option>' for n in names)
         label = self.L("지역 선택", "Choose region")
         return (f'<section class="sec" id="regions" aria-labelledby="regTitle">{self.title("regTitle", self.L("지역 소식", "Regions"), "/regions/", self.L("17개 시도", "17 regions"))}'
                 f'<div class="tabs" role="group" aria-label="{label}">{tabs}<select id="regSelect" aria-label="{label}"><option value="">{label}</option>{options}</select></div>'
-                f'<p class="reg-sum" id="regLead" hidden></p><ul id="regTrack">{"".join(rows)}</ul>'
-                f'<details class="reg-map" id="regMap"><summary>{self.L("지도에서 고르기", "Pick on the map")}</summary><div></div></details></section>')
+                f'<div class="region-layout">'
+                f'<details class="reg-map" id="regMap"><summary>{self.L("지도에서 고르기", "Pick on the map")}</summary><div></div></details>'
+                f'<div><p class="reg-sum" id="regLead" hidden></p><ul id="regTrack">{"".join(rows)}</ul></div></div></section>')
 
     def compare(self) -> str:
         themes = [t for t in self.d.get("themes") or [] if t.get("id") and t.get("title")]
@@ -315,7 +320,7 @@ class Front:
 
     def html(self) -> str:
         return ("<!-- kj:front -->\n" + self.lead() + self.numbers() + self.briefing() + self.general() + self.issues()
-                + f'<div class="two">{self.region_block()}{self.compare()}</div><div class="two">{self.law()}{self.law_calendar()}</div>'
+                + f'{self.region_block()}{self.compare()}<div class="two">{self.law()}{self.law_calendar()}</div>'
                 + self.archive() + "\n<!-- /kj:front -->")
 
 

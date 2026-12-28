@@ -179,6 +179,7 @@ async function check(name, options, run) {
     await first.click();
     await page.waitForFunction(() => document.getElementById('artDlg').open);
     assert.equal(await page.locator('#artTitle').textContent(), title);
+    assert.equal(await page.locator('#artArt .pic').isVisible(), true);
     assert.equal(await page.evaluate(() => document.activeElement.id), 'artTitle');
     assert.equal(await page.locator('#artPrev').isDisabled(), true);
     const link = page.locator('#artLink');
@@ -218,6 +219,9 @@ async function check(name, options, run) {
       await tab.click();
       assert.equal(await tab.getAttribute('aria-pressed'), 'true');
       assert.ok(await list.locator('> li:not([hidden])').evaluateAll((nodes, c) => nodes.length > 0 && nodes.every((node) => node.dataset.cat === c && node.offsetParent), cat));
+      const shown = list.locator('> li:visible');
+      assert.equal(await shown.locator('.pic:visible').count(), await shown.count());
+      assert.equal(await shown.locator('.kms-fav').count(), await shown.count());
       await box.locator('.tab').first().click();
       assert.equal(await list.locator('> li:not([hidden])').count(), total);
     }

@@ -16,7 +16,7 @@ a {color: inherit;}
 button, input, select {color: inherit;}
 [hidden] {display: none !important;}
 :focus-visible {outline: 3px solid var(--focus); outline-offset: 3px;}
-.press-inner {width: min(1200px, 100% - 56px); margin-inline: auto;}
+.press-inner {width: var(--jogan-width, min(1200px, 100% - 56px)); margin-inline: auto;}
 .press-skip {position: absolute; top: .5rem; left: .5rem; z-index: 1; transform: translateY(-160%); padding: .65rem 1rem; background: var(--ink); color: var(--paper);}
 .press-skip:focus {transform: none;}
  .press-nav {display: flex; align-items: center; gap: 1rem;}
@@ -138,4 +138,30 @@ button, input, select {color: inherit;}
 @media (max-width: 47.99rem) {
   .press-nav.law-tabs {gap: 0 18px; padding: 0 12px;}
   .cal-page .cal-intro h1 {font-size: 1.6875rem;}
+}
+
+.law-paper{--act:#214f76;--on-act:#fff;--accent:var(--act);--accent-ink:var(--on-act);--tint:#e8f0f7;--well:#edf3f8;--focus:var(--act)}
+:root[data-theme="dark"] .law-paper{--act:#b1d6f4;--on-act:#122434;--accent:var(--act);--tint:#243e54;--well:#1b2b39}
+.law-paper .law-tabs{margin-block:24px 0;background:transparent;border-bottom:1px solid var(--hair);padding:0;border-radius:0;gap:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));white-space:normal;overflow:visible}
+.law-paper .law-tabs a{justify-content:center;text-align:center;border-bottom:3px solid transparent;line-height:1.4;padding:8px 4px}
+.law-paper .law-tabs a[aria-current="page"]{color:var(--act);text-decoration:none;border-bottom-color:currentColor}
+.law-paper :is(.law-head,.cal-intro,.law-reading-head){padding:32px 0 24px}
+.law-paper :is(.law-head,.cal-intro,.law-reading-head) h1{font:700 2.25rem/1.38 var(--serif);letter-spacing:-.04em;margin:0 0 12px}
+.law-paper .law-facts{margin-top:16px;padding:14px 18px;background:var(--well);border-radius:5px;gap:10px 32px;font-size:.9375rem}
+.law-paper .desk-layout{padding-top:8px;gap:32px}
+.law-paper .desk-search{padding:20px 24px;border-radius:5px;background:var(--well)}
+.law-paper .desk-input input{border:1px solid #818b93}
+.law-paper .desk-input button{min-width:5rem}
+.law-paper .desk-theme-list button{min-height:44px}
+.law-paper .desk-work,.law-paper .desk-sidebar{overflow:visible;max-height:none}
+.law-paper .cal-foot{width:var(--jogan-width);margin-inline:auto}
+.law-paper .cal-foot .press-inner{width:100%}
+.law-paper .press-skip:focus{z-index:60}
+@media(max-width:767px){
+  .law-paper .law-tabs{margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .law-paper .law-tabs a{font-size:.9375rem}
+  .law-paper :is(.law-head,.cal-intro,.law-reading-head) h1{font-size:1.75rem}
+  .law-paper .desk-search{padding:16px}
+  .law-paper .law-facts{gap:5px 18px;padding:12px}
+  .law-paper .desk-layout{gap:16px}
 }
