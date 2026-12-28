@@ -148,15 +148,19 @@
       <section class="admin-section" aria-labelledby="acquisitionTitle">
         <div class="admin-section-head kms-section-head"><div><p class="admin-eyebrow">유입 경로 · 선택한 기간</p><h2 id="acquisitionTitle">어디에서 들어왔나요</h2></div></div>
         <p class="admin-muted">세션은 방문 횟수, 세션당 참여는 GA4 참여 시간을 세션으로 나눈 값입니다.</p>
-        <div class="admin-grid admin-grid--three">
-          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">어디서 알고 왔나요</h3><p class="admin-muted">유입 출처를 AI 답변 도구·검색엔진·커뮤니티·직접 방문으로 묶은 세션 수입니다.</p><div id="sourceGroups"></div></article>
-          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">어디에서 왔나요</h3><p class="admin-muted">기본 채널 그룹별 세션</p><div id="channels"></div></article>
-          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">첫 방문과 재방문</h3><p class="admin-muted">같은 사람이 기간 안에 두 유형에 포함될 수 있습니다. 재방문율을 계산한 표는 아닙니다.</p><div class="admin-table-scroll" id="returning"></div></article>
-        </div>
-        <div class="admin-grid">
+        <div class="admin-grid admin-grid--stack">
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">채널별 유입</h3><p class="admin-muted">GA4 기본 채널 그룹 · 세션 기준</p><p class="admin-muted" id="channelScope" role="status"></p><div class="admin-table-scroll" id="channels"></div></article>
           <article class="kms-panel admin-panel"><h3 class="kms-panel__title">소스·매체별 유입</h3><p class="admin-muted">검색·카페·SNS 등 실제 유입 출처</p><div class="admin-table-scroll" id="sources"></div></article>
           <article class="kms-panel admin-panel"><h3 class="kms-panel__title">처음 들어온 페이지</h3><p class="admin-muted">첫 페이지가 어떤 읽기로 이어졌는지 비교합니다.</p><div class="admin-table-scroll" id="landings"></div></article>
+        </div>
+        <div class="admin-grid">
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">어디서 알고 왔나요</h3><p class="admin-muted">유입 출처를 AI 답변 도구·검색엔진·커뮤니티·직접 방문으로 묶은 세션 수입니다.</p><div id="sourceGroups"></div></article>
           <article class="kms-panel admin-panel"><h3 class="kms-panel__title">홍보 캠페인별 유입</h3><p class="admin-muted">홍보 링크의 캠페인과 소스·매체 기준</p><div class="admin-table-scroll" id="campaigns"></div></article>
+        </div>
+        <h3 class="admin-sub">방문자 기준</h3>
+        <p class="admin-muted">아래 두 표는 사람 수입니다. 위 세션 표와 더하거나 나누지 않습니다.</p>
+        <div class="admin-grid">
+          <article class="kms-panel admin-panel"><h3 class="kms-panel__title">첫 방문과 재방문</h3><p class="admin-muted">같은 사람이 기간 안에 두 유형에 포함될 수 있습니다. 재방문율을 계산한 표는 아닙니다.</p><div class="admin-table-scroll" id="returning"></div></article>
           <article class="kms-panel admin-panel"><h3 class="kms-panel__title">어느 지역에서 읽나요</h3><p class="admin-muted">시·도별 방문자 · IP 기반 추정</p><div id="regions"></div></article>
         </div>
         <p class="admin-muted" id="acquisitionNote">상위 10개 기준입니다. 방문자 수는 여러 항목에 겹칠 수 있어 합산하지 않습니다.</p>
@@ -258,6 +262,13 @@
       <div class="admin-section-head kms-section-head"><div><p class="admin-eyebrow">운영 · 독자 추적 요청(카카오 로그인 표)</p><h2 id="favTitle">독자가 올린 이슈 추적 후보</h2></div><span class="kms-tag" id="favState">확인 중</span></div>
       <p id="favMessage" role="status">추적 요청 관리자 연결을 확인하고 있습니다.</p>
       <div class="fav-admin" id="favAdmin" hidden>
+        <div class="fav-tabs" role="tablist" aria-label="추적 후보 보기"><button type="button" role="tab" id="favTab-wait" data-tab="wait" aria-controls="favPanel-list" aria-selected="true" tabindex="0">대기</button><button type="button" role="tab" id="favTab-done" data-tab="done" aria-controls="favPanel-list" aria-selected="false" tabindex="-1">처리 기록</button><button type="button" role="tab" id="favTab-rules" data-tab="rules" aria-controls="favPanel-rules" aria-selected="false" tabindex="-1">집계 기준</button><button type="button" role="tab" id="favTab-members" data-tab="members" aria-controls="favPanel-members" aria-selected="false" tabindex="-1">회원 기록</button></div>
+        <div class="fav-admin__list" id="favPanel-list" role="tabpanel" aria-labelledby="favTab-wait">
+          <h3>후보 목록 <span class="kms-tag" id="favReached"></span></h3>
+          <div class="fav-admin__scroll kms-table-wrap"><table class="kms-table"><caption class="admin-visually-hidden">추적 요청을 받은 기사와 처리 상태</caption><thead><tr><th scope="col">기사</th><th scope="col">표</th><th scope="col">첫 표</th><th scope="col">상태</th><th scope="col">처리</th></tr></thead><tbody id="favRows"></tbody></table></div>
+          <p class="admin-muted">"새 추적으로"는 다음 일일 초안에서 추적 카드 초안을 만들 후보로 표시하고, "기존 추적에 합치기"는 고른 추적의 관련 기사로 붙일 후보로 표시합니다. 공개는 06시 발행 때입니다. 숫자는 가입 24시간 안의 표와 하루 상한을 넘긴 표를 뺀 값입니다.</p>
+        </div>
+        <div id="favPanel-rules" role="tabpanel" aria-labelledby="favTab-rules" hidden>
         <form class="fav-admin__rules kms-panel kms-panel--sunken" id="favRules" novalidate>
           <h3>승격 기준</h3>
           <div class="admin-field kms-field"><label class="kms-field__label" for="favThreshold">기준 표 수</label><input class="kms-input" id="favThreshold" type="number" min="1" max="100" step="1" required><small class="kms-field__hint">로그인 사용자 표가 이 수에 닿으면 승인 대기 후보가 됩니다</small></div>
@@ -266,10 +277,8 @@
           <button class="kms-btn" type="submit">기준 저장</button>
           <p class="admin-muted" id="favRulesStatus" role="status"></p>
         </form>
-        <div class="fav-admin__list">
-          <h3>후보 목록 <span class="kms-tag" id="favReached"></span></h3>
-          <div class="fav-admin__scroll kms-table-wrap"><table class="kms-table"><caption class="admin-visually-hidden">추적 요청을 받은 기사와 처리 상태</caption><thead><tr><th scope="col">기사</th><th scope="col">표</th><th scope="col">첫 표</th><th scope="col">상태</th><th scope="col">처리</th></tr></thead><tbody id="favRows"></tbody></table></div>
-          <p class="admin-muted">"새 추적으로"는 다음 일일 초안에서 추적 카드 초안을 만들 후보로 표시하고, "기존 추적에 합치기"는 고른 추적의 관련 기사로 붙일 후보로 표시합니다. 공개는 06시 발행 때입니다. 숫자는 가입 24시간 안의 표와 하루 상한을 넘긴 표를 뺀 값입니다.</p>
+        </div>
+        <div id="favPanel-members" role="tabpanel" aria-labelledby="favTab-members" hidden>
           <h3 class="fav-admin__sub">회원별 추적 요청 <span class="kms-tag" id="favMemberCount"></span></h3>
           <div class="fav-admin__scroll kms-table-wrap"><table class="kms-table fav-admin__members"><caption class="admin-visually-hidden">로그인한 회원과 회원마다 추적 요청한 기사</caption><thead><tr><th scope="col">회원</th><th scope="col">가입</th><th scope="col">표</th><th scope="col">추적 요청한 기사</th></tr></thead><tbody id="favMembers"></tbody></table></div>
           <p class="admin-muted">닉네임은 로그인할 때마다 카카오 동의 값으로 바뀝니다. 탈퇴한 회원은 표와 함께 바로 사라집니다.</p>

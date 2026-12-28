@@ -81,15 +81,15 @@ export async function loadReports(token, period, signal) {
     ]),
     batch([
       { ...common, dimensions: [{ name: 'pagePath' }], metrics: metric('screenPageViews', 'activeUsers', 'userEngagementDuration'), ...byFirst('screenPageViews'), limit: '10' },
-      { ...common, dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics: metric('sessions'), ...byFirst('sessions'), limit: '10' },
+      { ...common, dimensions: [{ name: 'sessionDefaultChannelGroup' }], metrics: metric('sessions', 'userEngagementDuration'), ...byFirst('sessions'), limit: '10' },
       { ...common, dimensions: [{ name: 'region' }], metrics: metric('activeUsers'), ...byFirst('activeUsers'), limit: '10' },
       { ...common, dimensions: [{ name: 'deviceCategory' }], metrics: metric('activeUsers'), ...byFirst('activeUsers'), limit: '10' },
       { ...common, dimensionFilter: { andGroup: { expressions: [host, prefix('question_')] } }, dimensions: [{ name: 'pagePath' }, { name: 'eventName' }], metrics: metric('eventCount'), limit: '1000' }
     ]),
     batch([
-      { ...common, dimensions: [{ name: 'sessionSourceMedium' }], metrics: acquisitionMetrics, ...byFirst('sessions'), limit: '10' },
+      { ...common, dimensions: [{ name: 'sessionSourceMedium' }, { name: 'sessionDefaultChannelGroup' }], metrics: acquisitionMetrics, ...byFirst('sessions'), limit: '100' },
       { ...common, dimensions: [{ name: 'sessionCampaignName' }, { name: 'sessionSourceMedium' }], metrics: acquisitionMetrics, ...byFirst('sessions'), limit: '10' },
-      { ...common, dimensions: [{ name: 'landingPage' }], metrics: acquisitionMetrics, ...byFirst('sessions'), limit: '10' },
+      { ...common, dimensions: [{ name: 'landingPage' }, { name: 'sessionDefaultChannelGroup' }], metrics: acquisitionMetrics, ...byFirst('sessions'), limit: '100' },
       { ...common, dimensions: [{ name: 'newVsReturning' }], metrics: acquisitionMetrics, ...byFirst('sessions'), limit: '5' },
       { ...common, dimensionFilter: { andGroup: { expressions: [host, prefix('reader_')] } }, dimensions: [{ name: 'eventName' }], metrics: metric('eventCount', 'totalUsers'), ...byFirst('eventCount'), limit: '40' }
     ]),

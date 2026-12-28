@@ -113,6 +113,9 @@ function emptyPanels() {
   $('weekNote').textContent = NOTES.week;
   for (const id of [...LIST_IDS, 'trendChart', 'trendAxis']) $(id).replaceChildren();
   $('trendChart').setAttribute('aria-label', '연결 전');
+  inflow = { channels: [], sources: [], landings: [] };
+  channel = '';
+  $('channelScope').textContent = '';
   $('reportClock').textContent = '불러오기 전';
   $('reportTime').textContent = '기간별 보고서는 GA4 속성 시간대를 따르며, 오늘의 수치는 집계가 늦을 수 있습니다.';
   $('reportError').textContent = '';
@@ -309,6 +312,52 @@ function renderHeatmap(data) {
   target.append(element);
 }
 
+// 통합 유입 표: 채널을 고르면 소스·매체와 첫 지면을 그 채널로 좁힌다
+const CHANNEL_NAMES = { 'Organic Search': '검색', Direct: '직접 방문', Referral: '다른 사이트 링크', 'Organic Social': '커뮤니티·SNS', 'Paid Search': '검색 광고', Email: '이메일', Unassigned: '분류되지 않음' };
+let inflow = { channels: [], sources: [], landings: [] };
+let channel = '';
+
+// 같은 항목이 여러 채널에 나뉘어 오면 세션과 참여 시간을 더한다. 방문자는 겹칠 수 있어 더하지 않는다
+function narrowed(list) {
+  const by = new Map();
+  for (const item of list) {
+    if (channel && item.dimensions[1] !== channel) continue;
+    const entry = by.get(item.label) || { label: item.label, value: 0, seconds: 0 };
+    entry.value += item.value;
+    entry.seconds += item.metrics[2] || 0;
+    by.set(item.label, entry);
+  }
+  return [...by.values()].sort((a, b) => b.value - a.value).slice(0, 10).map(sessionCells);
+}
+
+function sessionCells(entry) {
+  return { ...entry, cells: [number(entry.value), entry.value && !entry.seconds ? '0초' : duration(perUser(entry.seconds, entry.value))] };
+}
+
+function renderChannels() {
+  if (channel && !inflow.channels.some((item) => item.label === channel)) channel = '';
+  const columns = ['세션', '세션당 참여'];
+  const name = (label) => CHANNEL_NAMES[label] || label;
+  table($('channels'), inflow.channels.map((item) => sessionCells({ label: item.label, value: item.value, seconds: item.metrics[1] || 0 })), '채널', columns);
+  $('channels').querySelectorAll('tbody tr th, tbody tr td:first-child').forEach((cell, index) => {
+    const item = inflow.channels[index];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'admin-pick';
+    button.textContent = name(item.label);
+    button.setAttribute('aria-pressed', String(channel === item.label));
+    button.addEventListener('click', () => {
+      channel = channel === item.label ? '' : item.label;
+      renderChannels();
+      $('channels').querySelectorAll('.admin-pick')[index]?.focus();
+    });
+    cell.firstChild.replaceWith(button);
+  });
+  $('channelScope').textContent = channel ? name(channel) + ' 채널만 보는 중 · 다시 누르면 전체' : '전체 채널 · 채널 이름을 누르면 아래 두 표가 좁혀집니다.';
+  table($('sources'), narrowed(inflow.sources), '소스 / 매체', columns);
+  table($('landings'), narrowed(inflow.landings), '처음 들어온 페이지', columns);
+}
+
 function renderReports(reports, periodLabel, questions, titleOf = () => '') {
   const [summary, today, week, trendReport, sections, pages, channels, regions, devices, questionActions, sources, campaigns, landings, returning, readerActions, previous, engagement, sourceRows, dayHour, events, depthReport] = reports;
   const totals = values(summary);
@@ -341,15 +390,14 @@ function renderReports(reports, periodLabel, questions, titleOf = () => '') {
   table($('sections'), sectionStats(rows(sections)), '섹션', ['읽은 사람', '1인 평균', '총 체류']);
   const named = (path) => (titleOf(path) ? titleOf(path) + ' · ' + path : path);
   table($('topPages'), rows(pages).map((item) => ({ ...item, label: named(item.label), cells: [number(item.value), duration(perUser(item.metrics[2], item.metrics[1]))] })), '페이지', ['조회수', '1인 평균']);
-  table($('channels'), rows(channels), '채널', '세션');
   table($('regions'), placeRows(rows(regions)), '지역', '방문자');
   const deviceNames = { desktop: '데스크톱', mobile: '모바일', tablet: '태블릿' };
   table($('devices'), rows(devices).map((item) => ({ ...item, label: deviceNames[item.label] || item.label })), '기기', '방문자');
   const acquisitionRows = (report) => rows(report).map((item) => ({ ...item, cells: [number(item.value), number(item.second), item.value && !item.metrics[2] ? '0초' : duration(perUser(item.metrics[2], item.value))] }));
   const columns = ['세션', '방문자', '세션당 참여'];
-  table($('sources'), acquisitionRows(sources), '소스 / 매체', columns);
   table($('campaigns'), acquisitionRows(campaigns).map((item) => ({ ...item, label: (item.label === '(not set)' ? '캠페인 미지정' : item.label) + ' · ' + (item.dimensions[1] || '매체 미기록') })), '캠페인 · 소스 / 매체', columns);
-  table($('landings'), acquisitionRows(landings), '처음 들어온 페이지', columns);
+  inflow = { channels: rows(channels), sources: rows(sources), landings: rows(landings) };
+  renderChannels();
   const visitorTypes = { new: '첫 방문', returning: '재방문', '(not set)': '분류되지 않음' };
   table($('returning'), acquisitionRows(returning).map((item) => ({ ...item, label: visitorTypes[item.label] || item.label })), '방문 유형', columns);
   if (questions) {

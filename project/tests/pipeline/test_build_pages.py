@@ -61,7 +61,7 @@ class PagesTest(unittest.TestCase):
             header = re.search(r'<ul id="catNav">.*?</ul>', page, re.S)
             self.assertIsNotNone(header, path)
             self.assertEqual(page.count('<!-- site-header -->'), 1, path)
-            self.assertEqual(re.findall(r"<a [^>]+>([^<]+)</a>", header[0]), ["오늘", "이슈", "자료실", "지난 호"])
+            self.assertEqual(re.findall(r"<a [^>]+>([^<]+)</a>", header[0]), ["운영", "독자 분석", "도구", "연결 관리"] if path.startswith("admin/") else ["오늘", "이슈", "자료실", "지난 호"])
         home = (build_pages.PUBLIC / "index.html").read_text(encoding="utf-8")
         for section in ("front", "numbers", "it", "general"):
             self.assertEqual(home.count(f'id="{section}"'), 1, section)
