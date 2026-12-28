@@ -32,7 +32,7 @@
 
 ## 데이터 지도
 
-[발행 JSON](../../../frontend-vanilla-js/data/)을 화면·페이지 생성기·검사기가 함께 읽습니다. 테마·글자 크기·읽음 표시·저장한 기사·관심 분야·이어 읽기 위치는 서버로 보내지 않고 브라우저 localStorage에만 저장합니다. [필드별 규격](../planning/data-spec.md)
+[발행 JSON](../../../frontend-vanilla-js/data/)을 화면·페이지 생성기·검사기가 함께 읽습니다. 테마·글자 크기·읽음 표시는 서버로 보내지 않고 브라우저 localStorage에만 저장합니다. [필드별 규격](../planning/data-spec.md)
 
 | 파일 | 역할 | 쓰는 쪽 | 읽는 쪽 |
 | --- | --- | --- | --- |
