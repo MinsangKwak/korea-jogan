@@ -133,3 +133,33 @@ document.addEventListener('change', (event) => {
     }
   });
 })();
+
+// 맨 위로 단추: 독자 지면에서 한 화면 넘게 내려가면 보인다
+(() => {
+  'use strict';
+  if (location.pathname.startsWith('/admin/')) return;
+  const up = document.createElement('button');
+  up.type = 'button';
+  up.className = 'kms-to-top';
+  up.hidden = true;
+  up.setAttribute('aria-label', document.documentElement.lang.startsWith('en') ? 'Back to top' : '맨 위로');
+  up.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  document.body.append(up);
+  let queued = false;
+  const sync = () => {
+    queued = false;
+    const on = scrollY >= innerHeight;
+    if (on === up.classList.contains('is-in')) return;
+    up.hidden = !on;
+    // 숨김을 푼 뒤 한 번 배치해야 서서히 나타난다
+    if (on) up.getBoundingClientRect();
+    up.classList.toggle('is-in', on);
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(sync); } }, { passive: true });
+  up.addEventListener('click', () => {
+    scrollTo({ top: 0 });
+    const main = document.querySelector('main');
+    if (main) { main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); }
+  });
+  sync();
+})();
