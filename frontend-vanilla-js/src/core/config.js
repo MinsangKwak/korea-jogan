@@ -1,5 +1,5 @@
 'use strict';
-// 첫 화면 스크립트가 함께 쓰는 상수와 상태. home.js·metrics.js보다 먼저 읽는다
+// 첫 화면 스크립트가 함께 쓰는 상수와 상태. front.js·metrics.js보다 먼저 읽는다
 
 // [id, 이름, 한 줄 설명]. 섹션 읽기 측정(section_<id>)과 관리자 화면 이름표가 같은 목록을 쓴다
 const SECTIONS = [

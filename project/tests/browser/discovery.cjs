@@ -39,6 +39,12 @@ async function surface(options = {}) {
   return { page, context, errors, missing, external };
 }
 
+// 좁은 화면은 설정 단추 대신 ☰ 안의 '읽기 설정'으로 연다
+async function openSettings(page) {
+  if (await page.locator('#settingsBtn').isVisible()) await page.locator('#settingsBtn').click();
+  else { await page.locator('#menuBtn').click(); await page.locator('#mainNav .hd-set button').click(); }
+}
+
 async function check(name, options, run, everyShard = false) {
   if (shardIndex !== 0 && !everyShard) return;
   const state = await surface(options);
@@ -81,10 +87,10 @@ async function sweep(state, visit) {
       fileTitles.set(title, routePath);
     }
     await check('고른 언어가 없으면 브라우저 언어로: 한국어 아니면 영어, ?lang=ko는 기억', { locale: 'en-US', width: 1280 }, async ({ page }) => {
+      // 첫 화면은 짝 영어 지면(/en/)으로 옮긴다
       await page.goto(origin + '/');
-      await page.waitForFunction(() => document.documentElement.dataset.uiLang === 'en');
+      await page.waitForURL(origin + '/en/');
       assert.equal(await page.getAttribute('.kms-lang__opt[data-lang="en"]', 'aria-current'), 'true');
-      await page.waitForFunction(() => !/[가-힣]/.test(document.getElementById('regLead').textContent));
       await page.goto(origin + '/?lang=ko');
       await page.goto(origin + '/');
       assert.equal(await page.getAttribute('.kms-lang__opt[data-lang="ko"]', 'aria-current'), 'true');
@@ -98,17 +104,17 @@ async function sweep(state, visit) {
         let reference;
         for (const route of routes) {
           await page.goto(origin + route);
-          await page.locator('#settingsBtn').click();
+          await openSettings(page);
           const toggle = page.locator('#settings [data-big-toggle]:enabled');
           if ((await toggle.getAttribute('aria-checked') === 'true') !== big) await toggle.click();
           await page.keyboard.press('Escape');
           await page.evaluate(() => document.fonts.ready);
           const geometry = await page.evaluate(() =>
-            [...document.querySelectorAll('.kms-header-bar, .kms-header, .kms-brand, #catNav a, .kms-header__tool')].filter((node) => node.getClientRects().length).map((node) => {
+            [...document.querySelectorAll('.hd-bar, .hd, .hd-brand, #catNav a, .hd-tool')].filter((node) => node.getClientRects().length).map((node) => {
               const rect = node.getBoundingClientRect();
               return [rect.x, rect.y + scrollY, rect.width, rect.height].map(Math.round);
             }));
-          if (reference) assert.deepEqual(geometry, reference, route + ' ' + width);
+          if (reference) assert.equal(JSON.stringify(geometry), JSON.stringify(reference), route + ' ' + width);
           else reference = geometry;
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
         }
@@ -116,10 +122,10 @@ async function sweep(state, visit) {
       // 좁은 화면에서는 메뉴 단추로 지면 메뉴를 열고 Esc로 닫는다
       const menu = page.locator('#menuBtn');
       await menu.press('Enter');
-      assert.equal(await page.locator('#catNav a:visible').count(), 6);
+      assert.equal(await page.locator('#mainNav a:visible').count(), 13);
       await page.keyboard.press('Escape');
       assert.equal(await menu.getAttribute('aria-expanded'), 'false');
-      assert.equal(await page.locator('#catNav a:visible').count(), 0);
+      assert.equal(await page.locator('#mainNav a:visible').count(), 0);
       assert.equal(await page.evaluate(() => document.activeElement.id), 'menuBtn');
     });
     const questionPaths = ['/topics/lee-jae-myung-trials/', '/politics/regional-student-loan-interest/', '/politics/reversal-and-remand/'];
@@ -237,9 +243,9 @@ async function sweep(state, visit) {
       await page.goto(origin + '/en/');
       await page.locator('html[data-load-state="ready"]').waitFor({ state: 'attached' });
       assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-      assert.equal(await page.locator('#itTitle').textContent(), 'IT Briefing');
-      assert.match(await page.locator('#leadToday').textContent(), /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), /);
-      assert.equal(await page.locator('.kms-header__tools .kms-lang').count(), 0);
+      assert.equal(await page.locator('#itTitle').textContent(), 'IT briefing');
+      assert.match(await page.locator('.dateline time').textContent(), /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), /);
+      assert.equal(await page.locator('.hd-tools .kms-lang').count(), 0);
       assert.equal(await page.locator('#langToggle').getAttribute('aria-checked'), 'true');
       // 영어를 고른 독자는 한국어 첫 화면에 와도 영어 지면으로 옮긴다
       await page.goto(origin + '/');
@@ -250,7 +256,7 @@ async function sweep(state, visit) {
       assert.equal(await page.locator('#catNav a[href="/archive/"]').textContent(), 'Past Issues');
       assert.match(await page.locator('.kj-lang-bar a').getAttribute('href'), /^https:\/\/translate\.google\.com\/translate\?sl=ko&tl=en&u=/);
       // 읽기 설정 창에서 영어 스위치를 끄면 한국어로 돌아오고 고른 언어를 기억한다
-      await page.locator('#settingsBtn').click();
+      await openSettings(page);
       await page.locator('#langToggle').click();
       await page.waitForURL(origin + '/archive/');
       assert.equal(await page.locator('#catNav a[href="/archive/"]').textContent(), '지난 호');
@@ -269,7 +275,7 @@ async function sweep(state, visit) {
       const size = page.locator('#discoveryBig');
       const headingSize = () => page.locator('main h1').evaluate((node) => parseFloat(getComputedStyle(node).fontSize));
       const normal = await headingSize();
-      await page.locator('#settingsBtn').click();
+      await openSettings(page);
       assert.equal(await page.getByRole('switch', { name: '어두운 화면', exact: true }).getAttribute('id'), 'discoveryTheme');
       assert.equal(await page.locator('html').getAttribute('data-color-mode'), 'light');
       assert.equal(await theme.getAttribute('aria-checked'), 'false');
@@ -282,7 +288,7 @@ async function sweep(state, visit) {
       await page.locator('#discoveryTheme:enabled').waitFor({ state: 'attached' });
       assert.equal(await theme.getAttribute('aria-checked'), 'true');
       assert.equal(await size.getAttribute('aria-checked'), 'true');
-      await page.locator('#settingsBtn').click();
+      await openSettings(page);
       await theme.click();
       assert.equal(await page.locator('html').getAttribute('data-color-mode'), 'light');
       assert.equal(await page.evaluate(() => localStorage.getItem('jogan-theme')), null);

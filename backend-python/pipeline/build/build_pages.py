@@ -4,15 +4,13 @@
 - 첫 화면(frontend-vanilla-js/index.html): 최신 호 요약을 본문에 미리 넣고 NewsArticle 구조화 데이터를 더한다.
 - 호별 페이지(frontend-vanilla-js/YYYY-MM-DD.html → 주소 /YYYY-MM-DD): 그 호의 제목·설명·대표 주소·요약을 넣는다.
 
-화면은 JavaScript가 JSON을 읽어 그리므로, 이 요약은 JavaScript를 실행하지 않는 검색 로봇과
-불러오기에 실패한 경우를 위한 것이다. 화면이 그려지면 지운다(index.html의 seoDigest).
+첫 화면과 호별 지면의 본문은 여기서 HTML로 굽는다(build_front.py). JavaScript를 실행하지 않는 검색·AI 수집기도 같은 내용을 읽는다.
 승인 전 초안(draft)은 만들지 않는다. 여러 번 돌려도 결과가 같다.
 """
 from __future__ import annotations
 
 import datetime as dt
 import json
-import datetime as dt
 import re
 import shutil
 import sys
@@ -25,6 +23,7 @@ import build_politics
 import build_discovery
 import build_it_extras
 import build_english
+import build_front
 import site_header
 import reader_panel
 
@@ -33,21 +32,11 @@ PUBLIC = ROOT / "frontend-vanilla-js"
 ISSUES = PUBLIC / "data" / "issues"
 SITE = "https://korea-jogan.com/"
 OG_IMAGE = "assets/images/og-share.jpg"
-OG_IMAGE_ALT = "대한민국 조간 korea-jogan · 태극 색 한반도 심벌과 IT 브리핑·이슈 추적·판례·입법"
-ICON_VERSION = "map-20261209"
-DIGEST = re.compile(r"<!-- kj:digest -->.*?<!-- /kj:digest -->", re.S)
+OG_IMAGE_ALT = "대한민국 조간 korea-jogan · 오늘의 뉴스와 그 근거를 한눈에"
+ICON_VERSION = "taegeuk-1"
 LDJSON = re.compile(r'<script type="application/ld\+json">\n(.*?)\n</script>', re.S)
 DISCOVERY = re.compile(r"<!-- kj:discovery -->.*?<!-- /kj:discovery -->", re.S)
-LEAD_H1 = re.compile(r'(<h1 id="leadH">).*?(</h1>)', re.S)
-# 요약에 넣을 목록 길이. 검색 로봇이 읽기에 충분하고 페이지가 지나치게 길지 않게
-NEWS_MAX = 12
-REGION_MAX = 17
 DESC_MAX = 150
-
-
-def month_day(value: str) -> str:
-    day = dt.date.fromisoformat(value)
-    return f"{day.month}월 {day.day}일"
 
 
 def clip(s: str, n: int = DESC_MAX) -> str:
@@ -81,7 +70,6 @@ BASE_KEYWORDS = [
     "오늘 우리나라 뉴스", "오늘 우리나라 요약", "오늘 한국 뉴스", "오늘 한국 뉴스 요약", "우리나라 뉴스 요약", "오늘 뉴스 정리",
     "오늘 무슨 일", "오늘의 이슈", "하루 뉴스 요약",
 ]
-LEAD_TODAY = re.compile(r'(<p class="issue-line" id="leadToday">).*?(</p>)', re.S)
 WEEKDAYS = "월화수목금토일"
 KEYWORD_MAX = 60
 THEME_KEYWORDS = 5
@@ -131,59 +119,6 @@ def sections(issue: dict) -> list[str]:
     return [name for name, value in has if value]
 
 
-def digest(issue: dict) -> str:
-    """JavaScript 없이도 읽히는 그 호의 요약 HTML."""
-    lead = issue.get("lead", {})
-    # 소제목 앞에 '10월 26일'을 붙여 날짜로 찾는 검색어와 맞춘다
-    _, m, d = (int(x) for x in issue["date"].split("-"))
-    md = f"{m}월 {d}일"
-    parts = [
-        '<section class="kj-wrap kj-digest" id="seoDigest" aria-label="이 호 요약">',
-        f'  <p class="kj-digest__date"><time datetime="{esc(issue["date"])}">{esc(long_date(issue["date"]))}</time> 대한민국 조간</p>',
-        f"  <h2>{esc(lead.get('headline') or issue.get('headline'))}</h2>",
-        f"  <p>{esc(lead.get('standfirst'))}</p>",
-    ]
-    facts = lead.get("facts", [])
-    if facts:
-        parts.append("  <ul>" + "".join(f"<li>{esc(f['t'])}: {esc(f['v'])}</li>" for f in facts) + "</ul>")
-    briefs = issue.get("briefs", [])
-    if briefs:
-        parts.append(f"  <h3>{esc(md)} 오늘 꼭 볼 숫자</h3>")
-        parts.append("  <ul>" + "".join(f"<li><b>{esc(b['k'])}</b> {esc(b['m'])}</li>" for b in briefs) + "</ul>")
-    nums = issue.get("nums", [])
-    if nums:
-        parts.append(f"  <h3>{esc(md)} 코스피·환율·기준금리 핵심 숫자</h3>")
-        parts.append("  <ul>" + "".join(f"<li>{esc(n['k'])} {esc(n['v'])} ({esc(n['d'])}) · {esc(n.get('ref'))}</li>" for n in nums) + "</ul>")
-    themes = issue.get("themes", [])
-    if themes:
-        parts.append(f"  <h3>{esc(md)} 언론 보도 비교</h3>")
-        rows = []
-        for t in themes:
-            summary = " ".join(t.get("summary", []))
-            qs = " / ".join(d["q"] for d in t.get("diffs", []))
-            rows.append(f"<li><b>{esc(t['title'])}</b> {esc(clip(summary, 200))}" + (f" 기준이 갈린 숫자: {esc(qs)}" if qs else "") + "</li>")
-        parts.append("  <ul>" + "".join(rows) + "</ul>")
-    news = (issue.get("national") or {}).get("items", [])
-    if news:
-        parts.append(f"  <h3>{esc(md)} 전국 주요 뉴스</h3>")
-        parts.append("  <ul>" + "".join(
-            f"<li>[{esc(n.get('cat'))}] {build_discovery.source_link(n['url'], n['title'], new_window=False)} · {esc(n.get('outlet'))} — {esc(n.get('summary'))}</li>"
-            for n in news[:NEWS_MAX]) + "</ul>")
-    regions = (issue.get("regions") or {}).get("items", [])
-    if regions:
-        parts.append(f"  <h3>{esc(md)} 17개 시도 지역 뉴스</h3>")
-        # 시도마다 첫 기사 하나씩
-        seen, rows = set(), []
-        for r in regions:
-            if r["region"] in seen:
-                continue
-            seen.add(r["region"])
-            rows.append(f"<li>{esc(r['region'])}: {build_discovery.source_link(r['url'], r['title'], new_window=False)} · {esc(r.get('outlet'))}</li>")
-        parts.append("  <ul>" + "".join(rows[:REGION_MAX]) + "</ul>")
-    parts.append("</section>")
-    return "<!-- kj:digest -->\n  " + "\n  ".join(parts) + "\n  <!-- /kj:digest -->"
-
-
 def article_ld(issue: dict, url: str, desc: str) -> dict:
     lead = issue.get("lead", {})
     return {
@@ -225,58 +160,19 @@ def with_article(page: str, issue: dict, url: str, desc: str) -> str:
     return page[: m.start()] + block + page[m.end():]
 
 
-def with_today_line(page: str, text: str) -> str:
-    """머리기사 위의 한 줄. 화면 스크립트가 같은 문구로 다시 채운다."""
-    if not LEAD_TODAY.search(page):
-        raise ValueError("index.html에서 오늘 요약 문구(p#leadToday)를 찾지 못함")
-    return LEAD_TODAY.sub(lambda m: m.group(1) + esc(text) + m.group(2), page, count=1)
-
-
-def with_lead_heading(page: str, issue: dict | None) -> str:
-    """머리기사 제목을 h1에 미리 넣는다. 화면 스크립트가 같은 제목으로 다시 채운다.
-
-    JavaScript를 실행하지 않는 검색 로봇에게도 페이지의 h1이 비어 있지 않게 한다.
-    """
-    if not LEAD_H1.search(page):
-        raise ValueError('index.html에서 머리기사 제목(h1#leadH)을 찾지 못함')
-    headline = ((issue or {}).get("lead") or {}).get("headline") or (issue or {}).get("headline") or ""
-    return LEAD_H1.sub(lambda m: m.group(1) + esc(headline) + m.group(2), page, count=1)
-
-
 def it_items(issue: dict) -> list:
     return (issue.get("it") or {}).get("items") or [
         item for item in (issue.get("national") or {}).get("items", []) if item.get("cat") == "과학·IT"
     ]
 
 
-def it_summary(issue: dict) -> str:
-    items = it_items(issue)
-    if not items:
-        return '<p class="paper-width">이 호에는 IT 기사가 없습니다. <a href="#general">종합뉴스 읽기</a></p>'
-    # 기사별 고정 페이지가 있는 기사는 그 주소로 잇고, 원문은 옆에 따로 둔다
-    pages = {id(item): slug for _, item, slug in build_it_extras.it_rows([issue])}
-    rows = []
-    for item in items:
-        slug = pages.get(id(item))
-        if slug:
-            source = build_discovery.source_link(item["url"], "원문", new_window=False)
-            rows.append(f'<li><h3><a href="/it/{slug}/">{esc(item["title"])}</a></h3><small>{esc(item.get("cat"))} · {esc(item.get("outlet"))} · {source}</small><p>{esc(item.get("summary"))}</p></li>')
-            continue
-        link = build_discovery.source_link(item["url"], item["title"], new_window=False)
-        rows.append(f'<li><h3>{link}</h3><small>{esc(item.get("cat"))} · {esc(item.get("outlet"))}</small><p>{esc(item.get("summary"))}</p></li>')
-    return (f'<section class="paper-width it-summary" aria-label="IT 브리핑"><h2>IT 브리핑</h2>'
-            f'<p>{esc(issue["date"])}호 · 기사 {len(rows)}건</p><ol>{"".join(rows)}</ol></section>')
-
-
 def embed_data(page: str, issue: dict, index: dict) -> str:
-    page = re.sub(r'<!-- it-summary -->.*?<!-- /it-summary -->',
-                  lambda _: '<!-- it-summary -->' + it_summary(issue) + '<!-- /it-summary -->', page, count=1, flags=re.S)
     limits = issue.get("limits") or []
     rows = "".join(f"<li>{esc(text)}</li>" for text in limits)
     page = re.sub(r'(<ul id="limits">).*?(</ul>)', lambda m: m[1] + rows + m[2], page, count=1, flags=re.S)
     page = re.sub(r'(<span id="footLimitCount">).*?(</span>)', lambda m: m[1] + f"{len(limits)}건" + m[2], page, count=1)
-    page = re.sub(r'(<p class="kms-footer__copy" id="footEdition">).*?(</p>)',
-                  lambda m: m[1] + "대한민국 조간 · " + esc(long_date(issue["date"])) + "호" + m[2], page, count=1)
+    page = re.sub(r'(<span id="footEdition">).*?(</span>)',
+                  lambda m: m[1] + esc(long_date(issue["date"])) + "호" + m[2], page, count=1)
     for element_id, data in (("issue-data", issue), ("issue-index", index)):
         body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
         pattern = re.compile(r'(<script type="application/json" id="' + element_id + r'">).*?(</script>)', re.S)
@@ -284,17 +180,17 @@ def embed_data(page: str, issue: dict, index: dict) -> str:
     return page
 
 
-def with_trackers(page: str, trackers: dict) -> str:
-    """첫 화면·호별 지면 오른쪽 '이슈 추적' 카드를 추적 기록으로 채운다. 스크립트 없이도 읽힌다."""
-    _count, rows = build_discovery.tracker_sidebar(trackers)
-    return re.sub(r'(<ul class="themes[^"]*" id="themes">).*?(</ul>)', lambda m: m[1] + rows + m[2], page, count=1, flags=re.S)
+def front_options(issues: list[dict], issue: dict, trackers: dict) -> dict:
+    """본문 생성에 쓰는 호 밖의 자료. 지난 호는 그 호보다 앞선 세 호다."""
+    position = next(i for i, x in enumerate(issues) if x["date"] == issue["date"])
+    return {"trackers": trackers, "images": build_front.load_images(PUBLIC, issue["date"]), "calendar": build_front.load_calendar(PUBLIC),
+            "past": issues[position + 1:position + 4], "latest": position == 0}
 
 
-def home_page(template: str, issue: dict, index: dict) -> str:
+def home_page(template: str, issue: dict, index: dict, options: dict | None = None) -> str:
     lead = issue.get("lead") or {}
     desc = clip(lead.get("standfirst") or lead.get("headline") or issue.get("headline"))
-    page = with_today_line(template, f"오늘의 한국 뉴스 요약 · {month_day(issue['date'])}")
-    page = with_lead_heading(DIGEST.sub(lambda _: digest(issue), page, count=1), issue)
+    page = build_front.apply(template, issue, **(options or {}))
     merged = list(dict.fromkeys(BASE_KEYWORDS + keywords(issue)))[:KEYWORD_MAX]
     page = set_attr(page, r'(<meta name="keywords" content=")[^"]*(">)', ", ".join(merged))
     page = with_discovery_links(page, issue, index)
@@ -314,7 +210,7 @@ def edition_heading(issue: dict) -> tuple[str, str]:
     return f"{headline} | {long_date(date)} 대한민국 조간", clip(f"{long_date(date)} 대한민국 조간. " + (issue.get("lead") or {}).get("standfirst", ""))
 
 
-def issue_page(template: str, issue: dict, index: dict) -> str:
+def issue_page(template: str, issue: dict, index: dict, options: dict | None = None) -> str:
     date = issue["date"]
     url = SITE + date
     title, desc = edition_heading(issue)
@@ -334,8 +230,7 @@ def issue_page(template: str, issue: dict, index: dict) -> str:
     if date in index["issues"][:build_it_extras.MARKDOWN_ISSUES]:
         extra += f'<link rel="alternate" type="text/markdown" href="{esc(url)}.md">\n'
     page = page.replace('<link rel="canonical"', extra + '<link rel="canonical"', 1)
-    page = with_today_line(page, f"{month_day(date)} 한국 뉴스 요약")
-    page = with_lead_heading(DIGEST.sub(lambda _: digest(issue), page, count=1), issue)
+    page = build_front.apply(page, issue, **(options or {}))
     page = with_discovery_links(page, issue, index)
     page = with_reader_tools(page)
     return secure_page(embed_data(with_article(page, issue, url, desc), issue, index))
@@ -480,6 +375,8 @@ def discovery_page(template: str, item: dict) -> str:
 <link rel="stylesheet" href="/src/styles/magazine.css">
 <link rel="stylesheet" href="/src/styles/site.css">
 <link rel="stylesheet" href="/src/styles/topics.css">
+<link rel="stylesheet" href="/src/styles/serif.css">
+<link rel="stylesheet" href="/src/styles/shell.css">
 <script type="application/ld+json">
 {data}
 </script>
@@ -538,11 +435,10 @@ def build() -> list[Path]:
     home = PUBLIC / "index.html"
     # 이미 한 번 돌린 index.html이어도 요약·기사 정보만 바뀌므로 그대로 틀로 쓴다
     template = home.read_text(encoding="utf-8")
-    template = build_english.strip_alternates(site_header.apply(template, edition=True))
+    template = build_english.strip_alternates(site_header.apply(build_front.FONT_RULE.sub("", template), "today", edition=True))
     issues = published()
     trackers_file = PUBLIC / "data" / "trackers.json"
     trackers = json.loads(trackers_file.read_text(encoding="utf-8")) if trackers_file.exists() else {"items": []}
-    template = with_trackers(template, trackers)
     questions = build_politics.load(PUBLIC)
     extra = build_politics.pages(issues, trackers, questions)
     expected = {PUBLIC / item["path"] for item in extra}
@@ -558,11 +454,8 @@ def build() -> list[Path]:
     for law_page in (PUBLIC / "law").rglob("index.html"):
         law_page.write_text(secure_page(site_header.apply(law_page.read_text(encoding="utf-8"), "law", label="입법 캘린더" if law_page.parent.name == "calendar" else "판례·입법"), "law"), encoding="utf-8")
     if not issues:
-        template = DIGEST.sub("<!-- kj:digest -->\n<!-- /kj:digest -->", template, count=1)
+        template = build_front.MARK.sub('<!-- kj:front -->\n<h1 id="leadH"></h1>\n<!-- /kj:front -->', template, count=1)
         template = DISCOVERY.sub("<!-- kj:discovery -->\n<!-- /kj:discovery -->", template, count=1)
-        template = re.sub(r"<!-- it-summary -->.*?<!-- /it-summary -->", "<!-- it-summary --><!-- /it-summary -->", template, flags=re.S)
-        template = with_lead_heading(template, None)
-        template = with_today_line(template, "오늘의 한국 뉴스 요약")
         data = json.loads(LDJSON.search(template).group(1))
         data["@graph"] = [node for node in data["@graph"] if node.get("@type") != "NewsArticle"]
         template = LDJSON.sub(lambda _: '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=2).replace("<", "\\u003c") + '\n</script>', template, count=1)
@@ -576,17 +469,18 @@ def build() -> list[Path]:
     built = {}
     for issue in issues:
         out = PUBLIC / f"{issue['date']}.html"
-        page = issue_page(template, issue, index)
+        page = issue_page(template, issue, index, front_options(issues, issue, trackers))
         if issue["date"] in english:
             page = build_english.with_alternates(page, SITE + issue["date"], SITE + "en/" + issue["date"])
         built[issue["date"]] = page
         out.write_text(page, encoding="utf-8")
         written.append(out)
-    built["home"] = build_english.with_alternates(home_page(template, issues[0], index), SITE, SITE + "en/")
-    home.write_text(built["home"], encoding="utf-8")
+    built["home"] = build_english.with_alternates(home_page(template, issues[0], index, front_options(issues, issues[0], trackers)), SITE, SITE + "en/")
+    # 첫 화면 제목에 쓰는 글자만 담은 글꼴. 영어 지면은 라틴 조각만 쓰므로 영어 지면을 만든 뒤에 붙인다
+    home.write_text(build_front.page_font(built["home"], PUBLIC), encoding="utf-8")
     written.append(home)
     # 영어 지면(/en/)은 검색 도착 페이지 검사 대상이 아니어서 written에 넣지 않는다
-    build_english.write(PUBLIC, issues, index, built)
+    build_english.write(PUBLIC, issues, index, built, lambda issue: front_options(issues, issue, trackers))
     for item in extra:
         out = PUBLIC / item["path"]
         out.parent.mkdir(parents=True, exist_ok=True)

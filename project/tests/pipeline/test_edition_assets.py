@@ -26,14 +26,14 @@ class EditionAssetTest(unittest.TestCase):
             shutil.copytree(PUBLIC, root)
             home = root / "index.html"
             stamped = build_security.with_asset_versions(home.read_text(encoding="utf-8"))
-            self.assertIn("src/home/home.js?v=", stamped)
+            self.assertIn("src/home/front.js?v=", stamped)
             for page in [home, *root.glob("20??-??-??.html")]:
                 page.write_text(stamped, encoding="utf-8")
             package_editions(root)
             packed = home.read_text(encoding="utf-8")
             self.assertIn('href="/assets/edition-1.css?v=', packed)
             self.assertIn('src="/assets/edition-1.js?v=', packed)
-            self.assertNotIn('src="src/home/home.js', packed)
+            self.assertNotIn('src="src/home/front.js', packed)
 
     def test_shared_versions_preserve_order_media_and_module_boundary(self):
         with tempfile.TemporaryDirectory() as directory:

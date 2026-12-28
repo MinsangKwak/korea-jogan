@@ -42,9 +42,9 @@ class PagesTest(unittest.TestCase):
 
     def test_header_marks_current_section_and_keeps_edition_links_local(self):
         markup = build_pages.site_header.markup
-        self.assertIn('<a href="/topics/" aria-current="page">이슈 추적</a>', markup("topics"))
+        self.assertIn('<a href="/topics/" aria-current="page">이슈</a>', markup("topics"))
         # 언어 세그먼트의 현재 언어 표시는 지면 메뉴와 별개다
-        self.assertNotIn('aria-current', markup().split('class="kms-header__tools"')[0])
+        self.assertNotIn('aria-current', markup().split('<div class="hd-tools">')[0])
         edition = markup(edition=True)
         # 첫 화면·호별 지면은 같은 문서 안 지면으로 바로 내려간다
         self.assertIn('<a href="#it">IT 브리핑</a>', edition)
@@ -52,24 +52,28 @@ class PagesTest(unittest.TestCase):
         self.assertIn('id="themeToggle"', edition)
         self.assertIn('id="discoveryTheme"', markup("law"))
 
-    def test_header_and_it_summary_survive_static_publication(self):
+    def test_header_and_front_survive_static_publication(self):
         build_pages.build()
         paths = ["index.html", f"{DATE}.html", "topics/index.html", "regions/index.html",
                  "law/index.html", "law/calendar/index.html", "admin/index.html"]
         for path in paths:
             page = (build_pages.PUBLIC / path).read_text(encoding="utf-8")
-            header = re.search(r'<ul class="kms-nav" id="catNav">.*?</ul>', page, re.S)
+            header = re.search(r'<ul id="catNav">.*?</ul>', page, re.S)
             self.assertIsNotNone(header, path)
             self.assertEqual(page.count('<!-- site-header -->'), 1, path)
-            self.assertEqual(re.findall(r"<a [^>]+>([^<]+)</a>", header[0]),
-                             ["IT 브리핑", "종합뉴스", "지역", "이슈 추적", "판례·입법", "지난 호"])
-        story = {"url": "https://example.org/story", "title": "기술 & 정책", "summary": "공개 자료", "cat": "과학·IT"}
-        issue = {"date": DATE, "national": {"items": [story]}}
-        self.assertIn("기술 &amp; 정책", build_pages.it_summary(issue))
-        self.assertIn('href="#general"', build_pages.it_summary({"date": DATE}))
-        issue["it"] = {"items": [{**story, "title": "전용 IT 기사"}]}
-        self.assertIn("전용 IT 기사", build_pages.it_summary(issue))
-        self.assertNotIn("기술 &amp; 정책", build_pages.it_summary(issue))
+            self.assertEqual(re.findall(r"<a [^>]+>([^<]+)</a>", header[0]), ["오늘", "이슈", "자료실", "지난 호"])
+        home = (build_pages.PUBLIC / "index.html").read_text(encoding="utf-8")
+        for section in ("front", "numbers", "it", "general"):
+            self.assertEqual(home.count(f'id="{section}"'), 1, section)
+
+    def test_front_links_only_verified_sources(self):
+        story = {"url": "https://example.org/news?id=12&edition=4", "title": "기술 & 정책", "summary": "공개 자료.", "cat": "과학·IT"}
+        other = {"url": "주소 확인 중", "title": "확인 중인 기사", "summary": "요약.", "cat": "사회"}
+        page = build_pages.build_front.Front({"date": DATE, "national": {"items": [story, other]}}).html()
+        self.assertIn('href="https://example.org/news?id=12&amp;edition=4" data-n="0"', page)
+        self.assertIn("기술 &amp; 정책", page)
+        self.assertIn("확인 중인 기사", page)
+        self.assertNotIn('href="주소 확인 중"', page)
 
     def test_reader_tools_are_static_unique_and_keep_site_origin(self):
         build_pages.build()
@@ -115,7 +119,7 @@ class PagesTest(unittest.TestCase):
         issue["national"] = {"items": []}
         self.assertEqual(build_pages.edition_heading(issue)[0], "종합 머리기사 | 2026년 10월 19일 대한민국 조간")
 
-    def test_issue_page_has_own_head_and_digest(self):
+    def test_issue_page_has_own_head_and_front(self):
         build_pages.build()
         page = (self.tmp / "frontend-vanilla-js" / f"{DATE}.html").read_text(encoding="utf-8")
         url = build_pages.SITE + DATE
@@ -131,8 +135,8 @@ class PagesTest(unittest.TestCase):
         self.assertIn(f'<meta property="og:title" content="{title}">', page)
         self.assertIn(f'<meta name="twitter:title" content="{title}">', page)
         self.assertIn('<meta property="og:type" content="article">', page)
-        self.assertIn('<p class="issue-line" id="leadToday">10월 19일 한국 뉴스 요약</p>', page)
-        self.assertIn('id="seoDigest"', page)
+        self.assertIn(f'<p class="dateline"><time datetime="{DATE}">', page)
+        self.assertIn('<h1 id="leadH">', page)
         self.assertIn(build_pages.esc(self.issue["nums"][0]["k"]), page)
         article = [g for g in self.ld(page)["@graph"] if g["@type"] == "NewsArticle"]
         self.assertEqual(len(article), 1)
@@ -184,8 +188,8 @@ class PagesTest(unittest.TestCase):
                 self.assertEqual(len(articles), 1)
                 issue = json.loads((self.issues / f"{day}.json").read_text(encoding="utf-8"))
                 self.assertEqual(articles[0]["description"], build_pages.clip(issue["lead"]["standfirst"]))
-                self.assertIn(f'오늘의 한국 뉴스 요약 · {build_pages.month_day(day)}</p>', home)
-                self.assertEqual(home.count('id="seoDigest"'), 1)
+                self.assertIn(f'<p class="dateline"><time datetime="{day}">', home)
+                self.assertEqual(home.count("<!-- kj:front -->"), 1)
         build_pages.build()
         self.assertEqual(home_path.read_text(encoding="utf-8"), home)
 

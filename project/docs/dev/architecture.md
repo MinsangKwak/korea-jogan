@@ -25,7 +25,7 @@
 | 독자 화면 | [공통 UI·로딩](../../../frontend-vanilla-js/src/core/) · [지면 컴포넌트](../../../frontend-vanilla-js/src/components/) | 날짜·출처·테마 등 공통 동작을 섹션별 기사 렌더링과 분리 |
 | 법률 자료실 | [판례 검색·보관·비교](../../../frontend-vanilla-js/law/) · [입법 캘린더](../../../frontend-vanilla-js/law/calendar/) | 독자가 연 화면에 필요한 수록본을 읽어 브라우저에서 검색 |
 | 관리자 | [관리자 화면](../../../frontend-vanilla-js/admin/) · [운영 문서](ga4-admin.md) | 발행·법률 파일 상태 표시, Google 권한을 연결하면 GA4·검색 실적 조회 |
-| 기사 저장·조회 | [백엔드 API](article-api.md) · [첫 화면 찾기 창](../../../frontend-vanilla-js/src/home/home.js) | 발행일과 원문 보도일을 분리해 SQLite에 기록하고, 지면과 함께 배포한 JSON을 날짜별 검색에 사용 |
+| 기사 저장·조회 | [백엔드 API](article-api.md) · [첫 화면 찾기 창](../../../frontend-vanilla-js/src/home/front.js) | 발행일과 원문 보도일을 분리해 SQLite에 기록하고, 지면과 함께 배포한 JSON을 날짜별 검색에 사용 |
 | 수집 | [RSS·ECOS](../../../backend-python/pipeline/collect/) · [판례·입법](../../../backend-python/pipeline/law/) | RSS 중복 제거·피드별 실패 기록, ECOS 본문 오류 확인, 법률 수록본과 검수 목록 생성 |
 | 생성·발행 | [빌드](../../../backend-python/pipeline/build/) · [검사와 발행](../../../backend-python/pipeline/publish/) | 호별 HTML·IT 기사별 고정 페이지(`/it/`)·RSS·사이트맵 생성, 일일 데이터 선별, 배포 뒤 공개된 호와 소스 버전 대조 |
 | 추적 요청 | [Cloudflare Worker + D1](../../../backend-worker/) · [지면 단추](../../../frontend-vanilla-js/src/core/favorites.js) | 카카오 로그인으로 한 사람 한 표를 받고, 기준을 넘은 기사를 관리자 승인 대기 후보로 올림. 지면은 배포 때 `/tally`를 한 번 읽은 `favorites.json`만 씀 |
@@ -71,8 +71,8 @@
 | --- | --- | --- |
 | 구조 검사 | `validate.py` `check_structure()` | 필수값 누락과 형식을 한 곳에서 검사하고, 필드명 변경 시 전체 공개 자료의 호환성을 확인 |
 | 시험 | `project/tests/pipeline/test_scripts.py`(호별 JSON을 복제한 시험 자료) | 기준 호에 필드가 없으면 시험 자체가 깨짐 |
-| 브라우저 방어 | `home.js` `boot()` 오류 경계 | 받은 호의 날짜가 다르거나 렌더링 중 오류가 나면 날짜 줄에 실패 안내, 정적 요약 유지 |
-| 화면 | `home.js` `render()`(`lead`, `briefs`, `it`, `national`, `regions`, `nums`, `agenda`, `themes`, `notes`) | 한 `try/catch`라 예외가 나면 **전체** 실패 안내. 없는 필드는 빈 목록으로 다뤄 구역만 숨김 |
+| 화면 | `build_front.py`(`lead`, `it`, `national`, `regions`, `nums`, `agenda`, `themes`) | 발행 때 HTML을 만듭니다. 필드가 없으면 그 구역만 빠지고, 형식이 깨지면 빌드가 실패해 배포되지 않음 |
+| 화면 조작 | `front.js` `prepare()`·`openArticle()` | 기사 번호 순서(IT → 종합 → 지역)가 `build_front.py`와 다르면 다른 기사가 열림 |
 | 검색·RSS | `build_pages.py`(`lead`, `nums`, `themes[].diffs[].q`, `national.items[].cat`, `review`), `build_feed.py`(`lead`, `diffs.q`, `status`), `build_discovery.py`(`nums`, `review.scope`, `status`) | `/YYYY-MM-DD`, `feed.xml`, `/archive/`·`/topics/`·`/indicators/` |
 | 관리자 | `admin/app.js`(`index.latest`, `status`, `review.by/at/auto`) | 공개 상태 표시 |
 | 발행·검증 | `prepare_daily.py`(`index`, `status`, `trackers.updated/items`), `build_info.py`·`verify_publication.py`(`index.latest`, `status`, `date`) | 아침 발행 중단 또는 공개 확인 실패 |
@@ -93,26 +93,20 @@
 ## 브라우저의 로딩과 오류 경계
 
 1. **호 읽기.** 배포용 HTML에 포함한 `issue-data`와 `issue-index`를 먼저 읽습니다. 내장 데이터가 없으면 색인과 날짜별 JSON을 요청합니다. 저장소 색인에는 초안이 들어갈 수 있으므로 공개 호 목록은 생성 페이지를 기준으로 봅니다.
-2. **본문 표시.** [home.js](../../../frontend-vanilla-js/src/home/home.js)는 호 읽기와 첫 화면 렌더링을 하나의 `try/catch`에서 처리합니다. 둘 다 성공해야 정적 검색 요약을 지우고, 실패하면 요약을 남긴 채 날짜 줄에 새로 고침 안내를 띄웁니다.
-3. **사진 표시.** 본문을 준비한 뒤 `data/images.json`을 읽습니다. 목록이 없거나 날짜가 다르면 기본 무늬를 유지합니다.
+2. **본문 표시.** 본문은 [build_front.py](../../../backend-python/pipeline/build/build_front.py)가 HTML로 만들어 두므로 스크립트 없이도 읽힙니다. [front.js](../../../frontend-vanilla-js/src/home/front.js)는 거르기·펼치기·지역·기사 창·찾기만 맡습니다.
+3. **사진 표시.** 배포 때 `data/images.json`을 먼저 만들고 그 주소를 HTML에 넣습니다. 없으면 분야 삽화를 씁니다.
 
 | 자원 | 실패·지연 시 |
 | --- | --- |
-| 첫 로딩 화면 | `index.html` 인라인 CSS의 `.kj-boot`가 지면 렌더링과 글꼴 준비(최대 1.2초 더)까지 로고·진행 막대를 보여 줌. 스크립트가 멈춰도 4초 뒤 CSS로 걷히고, 스크립트를 끈 독자에게는 보이지 않음 |
-| 호 본문 | 요청 12초 제한, 요약 보존·오류 안내 |
-| 첫 화면 스크립트 | 20초 타이머가 지연 안내·정적 요약 표시 |
-| 원문 사진 | 목록이 없으면 무늬만, 사진이 열리지 않으면 그 사진만 지우고 무늬를 보임 |
+| 원문 사진 | 열리지 않으면 분야 삽화로 한 번 바꿈 |
 | 추적 데이터 | 상세 추적 영역은 숨김. 최신 호 HTML에 담긴 최근 변화 카드와 나머지 본문은 유지 |
 | 입법 캘린더 | 의안·공포 법률·관보 예고 중 읽은 자료는 표시하고, 읽지 못한 자료원을 안내. [자료원별 로딩](../../../frontend-vanilla-js/law/calendar/records.js) |
 | 정정 데이터 | 다시 확인 안내 |
-| 최신 숫자 | 숫자 띠 숨김 |
-| 지면 글꼴 | 같은 출처의 명조 부분 글꼴(Noto Serif KR 400·700, 한글 2,350자+라틴, 약 635KB)을 `swap`으로 불러오고, 오기 전과 그 밖의 글자는 기기 고딕(Pretendard·Apple SD Gothic Neo·맑은 고딕), 한글 글리프가 없으면 같은 출처의 고딕 WOFF2 |
+| 지면 글꼴 | 첫 화면 제목 글자만 담은 명조 700 부분 글꼴을 먼저 받고 나머지는 조각 글꼴을 `swap`으로 받음. 본문은 기기 고딕 |
 | 지면 CSS·JS | 홈·날짜별 조간의 CSS와 실행 순서가 같은 스크립트를 배포 시 묶고, 내용 해시를 URL에 붙입니다. 새 코드와 기존 캐시를 구분하며 같은 파일은 다음 호에서도 재사용합니다. |
-| 경제 슬라이더 | 영역 800px 전 지연 로드, 실패·늦은 전환 시 전체 격자 유지 |
-| IT 데이터 카드 | `it-insights.json`·`it-glossary.json`을 본문 뒤에 한 번 읽고, 실패하면 화면에서 매체 분포만 계산해 표시 |
 | 오프라인 읽기 | [sw.js](../../../frontend-vanilla-js/sw.js)가 지면·호 JSON은 네트워크 우선, 해시를 붙인 `/assets/`만 보관본 우선. 최근 지면 6개·자원 60개까지만 보관하고 관리자·API는 거치지 않음. CSP `worker-src 'self'`는 독자 지면에만 |
 
-배치·테마·탐색 동작은 [디자인 가이드](../design/guide.md)에 정리했습니다. 동적으로 그리는 신문 본문의 문자열은 첫 화면 코드에서 `textContent`로 삽입합니다. [첫 화면 코드](../../../frontend-vanilla-js/src/home/home.js)
+배치·테마·탐색 동작은 [디자인 가이드](../design/guide.md)에 정리했습니다. 본문 문자열은 빌드에서 HTML 이스케이프하고, 기사 창은 `textContent`나 이스케이프를 거쳐 넣습니다. [첫 화면 코드](../../../frontend-vanilla-js/src/home/front.js)
 
 ## 공개 본문·최신 숫자·관리자·검색의 구분
 

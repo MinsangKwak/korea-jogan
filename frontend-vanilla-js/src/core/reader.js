@@ -14,57 +14,6 @@ function subscribe(form) {
   form.querySelector('#readerEmailStatus').textContent = '새 창에서 신청 결과를 확인해 주세요. 받은편지함의 확인 메일에서 링크를 누르면 구독이 완료됩니다.';
 }
 
-// 스크립트가 있을 때만 아이디 @ 메일 서비스 선택으로 바꾸고, 없으면 한 칸짜리 주소 입력을 그대로 쓴다
-// 실제로 보내는 값은 원래 칸(name="email") 하나라서 Buttondown 쪽 규칙은 그대로다
-function splitEmail(form) {
-  const whole = form.querySelector('#readerEmailInput');
-  const split = form.querySelector('#readerEmailSplit');
-  const local = form.querySelector('#readerEmailLocal');
-  const domain = form.querySelector('#readerEmailDomain');
-  const custom = form.querySelector('#readerEmailCustom');
-  if (!whole || !split || !local || !domain || !custom) return;
-  const syncCustom = () => {
-    custom.hidden = domain.value !== '';
-    custom.required = domain.value === '';
-  };
-  // 자동완성이 주소 전체를 넣으면 @ 뒤를 목록에서 고르거나 직접 입력으로 옮긴다
-  const spill = () => {
-    const at = local.value.indexOf('@');
-    if (at < 0) return;
-    const host = local.value.slice(at + 1).trim().toLowerCase();
-    local.value = local.value.slice(0, at);
-    const known = [...domain.options].some((option) => option.value && option.value === host);
-    domain.value = known ? host : '';
-    if (!known) custom.value = host;
-    syncCustom();
-  };
-  const compose = () => {
-    const host = (domain.value || custom.value).trim().replace(/^@/, '');
-    whole.value = local.value.trim() + '@' + host;
-  };
-  form.querySelector('#readerEmailWhole').hidden = true;
-  whole.required = false;
-  split.hidden = false;
-  local.required = true;
-  syncCustom();
-  local.addEventListener('input', () => { local.setCustomValidity(''); spill(); });
-  custom.addEventListener('input', () => local.setCustomValidity(''));
-  domain.addEventListener('change', () => {
-    local.setCustomValidity('');
-    syncCustom();
-    if (!custom.hidden) custom.focus();
-  });
-  // 브라우저 기본 검사 뒤에 합친 주소를 한 번 더 확인하고, 틀리면 새 창을 열지 않는다
-  form.addEventListener('submit', (event) => {
-    compose();
-    if (whole.checkValidity() && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(whole.value)) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    local.setCustomValidity('이메일 주소를 다시 확인해 주세요.');
-    local.reportValidity();
-  });
-}
-
 const panel = document.querySelector('[data-reader-tools]');
 if (panel) {
   const details = panel.querySelector('#readerSubscribe');
@@ -79,7 +28,6 @@ if (panel) {
   details.addEventListener('toggle', () => { if (details.open) note('subscribe_open'); });
   const emailForm = panel.querySelector('#readerEmail');
   if (emailForm) {
-    splitEmail(emailForm);
     emailForm.addEventListener('submit', () => subscribe(emailForm));
   }
   // 지면 스크립트가 나중에 그린 링크(IT 브리핑 끝 등)도 받도록 문서에서 한 번에 받는다

@@ -136,7 +136,7 @@
     box.className = 'kj-lang-bar';
     box.setAttribute('role', 'status');
     box.lang = 'en';
-    const header = document.querySelector('.kms-header-bar');
+    const header = document.querySelector('.hd-bar');
     (header ? header.after(box) : document.body.prepend(box));
     return box;
   }

@@ -106,10 +106,10 @@ const probe = `
           });
           await page.waitForFunction(() => !!window.allowedGoogleScript);
           const fallback = await page.evaluate(async () => {
-            const faces = await document.fonts.load('16px "Jogan Korean"', '대한민국');
+            const faces = await document.fonts.load('700 16px "Jogan Serif"', '대한민국');
             return faces.map((face) => face.status);
           });
-          assert.deepEqual(fallback, ['loaded'], '같은 출처 한글 글꼴을 읽을 수 없음');
+          assert.ok(fallback.length && fallback.every((status) => status === 'loaded'), '같은 출처 한글 글꼴을 읽을 수 없음');
           assert.deepEqual(fontRequests, [], '기사 첫 방문에 외부 글꼴을 요청함');
         }
         assert.equal(await page.locator('html').getAttribute('data-color-mode'), 'dark');

@@ -184,7 +184,7 @@
     if (event.target.closest('[data-fav-login]')) openLogin();
   }, true);
 
-  // 기사 창 안의 추적 요청 구역: home.js가 기사를 열 때 kj:article을 알린다
+  // 기사 창 안의 추적 요청 구역: front.js가 기사를 열 때 kj:article을 알린다
   let current = null;
   function meter(key) {
     if (!SHOW_COUNTS) return '';
@@ -314,15 +314,8 @@
     }
   }
 
-  // 이슈 추적 띠: 추적 카드마다 따라보기 별, 아래에 독자가 올린 후보 줄
+  // 이슈 추적 목록 아래에 독자가 올린 후보 줄을 둔다. 목록의 각 행은 링크 하나라 단추를 겹치지 않는다
   function decorateTrackers() {
-    for (const link of document.querySelectorAll('#themes > li > a[href^="/topics/"]')) {
-      const li = link.parentElement;
-      const id = (link.getAttribute('href').match(/^\/topics\/([a-z0-9-]+)\/?$/) || [])[1];
-      if (!id || li.querySelector('.kms-fav')) continue;
-      li.classList.add('kms-fav-host');
-      li.insertAdjacentHTML('beforeend', `<button type="button" class="kms-fav kms-fav--corner" data-fav-tracker="${esc(id)}"></button>`);
-    }
     const band = document.getElementById('issues');
     if (!band) return;
     const half = Math.ceil(state.threshold / 2);

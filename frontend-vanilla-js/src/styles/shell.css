@@ -1,0 +1,66 @@
+/* 모든 지면이 함께 쓰는 머리말과 구독 띠. 색은 여기 안에서만 정해 다른 지면의 토큰과 섞이지 않는다 */
+.hd-bar{--paper:#fafaf8;--ink:#202326;--sub:#55595c;--act:#303437;--rule:#232629;--hair:#dcddd8;--field:#fff;
+  --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif}
+:root[data-theme="dark"] .hd-bar{--paper:#232629;--ink:#fafaf8;--sub:#c3c5c6;--act:#e6e6e4;--rule:#e6e6e4;--hair:#45494c;--field:#1d2022}
+.hd-bar *,.signup *{box-sizing:border-box}
+.hd-bar .wrap,.hd.wrap{width:min(1200px,100% - 56px);margin-inline:auto}
+.hd-bar [hidden]{display:none!important}
+.hd-bar :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.hd-bar button{font:inherit;color:inherit;letter-spacing:inherit}
+.logo{display:block;width:250px;height:auto}
+.logo--dark,:root[data-theme="dark"] .logo--light{display:none}
+:root[data-theme="dark"] .logo--dark{display:block}
+.hd-bar{position:sticky;top:0;z-index:30;background:var(--paper);border-top:6px solid var(--act);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:24px;letter-spacing:normal}
+.hd-bar .hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:80px;border-bottom:2px solid var(--rule);position:relative}
+.hd-brand{justify-self:start}
+.hd-nav ul,.hd-all ul{display:flex;gap:34px;margin:0;padding:0;list-style:none}
+.hd-bar a{color:inherit;text-decoration:none}
+.hd-nav a{display:block;padding:10px 0;font-weight:700;font-size:17px;line-height:28px}
+.hd-nav a[aria-current]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+.hd-tools{justify-self:end;display:flex;gap:8px}
+.hd-tool{min-width:44px;min-height:44px;font-size:16px!important;line-height:24px!important;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0 8px;font-weight:700;cursor:pointer}
+.hd-tool:disabled{opacity:.55}
+.hd-pop{position:absolute;right:0;top:calc(100% + 2px);z-index:40;background:var(--paper);border:1px solid var(--hair);border-radius:5px;box-shadow:0 14px 36px rgb(0 0 0/.16);padding:12px 18px;min-width:240px}
+.hd-all{display:none}
+.hd-all.is-open{display:block}
+.hd-all ul{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.hd-all a{display:block;padding:11px 0;font-weight:700;font-size:16px}
+.hd-bar .settings{left:auto;width:auto;display:grid;gap:2px}
+.hd-bar .kms-switch{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:44px;width:100%;background:none;border:0;padding:0;cursor:pointer;font-weight:600}
+.hd-bar .kms-switch__track{width:38px;height:22px;border-radius:99px;background:var(--hair);position:relative;flex:none}
+.hd-bar .kms-switch__thumb{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:var(--field)}
+.hd-bar .kms-switch[aria-checked="true"] .kms-switch__track{background:var(--act)}
+.hd-bar .kms-switch[aria-checked="true"] .kms-switch__thumb{transform:translateX(16px)}
+.hd-bar .kms-switch__en{font-weight:400;color:var(--sub)}
+.reader-tools .signup{display:flex;align-items:center;justify-content:space-between;gap:28px;background:#232629;color:#fff;padding:34px 44px;margin-bottom:28px}
+:root[data-theme="dark"] .reader-tools .signup{background:#141617}
+.signup h2{font-size:1.75rem}
+.signup p{color:#d9e2ee;font-size:1rem}
+.signup>div:last-child{width:44%}
+.signup form{display:flex;flex-wrap:wrap;gap:8px}
+.signup .reader-tools__whole{flex:1;min-width:220px}
+.signup .reader-tools__status{width:100%;font-size:.875rem}
+.signup label{position:absolute;left:-999px}
+.signup .reader-tools__whole{display:flex}
+.signup input[type="email"]{flex:1;min-width:0;min-height:48px;border:0;border-radius:5px;padding:0 16px;font:inherit;font-size:1rem}
+.signup button.btn{background:#fff;color:#232629;border-color:#fff}
+.signup h2{font-family:"Jogan Serif Page","Jogan Serif","Noto Serif KR",serif;font-weight:700;line-height:1.4;margin:0;color:#fff}
+.signup button.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid #fff;border-radius:5px;font-weight:700;cursor:pointer}
+@media (max-width:767px){
+  .hd-bar .wrap,.hd.wrap{width:calc(100% - 32px)}
+  .logo{width:178px}
+  .hd-bar .hd{grid-template-columns:1fr auto;height:62px}
+  .hd-nav,.hd-tool--set{display:none}
+  .hd-bar .hd-menu{display:inline-flex}
+  .hd-all{left:0;right:0}
+  .hd-all.is-open li.hd-set{display:block}
+  .reader-tools .signup{display:block;padding:22px}
+  .signup h2{font-size:1.4375rem}
+  .signup>div:last-child{width:100%;margin-top:16px}
+  .signup .reader-tools__whole{display:block}
+  .signup input[type="email"]{width:100%}
+  .signup button.btn{width:100%}
+  .signup .reader-tools__whole{flex-basis:100%}
+}
+@media (min-width:768px){.hd-bar .hd-menu{display:inline-flex}}
+@media print{.hd-bar,.signup{display:none!important}}
