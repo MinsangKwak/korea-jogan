@@ -106,16 +106,19 @@ button, input, select {color: inherit;}
 
 
 /* 2026-12-28 A안: 검색을 먼저 두고 먹색 선과 활자로 위계를 만든다 */
-.press-nav.law-tabs {gap: 4px 26px; margin-top: 24px; padding: 0 18px; border: 0; border-radius: 5px; background: var(--well); flex-wrap: nowrap; overflow-x: auto; white-space: nowrap;}
-.press-nav.law-tabs a {min-height: 48px; border-bottom: 0; font-size: 1rem; font-weight: 700; color: var(--ink);}
-.press-nav.law-tabs a[aria-current="page"] {text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px;}
+.press-nav.law-tabs {display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 8px; border: 0; border-bottom: 1px solid var(--hair);}
+.press-nav.law-tabs a {justify-content: center; min-height: 52px; border-bottom: 3px solid transparent; font-size: 1rem; font-weight: 700; color: var(--ink); text-align: center;}
+.press-nav.law-tabs a[aria-current="page"] {border-bottom-color: var(--act); color: var(--act);}
 .law-head, .cal-intro {padding: 28px 0 8px;}
 .law-head__lead {color: var(--sub);}
-.law-facts {display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 10px 0 0;}
+.law-facts {display: flex; flex-wrap: wrap; gap: 4px 24px; margin: 14px 0 0; padding: 14px 18px; border-radius: 5px; background: var(--well);}
 .law-facts > div {display: flex; gap: 6px; align-items: baseline;}
 .law-facts dt {font-weight: 700;}
 .law-facts dd {margin: 0;}
-.desk-search {border: 0; background: none; padding: 0;}
+.desk-search {border: 0; border-radius: 5px; background: var(--well); padding: 18px 20px;}
+/* 긴 사건명은 여러 줄로 읽고 보관 단추는 줄을 바꾸지 않는다 */
+.desk-record-header > :first-child {flex: 1; min-width: 0;}
+.desk-record-header button {flex: none; white-space: nowrap;}
 .desk-input {gap: 8px;}
 .desk-input input {border: 2px solid var(--rule); border-radius: 5px; background: var(--field);}
 .desk-input button, .cal-page .cal-primary {border-radius: 5px; background: var(--act); border: 1px solid var(--act); color: var(--on-act); font-weight: 700;}
@@ -136,7 +139,7 @@ button, input, select {color: inherit;}
 .cal-spread > * {border-top: 2px solid var(--rule);}
 .cal-records > li > a {font-family: var(--sans);}
 @media (max-width: 47.99rem) {
-  .press-nav.law-tabs {gap: 0 18px; padding: 0 12px;}
+  .press-nav.law-tabs {grid-template-columns: 1fr 1fr;}
   .cal-page .cal-intro h1 {font-size: 1.6875rem;}
 }
 /* 목록을 스크립트가 채우는 동안 꼬리말이 밀리지 않게 자리를 잡아 둔다 */
