@@ -504,7 +504,18 @@
   "구독 신청": "Subscribe",
   "개인정보 처리방침": "Privacy",
   "이 호에서 확인하지 못한 항목": "Not verified in this issue",
-  "자동 발행": "Auto-published"
+  "자동 발행": "Auto-published",
+  "검색어 또는 사건번호": "Keyword or case number",
+  "지난 호 찾기": "Find past editions",
+  "날짜와 머리기사 제목만 먼저 봅니다. 달을 고르거나 날짜를 눌러 그날의 조간을 여세요.": "Browse dates and lead headlines. Pick a month or a date to open that edition.",
+  "요약 펼치기": "Show summary",
+  "배경과 경과 요약": "Background and history",
+  "최근 변경": "Latest change",
+  "정치 뉴스 길잡이": "Guide to politics news",
+  "이 조간은 어떻게 만드나요?": "How is this paper made?",
+  "← 이전": "← Previous",
+  "다음 →": "Next →",
+  "생활 속 표현이나 사건번호로 찾고, 판시사항과 공식 원문을 함께 확인하세요.": "Search by everyday wording or case number, then check the holdings and official text."
  },
  "patterns": [
   [
@@ -647,17 +658,5 @@
    "^· (.+)$",
    "· $1"
   ]
- ],
-  "검색어 또는 사건번호": "Keyword or case number",
-  "판례 검색": "Case search",
-  "지난 호 찾기": "Find past editions",
-  "날짜와 머리기사 제목만 먼저 봅니다. 달을 고르거나 날짜를 눌러 그날의 조간을 여세요.": "Browse dates and lead headlines. Pick a month or a date to open that edition.",
-  "요약 펼치기": "Show summary",
-  "배경과 경과 요약": "Background and history",
-  "최근 변경": "Latest change",
-  "정치 뉴스 길잡이": "Guide to politics news",
-  "이 조간은 어떻게 만드나요?": "How is this paper made?",
-  "← 이전": "← Previous",
-  "다음 →": "Next →",
-  "생활 속 표현이나 사건번호로 찾고, 판시사항과 공식 원문을 함께 확인하세요.": "Search by everyday wording or case number, then check the holdings and official text."
+ ]
 }
