@@ -32,6 +32,13 @@ PUBLIC = ROOT / "frontend-vanilla-js"
 ISSUES = PUBLIC / "data" / "issues"
 SITE = "https://korea-jogan.com/"
 OG_IMAGE = "assets/images/og-share.jpg"
+# 지면 묶음마다 다른 공유 그림. 값은 그림 설명
+SECTION_OG = {
+    "topics": "이슈 추적 · 사건의 시작부터 최근 기록까지", "compare": "보도 비교 · 같은 사건을 다룬 보도를 나란히",
+    "indicators": "경제 지표 · 숫자의 기준일과 출처를 확인하세요", "archive": "지난 호 · 날짜별로 다시 읽는 아침 신문",
+    "it": "IT 브리핑 · 기술의 변화와 원문을 함께 읽습니다", "regions": "지역 뉴스 · 전국 17개 시도의 주요 소식",
+    "politics": "정치 뉴스 길잡이 · 질문으로 살펴보는 정치와 정책",
+}
 OG_IMAGE_ALT = "대한민국 조간 korea-jogan · 오늘의 뉴스와 그 근거를 한눈에"
 ICON_VERSION = "taegeuk-1"
 LDJSON = re.compile(r'<script type="application/ld\+json">\n(.*?)\n</script>', re.S)
@@ -324,6 +331,8 @@ def discovery_page(template: str, item: dict) -> str:
     if item.get("questionId") == "reversal-and-remand":
         recall_assets = '<link rel="stylesheet" href="/src/components/question-recall/recall.css">\n<script src="/src/components/question-recall/recall.js" defer></script>'
     section = {"politics": "national", "regions": "national", "compare": "national"}.get(parent, parent)
+    share_image = SITE + (f"assets/images/og/{parent}.jpg" if parent in SECTION_OG else OG_IMAGE)
+    share_alt = SECTION_OG.get(parent, OG_IMAGE_ALT)
     page = f'''<!doctype html>
 <html lang="ko">
 <head>
@@ -345,16 +354,16 @@ def discovery_page(template: str, item: dict) -> str:
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{esc(url)}">
-<meta property="og:image" content="{SITE}{OG_IMAGE}">
+<meta property="og:image" content="{share_image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="{esc(OG_IMAGE_ALT)}">
+<meta property="og:image:alt" content="{esc(share_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{SITE}{OG_IMAGE}">
-<meta name="twitter:image:alt" content="{esc(OG_IMAGE_ALT)}">
+<meta name="twitter:image" content="{share_image}">
+<meta name="twitter:image:alt" content="{esc(share_alt)}">
 <link rel="icon" href="/assets/images/favicon.svg?v={ICON_VERSION}" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico?v={ICON_VERSION}" sizes="any">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v={ICON_VERSION}">

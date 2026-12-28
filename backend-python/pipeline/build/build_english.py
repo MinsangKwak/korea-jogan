@@ -39,6 +39,9 @@ RELATIVE = re.compile(r'\b(href|src)="(?!/|#|\?|[a-z][a-z0-9+.-]*:)([^"]+)"')
 TEXT_FIELDS = ("title", "summary")
 
 
+EN_IMAGE = "https://korea-jogan.com/assets/images/og/en.jpg"
+EN_IMAGE_ALT = "Korea Jogan · Daily news from Korea, with sources"
+
 def dictionary(public: Path = PUBLIC) -> tuple[dict, list]:
     data = json.loads((public / "src/core/i18n-en.json").read_text(encoding="utf-8"))
     return data["text"], [(re.compile(rx), to) for rx, to in data.get("patterns", [])]
@@ -260,6 +263,11 @@ def page(ko_page: str, issue: dict, en: dict | None, *, home: bool, dates: list[
         p = set_meta(p, r'(<meta name="' + re.escape(name) + r'" content=")[^"]*(">)', value)
     p = set_meta(p, r'(<meta name="keywords" content=")[^"]*(">)',
                  "Korea news, South Korea news in English, Korea IT news, Korean tech news, Korea morning briefing, Korea news today")
+    # 영어 지면은 영어 공유 그림을 쓴다
+    for pattern in (r'<meta property="og:image" content="', r'<meta name="twitter:image" content="'):
+        p = re.sub(f'({pattern})[^"]*(">)', lambda m: m[1] + EN_IMAGE + m[2], p, count=1)
+    for pattern in (r'<meta property="og:image:alt" content="', r'<meta name="twitter:image:alt" content="'):
+        p = re.sub(f'({pattern})[^"]*(">)', lambda m: m[1] + EN_IMAGE_ALT + m[2], p, count=1)
     for prop, value in (("og:title", title), ("og:description", desc), ("og:url", url), ("og:locale", "en_US"), ("og:site_name", BRAND)):
         p = set_meta(p, r'(<meta property="' + re.escape(prop) + r'" content=")[^"]*(">)', value)
     p = p.replace('<meta property="og:locale" content="en_US">', '<meta property="og:locale" content="en_US">\n<meta property="og:locale:alternate" content="ko_KR">', 1)
