@@ -1,9 +1,24 @@
 const start = "2025-01-01";
+// 만 건이 넘는 기록에서 같은 날짜가 반복되므로 판정 결과를 기억한다
+const checked = new Map();
+// 흔한 공식 주소는 정규식으로 끝내고, 그 밖의 모양만 URL로 다시 따진다
+const official = /^https:\/\/(?:[a-z0-9-]+\.)*(?:assembly|law|lawmaking)\.go\.kr\//;
 function isDate(value) {
     if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value))
         return false;
-    const date = new Date(value + "T00:00:00Z");
-    return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+    let valid = checked.get(value);
+    if (valid === undefined) {
+        const date = new Date(value + "T00:00:00Z");
+        valid = Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+        checked.set(value, valid);
+    }
+    return valid;
+}
+function isOfficial(url) {
+    if (official.test(url))
+        return true;
+    const link = new URL(url);
+    return link.protocol === "https:" && !link.username && !link.password && /(^|\.)(assembly\.go\.kr|law\.go\.kr|lawmaking\.go\.kr)$/.test(link.hostname);
 }
 export function parseSnapshot(raw, source) {
     if (!raw || typeof raw !== "object")
@@ -23,8 +38,7 @@ export function parseSnapshot(raw, source) {
         if (typeof title !== "string" || !title.trim() || typeof number !== "string" || !number.trim() || typeof url !== "string") {
             throw new Error("입법 기록의 필수 항목이 비었습니다.");
         }
-        const link = new URL(url);
-        if (link.protocol !== "https:" || link.username || link.password || !/(^|\.)(assembly\.go\.kr|law\.go\.kr|lawmaking\.go\.kr)$/.test(link.hostname)) {
+        if (!isOfficial(url)) {
             throw new Error("공식 원문 주소를 확인할 수 없습니다.");
         }
         const add = (kind, date) => {

@@ -10,6 +10,8 @@ ALL_PAGES = (
     ("library", (("/law/", "판례 검색"), ("/law/calendar/", "입법 캘린더"), ("/indicators/", "경제 지표"), ("/regions/", "시도별 뉴스"))),
     ("archive", (("/archive/", "지난 호"), ("/about/how/", "작동 원리"))),
 )
+# 편집국 전용 메뉴: 독자 지면 대신 업무 단위로 나눈다
+ADMIN = (("#publishTitle", "운영"), ("#glanceTitle", "독자 분석"), ("#campaignToolsTitle", "도구"), ("#authTitle", "연결 관리"))
 # 지면 종류 → 큰 메뉴에서 켤 자리
 CURRENT = {"it": "today", "national": "today", "topics": "issues", "compare": "issues", "politics": "issues",
            "law": "library", "indicators": "library", "regions": "library", "archive": "archive", "today": "today"}
@@ -46,18 +48,24 @@ def markup(section="", *, edition=False, label="", subscribe_here=False):
     current = CURRENT.get(section, "")
     links = "".join(f'<li><a href="{href}"{" aria-current=\"page\"" if key == current else ""}>{name}</a></li>' for key, href, name in PRIMARY)
     every = "".join(f'<li><a href="{href[1:] if edition and href.startswith("/#") else href}">{name}</a></li>' for _, pages in ALL_PAGES for href, name in pages)
+    admin = section == "admin"
+    if admin:
+        links = "".join(f'<li><a href="{href}">{name}</a></li>' for href, name in ADMIN)
+    if admin:
+        # 좁은 화면에서는 큰 메뉴가 숨으므로 ☰ 맨 위에도 둔다
+        every = "".join(f'<li><a href="{href}">{name}</a></li>' for href, name in ADMIN) + every
     # 기사 찾기는 오늘 호 기사를 가진 첫 화면·호별 지면에서만 창으로 연다
     search = ('<button class="hd-tool" id="searchBtn" type="button" aria-label="기사 찾기 (/)" aria-haspopup="dialog" disabled>찾기</button>'
               if edition else '<a class="hd-tool" href="/#search" aria-label="오늘 기사 찾기">찾기</a>')
     big = switch("big", "bigBtn" if edition else "discoveryBig", "글자 크게")
     theme = switch("theme", "themeToggle" if edition else "discoveryTheme", "어두운 화면")
     # 자료실 지면은 머리말 색으로 구분한다
-    bar = "hd-bar hd-bar--library" if current == "library" else "hd-bar"
+    bar = "hd-bar hd-bar--library" if current == "library" else "hd-bar hd-bar--admin" if admin else "hd-bar"
     return f'''<!-- site-header -->
 <div class="{bar}" id="top">
 <header class="hd wrap">
   <a class="hd-brand" href="/">{logo()}</a>
-  <nav class="hd-nav" aria-label="주요 지면"><ul id="catNav">{links}</ul></nav>
+  <nav class="hd-nav" aria-label="{"편집국 업무" if admin else "주요 지면"}"><ul id="catNav">{links}</ul></nav>
   <div class="hd-tools">
     {search}
     <button class="hd-tool hd-tool--set" id="settingsBtn" type="button" aria-expanded="false" aria-controls="settings">읽기 설정</button>

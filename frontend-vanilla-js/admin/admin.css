@@ -234,8 +234,23 @@ body:has(.admin-shell) { background: var(--color-bg); color: var(--color-text); 
 .fav-admin .kms-tag { white-space: nowrap; }
 
 /* 2026-12-28 A안: 독자 지면과 같은 먹색·선·활자. kit.css 부품은 그대로 두고 색 토큰만 바꾼다 */
-:root{--color-bg:#fafaf8;--color-surface:#fff;--color-sunken:#f4f4f1;--color-text:#202326;--color-text-muted:#55595c;--color-text-subtle:#55595c;--color-border:#dcddd8;--color-edge:#85857f;--color-brand:#303437;--color-brand-strong:#202326;--color-brand-text:#202326;--color-brand-subtle:#f4f4f1;--color-on-brand:#fff;--radius-control:5px;--radius-box:5px;--radius-panel:5px}
+:root{--fill-strength:100%;--color-bg:#fafaf8;--color-surface:#fff;--color-sunken:#f4f4f1;--color-text:#202326;--color-text-muted:#55595c;--color-text-subtle:#55595c;--color-border:#dcddd8;--color-edge:#85857f;--color-brand:#303437;--color-brand-strong:#202326;--color-brand-text:#202326;--color-brand-subtle:#f4f4f1;--color-on-brand:#fff;--radius-control:5px;--radius-box:5px;--radius-panel:5px}
 :root[data-theme="dark"]{--color-bg:#232629;--color-surface:#1d2022;--color-sunken:#2c3033;--color-text:#fafaf8;--color-text-muted:#c3c5c6;--color-text-subtle:#c3c5c6;--color-border:#45494c;--color-brand:#e6e6e4;--color-brand-strong:#fff;--color-brand-text:#fafaf8;--color-brand-subtle:#2c3033;--color-on-brand:#202326}
 body{background:var(--color-bg);color:var(--color-text)}
 .admin-title h1{font-family:"Jogan Serif","Noto Serif KR",serif;font-weight:700}
 .admin-main{padding-top:24px}
+
+/* 통합 유입 표의 채널 단추 */
+.admin-pick { min-height: var(--tap); padding: 0; border: 0; background: none; color: var(--color-brand-text); font: inherit; font-weight: 700; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.admin-pick[aria-pressed="true"] { text-decoration-thickness: 3px; }
+.admin-sub { margin: var(--space-6) 0 var(--space-1); font-size: var(--text-base); }
+/* 추적 후보 검토 탭 */
+.fav-admin { display: block; }
+.fav-tabs { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); }
+.fav-tabs [role="tab"] { min-height: var(--tap); padding: 0 var(--space-4); border: 0; border-bottom: 3px solid transparent; background: none; color: var(--color-text-muted); font: inherit; font-weight: 700; cursor: pointer; }
+.fav-tabs [aria-selected="true"] { border-bottom-color: var(--color-brand-text); color: var(--color-text); }
+.fav-admin__confirm { flex: 1 1 100%; max-width: 22rem; margin: 0; font-size: var(--text-sm); }
+.fav-admin .kms-table td:first-child { min-width: 9rem; }
+.fav-admin__acts:has(.fav-admin__confirm) { width: 15rem; }
+.fav-admin__pending { display: inline-block; max-width: 11rem; white-space: normal; }
+.fav-admin__confirm { white-space: normal; overflow-wrap: anywhere; }

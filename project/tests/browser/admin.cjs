@@ -40,9 +40,9 @@ function fake(item, state) {
   };
   if (dimension === 'date') return { rows: state.trendRows || ['20261019', '20261020', '20261021'].map((date, index) => row([index + 2, index * 3], date)) };
   if (dimension === 'dateHour') return { rows: state.trendRows || ['2026110600', '2026110608', '2026110614'].map((date, index) => row([index * 2, index * 3], date)) };
-  if (dimension === 'sessionSourceMedium') return { ...report([7, 5, 210], 'naver_cafe / referral'), metadata: { subjectToThresholding: !!state.threshold } };
+  if (dimension === 'sessionSourceMedium') return { ...report([7, 5, 210], ['naver_cafe / referral', 'Referral']), metadata: { subjectToThresholding: !!state.threshold } };
   if (dimension === 'sessionCampaignName') return report([4, 3, 180], ['202611_readership', 'threads / social']);
-  if (dimension === 'landingPage') return report([3, 2, 0], '/topics/muan-airport/');
+  if (dimension === 'landingPage') return report([3, 2, 0], ['/topics/muan-airport/', 'Organic Search']);
   if (dimension === 'newVsReturning') return { rows: [row([5, 4, 100], 'new'), row([2, 1, 80], 'returning')] };
   if (dimension === 'eventName' && item.metrics[0].name === 'eventCount') return {
     rows: [row([3, 2], 'reader_feed_copy'), row([4, 3], 'reader_law_edition_view'), row([1, 1], 'reader_law_edition_entry'),
@@ -55,7 +55,7 @@ function fake(item, state) {
     metadata: { subjectToThresholding: !!state.threshold },
   };
   if (dimension === 'pagePath') return report([22, 10, 1200], '<img src=x onerror=alert(1)> 조간');
-  if (dimension === 'sessionDefaultChannelGroup') return report([10], 'Organic Search');
+  if (dimension === 'sessionDefaultChannelGroup') return { rows: [row([10, 300], 'Organic Search'), row([7, 210], 'Referral')] };
   if (dimension === 'region') return report([5], 'Busan');
   if (dimension === 'deviceCategory') return report([4], 'mobile');
   throw new Error('예상하지 못한 보고서: ' + dimension);
@@ -483,9 +483,9 @@ async function check(name, options, fn) {
   });
   await check('유입·캠페인·첫 페이지·재방문의 기간 일치와 실제 단위', { width: 320 }, async ({ page, requests }) => {
     await connect(page); await settled(page);
-    assert.match(await page.locator('#sources').innerText(), /naver_cafe \/ referral\s+7\s+5\s+30초/);
+    assert.match(await page.locator('#sources').innerText(), /naver_cafe \/ referral\s+7\s+30초/);
     assert.match(await page.locator('#campaigns').innerText(), /202611_readership · threads \/ social\s+4\s+3\s+45초/);
-    assert.match(await page.locator('#landings').innerText(), /\/topics\/muan-airport\/\s+3\s+2\s+0초/);
+    assert.match(await page.locator('#landings').innerText(), /\/topics\/muan-airport\/\s+3\s+0초/);
     assert.match(await page.locator('#returning').innerText(), /재방문\s+2\s+1\s+40초/);
     assert.equal(await page.locator('#pilotActions tbody tr').count(), 3);
     assert.match(await page.locator('#pilotActions tbody tr').first().innerText(), /4\s+2\s+0$/);
@@ -500,9 +500,18 @@ async function check(name, options, fn) {
     const acquisition = requests.map((item) => item.postDataJSON()).findLast((item) => item.requests[0].dimensions?.[0]?.name === 'sessionSourceMedium');
     assert.equal(acquisition.requests.length, 5);
     assert.ok(acquisition.requests.every((item) => item.dateRanges[0].startDate === '27daysAgo'));
-    assert.deepEqual(acquisition.requests.map((item) => item.limit), ['10', '10', '10', '5', '40']);
+    assert.deepEqual(acquisition.requests.map((item) => item.limit), ['100', '10', '100', '5', '40']);
     await page.locator('#disconnect').click();
     for (const id of ['sources', 'campaigns', 'landings', 'returning', 'readerActions', 'pilotActions', 'lawEntryActions', 'lawEditionRate']) assert.equal(await page.locator('#' + id).textContent(), '');
+  });
+  await check('채널을 고르면 소스·매체와 첫 지면이 그 채널로 좁혀진다', {}, async ({ page }) => {
+    await connect(page); await settled(page);
+    assert.match(await page.locator('#channels').innerText(), /검색\s+10\s+30초/);
+    await page.getByRole('button', { name: '검색', exact: true }).click();
+    assert.match(await page.locator('#landings').innerText(), /muan-airport/);
+    assert.match(await page.locator('#sources').innerText(), /집계된 데이터가 없습니다/);
+    await page.getByRole('button', { name: '검색', exact: true }).click();
+    assert.match(await page.locator('#sources').innerText(), /naver_cafe/);
   });
   await check('Google의 소규모 자료 생략과 빈 유입 보고서를 구분', { threshold: true }, async ({ page, state }) => {
     await connect(page); await settled(page);

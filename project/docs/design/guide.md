@@ -137,6 +137,8 @@ python3 backend-python/pipeline/build/build_tokens.py --check
 
 공유 미리보기와 제호·파비콘·앱 아이콘은 태극 색을 살린 한반도 심벌을 씁니다. 그림은 [og 빌드 스크립트](../../../project/tools/og/build.mjs)로 만듭니다. [공유 이미지](../../../frontend-vanilla-js/assets/images/og-share.jpg) · [제호 심벌](../../../frontend-vanilla-js/assets/images/jogan-symbol.svg)
 
+머리 막대는 독자 지면 메뉴 대신 운영·독자 분석·도구·연결 관리를 보이고, 좁은 화면에서는 ☰ 맨 위에 둡니다. 유입 표는 세션 기준(세션·세션당 참여)과 방문자 기준을 나눕니다. 추적 후보 처리는 누른 뒤 한 번 더 확인합니다.
+
 ## 관리자의 입력과 독자의 복사 동작
 
 관리자의 기간·주제·채널 선택에는 네이티브 `select`를 사용합니다. 입력 필드와 읽기 전용 결과는 `admin-field` 스타일을 공유합니다. 제출할 때 오류가 있으면 한국어 안내를 필드에 연결하고 첫 오류로 포커스를 옮깁니다. [관리자 스타일](../../../frontend-vanilla-js/admin/admin.css)

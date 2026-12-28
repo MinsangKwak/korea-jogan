@@ -6,6 +6,7 @@ const $ = (id) => document.getElementById(id);
 const STATUS = { pending: '모으는 중', reached: '승인 대기', approved: '새 추적 승인', merged: '추적에 합침', held: '보류' };
 let state = null;
 let trackers = [];
+let tab = 'wait';
 
 function text(tag, value, className) {
   const element = document.createElement(tag);
@@ -27,9 +28,16 @@ function day(seconds) {
   return `${date.getUTCMonth() + 1}월 ${date.getUTCDate()}일`;
 }
 
-async function decide(key, status, trackerId) {
+async function decide(key, status, trackerId, seen) {
   const fav = window.KJFavorites;
   try {
+    // 다른 관리자가 먼저 처리했으면 덮어쓰지 않고 새 상태를 보여 준다
+    const now = (await fav.api('GET', '/admin/state')).stories?.find((item) => item.key === key);
+    if (now && now.status !== seen) {
+      await load();
+      $('favMessage').textContent = '다른 곳에서 먼저 처리한 후보입니다. 지금 상태를 다시 불러왔습니다.';
+      return;
+    }
     await fav.api('POST', '/admin/candidates', { key, status, ...(trackerId ? { tracker_id: trackerId } : {}) });
     await load();
   } catch {
@@ -37,22 +45,67 @@ async function decide(key, status, trackerId) {
   }
 }
 
+// 누르면 바로 반영하지 않고 대상과 반영 시점을 한 번 더 보여 준다
+function ask(box, item, summary, status, trackerId) {
+  const before = [...box.childNodes];
+  const cancel = () => {
+    box.replaceChildren(...before);
+    box.querySelector('button')?.focus();
+  };
+  const confirm = button('확인', () => {
+    confirm.disabled = true;
+    decide(item.key, status, trackerId, item.status).finally(() => { confirm.disabled = false; });
+  }, false);
+  box.replaceChildren(text('p', `「${item.title || item.key}」 ${summary}`, 'fav-admin__confirm'), confirm, button('취소', cancel));
+  confirm.focus();
+}
+
 function actions(item) {
   const box = document.createElement('div');
   box.className = 'fav-admin__acts';
+  const later = '다음 초안에 반영한 뒤 06시 발행 절차를 거칩니다.';
   if (item.status !== 'pending') {
-    box.append(button('되돌리기', () => decide(item.key, 'pending')));
+    box.append(button('되돌리기', () => ask(box, item, '처리를 취소하고 대기로 돌립니다.', 'pending')));
     return box;
   }
-  box.append(button('새 추적으로', () => decide(item.key, 'approved'), false));
+  box.append(button('새 추적으로', () => ask(box, item, '새 추적 초안 후보로 표시합니다. ' + later, 'approved'), false));
   if (trackers.length) {
     const pick = document.createElement('select');
     pick.setAttribute('aria-label', '합칠 이슈 추적');
     for (const tracker of trackers) pick.append(new Option(tracker.shortTitle || tracker.title, tracker.id));
-    box.append(pick, button('기존 추적에 합치기', () => decide(item.key, 'merged', pick.value)));
+    box.append(pick, button('기존 추적에 합치기', () => ask(box, item, `기사를 '${pick.selectedOptions[0].textContent}' 추적에 붙일 후보로 표시합니다. ` + later, 'merged', pick.value)));
   }
-  box.append(button('보류', () => decide(item.key, 'held')));
+  box.append(button('보류', () => ask(box, item, '후보를 보류합니다. 지면은 바뀌지 않습니다.', 'held')));
   return box;
+}
+
+// 대기·처리 기록은 같은 표를 상태로 나눠 보여 준다
+function select(name) {
+  tab = name;
+  const panel = name === 'wait' || name === 'done' ? 'list' : name;
+  for (const node of document.querySelectorAll('.fav-tabs [role="tab"]')) {
+    const on = node.dataset.tab === name;
+    node.setAttribute('aria-selected', String(on));
+    node.tabIndex = on ? 0 : -1;
+  }
+  for (const id of ['list', 'rules', 'members']) $('favPanel-' + id).hidden = id !== panel;
+  $('favPanel-list').setAttribute('aria-labelledby', 'favTab-' + (name === 'done' ? 'done' : 'wait'));
+  if (state) render();
+}
+
+function bindTabs() {
+  const tabs = [...document.querySelectorAll('.fav-tabs [role="tab"]')];
+  tabs.forEach((node, index) => {
+    node.addEventListener('click', () => select(node.dataset.tab));
+    node.addEventListener('keydown', (event) => {
+      const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      event.preventDefault();
+      const next = tabs[(index + step + tabs.length) % tabs.length];
+      select(next.dataset.tab);
+      next.focus();
+    });
+  });
 }
 
 function render() {
@@ -61,14 +114,15 @@ function render() {
   $('favCap').value = state.daily_cap;
   const rows = $('favRows');
   rows.replaceChildren();
-  const list = state.stories || [];
-  const reached = list.filter((s) => s.status === 'pending' && s.count >= state.threshold).length;
+  const all = state.stories || [];
+  const list = all.filter((s) => (s.status === 'pending') === (tab !== 'done'));
+  const reached = all.filter((s) => s.status === 'pending' && s.count >= state.threshold).length;
   $('favReached').textContent = `${reached}건 도달`;
   // 승인할 후보가 있으면 왼쪽 목차에도 숫자를 붙인다
   $('favRail').textContent = reached ? `독자 후보 (${reached})` : '독자 후보';
   if (!list.length) {
     const tr = document.createElement('tr');
-    const td = text('td', '아직 표를 받은 기사가 없습니다.');
+    const td = text('td', tab === 'done' ? '처리한 후보가 없습니다.' : '대기 중인 후보가 없습니다.');
     td.colSpan = 5;
     tr.append(td);
     rows.append(tr);
@@ -94,9 +148,9 @@ function render() {
     status.append(text('span', STATUS[statusKey] + (item.tracker_id ? ` · ${item.tracker_id}` : ''), 'kms-tag' + (statusKey === 'reached' ? ' kms-tag--brand' : '')));
     const act = document.createElement('td');
     act.append(actions(item));
-    const votes = text('td', `${item.count}/${state.threshold}`);
+    const votes = text('td', `유효 ${item.count}/${state.threshold}표`);
     // 집계에서 빠진 표(가입 24시간 안·하루 상한 초과)가 있으면 따로 적는다
-    if (item.raw > item.count) votes.append(document.createElement('br'), text('small', `집계 전 ${item.raw - item.count}`, 'fav-admin__pending'));
+    if (item.raw > item.count) votes.append(document.createElement('br'), text('small', `제외 ${item.raw - item.count}표(가입 24시간 안·하루 상한 초과)`, 'fav-admin__pending'));
     tr.append(title, votes, text('td', day(item.first_at)), status, act);
     rows.append(tr);
   }
@@ -187,6 +241,7 @@ async function start() {
   }
   $('favState').textContent = '관리자';
   $('favAdmin').hidden = false;
+  bindTabs();
   try {
     const response = await fetch('/data/trackers.json', { cache: 'no-cache' });
     if (response.ok) trackers = ((await response.json()).items || []).filter((item) => /^[a-z0-9-]+$/.test(item.id || ''));

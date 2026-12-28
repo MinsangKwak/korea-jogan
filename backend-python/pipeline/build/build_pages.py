@@ -493,7 +493,7 @@ def build() -> list[Path]:
     build_it_extras.write(PUBLIC, issues)
     admin = PUBLIC / "admin" / "index.html"
     if admin.exists():
-        admin.write_text(secure_page(site_header.apply(admin.read_text(encoding="utf-8")), "admin"), encoding="utf-8")
+        admin.write_text(secure_page(site_header.apply(admin.read_text(encoding="utf-8"), "admin"), "admin"), encoding="utf-8")
     return written
 
 
