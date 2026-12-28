@@ -51,8 +51,10 @@ def markup(section="", *, edition=False, label="", subscribe_here=False):
               if edition else '<a class="hd-tool" href="/#search" aria-label="오늘 기사 찾기">찾기</a>')
     big = switch("big", "bigBtn" if edition else "discoveryBig", "글자 크게")
     theme = switch("theme", "themeToggle" if edition else "discoveryTheme", "어두운 화면")
+    # 자료실 지면은 머리말 색으로 구분한다
+    bar = "hd-bar hd-bar--library" if current == "library" else "hd-bar"
     return f'''<!-- site-header -->
-<div class="hd-bar" id="top">
+<div class="{bar}" id="top">
 <header class="hd wrap">
   <a class="hd-brand" href="/">{logo()}</a>
   <nav class="hd-nav" aria-label="주요 지면"><ul id="catNav">{links}</ul></nav>

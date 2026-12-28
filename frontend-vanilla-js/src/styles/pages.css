@@ -17,7 +17,9 @@ button,input{font:inherit;color:inherit}
 .skip{position:absolute;left:-999px}
 .skip:focus{left:8px;top:8px;z-index:50;background:var(--paper);padding:8px 12px}
 
-.discovery-main,.discovery-footer{width:min(960px,100% - 56px);margin-inline:auto}
+.discovery-main,.discovery-footer{width:min(1200px,100% - 56px);margin-inline:auto}
+/* 바깥 폭은 머리말과 맞추고, 긴 글은 읽기 좋은 줄 길이로 둔다 */
+.discovery-main p,.discovery-main section>ul:not([class]),.discovery-main section>ol:not([class]){max-width:56rem}
 .discovery-main{padding:32px 0 56px;min-height:60vh}
 .discovery-head{padding-bottom:18px}
 .discovery-kicker,.topic-head__eyebrow{font-size:.875rem;font-weight:700;color:var(--sub)}

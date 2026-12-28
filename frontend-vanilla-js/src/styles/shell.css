@@ -46,6 +46,15 @@
 .signup button.btn{background:#fff;color:#232629;border-color:#fff}
 .signup h2{font-family:"Jogan Serif Page","Jogan Serif","Noto Serif KR",serif;font-weight:700;line-height:1.4;margin:0;color:#fff}
 .signup button.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid #fff;border-radius:5px;font-weight:700;cursor:pointer}
+/* 자료실: 청색 머리말. 펼침 창은 본문 색을 그대로 쓴다 */
+.hd-bar--library{--paper:#1b3d5f;--ink:#fff;--sub:#d6e4f0;--act:#a9cdec;--rule:#7f9bb5}
+:root[data-theme="dark"] .hd-bar--library{--paper:#17324d;--ink:#fff;--sub:#d6e4f0;--act:#a9cdec;--rule:#6f8aa3}
+.hd-bar--library .hd-pop{--paper:#fafaf8;--ink:#202326;--sub:#55595c;--act:#204e74;--hair:#dcddd8;--field:#fff;color:var(--ink)}
+:root[data-theme="dark"] .hd-bar--library .hd-pop{--paper:#232629;--ink:#fafaf8;--sub:#c3c5c6;--act:#a9cdec;--hair:#45494c;--field:#1d2022}
+.hd-bar--library .logo--light{display:none}
+.hd-bar--library .logo--dark{display:block}
+:root:has(.hd-bar--library){--act:#204e74;--well:#eef3f9;--on-act:#fff}
+:root[data-theme="dark"]:has(.hd-bar--library){--act:#a9cdec;--well:#283440;--on-act:#14283b}
 @media (max-width:767px){
   .hd-bar .wrap,.hd.wrap{width:calc(100% - 32px)}
   .logo{width:178px}

@@ -453,6 +453,9 @@ def build() -> list[Path]:
     written = []
     for law_page in (PUBLIC / "law").rglob("index.html"):
         law_page.write_text(secure_page(site_header.apply(law_page.read_text(encoding="utf-8"), "law", label="입법 캘린더" if law_page.parent.name == "calendar" else "판례·입법"), "law"), encoding="utf-8")
+    missing = PUBLIC / "404.html"
+    if missing.exists():
+        missing.write_text(secure_page(site_header.apply(missing.read_text(encoding="utf-8"))), encoding="utf-8")
     if not issues:
         template = build_front.MARK.sub('<!-- kj:front -->\n<h1 id="leadH"></h1>\n<!-- /kj:front -->', template, count=1)
         template = DISCOVERY.sub("<!-- kj:discovery -->\n<!-- /kj:discovery -->", template, count=1)
