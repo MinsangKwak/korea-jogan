@@ -96,13 +96,14 @@ class Front:
             return f"{DAYS[day.weekday()]}, {MONTHS[day.month - 1]} {day.day}, {day.year}"
         return f"{day.year}년 {day.month}월 {day.day}일 {self.weekday(day)}"
 
-    def img(self, url: str, cat: str, width: int, height: int, eager: bool = False, art: str = "") -> str:
+    def img(self, url: str, cat: str, width: int, height: int, eager: bool = False, art: str = "", key: int | None = None) -> str:
         """원문 사진이 있으면 그 주소를, 없으면 분야 삽화를 둔다. 사진이 깨지면 front.js가 삽화로 한 번 바꾼다."""
         art = THUMB.format(art or art_of(cat))
         photo = self.images.get(url)
         load = ' fetchpriority="high"' if eager else ' loading="lazy"'
         source = (f'src="{esc(photo)}" data-fallback="{art}" referrerpolicy="no-referrer"' if photo else f'src="{art}"')
-        return f'<img class="pic{" pic--art" if not photo else ""}" alt="" width="{width}" height="{height}" decoding="async"{load} {source}>'
+        mark = "" if key is None else f' data-pic="{key}"'
+        return f'<img class="pic{" pic--art" if not photo else ""}"{mark} alt="" width="{width}" height="{height}" decoding="async"{load} {source}>'
 
     def open(self, n: int, text: str, cls: str = "open", url: str = "") -> str:
         # 원문 주소가 있으면 링크로 굽는다. 스크립트 없이도, 검색·AI 수집기도 원문에 닿고 front.js는 기사 창을 연다
@@ -113,6 +114,26 @@ class Front:
 
     def source(self, a: dict) -> str:
         return f'{esc(self.tr(a.get("outlet")))} · {esc(self.short(a.get("date")))}'
+
+    def request(self, a: dict) -> str:
+        """추적 요청 단추. 글자와 상태는 favorites.js가 칠하며, 원문 주소가 없으면 두지 않는다."""
+        url = safe_url(a.get("url"))
+        if not url:
+            return ""
+        return f'<button type="button" class="kms-fav kms-fav--text" data-fav-url="{esc(url)}" data-fav-title="{esc(a.get("title"))}"></button>'
+
+    def card(self, tag: str, n: int, a: dict, label: str, cls: str, attrs: str) -> str:
+        """사진·분야·제목·매체·추적 요청을 담는 기사 카드. 순번과 거르기에 상관없이 구조가 같다."""
+        return (f'<{tag} class="{cls}" {attrs}>{self.img(a.get("url"), a.get("cat"), 380, 200, key=n)}<div class="card-body">'
+                f'<b>{label}</b><h3 class="serif">{self.open(n, esc(a["title"]), url=a.get("url"))}</h3>'
+                f'<div class="card-foot"><small>{self.source(a)}</small>{self.request(a)}</div></div></{tag}>')
+
+    def cards(self, ident: str, items: list, more_label: str) -> str:
+        rows = [self.card("li", n, a, esc(self.tr(a.get("cat"))), "card more" if i >= 6 else "card", f'data-cat="{esc(a.get("cat"))}"')
+                for i, (n, a) in enumerate(items)]
+        more = (f'<button type="button" class="expand" data-expand="{ident}" aria-expanded="false">{more_label} <span aria-hidden="true">＋</span></button>'
+                if len(items) > 6 else "")
+        return f'<ul class="grid" id="{ident}">{"".join(rows)}</ul>{more}'
 
     def title(self, ident: str, text: str, href: str = "", more: str = "") -> str:
         link = f'<a href="{href}">{more} <span aria-hidden="true">→</span></a>' if href else ""
@@ -165,7 +186,7 @@ class Front:
                 f'<section class="lead{long}" id="front" aria-labelledby="leadH">'
                 f'<div class="lead-text"><p class="kicker">{self.L("오늘의 머리기사", "Top story")}</p>'
                 f'<h1 id="leadH">{esc(headline)}</h1><p class="stand">{esc(stand)}</p>{meta}<div class="actions">{actions}</div></div>'
-                f'<figure class="lead-pic">{self.img(lead.get("url") or "", kicker, 640, 360, eager=True, art="court" if "법" in kicker else "")}</figure>'
+                f'<figure class="lead-pic">{self.img(lead.get("url") or "", kicker, 640, 360, eager=True, art="court" if "법" in kicker else "", key=-1)}</figure>'
                 f'<aside class="picks" aria-labelledby="picksH"><h2 id="picksH">{self.L("주요 소식", "More to read")}</h2><ol id="briefs">{picked}</ol></aside></section>')
 
     def numbers(self) -> str:
@@ -189,34 +210,18 @@ class Front:
     def briefing(self) -> str:
         if not self.it:
             return ""
-        rows = []
-        for i, (n, a) in enumerate(self.it):
-            pic = self.img(a.get("url"), a.get("cat"), 118, 115) if i < 3 else ""
-            rows.append(f'<li class="row{" more" if i >= 6 else ""}" data-cat="{esc(a.get("cat"))}">{pic}<div><b>{esc(self.tr(a.get("cat")))}</b>'
-                        f'<h3>{self.open(n, esc(a["title"]), url=a.get("url"))}</h3><small>{self.source(a)}</small></div></li>')
         rest = len(self.it) - 6
-        more = (f'<button type="button" class="expand" data-expand="itCards" aria-expanded="false">{self.L(f"나머지 {rest}건 펼치기", f"Show {rest} more")} <span aria-hidden="true">＋</span></button>'
-                if rest > 0 else "")
         return (f'<section class="sec" id="it" aria-labelledby="itTitle">{self.title("itTitle", self.L("IT 브리핑", "IT briefing"), "/it/", self.L("최근 7개 호", "Last 7 issues"))}'
-                f'{self.tabs("itCards", self.it, self.L("IT 분야 거르기", "Filter IT topics"))}<ul class="grid" id="itCards">{"".join(rows)}</ul>{more}</section>')
+                f'{self.tabs("itCards", self.it, self.L("IT 분야 거르기", "Filter IT topics"))}'
+                f'{self.cards("itCards", self.it, self.L(f"나머지 {rest}건 펼치기", f"Show {rest} more"))}</section>')
 
     def general(self) -> str:
         if not self.national:
             return ""
-        rows = []
-        for i, (n, a) in enumerate(self.national):
-            cat = f'<b>{esc(self.tr(a.get("cat")))}</b>'
-            if i < 3:
-                rows.append(f'<li class="feature" data-cat="{esc(a.get("cat"))}">{self.img(a.get("url"), a.get("cat"), 380, 200)}{cat}'
-                            f'<h3 class="serif">{self.open(n, esc(a["title"]), url=a.get("url"))}</h3><p>{esc(sentences(a.get("summary"))[0].strip())}</p></li>')
-            else:
-                rows.append(f'<li class="line{" more" if i >= 7 else ""}" data-cat="{esc(a.get("cat"))}"><span class="num" aria-hidden="true">{i - 2:02d}</span>'
-                            f'<h3>{self.open(n, esc(a["title"]), url=a.get("url"))}</h3></li>')
         total = len(self.national)
-        more = (f'<button type="button" class="expand" data-expand="natCards" aria-expanded="false">{self.L(f"종합뉴스 {total}건 모두 보기", f"Show all {total} stories")} <span aria-hidden="true">＋</span></button>'
-                if total > 7 else "")
         return (f'<section class="sec" id="general" aria-labelledby="natTitle">{self.title("natTitle", self.L("종합뉴스", "General news"), "/compare/", self.L("보도 비교", "Coverage compared"))}'
-                f'{self.tabs("natCards", self.national, self.L("종합뉴스 분야 거르기", "Filter news topics"))}<ol class="news" id="natCards">{"".join(rows)}</ol>{more}</section>')
+                f'{self.tabs("natCards", self.national, self.L("종합뉴스 분야 거르기", "Filter news topics"))}'
+                f'{self.cards("natCards", self.national, self.L(f"종합뉴스 {total}건 모두 보기", f"Show all {total} stories"))}</section>')
 
     def issues(self) -> str:
         rows = []
@@ -243,15 +248,17 @@ class Front:
         for n, a in self.regions:
             name = a.get("region")
             shown = name in default and first[name] == n
-            rows.append(f'<li class="line" data-region="{esc(name)}"{" data-default" if shown else " hidden"}><span class="place">{esc(self.tr(name))}</span><h3>{self.open(n, esc(a["title"]), url=a.get("url"))}</h3></li>')
+            label = f'{esc(self.tr(name))} · {esc(self.tr(a.get("cat")))}' if a.get("cat") else esc(self.tr(name))
+            rows.append(self.card("li", n, a, label, "region-card", f'data-region="{esc(name)}"{" data-default" if shown else " hidden"}'))
         tabs = f'<button type="button" class="tab" aria-pressed="true" data-region="">{self.L("전국", "All")}</button>'
         tabs += "".join(f'<button type="button" class="tab" aria-pressed="false" data-region="{esc(n)}">{esc(self.tr(n))}</button>' for n in main)
         options = "".join(f'<option value="{esc(n)}">{esc(self.tr(n))}</option>' for n in names)
         label = self.L("지역 선택", "Choose region")
         return (f'<section class="sec" id="regions" aria-labelledby="regTitle">{self.title("regTitle", self.L("지역 소식", "Regions"), "/regions/", self.L("17개 시도", "17 regions"))}'
                 f'<div class="tabs" role="group" aria-label="{label}">{tabs}<select id="regSelect" aria-label="{label}"><option value="">{label}</option>{options}</select></div>'
-                f'<p class="reg-sum" id="regLead" hidden></p><ul id="regTrack">{"".join(rows)}</ul>'
-                f'<details class="reg-map" id="regMap"><summary>{self.L("지도에서 고르기", "Pick on the map")}</summary><div></div></details></section>')
+                f'<p class="reg-sum" id="regLead" hidden></p><div class="reg-cols">'
+                f'<details class="reg-map" id="regMap"><summary>{self.L("지도에서 고르기", "Pick on the map")}</summary><div></div></details>'
+                f'<ul id="regTrack">{"".join(rows)}</ul></div></section>')
 
     def compare(self) -> str:
         themes = [t for t in self.d.get("themes") or [] if t.get("id") and t.get("title")]
@@ -315,11 +322,11 @@ class Front:
 
     def html(self) -> str:
         return ("<!-- kj:front -->\n" + self.lead() + self.numbers() + self.briefing() + self.general() + self.issues()
-                + f'<div class="two">{self.region_block()}{self.compare()}</div><div class="two">{self.law()}{self.law_calendar()}</div>'
+                + f'{self.region_block()}{self.compare()}<div class="two">{self.law()}{self.law_calendar()}</div>'
                 + self.archive() + "\n<!-- /kj:front -->")
 
 
-SERIF_TEXT = re.compile(r'<(h1|h2)\b[^>]*>(.*?)</\1>|<h3 class="serif">(.*?)</h3>|<span class="place">(.*?)</span>', re.S)
+SERIF_TEXT = re.compile(r'<(h1|h2)\b[^>]*>(.*?)</\1>|<h3 class="serif">(.*?)</h3>', re.S)
 SERIF_SOURCE = "serif-ko-700.*.woff2"
 # 앞선 빌드가 첫 화면에 붙인 글꼴 선언. 다시 만들 때 틀에서 걷어 낸다
 FONT_RULE = re.compile(r'<link rel="preload" href="/assets/fonts/serif-page-[^"]+" as="font" type="font/woff2" crossorigin>\n<style>@font-face\{font-family:"Jogan Serif Page"[^\n]*</style>\n')

@@ -120,8 +120,10 @@
   // 지역: 전국은 시도 세 곳의 첫 기사, 시도를 고르면 그 시도 기사와 요약
   const regions = $('regions');
   if (regions) {
+    let region = '';
     const pick = (name) => {
       for (const li of $('regTrack').children) li.hidden = name ? li.dataset.region !== name : !li.hasAttribute('data-default');
+      region = name;
       for (const tab of regions.querySelectorAll('.tabs .tab')) tab.setAttribute('aria-pressed', String(tab.dataset.region === name));
       $('regSelect').value = name;
       for (const area of regions.querySelectorAll('.kmap__area')) area.classList.toggle('is-on', area.dataset.region === name);
@@ -132,17 +134,33 @@
     };
     regions.querySelector('.tabs').addEventListener('click', (event) => { const tab = event.target.closest('.tab'); if (tab) pick(tab.dataset.region); });
     $('regSelect').addEventListener('change', () => pick($('regSelect').value));
-    // 지도는 펼칠 때만 받는다
+    // 지도는 펼칠 때만 받는다. 넓은 화면은 구역이 가까워지면 바로 펼쳐 둔다
     const map = $('regMap');
+    const mark = () => { for (const area of map.querySelectorAll('.kmap__area')) area.classList.toggle('is-on', area.dataset.region === region); };
     map.addEventListener('toggle', async () => {
       const box = map.querySelector('div');
       if (!map.open || box.firstChild) return;
       box.innerHTML = await (await fetch('/assets/images/korea-map.svg')).text();
+      mark();
     });
     map.addEventListener('click', (event) => {
       const area = event.target.closest('.kmap__area');
-      if (area && [...$('regSelect').options].some((o) => o.value === area.dataset.region)) pick(area.dataset.region);
+      // 고른 지역을 다시 누르면 전국으로 돌아간다
+      if (area && [...$('regSelect').options].some((o) => o.value === area.dataset.region)) pick(area.dataset.region === region ? '' : area.dataset.region);
     });
+    const wide = matchMedia('(min-width: 1000px)');
+    const showMap = () => {
+      if (!wide.matches) return;
+      const watcher = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        watcher.disconnect();
+        map.open = true;
+      }, { rootMargin: '400px' });
+      watcher.observe(regions);
+    };
+    map.querySelector('summary').addEventListener('click', (event) => { if (wide.matches) event.preventDefault(); });
+    wide.addEventListener('change', showMap);
+    showMap();
   }
 
   // 창 열고 닫기
@@ -168,7 +186,8 @@
     if (!a) return;
     current = a;
     if (from) opener = from;
-    const shown = document.querySelector(`main .open[data-n="${n}"]`)?.closest('li, .lead')?.querySelector('.pic');
+    // 같은 기사 번호를 단 사진을 쓴다. 주요 소식처럼 사진 없는 링크에서 열어도 같은 사진이 나온다
+    const shown = document.querySelector(`main .pic[data-pic="${n}"]`);
     $('artArt').innerHTML = shown ? shown.outerHTML.replace(' loading="lazy"', '').replace(' fetchpriority="high"', '') : '';
     $('artCat').textContent = a.region ? `${tr(a.region)} · ${tr(a.cat)}` : tr(a.cat);
     $('artTitle').textContent = a.title;

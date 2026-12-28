@@ -87,6 +87,8 @@
     const what = tracker ? L('이 추적 따라보기', 'Follow this tracker') : L('이 기사 이슈 추적 요청', 'Request tracking for this story');
     button.setAttribute('aria-label', `${what}${SHOW_COUNTS ? ', ' + L(`${n}표`, `${n} votes`) : ''}${loggedIn() ? '' : L(' · 로그인 필요', ' · log-in required')}`);
     const text = tracker ? '' : on ? L('요청함', 'Requested') : L('추적 요청', 'Track');
+    // 목록 카드의 단추는 기사 수만큼 있어 글자만 넣고 깃발은 CSS로 그린다(요소 수 절약)
+    if (button.classList.contains('kms-fav--text')) { button.textContent = text; return; }
     button.innerHTML = '<span class="kms-fav__ring" aria-hidden="true"></span>' + FLAG + (text ? `<span class="kms-fav__txt">${text}</span>` : '') + (SHOW_COUNTS ? `<span>${n}</span>` : '');
   }
   const paintAll = (root = document) => Promise.all([...root.querySelectorAll('.kms-fav')].map(paint)).then(() => { paintAccount(); return paintPanel(); });
