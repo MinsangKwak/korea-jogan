@@ -364,19 +364,10 @@ def discovery_page(template: str, item: dict) -> str:
 {alternate}
 {verification}
 {theme}
-<link rel="stylesheet" href="/src/styles/korean-fallback.css">
-<link rel="stylesheet" href="/src/styles/tokens.css">
-<link rel="stylesheet" href="/src/styles/kj.css">
-<link rel="stylesheet" href="/src/styles/discovery.css">
-<link rel="stylesheet" href="/src/components/reader/reader.css">
-{recall_assets}
-<link rel="stylesheet" href="/src/styles/press.css">
-<link rel="stylesheet" href="/src/styles/paper.css">
-<link rel="stylesheet" href="/src/styles/magazine.css">
-<link rel="stylesheet" href="/src/styles/site.css">
-<link rel="stylesheet" href="/src/styles/topics.css">
+<link rel="stylesheet" href="/src/styles/pages.css">
 <link rel="stylesheet" href="/src/styles/serif.css">
 <link rel="stylesheet" href="/src/styles/shell.css">
+{recall_assets}
 <script type="application/ld+json">
 {data}
 </script>

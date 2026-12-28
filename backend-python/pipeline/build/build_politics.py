@@ -70,18 +70,15 @@ def question_link(row: dict) -> str:
 
 def hub(rows: list[dict]) -> dict:
     lead = "궁금한 질문을 고르면 한 줄 답과 근거 원문을 읽을 수 있습니다."
-    content = heading("오늘 정치 한 장", "정치 뉴스, 무엇이 궁금하세요?", lead)
-    for kind, label in KINDS.items():
-        group = [row for row in rows if row["kind"] == kind]
+    content = heading("오늘 정치 한 장", "정치 뉴스 길잡이", lead)
+    groups = [(kind, label, [row for row in rows if row["kind"] == kind]) for kind, label in KINDS.items()]
+    content += '<nav class="tabs" aria-label="질문 갈래">' + "".join(f'<a href="#kind-{kind}">{label}</a>' for kind, label, group in groups if group) + '</nav>'
+    for kind, label, group in groups:
         if not group:
             continue
-        content += f'<section aria-labelledby="kind-{kind}"><h2 id="kind-{kind}">{label}</h2><ul class="discovery-grid">'
-        for row in group:
-            content += (
-                f'<li class="discovery-card"><h3>{question_link(row)}</h3><p>{esc(row["answer"])}</p>'
-                f'<p class="discovery-meta">확인 {date_html(row["checkedAt"])}</p></li>'
-            )
-        content += '</ul></section>'
+        lines = "".join(discovery.row(label, f'<h3>{question_link(row)}</h3><p>{esc(row["answer"])}</p>'
+                                      f'<p class="row__meta">확인 {date_html(row["checkedAt"])}</p>') for row in group)
+        content += f'<section aria-labelledby="kind-{kind}"><h2 id="kind-{kind}">{label}</h2><ul class="rows">{lines}</ul></section>'
     return discovery.page("politics/index.html", "정치 뉴스 질문 모음 · 생활 정책과 시사용어", lead, content,
                           max(row["checkedAt"] for row in rows), "politics")
 

@@ -119,55 +119,41 @@ def lead_url(issue: dict) -> str:
     return own if own.startswith("https://") else ""
 
 
+def row(label: str, body: str, cls: str = "") -> str:
+    # A안 목록 한 줄: 왼쪽 막대 라벨, 오른쪽 제목과 작은 설명(pages.css .rows)
+    extra = f" {cls}" if cls else ""
+    return f'<li class="row{extra}"><p class="row__label">{label}</p><div class="row__body">{body}</div></li>'
+
+
+def day_label(value) -> str:
+    text = date_value(value)
+    if not text:
+        return date_html(value)
+    day = dt.date.fromisoformat(text)
+    return f'<time datetime="{text}">{day.month}.{day.day:02d} {"월화수목금토일"[day.weekday()]}</time>'
+
+
 def archive(issues: list[dict]) -> dict:
-    # 디자인 가이드: 최신 호는 사진+제목 머리, 그 아래 달별 구역(육각 머리)과 사진 카드, 달 이동 탭
     content = heading(
-        "지난 호", "날짜별 대한민국 조간",
-        "발행일별 머리기사와 당시의 숫자를 읽습니다. 최신 호와 과거 기록을 구분해 확인하세요.",
+        "지난 호", "지난 호 찾기",
+        "날짜와 머리기사 제목만 먼저 봅니다. 달을 고르거나 날짜를 눌러 그날의 조간을 여세요.",
         f'공개 호 {len(issues)}개 · 최신 호 {date_html(issues[0]["date"])}',
     )
-
-    def title_of(issue: dict) -> str:
-        lead = issue.get("lead") or {}
-        return lead.get("headline") or issue.get("headline") or issue["date"] + "호"
-
-    def stand_of(issue: dict) -> str:
-        return str((issue.get("lead") or {}).get("standfirst", "")).split("\n")[0]
-
-    def photo(issue: dict, cls: str) -> str:
-        url = lead_url(issue)
-        return photo_box([url] if url else [], issue["date"][5:].replace("-", "."), cls)
-
-    latest = issues[0]
-    kicker = (latest.get("lead") or {}).get("kicker")
-    content += ('<article class="topic-hero archive-hero">' + photo(latest, "topic-photo topic-hero__photo")
-                + '<div class="topic-hero__body"><ul class="kms-tags"><li class="kms-tag kms-tag--brand">최신 호</li>'
-                + f'<li class="kms-tag">{date_html(latest["date"])}</li>'
-                + (f'<li class="kms-tag">{esc(kicker)}</li>' if kicker else "") + '</ul>'
-                + f'<h2 class="archive-hero__title"><a href="/{latest["date"]}">{esc(title_of(latest))}</a></h2>'
-                + f'<p class="topic-hero__lead">{esc(stand_of(latest))}</p>'
-                + f'<p class="archive-hero__meta">{esc(review_text(latest))}</p></div></article>')
-
     months: dict[str, list[dict]] = {}
-    for issue in issues[1:]:
+    for issue in issues:
         months.setdefault(issue["date"][:7], []).append(issue)
-    if months:
-        tabs = "".join(f'<a href="#m{ym.replace("-", "")}">{int(ym[:4]) % 100}.{int(ym[5:])}월 <small>{len(rows)}</small></a>' for ym, rows in months.items())
-        content += '<div class="topic-records archive-records"><nav class="topic-tabs" data-dock aria-label="달별 이동"><div class="topic-tabs__list">' + tabs + '</div></nav>'
-        for ym, rows in months.items():
-            cards = []
-            for issue in rows:
-                cards.append(
-                    '<li class="topic-card archive-card">' + photo(issue, "topic-photo topic-card__photo")
-                    + '<div class="topic-card__body"><ul class="kms-tags"><li class="kms-tag">' + date_html(issue["date"]) + '</li></ul>'
-                    + f'<h3 class="topic-card__title"><a class="topic-card__link" href="/{issue["date"]}">{esc(title_of(issue))}</a></h3>'
-                    + f'<p class="topic-card__summary">{esc(stand_of(issue))}</p>'
-                    + f'<p class="topic-card__meta">{esc(review_text(issue))}</p></div></li>'
-                )
-            content += ('<section class="topic-section" aria-labelledby="m' + ym.replace("-", "") + '">'
-                        + section_head("m" + ym.replace("-", ""), ym[:4] + "년", f"{int(ym[5:])}월호", f"공개 호 {len(rows)}개")
-                        + '<ol class="topic-cards archive-cards">' + "".join(cards) + '</ol></section>')
-        content += '</div>'
+    tabs = "".join(f'<a href="#m{ym.replace("-", "")}">{int(ym[:4]) % 100}.{int(ym[5:])}월 <small>{len(rows)}</small></a>' for ym, rows in months.items())
+    content += '<nav class="tabs" aria-label="달별 이동">' + tabs + '</nav>'
+    for ym, rows in months.items():
+        anchor = "m" + ym.replace("-", "")
+        lines = []
+        for issue in rows:
+            title = (issue.get("lead") or {}).get("headline") or issue.get("headline") or issue["date"] + "호"
+            state = "최신 호 · " if issue is issues[0] else ""
+            lines.append(row(day_label(issue["date"]), f'<h3><a href="/{issue["date"]}">{esc(title)}</a></h3>'
+                             f'<p class="row__meta">{state}{esc(review_text(issue))}</p>'))
+        content += (f'<section class="month" aria-labelledby="{anchor}"><h2 id="{anchor}">{ym[:4]}년 {int(ym[5:])}월</h2>'
+                    '<ol class="rows">' + "".join(lines) + '</ol></section>')
     return page("archive/index.html", "지난 호 모아보기 · 날짜별 뉴스와 핵심 숫자", "대한민국 조간의 날짜별 머리기사와 경제 숫자, 언론 보도 비교를 당시 기록으로 읽습니다.", content, issues[0]["date"], "archive")
 
 
@@ -218,55 +204,23 @@ def tracker_progress(item: dict, updated: str) -> str:
             f'<p class="topic-progress__note">{esc(item.get("label") or "기록된 기간")} · {total}일 중 {passed}일 지남 · 남은 {left}일</p></div>')
 
 
-def photo_urls(item: dict, limit: int = 8) -> list[str]:
-    """사안 대표 사진 후보: 최근 관련 기사 원문 주소. 화면이 data/images.json에서 사진을 찾는다."""
-    links = sorted(tracker_links(item), key=lambda row: str(row.get("date", "")), reverse=True)
-    urls = [str(link.get("url") or "") for link in links]
-    return [url for url in urls if url.startswith("https://")][:limit]
-
-
-def photo_box(urls: list[str], seed: str, cls: str = "topic-photo") -> str:
-    """원문 대표 사진 칸. 사진이 없거나 못 불러오면 브랜드 무늬와 사안 이름이 남는다."""
-    data = f' data-photo="{esc(" ".join(urls))}"' if urls else ""
-    return f'<div class="{cls}"{data} aria-hidden="true"><span class="topic-photo__mark">{esc(seed)}</span></div>'
-
-
-def topic_card(item: dict, updated: str, compact: bool = False) -> str:
+def topic_row(item: dict, compact: bool = False) -> str:
     latest = latest_step(item)
-    steps, links = tracker_steps(item), tracker_links(item)
     name = item.get("shortTitle") or item["title"]
-    recent = ""
-    if latest and not compact:
-        recent = (f'<div class="topic-card__latest"><p class="topic-card__label">최근 기록 · {date_html(latest["d"])}</p>'
-                  f'<p>{esc(step_brief(latest))}</p></div>')
-    meta = f'진행 기록 {len(steps)}건 · 관련 기사 {len(links)}건'
+    meta = f'진행 기록 {len(tracker_steps(item))}건 · 관련 기사 {len(tracker_links(item))}건'
     if latest:
         meta = f'{date_html(latest["d"])} 갱신 · ' + meta
-    return (
-        '<li class="topic-card">'
-        + photo_box(photo_urls(item), name, "topic-photo topic-card__photo")
-        + '<div class="topic-card__body">'
-        f'<p class="kms-tag kms-tag--brand">{esc(item.get("status") or "추적 중")}</p>'
-        f'<h2 class="topic-card__title"><a class="topic-card__link" href="/topics/{item["id"]}/">{esc(name)}</a></h2>'
-        f'<p class="topic-card__summary">{esc(item["summary"])}</p>'
-        + ("" if compact else tracker_progress(item, updated)) + recent
-        + f'<p class="topic-card__meta">{meta}</p></div></li>'
-    )
+    brief = "" if compact or not latest else f'<p>{esc(step_brief(latest))}</p>'
+    return row(esc(item.get("status") or "추적 중"),
+               f'<h2><a href="/topics/{item["id"]}/">{esc(name)}</a></h2>{brief}<p class="row__meta">{meta}</p>')
 
 
 def topic_cards(items: list[dict], updated: str) -> dict:
     lead = "현재 상황과 다음 확인 과제를 먼저 읽고, 날짜별 진행 기록과 근거 기사를 함께 확인합니다."
-    content = heading("이슈 추적", "끝까지 확인할 이슈", lead, f'추적 사안 {len(items)}건 · 기록 갱신 {date_html(updated)}', TRACK_TIP)
-    cards = '<ul class="topic-cards topic-cards--two">' + "".join(topic_card(item, updated) for item in items) + "</ul>"
-    if len(items) >= 3:
-        # 3건 이상이면 한 화면 2장 스와이퍼. 넘기기 단추는 스크립트가 켤 때만 보인다
-        cards = ('<div class="topic-swiper" data-topic-swiper role="region" aria-roledescription="carousel" aria-label="추적 이슈 넘겨 보기">'
-                 '<div class="topic-swiper__bar" hidden><p class="topic-swiper__count" data-topic-count></p><div class="topic-swiper__nav">'
-                 '<button class="topic-swiper__play" type="button" data-topic-pause aria-pressed="false">자동 넘김 멈춤</button>'
-                 '<button class="kms-icon-btn topic-swiper__btn" type="button" data-topic-prev aria-label="이전 이슈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>'
-                 '<button class="kms-icon-btn topic-swiper__btn" type="button" data-topic-next aria-label="다음 이슈"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>'
-                 '</div></div>' + cards + '</div>')
-    content += cards
+    content = heading("이슈 추적", "이슈 추적", lead, f'추적 사안 {len(items)}건 · 최근 갱신순 · 기록 갱신 {date_html(updated)}', TRACK_TIP)
+    # 최근 기록이 있는 사안부터. 자동 순환 없이 한 줄에 현재 단계와 마지막 변경만 둔다
+    order = sorted(items, key=lambda item: str((latest_step(item) or {}).get("d", "")), reverse=True)
+    content += '<ul class="rows">' + "".join(topic_row(item) for item in order) + "</ul>"
     return page("topics/index.html", "이슈 추적 · 현재 상황과 확인 기록", lead, content, updated, "topics")
 
 
@@ -278,13 +232,12 @@ def topic(item: dict, updated: str, others: list[dict] | None = None) -> dict:
     content = (f'<nav class="topic-crumbs" aria-label="현재 위치"><ol><li><a href="/topics/">이슈 추적</a></li>'
                f'<li aria-current="page">{esc(name)}</li></ol></nav>')
     content += (
-        '<header class="topic-hero">'
-        + photo_box(photo_urls(item), name, "topic-photo topic-hero__photo")
-        + '<div class="topic-hero__body">'
-        f'<ul class="kms-tags"><li class="kms-tag kms-tag--brand">{esc(item.get("status") or "추적 중")}</li>'
-        f'<li class="kms-tag">기록 갱신 {date_html(updated)}</li></ul>'
+        '<header class="discovery-head">'
+        f'<p class="discovery-kicker">{esc(item.get("status") or "추적 중")} · 기록 갱신 {date_html(updated)}</p>'
         f'<h1>{esc(item["title"])}</h1>'
-        f'<p class="topic-hero__lead">{esc(item["summary"])}</p></div></header>'
+        + (f'<p class="discovery-lead"><strong>{date_html(latest["d"])} 최근 변경</strong> · {esc(step_brief(latest))}</p>' if latest else "")
+        + '</header>'
+        f'<details class="topic-background"{"" if latest else " open"}><summary>배경과 경과 요약</summary><p>{esc(item["summary"])}</p></details>'
     )
     facts = [("상태", esc(item.get("status") or "추적 중")), ("진행 기록", f"{len(steps)}건"), ("관련 기사", f"{len(links)}건")]
     if latest:
@@ -300,7 +253,7 @@ def topic(item: dict, updated: str, others: list[dict] | None = None) -> dict:
     if rest:
         content += ('<section class="topic-section topic-more" aria-labelledby="topicOthers">'
                     '<div class="topic-head"><p class="topic-head__eyebrow">이어서 읽기</p><h2 id="topicOthers">다른 추적 이슈</h2></div>'
-                    '<ul class="topic-cards topic-cards--compact">' + "".join(topic_card(other, updated, compact=True) for other in rest) + '</ul></section>')
+                    '<ul class="rows">' + "".join(topic_row(other, compact=True) for other in rest) + '</ul></section>')
     content += '<p class="discovery-links"><a href="/topics/">다른 이슈 읽기</a> · <a href="/">오늘의 조간 읽기</a></p>'
     return page(f'topics/{item["id"]}/index.html', f"{name} 진행 상황·일정·관련 기사", item["summary"], content, updated, "topic")
 
@@ -368,14 +321,11 @@ def topic_records(item: dict, updated: str = "") -> str:
                         f'<ol class="topic-timeline" start="9">' + "".join(rows[8:]) + '</ol></details>')
         content += '</section>'
 
-    # 관련 기사: 디자인 가이드 card(사진·꼬리표·제목·설명) 격자. 8건 뒤는 접어 둔다
+    # 관련 기사: 매체·날짜, 제목, 요약, 확인 범위를 한 줄씩. 8건 뒤는 접어 둔다
     if links:
         rows = []
         for link in sorted(links, key=lambda row: str(row.get("date", "")), reverse=True):
-            url = str(link.get("url") or "")
-            rows.append('<li class="topic-source">'
-                        + photo_box([url] if url.startswith("https://") else [], link.get("outlet") or "", "topic-photo topic-source__photo")
-                        + '<div class="topic-source__body"><p class="topic-source__meta"><span class="kms-tag">' + esc(link.get("outlet") or "매체 미기록") + '</span>'
+            rows.append('<li class="topic-source"><div class="topic-source__body"><p class="topic-source__meta"><span class="kms-tag">' + esc(link.get("outlet") or "매체 미기록") + '</span>'
                         + date_html(link.get("date")) + '</p>'
                         + '<h3>' + source_link(link.get("url"), link["title"]) + '</h3>'
                         + '<p class="topic-source__summary">' + esc(link.get("summary") or "요약 미기록") + '</p>'
@@ -419,16 +369,14 @@ def indicator_rows(issues: list[dict], key: str) -> list[tuple[dict, dict]]:
 def indicator_cards(series: list[tuple[str, str, list]], modified: str) -> dict:
     lead = "호마다 수록한 값과 자료 기준일을 나란히 확인합니다. 발행일과 시세·통계의 기준일은 서로 다를 수 있습니다."
     content = heading("경제 숫자", "기준일과 출처로 읽는 핵심 지표", lead)
-    cards = []
+    lines = []
     for slug, title, rows in series:
         issue, number = rows[0]
         source = number.get("src") or {}
-        cards.append(
-            f'<li class="discovery-card"><h2><a href="/indicators/{slug}/">{esc(title)}</a></h2>'
-            f'<p class="discovery-value">{esc(number["v"])}</p><p>{esc(number.get("d", ""))}</p>'
-            f'<p class="discovery-meta">자료 기준 {esc(source.get("base") or "미기록")}<br>{date_html(issue["date"])}호 수록 · {len(rows)}개 호 기록</p></li>'
-        )
-    content += '<ul class="discovery-grid">' + "".join(cards) + "</ul>"
+        lines.append(row(f'<a href="/indicators/{slug}/">{esc(title)}</a>',
+                         f'<p class="discovery-value">{esc(number["v"])}</p><p>{esc(number.get("d", ""))}</p>'
+                         f'<p class="row__meta">자료 기준 {esc(source.get("base") or "미기록")} · {date_html(issue["date"])}호 수록 · {len(rows)}개 호 기록</p>'))
+    content += '<ul class="rows">' + "".join(lines) + '</ul>'
     return page("indicators/index.html", "경제 지표 기록 · 코스피·환율·유가·기준금리", lead, content, modified, "indicators")
 
 
@@ -466,7 +414,7 @@ def indicator(slug: str, title: str, rows: list[tuple[dict, dict]]) -> dict:
             f'<td data-label="자료 기준·발표">{esc(src.get("base") or "기준 미기록")}<p class="discovery-meta">발표 {date_html(src.get("pub"))}</p></td>'
             f'<td data-label="근거·확인 상태">{source_link(src.get("url"), src.get("name") or "근거 링크")}<p class="discovery-meta">{esc(review_text(issue))}</p>{details}</td></tr>'
         )
-    content += '<section aria-labelledby="history"><h2 id="history">호별 값과 자료 기준</h2><div class="discovery-table-wrap"><table class="discovery-table"><caption>최신 호부터 정리한 ' + esc(title) + ' 기록</caption><thead><tr><th scope="col">발행 호</th><th scope="col">수록 값·변동</th><th scope="col">자료 기준·발표</th><th scope="col">근거·확인 상태</th></tr></thead><tbody>' + "".join(table_rows) + "</tbody></table></div></section>"
+    content += '<section aria-labelledby="history"><h2 id="history">호별 값과 자료 기준</h2><div class="discovery-table-wrap"><table class="discovery-table"><caption>최신 호부터 정리한 ' + esc(title) + ' 기록</caption><thead><tr><th scope="col">발행 호</th><th scope="col">수록 값·변동</th><th scope="col">자료 기준·발표</th><th scope="col">근거·확인 상태</th></tr></thead><tbody data-paged="20">' + "".join(table_rows) + "</tbody></table></div></section>"
     content += '<p class="discovery-links"><a href="/indicators/">다른 경제 지표 읽기</a> · <a href="/archive/">지난 호 모아보기</a></p>'
     return page(f"indicators/{slug}/index.html", f"{title} 기록 · 기준일·변동·출처", lead, content, latest["date"], "indicator")
 
@@ -489,16 +437,13 @@ def region_rows(issues: list[dict], name: str) -> list[tuple[dict, list[dict]]]:
 def region_cards(series: list[tuple[str, str, list]], modified: str) -> dict:
     lead = "17개 시도의 소식을 지역별로 모아 날짜순으로 읽습니다. 기사마다 매체와 원문 링크, 본문 확인 여부를 함께 적습니다."
     content = heading("지역 뉴스", "시도별로 읽는 지역 소식", lead, f'{len(series)}개 시도 · 최신 호 {date_html(modified)}')
-    cards = []
+    lines = []
     for slug, name, rows in series:
         issue, items = rows[0]
         line = ((issue.get("regions") or {}).get("summary") or {}).get(name) or items[0]["title"]
-        cards.append(
-            f'<li class="discovery-card"><h2><a href="/regions/{slug}/">{esc(name)} 뉴스</a></h2>'
-            f'<p>{esc(line)}</p>'
-            f'<p class="discovery-meta">{date_html(issue["date"])}호 기준 · {sum(len(group) for _, group in rows)}건 기록</p></li>'
-        )
-    content += '<ul class="discovery-grid">' + "".join(cards) + "</ul>"
+        lines.append(row(esc(name), f'<h2><a href="/regions/{slug}/">{esc(name)} 뉴스</a></h2><p>{esc(line)}</p>'
+                         f'<p class="row__meta">{date_html(issue["date"])}호 기준 · {sum(len(group) for _, group in rows)}건 기록</p>'))
+    content += '<ul class="rows">' + "".join(lines) + '</ul>'
     return page("regions/index.html", "지역 뉴스 · 17개 시도별 주요 소식", lead, content, modified, "regions")
 
 
@@ -591,19 +536,13 @@ def diff_tables(theme: dict) -> str:
 def compare_cards(rows: list[tuple[dict, dict, str]]) -> dict:
     lead = "같은 사안을 여러 매체가 어떻게 전했는지, 숫자의 기준이 어디서 갈렸는지 주제별로 읽습니다."
     content = heading("보도 비교", "매체마다 갈린 숫자와 기준", lead, f'주제 {len(rows)}건 · 최신 호 {date_html(rows[0][0]["date"])}')
-    cards = []
+    lines = []
     for issue, theme, slug in rows:
         questions = [diff["q"] for diff in (theme.get("diffs") or []) if isinstance(diff, dict) and diff.get("q")]
-        first = (theme.get("summary") or [""])[0]
-        cards.append(
-            '<li class="discovery-card">'
-            f'<p class="discovery-meta">{date_html(issue["date"])}호 · 기사 {len(theme.get("articles") or [])}건</p>'
-            f'<h2><a href="/compare/{slug}/">{esc(theme["title"])}</a></h2>'
-            f'<p>{esc(description(first))}</p>'
-            + (f'<p class="discovery-meta">기준이 갈린 숫자: {esc(" / ".join(questions))}</p>' if questions else "")
-            + '</li>'
-        )
-    content += '<ol class="discovery-grid discovery-archive">' + "".join(cards) + "</ol>"
+        basis = f'비교 기준 {esc(questions[0])} · ' if questions else ""
+        lines.append(row(day_label(issue["date"]), f'<h2><a href="/compare/{slug}/">{esc(theme["title"])}</a></h2>'
+                         f'<p class="row__meta">{basis}기사 {len(theme.get("articles") or [])}건</p>'))
+    content += '<ol class="rows" data-paged="20">' + "".join(lines) + "</ol>"
     return page("compare/index.html", "언론 보도 비교 · 매체마다 다른 숫자와 기준", lead, content, rows[0][0]["date"], "compare")
 
 
@@ -677,12 +616,14 @@ def it_hub(rows: list[tuple[dict, dict, str]]) -> dict:
     dates = list(dict.fromkeys(issue["date"] for issue, _, _ in rows))[:IT_HUB_ISSUES]
     lead = "AI·반도체·보안·통신 소식을 날짜별로 짧게 읽고, 기사마다 원문으로 이어 갑니다."
     content = heading("IT 브리핑", "최근 IT 뉴스 요약", lead, f'최근 {len(dates)}개 호 · 최신 {date_html(dates[0])}')
+    content += '<nav class="tabs" aria-label="날짜 이동">' + "".join(f'<a href="#it-{date}">{day_label(date)}</a>' for date in dates) + '</nav>'
     for date in dates:
         items = "".join(
-            f'<li class="discovery-card"><p class="discovery-meta">{esc(item.get("cat") or "IT")} · {esc(item.get("outlet") or "")}</p>'
-            f'<h3><a href="/it/{slug}/">{esc(item["title"])}</a></h3><p>{esc(description(item["summary"]))}</p></li>'
+            row(esc(item.get("cat") or "IT"), f'<h3><a href="/it/{slug}/">{esc(item["title"])}</a></h3>'
+                f'<p class="row__meta">{esc(item.get("outlet") or "")}</p>'
+                f'<details><summary>요약 펼치기</summary><p>{esc(description(item["summary"]))}</p></details>')
             for issue, item, slug in rows if issue["date"] == date)
-        content += f'<section aria-labelledby="it-{date}"><h2 id="it-{date}">{date_html(date)}</h2><ol class="discovery-grid">{items}</ol></section>'
+        content += f'<section aria-labelledby="it-{date}"><h2 id="it-{date}">{date_html(date)}</h2><ol class="rows">{items}</ol></section>'
     content += '<p class="discovery-links"><a href="/">오늘의 조간 읽기</a> · <a href="/archive/">지난 호 모아보기</a></p>'
     return page("it/index.html", "최근 IT 뉴스 요약 · 날짜별 IT 브리핑", lead, content, dates[0], "it")
 
@@ -785,38 +726,21 @@ HOW_STEPS = (
 )
 
 
-def how_diagram() -> str:
-    """단계를 가로 흐름으로 그린 SVG. 같은 내용을 아래 목록에 글로도 싣는다."""
-    width, box, gap = 980, 140, 28
-    parts = []
-    for index, (name, time, _, _) in enumerate(HOW_STEPS):
-        x = 10 + index * (box + gap)
-        parts.append(f'<rect x="{x}" y="20" width="{box}" height="76" rx="6" class="how-box"/>'
-                     f'<text x="{x + box / 2}" y="52" text-anchor="middle" class="how-name">{esc(name)}</text>'
-                     f'<text x="{x + box / 2}" y="78" text-anchor="middle" class="how-time">{esc(time)}</text>')
-        if index < len(HOW_STEPS) - 1:
-            start = x + box
-            parts.append(f'<path d="M{start + 4} 58h{gap - 10}" class="how-arrow"/><path d="M{start + gap - 10} 52l6 6-6 6" class="how-arrow"/>')
-    return (f'<figure class="how-flow"><svg viewBox="0 0 {width} 116" role="img" aria-labelledby="howTitle howDesc">'
-            '<title id="howTitle">매일 아침 발행 흐름</title><desc id="howDesc">수집, 초안·검사, 발행, 배포, 공개 확인, 알림 순서로 진행합니다.</desc>'
-            + "".join(parts) + '</svg><figcaption>시각은 한국 시간 기준 예상값입니다. 실제 실행 기록은 GitHub Actions에서 볼 수 있습니다.</figcaption></figure>')
-
-
 def how(issues: list[dict]) -> dict:
     """처음 온 사람과 AI 도구가 3분 안에 구조를 파악하도록 수집에서 공개까지를 한 장에 정리한다."""
     rows = it_rows(issues)
     latest = issues[0]["date"] if issues else ""
     first = issues[-1]["date"] if issues else ""
     lead = "서버·DB 없이 GitHub Actions와 Cloudflare Pages만으로 매일 06시 신문을 만들고 확인하는 과정입니다."
-    content = heading("작동 원리", "대한민국 조간은 이렇게 만들어집니다", lead,
+    content = heading("작동 원리", "이 조간은 어떻게 만드나요?", lead,
                       f'공개 {len(issues)}개 호 · IT 기사 {len(rows)}건 · 첫 호 {date_html(first)} · 최신 {date_html(latest)}')
-    content += how_diagram()
     steps = ""
     for name, time, text, links in HOW_STEPS:
         anchors = " · ".join(
             f'<a href="{esc(REPO + "/blob/main/" + path if path else "/" + label)}">{esc(label)}</a>' for label, path in links)
-        steps += f'<li><h3>{esc(name)} <span class="discovery-meta">{esc(time)}</span></h3><p>{esc(text)}</p><p class="discovery-meta">{anchors}</p></li>'
-    content += f'<section aria-labelledby="steps"><h2 id="steps">단계별 코드</h2><ol class="how-steps">{steps}</ol></section>'
+        steps += f'<li><p class="steps__time">{esc(time)} 예정</p><h3>{esc(name)}</h3><p>{esc(text)}</p><p class="row__meta">{anchors}</p></li>'
+    content += (f'<section aria-labelledby="steps"><h2 id="steps">단계별 코드</h2><ol class="how-steps">{steps}</ol>'
+                '<p class="row__meta">시각은 한국 시간 기준 예상값입니다. 실제 실행 기록은 GitHub Actions에서 볼 수 있습니다.</p></section>')
     content += (
         '<section aria-labelledby="cost"><h2 id="cost">비용과 한계</h2><dl class="discovery-facts">'
         '<div><dt>운영 비용</dt><dd>Cloudflare Pages·GitHub Actions 무료 범위, 이메일은 무료 한도(100명) 안에서 운영</dd></div>'
