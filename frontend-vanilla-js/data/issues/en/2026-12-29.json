@@ -1,0 +1,812 @@
+{
+  "date": "2026-12-29",
+  "headline": "US strikes military facilities at Cuba's Havana port and naval shipyard with F-35s",
+  "lead": {
+    "kicker": "International · US airstrikes on Cuba",
+    "headline": "US strikes military facilities at Cuba's Havana port and naval shipyard with F-35s",
+    "standfirst": "The United States carried out airstrikes on the port of Havana, the Cuban capital, in the early hours of the 28th (local time). President Trump claimed that it was a precision strike to eliminate Cuba's attack drone and missile programs and that it was a complete success. Cuban President Miguel Diaz-Canel countered that Cuba has never developed offensive weapons and said one person was injured. That night Cuba declared that it was severing diplomatic relations with the United States and said it would expel US diplomats.\n\nChina and Russia strongly condemned the airstrikes, and France also criticized them as a violation of international law. In the United States, President Trump and the Democratic Party give conflicting accounts of whether Congress was notified in advance. South Korea's Foreign Ministry issued a Level 3 travel alert (advice to leave) for all of Cuba as of 8 p.m. on the 28th. Some 20 South Korean residents are in Cuba, and no harm to South Korean nationals has been identified so far.",
+    "facts": [
+      {
+        "t": "Start of airstrikes",
+        "v": "4 p.m. on the 28th"
+      },
+      {
+        "t": "Bombs dropped",
+        "v": "32"
+      },
+      {
+        "t": "Warehouses hit",
+        "v": "4"
+      },
+      {
+        "t": "Casualties on Cuban side",
+        "v": "1 injured"
+      },
+      {
+        "t": "Travel alert for Cuba",
+        "v": "Level 3"
+      },
+      {
+        "t": "South Korean residents in Cuba",
+        "v": "Some 20 people"
+      },
+      {
+        "t": "European flight restrictions",
+        "v": "Until January 4"
+      }
+    ]
+  },
+  "briefs": [
+    {
+      "k": "National Assembly plenary",
+      "m": "Four parties in the broader ruling bloc said they will not cooperate in ending filibusters if the troop dispatch motions are handled first at the plenary session on the 29th. The People Power Party has given notice of filibusters against the sunset bills."
+    },
+    {
+      "k": "Prosecutor general candidates",
+      "m": "The recommendation committee put forward four people: Park Cheol-woo, Seong Chang-ik, Yeo Un-kook and Lee Jeong-hyun. The justice minister will choose one and recommend that person to the president."
+    },
+    {
+      "k": "Two years since Muan Airport disaster",
+      "m": "Some 250 bereaved family members held a memorial event at the airport on the 28th. They plan to hold their own remembrance ceremony at 9:03 a.m. on the 29th."
+    },
+    {
+      "k": "Civil service exams",
+      "m": "From next year, everyone taking national civil service recruitment exams will be screened with metal detectors. The ban on taking exams for cheating is to be extended to a maximum of 10 years."
+    },
+    {
+      "k": "Weather on the 29th",
+      "m": "It will be mostly clear nationwide but windy and cold. Morning lows are forecast at minus 6°C in Seoul and minus 10°C in Chuncheon."
+    }
+  ],
+  "it": {
+    "flow": [
+      "In AI, OpenAI claimed to have proved even the strong form of the BSD conjecture, a famously hard math problem, and outside verification is under way, while the presidential office's senior secretary for AI acknowledged a performance gap between the domestic models used in ‘AI for Everyone’ and top overseas models. In development and open source, ‘Claude ban’ licenses adopted in protest at Anthropic's research restrictions spread to Chinese companies, and Mistral acknowledged that its AI coding tool had been hacked.",
+      "In semiconductors and devices, US President Trump said he would neither sign nor reject a bill on semiconductor export controls against China, making it more likely to become law, and SK hynix named its 3D stacked DRAM ‘sHBM’ and is preparing a prototype for next year. In telecoms and policy, KT introduced a service that separates work and personal networks on a single smartphone, and three of four major AI assistant operators were found not to be subject to mandatory security certification.",
+      "In platforms and services, weekly users of the AI assistant ‘Pickle’ topped 3 million and those of Naver's ‘Bird’ topped 900,000. In security and privacy, the Korean Medical Association's website was hacked and member information was leaked, and the Personal Information Protection Commission issued standards stating that operators are responsible even for personal information that AI assistants process on their own. The Financial Services Commission announced a plan to switch to post-quantum cryptography, starting with internet banking and card payments."
+    ]
+  },
+  "national": {
+    "flow": [
+      "Ahead of the National Assembly plenary session on the 29th, the standoff continued over the order in which to handle the troop dispatch motions and the sunset bills. Four parties in the broader ruling bloc said they will not cooperate in ending filibusters if the dispatch motions are handled first, and the People Power Party gave notice of filibusters against the sunset bills. The candidates for the Lee Jae-myung government's first prosecutor general were narrowed to four. The election commission special counsel requested arrest warrants for two National Election Commission employees on charges of concealing poor security management.",
+      "A day before the second anniversary of the Jeju Air passenger plane disaster at Muan Airport, some 250 bereaved family members held a memorial event at the airport. From next year, everyone taking national civil service recruitment exams will be screened with metal detectors. Labor and management at Samsung Biologics reached a tentative wage and collective agreement after about a year. LH plans to bring forward the start of construction of 10,241 homes in the capital area by an average of four months by eliminating the process of piling up soil and then digging it out again. The 29th will be mostly clear, but morning temperatures are forecast to fall to as low as minus 11°C.",
+      "The foreign minister met the US ambassador to South Korea for the first time and discussed ways to implement the joint fact sheet from the South Korea-US summit. US President Trump said he would not sign a bill strengthening semiconductor export controls against China but would not stop it from taking effect. Russia rejected a permanent ceasefire with Ukraine. In the Premier League, Haaland passed Son Heung-min's record with his 128th career goal."
+    ]
+  },
+  "regions": {
+    "summary": {
+      "서울": "The Seobu Line urban railway will switch to a publicly funded project after no private operator could be found. Police caught 71 people on suspicion of distributing or using drugs, mainly in the nightlife areas of Gangnam and Itaewon. An audit also found that a Seoul City information security official had connected an unapproved storage device to the internal network and used it.",
+      "부산": "Tourist city bus No. 777 linking Taejongdae and Haeundae will start running in June next year, a city audit found that privately contracted sanitation workers in three districts were underpaid by about 1.6 billion won in labor costs, and the rate of delays caused by air traffic flow at Gimhae Airport came to about 13.4%.",
+      "대구": "A rear-end collision caused by a drunk driver set off a 15-vehicle pileup on Apsan Sunhwan-daero, Mayor Chu Gyeong-ho said he would settle the Daegu-North Gyeongsang administrative merger by the first half of next year, and the manufacturing business outlook index for the first quarter of next year fell to 62.",
+      "인천": "The government is pursuing an extension of the Daejang-Hongdae Line to the Incheon Gyeyang third-generation new town, but talks on sharing the cost remain. There were 33 reports of snow damage from the heavy snow on the 27th. Saekdongwon in Ganghwa-gun is due to close on the 30th, raising concerns about a gap in support for victims.",
+      "광주": "Muan County was designated as the area eligible for support tied to the relocation of the military airport, the mayor said three options for Gwangju FC including dissolution are under review, and the Love Thermometer donation tower stands at 41.9 degrees, rising more slowly than last year.",
+      "대전": "Daejeon will issue 1.5 trillion won or more of its Ontong Daejeon local currency next year, with cashback of up to 16%. The target completion date for the public housing project in the jjokbang (tiny-room housing) village by Daejeon Station has been pushed back to 2033. Manufacturers' business outlook index for the first quarter of next year fell to 73.",
+      "울산": "Police are investigating the death of a sanitation worker in their 60s who was checking a collection truck before an early morning shift, the Donghae Line metropolitan railway will be extended to Bugulsan Station on the 31st, and residents are divided over a renewed push for a waste landfill in Onsan-eup.",
+      "세종": "The Ministry of Land, Infrastructure and Transport's notice for the Chungcheong metropolitan express railway calls for at least five stations in the Sejong section. Next year's budget sets aside 6.8 billion won for building the Sejong District Court and the prosecution office. The city council gave a 'suitable' opinion on the nominee for president of the Sejong urban transport corporation.",
+      "경기": "After snow on the 27th, a string of collisions occurred at the entrances and exits of underpasses in Suwon and Ansan. Gyeonggi's fire service is launching an AI emergency medical management platform that recommends which hospital to take patients to. Paju City has begun compensation procedures to turn part of the Yeonpung-ri red-light district into public space.",
+      "강원": "Heavy snow fell in inland and mountain areas, with 18.5 cm piling up in Bangsan, Yanggu. Yanggu and Hoengseong were designated investment leading districts and will pursue development projects worth a combined 347.2 billion won. A 19.5 km section of National Route 5 linking Chuncheon and Hwacheon opens on the 30th.",
+      "충북": "A trailer driver in their 70s died after being caught between the vehicle and a container at a logistics center in Chungju. A backlash is growing in the northern and southeastern areas, which were left out of the second round of public institution relocations. From next year, Boeun-gun will help cover transportation costs for residents who use emergency rooms and pediatric clinics in other areas.",
+      "충남": "Chungnam Science High School in Gongju will be converted into a KAIST-affiliated science academy for gifted students, with opening planned for 2029. The civil servants' union took issue with the criteria for selective promotions in South Chungcheong Province's regular personnel reshuffle, while the province said the appointments were based on ability. Residents' life satisfaction edged up to 6.61 points, but their perception of social safety fell.",
+      "전북": "Housing for young people and newlyweds at half the market rent will be built in five cities and counties including Namwon, Jeonbuk Science High School will be converted into a KAIST-affiliated school for the gifted, and Jeonju's budget for new security cameras next year has been cut by nearly half.",
+      "전남": "Fisheries groups in Yeosu called for the National Federation of Fisheries Cooperatives to move to the city, the gilt-bronze Buddhist shrine of Cheoneunsa in Gurye was elevated to National Treasure, and eight places in the South Jeolla area were identified as accident hot spots for older pedestrians.",
+      "경북": "The Homigot sunrise festival in Pohang was canceled entirely because of a strong wind forecast, a fire at a pig farm in Goryeong killed 1,020 pigs, and purse seine fishing zones off the east coast will be divided at 3 nautical miles from July next year.",
+      "경남": "The province and its 18 cities and counties called for a full review of the second plan for relocating public institutions, 16 of the 18 cities and counties have passed the threshold for a super-aged society, and the province's special judicial police are investigating seven businesses on suspicion of offenses including unregistered painting and modification of vehicles.",
+      "제주": "Oil presumed to have spilled in the Jindo accident has drifted to waters 13 km off Jeju Port, the education office decided to turn Wimi Middle School into a sports high school opening in 2032, and six in 10 residents see the low birth rate and population decline as serious."
+    }
+  },
+  "articles": {
+    "https://www.aitimes.com/news/articleView.html?idxno=218912": {
+      "title": "OpenAI claims complete proof of Millennium Prize problem ‘BSD conjecture’... verification under way",
+      "summary": "OpenAI claimed to have proved even the strong form of the ‘Birch and Swinnerton-Dyer (BSD) conjecture,’ one of the world's seven great unsolved math problems. On the 27th (local time) it released eight papers and code for verifying them by computer. The research used an internal model that has not been released to the public. Verification by outside researchers is not yet finished. Mathematicians must also separately check whether the propositions expressed in code accurately capture the content of the actual conjecture. The Clay Mathematics Institute reclassified the problem on the 23rd as one under verification, while stressing that rigorous verification will take considerable time.",
+      "figures": [
+        "70 of 88 checks on the new proof passed (MIT professor Andrew Sutherland, released on the 27th)",
+        "Millennium Prize of $1 million; can be reviewed only after at least two years have passed since publication in an academic outlet (Clay Mathematics Institute criteria)"
+      ]
+    },
+    "https://www.fnnews.com/news/202612281746527153": {
+      "title": "Senior AI secretary Lee Hae-min: “We acknowledge AI for Everyone's gap in high-difficulty reasoning”",
+      "summary": "Lee Hae-min, the presidential office's senior secretary for AI and future planning, met reporters on the 28th and acknowledged a difference in performance between the domestic models used in ‘AI for Everyone’ and top overseas models. Lee said results were similar on everyday tasks, but that services using overseas models could be given higher scores on complex reasoning. Lee explained that the service is not a policy to compete with or replace overseas AI but is meant to prevent a gap in AI use. Lee said the mention of charging did not mean billing users directly, citing as an example a method in which the government gives out coupons for people to use up to a set limit. Lee presented growth, safety and an AI basic society as the direction of AI policy for next year.",
+      "figures": [
+        "Participating companies instructed to use independent AI models for 80% or more (Senior Secretary Lee Hae-min)",
+        "51 companies in 3 consortiums taking part, more than half of them small and medium-sized enterprises and startups"
+      ]
+    },
+    "https://www.khan.co.kr/article/202612282058005/": {
+      "title": "Trump says he will neither sign nor veto ‘China chip export control act’",
+      "summary": "US President Donald Trump said on the 27th (local time) that he would not sign a bill strengthening semiconductor export controls against China. However, he said he would let the bill proceed, hinting that he would not exercise his veto either. While Congress is in session, if the president does not return a bill within 10 days, it becomes law even without a signature. President Trump claimed that the law is unnecessary and deals a serious blow to relations with China. The Kyunghyang Shinmun interpreted this as a choice to show opposition while avoiding the burden of a head-on clash with Congress. President Trump said on the 24th that much of the detail is up to the president, signaling that he would exercise discretion in implementation.",
+      "figures": [
+        "Bill passed unanimously by both the House and the Senate; sent to the White House on December 21",
+        "If vetoed, it can be passed again with the approval of two-thirds of all members in each of the House and the Senate"
+      ]
+    },
+    "https://www.hankyung.com/article/2026122868641": {
+      "title": "SK hynix scales up ‘3D stacked DRAM’ push",
+      "summary": "SK hynix has joined the race to develop ‘3D stacked DRAM,’ in which DRAM is stacked directly on top of a processor. According to industry sources on the 28th, the company recently settled on ‘sHBM’ as the product name. Aiming to release a prototype next year, it is installing performance verification equipment at its latest packaging plant in Cheongju, North Chungcheong Province. The technology can reduce data travel distance and power consumption compared with existing high-bandwidth memory (HBM), in which memory is placed beside the processor. Samsung Electronics is developing it under the name ‘zHBM’ and Micron under the name ‘vertical HBM (vHBM).’",
+      "figures": [
+        "Target of 70,000 or more data input/output channels, at least 34 times that of sixth-generation HBM (HBM4)",
+        "Commercialization expected around 2030"
+      ]
+    },
+    "https://www.techm.kr/news/articleView.html?idxno=158721": {
+      "title": "Naver ‘Bird’ at 900,000, ‘Pickle’ at 3 million... AI agent market grows",
+      "summary": "Naver's AI assistant ‘Bird’ topped 900,000 weekly users about two weeks after launch. The figures were compiled by app analytics service WiseApp·Retail for the 21st to the 27th. Startup ‘Pickle’ topped 3 million for the first time since its launch. Meta's ‘Muse,’ SK Telecom's ‘A.dot All’ and ‘Ieum Cube’ also rose from the previous week, while Anthropic's ‘Claude Duet’ fell 9.5%. Kakao is scheduled to begin a closed test service of ‘Hearts,’ an AI assistant based on KakaoTalk, on the 29th.",
+      "figures": [
+        "Weekly users: Pickle 3,141,670, Muse 1,727,001, A.dot All 1,197,384, Bird 900,628 (WiseApp·Retail)",
+        "Bird up 163.6% and Pickle up 17.1% from the previous week (WiseApp·Retail)"
+      ]
+    },
+    "https://www.mt.co.kr/society/2026/12/28/2026122821485269005": {
+      "title": "Doctors' personal information stolen too… Korean Medical Association noticed hack only after three days",
+      "summary": "The Korean Medical Association's website was hacked and members' personal information was leaked. The hacker was found to have broken into the website on the 24th, created an administrator account without authorization and then downloaded member information. The association reportedly learned of this only three days later, through the company that manages the website. The leaked information is reported to include personal details, education, license acquisition dates and medical specialties. The association said passwords were not leaked, and the number of members affected and the overall scale have not been confirmed. The association has reportedly blocked the account created by the hacker and reported the case to the Korea Internet & Security Agency (KISA) and the Personal Information Protection Commission.",
+      "figures": [
+        "About 143,000 members in the association in total (number of members affected by the leak not confirmed)"
+      ]
+    },
+    "https://www.dailysecu.com/news/articleView.html?idxno=210568": {
+      "title": "PIPC sets standards for AI agents' handling of personal information… operators responsible even when processing is autonomous",
+      "summary": "The Personal Information Protection Commission (PIPC) on the 28th published a ‘Guide to Personal Information Processing for Agentic AI.’ It made clear that even when an AI assistant processes personal information on its own, responsibility for protection lies with the operator processing it. Access rights are to be limited to the scope needed for the task the user requested. The guide says information needed to carry out a requested task can be collected on the basis of performance of a contract, and can also be provided to outside parties without separate consent if legal requirements are met. For tasks that have a major impact or are hard to reverse, the user's intention is to be confirmed in advance. It also covers the risk of information leaking when AI follows malicious instructions hidden in emails or web pages, and ways to respond.",
+      "figures": [
+        "Basis for collection and use: Article 15, Paragraph 1, Subparagraph 4 of the Personal Information Protection Act; basis for provision to outside parties: Article 17, Paragraph 4 (PIPC guide)"
+      ]
+    },
+    "https://www.dailysecu.com/news/articleView.html?idxno=210566": {
+      "title": "FSC steps up financial sector's shift to post-quantum cryptography… starting with internet banking and card payments",
+      "summary": "The Financial Services Commission (FSC) held a meeting on the 28th and announced a plan to switch the financial sector's cryptographic systems to post-quantum cryptography. Post-quantum cryptography is encryption technology designed to be safe even against future attacks using quantum computers. The shared electronic banking network and large financial companies' internet banking and card payment systems, among others, will be switched first. The commission plans to build a joint test network with an environment similar to actual transactions to verify compatibility and processing performance in advance. It will also pursue a plan to have virtual asset exchanges assess the security of an asset's cryptographic system when reviewing it for listing.",
+      "figures": [
+        "Joint public-private transition council to be formed in January 2027 (FSC)",
+        "Virtual asset operators' internal computer systems scheduled to be switched in stages from the fourth quarter of 2027 (FSC)"
+      ]
+    },
+    "https://www.kmib.co.kr/article/20261228501437": {
+      "title": "No more need for a ‘second phone for work’… KT introduces 5G ‘app slicing’",
+      "summary": "KT said on the 28th that it has introduced ‘app slicing,’ which separates the networks used by work apps and personal apps on a single smartphone, to its wireless service for businesses. Work apps such as electronic approval and in-house AI connect to the company's internal 5G network, while personal apps such as news and video connect to the ordinary internet. Companies can protect data on their internal networks, and employees can be spared the inconvenience of carrying a separate work phone. It is based on ‘5G SA,’ a method that uses 5G base stations on their own without an LTE network. KT plans to increase the number of supported devices.",
+      "figures": [
+        "Currently supports 30 Samsung Electronics Galaxy smartphone models (KT)",
+        "KT commercialized 5G SA in July 2021, the first of the three mobile carriers"
+      ]
+    },
+    "https://www.fnnews.com/news/202612281459436036": {
+      "title": "[Exclusive] Trusted with everything from login to payment… but 3 of 4 AI assistants fall outside mandatory security certification",
+      "summary": "Three of four major AI assistant operators doing business in South Korea were found not to be subject to mandatory Information Security Management System (ISMS) certification. This is according to data that Democratic Party lawmaker Kim Woo-young, a member of the National Assembly's Science, ICT, Broadcasting and Communications Committee, received from the Ministry of Science and ICT and others. Because the certification requirement is determined by the previous year's revenue and number of users, services launched this year are left out even if their users surge. None of the four has filed a report as a value-added telecommunications business either. The Central Radio Management Service explained that Pickle, a US corporation, has no obligation to report, and it plans to recommend that the three domestic operators report voluntarily. The guidelines on safety and trust in agentic AI that the Ministry of Science and ICT said it would prepare within the year are still under discussion.",
+      "figures": [
+        "ISMS requirement criteria: previous-year revenue from information and communications services of 10 billion won or more, or a daily average of 1 million or more users, etc. (Enforcement Decree of the Information and Communications Network Act)",
+        "Pickle's weekly users went from 23,194 for October 26–November 1 to 3,141,670 for December 21–27 (WiseApp·Retail)"
+      ]
+    },
+    "https://www.aitimes.com/news/articleView.html?idxno=218909": {
+      "title": "Chinese developers hit back at Anthropic en masse... string of ‘Claude ban’ licenses",
+      "summary": "Chinese developers and companies are applying, one after another, terms of use that bar Anthropic from using their software and AI models. On the 22nd, Ant Group's AI research organization applied to its own AI model terms that take the existing MIT license and exclude Anthropic and its affiliates. This is a backlash against Anthropic's announcement on the 18th that it would restrict outside users from using the latest Claude models to research large language model pretraining. Anthropic cited safety as the reason, but its decision not to place the same restriction on its models for internal research sparked controversy over a technology monopoly. The article explained that licenses excluding particular users are, strictly speaking, not open source.",
+      "figures": [
+        "17,455 public GitHub repositories and 4,310 owners have adopted the license (license tracking site, as of the 28th)"
+      ]
+    },
+    "https://www.aitimes.com/news/articleView.html?idxno=218927": {
+      "title": "Mistral's AI coding tool ‘Vibe’ hacked... users notified about 50 days later",
+      "summary": "AI company Mistral acknowledged on the 27th (local time) that some cloud workspaces of ‘Vibe,’ its AI tool for coding and work, had been hacked. An unidentified third party gained unauthorized access to some workspaces created on November 3–4. Users' source code, uploaded files, AI conversation records, passwords and API keys, among other things, may have been leaked. The company said it cannot determine exactly what was actually copied. It said the unauthorized access was blocked within hours and advised users to change all their passwords and API keys. It did not disclose why notification took about 50 days or how many users were affected.",
+      "figures": [
+        "Affected workspaces created November 3–4; notification email to users December 24 (Mistral)"
+      ]
+    },
+    "https://www.fnnews.com/news/202612281137584611": {
+      "title": "Four parties in broader ruling bloc: “If dispatch motions go first, we won't cooperate in ending filibusters”",
+      "summary": "Ahead of the National Assembly plenary session on the 29th, the standoff over the order of business continued. The Rebuilding Korea Party, the Progressive Party, the Basic Income Party and the Social Democratic Party said on the 28th that they will not cooperate in ending filibusters if the troop dispatch motions are handled before the sunset bills. They are demanding withdrawal of the plan to widen the Cheonghae Unit's area of operations to the open sea south of Oman, calling it ‘effectively a roundabout dispatch.’ The People Power Party gave notice that it will cooperate in handling the dispatch motions but will filibuster the sunset bills. The Democratic Party called on the People Power Party to return to the plenary and cooperate in passing bills on people's livelihoods, and said the People Power Party would be responsible if they fail to pass. The outlet reported that if the dispatch motions are handled first and filibusters then follow on each sunset bill, only two sunset bills can be passed this year.",
+      "figures": [
+        "4 motions to extend troop dispatches and 8 sunset bills submitted to the plenary",
+        "Ending a filibuster requires the approval of at least three-fifths of all members (180); the Democratic Party has 161 seats"
+      ]
+    },
+    "https://www.khan.co.kr/article/202612282107025/": {
+      "title": "Park Cheol-woo, Seong Chang-ik, Yeo Un-kook and Lee Jeong-hyun named candidates for Lee Jae-myung government's first prosecutor general",
+      "summary": "The prosecutor general candidate recommendation committee on the 28th recommended four people as candidates for the Lee Jae-myung government's first prosecutor general. They are Seoul Central District Public Prosecution Office chief Park Cheol-woo, lawyer Seong Chang-ik, former Corruption Investigation Office for High-ranking Officials deputy chief Yeo Un-kook and acting Prosecutor General Lee Jeong-hyun. The justice minister will choose one of them and recommend the appointment, after which the president will review it and ask the National Assembly for a confirmation hearing. The Justice Ministry took nominations for candidates twice, in October and in November–December. It is the first time nominations have been taken twice since the recommendation committee system was created.",
+      "figures": [
+        "4 candidates recommended",
+        "Prosecutor general post vacant for at least 1 year and 5 months (since July 2025)"
+      ]
+    },
+    "https://www.kmib.co.kr/article/20261228501320": {
+      "title": "Special counsel requests arrest warrants for two NEC employees… accused of ‘covering up poor security management’",
+      "summary": "The election commission special counsel on the 28th requested arrest warrants for two National Election Commission (NEC) employees. The charges include abuse of authority and obstruction of the exercise of rights, falsifying and using public electronic records, and preparing and using false official documents. The special counsel believes they manipulated inspection scores and submitted them to the National Intelligence Service (NIS) in order to hide poor security management of election-related information and communications systems. They are also accused of writing false reports, as if harmful IP addresses had been blocked immediately at the time of a security breach, and submitting them to the National Assembly and the NIS. On the same day, the special counsel again questioned former NEC chair Rho Tae-ak as a suspect over the alleged improper payment of fair-election promotion activity expenses.",
+      "figures": [
+        "Arrest warrants requested for 2 people (election commission special counsel)",
+        "Period when checks of protective measures and other steps were not properly carried out: 2021–2022 (special counsel investigation)"
+      ]
+    },
+    "https://www.khan.co.kr/article/202612282122001/": {
+      "title": "Two years since the day they lost their families… bereaved families of Jeju Air disaster gather at Muan Airport [Photos from the scene]",
+      "summary": "On the 28th, a day before the second anniversary of the 12·29 Jeju Air passenger plane disaster at Muan Airport, some 250 bereaved family members held a memorial concert and joint memorial rites at the joint memorial altar at Muan International Airport. The families observed a silent tribute for the 179 victims. The bereaved families' council is scheduled to hold its own memorial event, a remembrance ceremony, at 9:03 a.m. on the 29th on the second floor of the airport. The families decided not to attend a government-hosted memorial ceremony, saying that two years on the truth has not been established and those responsible have not been punished. Respecting their wishes, the government withdrew its plan to host the ceremony and decided to attend the remembrance ceremony.",
+      "figures": [
+        "179 victims",
+        "Some 250 bereaved family members attended the memorial event on the 28th"
+      ]
+    },
+    "https://www.khan.co.kr/article/202612282108015/": {
+      "title": "Metal detector screening at all civil service exams… score data to be analyzed to track cheats to the end",
+      "summary": "From next year, the government will screen everyone taking national civil service recruitment exams with metal detectors. The Ministry of Personnel Management held a meeting of a consultative body of related ministries on the 28th and distributed guidelines on preventing cheating that contain these measures. Officers dedicated to high-tech devices will be placed at exam sites, and all electronic and communications devices, including AI glasses, will be checked. After exams end, score data will be analyzed to verify signs of irregularities, and a tip-off center will be run. If cheating using AI or other means is detected, the ban on taking exams is to be extended from the current 5 years to a maximum of 10 years.",
+      "figures": [
+        "Plan to extend exam ban from 5 years to a maximum of 10 years (Ministry of Personnel Management)",
+        "Recommended retention period for exam materials: 3 years or more"
+      ]
+    },
+    "https://www.fnnews.com/news/202612281856013683": {
+      "title": "Samsung Biologics labor and management reach tentative wage and collective agreement after year-long tug-of-war… strike to stop",
+      "summary": "Labor and management at Samsung Biologics on the 28th drew up a tentative 2026 wage and collective agreement. It came about a year after negotiations began in December last year. The union decided to stop industrial action and return to work. The agreement will be finalized after a vote by union members that runs until the 30th, and the union leadership has decided to resign en masse if it is voted down. Management had been offering a 6.2% increase in base pay and a lump sum of 6 million won, while the union had been seeking a 9.5% increase in base pay and distribution of 15% of operating profit as performance pay. In May the union staged the first full-scale strike since the company was founded.",
+      "figures": [
+        "Union members' vote until the 30th",
+        "Losses of about 150 billion won from the full-scale strike in May (company estimate)"
+      ]
+    },
+    "https://www.mt.co.kr/politics/2026/12/28/2026122817195410943": {
+      "title": "Lim Woong-soon receives US Ambassador Steel… “Discussed ways to implement JFS swiftly” (roundup)",
+      "summary": "Foreign Minister Lim Woong-soon met US Ambassador to South Korea Michelle Steel on the 28th for the first time since taking office. The two discussed ways to swiftly implement the joint fact sheet (JFS) from the South Korea-US summit. The document includes approval for South Korea to build nuclear-powered submarines and cooperation on securing authority for uranium enrichment and spent nuclear fuel reprocessing. The two countries held their first working-level talks in Seoul in June, but a second round has not been held for more than half a year. Minister Lim is scheduled to hold talks with US Secretary of State Rubio in Washington in January next year.",
+      "figures": [
+        "First working-level talks in June 2026; second round not held"
+      ]
+    },
+    "https://www.fnnews.com/news/202612281743333068": {
+      "title": "Trump refuses to sign chip control act, citing ‘harm to farmers and attack on Taiwan’",
+      "summary": "US President Trump said on the 27th (local time) that he would not sign a bill strengthening semiconductor export controls against China that Congress passed unanimously. However, he hinted that he would not use his veto and would let the bill take effect. He claimed that the law is unnecessary, deals a serious blow to relations with China and would also hurt American farmers. The deadline for signing is January 1 next year, and if it passes without a signature or a veto, the bill becomes law. The United States and China have agreed to extend their trade truce by six months, but China warned that it would respond firmly to tighter export controls.",
+      "figures": [
+        "Deadline for president's signature: January 1, 2027",
+        "US and China agreed to extend trade truce by 6 months (existing deadline January 10)"
+      ]
+    },
+    "https://www.fnnews.com/news/202612282008466479": {
+      "title": "Russia: “No permanent ceasefire with Ukraine”… hints war will continue into new year",
+      "summary": "Russian Foreign Minister Lavrov said Russia will not accept the permanent ceasefire demanded by Ukraine. He said dialogue is possible but that Ukraine must acknowledge the current military, territorial and political realities. Russia's Foreign Intelligence Service warned that if NATO invades Russia, radar systems in Poland and Romania will be the first targets of retaliation. The two countries have finished a Christmas ceasefire and have a New Year ceasefire coming up from the 31st to January 1. In the meantime, attacks reportedly caused casualties in Zaporizhzhia and Rostov-on-Don.",
+      "figures": [
+        "New Year ceasefire scheduled for two days, December 31–January 1",
+        "At least 4 dead in Zaporizhzhia, 6 injured in Rostov-on-Don (citing foreign media)"
+      ]
+    },
+    "https://www.khan.co.kr/article/202612282048015/": {
+      "title": "Skipping the ‘duplicate work’ of piling up soil and digging it out again… LH moves start of 2,000 homes up to next year",
+      "summary": "The Korea Land and Housing Corporation (LH) has decided to eliminate the duplicate work of piling up soil on apartment sites and then digging it out again. Under the new method, apartment construction starts directly on the original ground without piling up soil. From next year, it will be applied first to 14 blocks in 10 public housing districts in the capital area, including the third-generation new towns, with the aim of bringing forward the start of construction by an average of four months. The start of construction of 2,000 homes planned for 2028 will be moved up to next year. However, because sale prices reflect the standard construction cost set by the government, savings in construction costs may not lead directly to lower sale prices.",
+      "figures": [
+        "Applies to 10,241 homes (LH)",
+        "Total construction cost savings of 11.9 billion won (LH estimate)"
+      ]
+    },
+    "https://www.mt.co.kr/society/2026/12/28/2026122817083335895": {
+      "title": "[Tomorrow's weather] “Dress warmly for the morning commute”… minus 6°C in Seoul",
+      "summary": "The Korea Meteorological Administration forecast that the 29th will be mostly clear nationwide but cold because of strong winds. Morning lows will be minus 11 to 0°C and daytime highs 0 to 8°C, similar to the average for the time of year. In the early hours, less than 1 mm of rain or less than 1 cm of snow will fall in parts of South Chungcheong and western North Jeolla. On the east coast of Gangwon and North Gyeongsang, where dry weather advisories are in effect, the air is very dry, so caution is needed over wildfires and other fires. Fine dust levels will be ‘good’ to ‘moderate’ in all regions.",
+      "figures": [
+        "Morning lows on the 29th: Seoul −6°C, Chuncheon −10°C, Daegu −2°C, Busan 0°C (Korea Meteorological Administration forecast)",
+        "Daytime highs on the 29th: Seoul 2°C, Gwangju 7°C, Jeju 10°C (Korea Meteorological Administration forecast)"
+      ]
+    },
+    "https://www.fnnews.com/news/202612280218555298": {
+      "title": "Son Heung-min's 333-game record passed in just 149 games.... Haaland, with 128 goals, is a real monster!",
+      "summary": "Manchester City's Erling Haaland scored his 128th career goal in the English Premier League, passing the 127 goals of Son Heung-min (LAFC). He had one goal and one assist in the away match against Newcastle on the 27th (Korean time), which Man City won 2-1. Haaland moved out of a tie with Son Heung-min and Hasselbaink to stand alone in 16th place on the all-time scoring list. While Son Heung-min scored 127 goals in 333 games, Haaland reached 128 in 149 games. The all-time scoring record is Alan Shearer's 260 goals.",
+      "figures": [
+        "Haaland 128 goals in 149 games; Son Heung-min 127 goals in 333 games",
+        "Haaland sole leader in scoring with his 16th league goal of the season"
+      ]
+    },
+    "https://www.fnnews.com/news/202612281958593166": {
+      "title": "Seobu Line private investment re-tender also fails... Seoul City switches to public funding",
+      "summary": "Seoul City has decided to pursue the Seobu Line urban railway as a publicly funded project instead of a private investment project. The re-tender, which ran until 5 p.m. on the 28th, drew no private operators and ended in failure. The Seobu Line is a 16.2 km light rail line linking Saejeol Station in Eunpyeong-gu and Seoul National University Station in Gwanak-gu. The city set the total project cost at 2.3252 trillion won and issued a new notice last month, but could not find an operator. It plans to cancel the private investment project designation and apply for a preliminary feasibility study. As administrative procedures must be gone through again, limiting the delay is seen as a challenge.",
+      "figures": [
+        "Total length 16.2 km",
+        "Total project cost 2.3252 trillion won (as of December 2025)",
+        "0 operators took part"
+      ]
+    },
+    "https://www.khan.co.kr/article/202612282105015/": {
+      "title": "Drugs spread through Gangnam and Itaewon club connections... 71 caught, including well-known rapper, online streamer and club owner",
+      "summary": "The Seoul Metropolitan Police Agency's drug crime investigation unit said on the 28th that it had caught 71 people on charges including violating the Narcotics Control Act, and that three of them had been detained. Nineteen are suspected of selling, brokering or giving away ketamine, ecstasy and other drugs to nightlife workers, customers and others from April 2024 to last month. The other 52 were found to have bought or received drugs and used them. Police determined that 22 people used drugs inside clubs or entertainment bars. Of those caught, 62, or 87.3%, were in their 30s or younger, including one teenager.",
+      "figures": [
+        "71 caught, 3 detained (Seoul Metropolitan Police Agency)",
+        "19 suspected of selling, brokering or providing; 52 of buying or using",
+        "62 in their 30s or younger (87.3%)"
+      ]
+    },
+    "https://www.khan.co.kr/article/202612282102005/": {
+      "title": "Seoul City information security official 'shakes' internal network",
+      "summary": "An audit found that an official in Seoul City's information security division had connected an unapproved storage device (NAS) to the internal network and used it for more than a year. The device held 3.5 TB of internal work data, including non-public material. The official was found to have shared non-public material without encryption with 11 fellow officials and 25 employees of maintenance companies. The audit committee said the security system separating the internal and external networks had been neutralized. It also judged that receiving equipment from a company related to the official's duties violated the anti-graft law and other rules, and called for heavy disciplinary action. The information security division was given an institutional warning.",
+      "figures": [
+        "3.5 TB of internal work data",
+        "Shared without authorization with 36 people",
+        "Audit of Seoul City headquarters and 23 affiliated agencies"
+      ]
+    },
+    "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261229.22002009331": {
+      "title": "'No. 777' tourist city bus to link Taejongdae, Gwangalli and Haeundae",
+      "summary": "City bus No. 777, a tourism-focused route linking Taejongdae and Sinhaeundae Station in Busan, will start running in June next year under a plan Busan City announced on the 28th. It will stop only at 33 major tourist sites and transfer points, including Huinnyeoul Culture Village, Busan Station and Gwangalli and Haeundae beaches. It will cover the 55.2 km round trip 34 times a day at intervals of 25 to 27 minutes, and the fare will be 1,550 won, the same as a regular city bus. The existing No. 3003 express bus route will be changed for the service, with eight low-floor electric buses and space for suitcases. Three new community bus routes linking Cheongsapo, Gamcheon Culture Village and Songdo Beach will also be created.",
+      "figures": [
+        "Stops cut from 134 to 33 (Busan City)",
+        "55.2 km round trip, 34 runs a day, 1,550 won for adults using a transit card"
+      ]
+    },
+    "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261229.22001009053": {
+      "title": "Contracted sanitation workers in 3 Busan districts underpaid by 1.6 billion won over 3 years",
+      "summary": "Private companies handling household waste collection in three Busan districts were found to have paid about 1.6 billion won less in labor costs than their contracts required. Busan City announced the finding on the 28th after auditing whether districts and the county were ensuring proper wages. In some cases a single worker was underpaid by more than 700,000 won a month. The city said the local governments had neglected their duty to manage and supervise wage payments. Labor groups called on the city to draw up clear guidelines on proper wages.",
+      "figures": [
+        "About 1.6 billion won in labor costs underpaid (Busan City audit)",
+        "Cases confirmed of underpayment of 700,000 won or more a month per person"
+      ]
+    },
+    "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261229.22001009130": {
+      "title": "Gimhae flight delay rate 13 times that of Gimpo, blamed on concentration of Southeast Asia routes",
+      "summary": "Through November this year, 2,098 flights departing Gimhae Airport were delayed because of air traffic flow, Korea Airports Corporation said on the 28th. The delay rate was about 13.4%, far above the 1% at Gimpo and Jeju airports over the same period. Such delays occur when flights crowd onto particular routes and foreign airports ask for departures to be held back. The Ministry of Land, Infrastructure and Transport attributed them to Gimhae's high share of international flights and the concentration of most of its overseas routes in Southeast Asia. Flights from Gimhae to Southeast Asia rose from 13,187 in 2024 to 15,145 through November this year.",
+      "figures": [
+        "2,098 flights delayed by air traffic flow, delay rate of about 13.4% (Korea Airports Corporation, January-November)",
+        "Flights to Southeast Asia: 13,187 in 2024, 15,145 through November this year"
+      ]
+    },
+    "https://www.imaeil.com/page/view/2026122814015917320": {
+      "title": "Drunk driver hits car ahead, setting off 15-vehicle pileup on Daegu's Apsan Sunhwan-daero",
+      "summary": "At about 8:20 a.m. on the 28th, a vehicle driven by a man in his 30s hit the vehicle ahead in an artificial tunnel on Apsan Sunhwan-daero in Nam-gu, Daegu, causing a six-vehicle collision. Vehicles behind then collided one after another, bringing the total involved to 15. Fire authorities confirmed that there were no major casualties. One lane of the section was closed until about 10:40 a.m. Police said the driver's blood alcohol level was high enough for license revocation and are investigating the exact circumstances.",
+      "figures": [
+        "15-vehicle pileup (police and fire authorities)"
+      ]
+    },
+    "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4095808": {
+      "title": "Daegu Mayor Chu Gyeong-ho: 'Daegu-North Gyeongsang merger to be settled in first half of next year'",
+      "summary": "Daegu Mayor Chu Gyeong-ho said he would get the Daegu-North Gyeongsang administrative merger through the National Assembly in the first quarter of next year, or by the first half at the latest. He was speaking at a year-end press conference at the Dongin government building on the 28th. Chu said it could become difficult after the first half, when the general election season begins. He maintained that the integrated new airport is too large for Daegu City to handle and that the state should lead it. He said it was regrettable that youth jobs, the new airport and the merger had not moved as fast as hoped.",
+      "figures": [
+        "Target for National Assembly passage of the merger: first quarter of next year, first half at the latest"
+      ]
+    },
+    "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4095811": {
+      "title": "Daegu manufacturing outlook index at 62 for first quarter of next year, with exports and domestic demand both down",
+      "summary": "The business outlook index for Daegu manufacturers for the first quarter of next year was 62, down 16 points from the previous quarter. The Daegu Chamber of Commerce and Industry surveyed 210 local companies from November 23 to 25. A reading below 100 means more companies expect business to worsen. Exporters fell 21 points and domestic-focused companies 15 points, with both at 62. The construction index stood at just 36. On management direction for next year, 57.5% said they would cut costs and strengthen their fundamentals.",
+      "figures": [
+        "Manufacturing 62, construction 36 (Daegu Chamber of Commerce and Industry)",
+        "Defensive management 57.5%, aggressive management 17.5%"
+      ]
+    },
+    "https://www.khan.co.kr/article/202612282048035/": {
+      "title": "'Daejang-Hongdae Line extension' to Incheon Gyeyang district to be pursued",
+      "summary": "The Ministry of Land, Infrastructure and Transport's Metropolitan Transport Commission announced on the 28th that it will pursue an extension of the Daejang-Hongdae Line to Incheon Gyeyang, a third-generation new town. The railway would replace the super bus rapid transit (S-BRT) line originally planned. The extension would run about 7.12 km from Daejang in Bucheon through Incheon Gyeyang to Gyeyang Station. It is not final, as talks between Incheon City and the Korea Land and Housing Corporation on sharing the cost remain. The first 1,285 households move into Incheon Gyeyang at the end of this month, but only four of the 31 metropolitan transport projects for Incheon Gyeyang and Bucheon Daejang are under construction. Authorities will run nine shuttle buses to major transfer stations from the end of this month.",
+      "figures": [
+        "Extension of about 7.12 km",
+        "First 1,285 households to move in at the end of this month",
+        "4 of 31 metropolitan transport projects under construction"
+      ]
+    },
+    "https://www.kyeongin.com/article/1777796": {
+      "title": "Repeated accidents on Incheon's icy roads... snow clearing still a step behind",
+      "summary": "After heavy snow in Incheon on the 27th, 33 reports of snow damage had been received by 9 a.m. on the 28th. Michuhol-gu had the most with 12, followed by Namdong-gu with nine. On a slope near Subong Park in Dohwa-dong, Michuhol-gu, four vehicles collided one after another on the afternoon of the 27th, but no one was hurt. The road there had heating cables, but the district office believes they did not do their job because so much snow fell in a short time. Two sets of road heating cables in Songnim-dong, Jemulpo-gu, have not worked since they were damaged during underground pipe work in 2024.",
+      "figures": [
+        "33 snow damage reports (as of 9 a.m. on the 28th)",
+        "Michuhol-gu 12, Namdong-gu 9",
+        "2 sets of road heating cables not working"
+      ]
+    },
+    "https://www.kihoilbo.co.kr/news/articleView.html?idxno=3045452": {
+      "title": "Incheon's Saekdongwon to close on the 30th... concerns over gap in victim support",
+      "summary": "Saekdongwon, a residential facility for people with severe disabilities in Ganghwa-gun where a sexual violence case came to light, will close on the 30th. The Ministry of Health and Welfare has arranged about 1.4 billion won in emergency funds for personal assistance for victims and other needs. But some victims, including three who moved to the Gyeonggi area, are not receiving additional support. The joint task committee on the case argues that the closure could leave some victims with a care gap of up to nearly 20 hours a day. Incheon City and Ganghwa-gun are pursuing a plan to move six victims to other residential facilities. The committee called for this to be stopped and for all 33 victims to be given support for independent living.",
+      "figures": [
+        "About 1.4 billion won in emergency funds",
+        "6 people covered by plan to move to other facilities",
+        "33 people for whom independent living support is demanded (joint task committee)"
+      ]
+    },
+    "https://www.namdonews.com/news/articleView.html?idxno=933355": {
+      "title": "'Muan County' chosen as area eligible for support over Gwangju military airport relocation",
+      "summary": "Muan County has been designated as the area eligible for support projects tied to the relocation of the Gwangju military airport. The government made the decision on the 28th at the first meeting of the support committee for the relocation project, held at the Government Complex Seoul. It takes legal effect once the defense minister gives public notice of the location and size of the area. The government will then draw up a support plan covering the content, scale and funding of the projects and go through follow-up steps such as a public hearing for residents. A semiconductor cluster for the Honam region is to be built on the site of the Gwangju military airport. The final relocation site has not yet been selected.",
+      "figures": [
+        "10 civilian members and 4 government members of the support committee attended"
+      ]
+    },
+    "https://www.jnilbo.com/news/articleView.html?idxno=90000099829": {
+      "title": "Gwangju FC, which made history by reaching Asia's last eight, now 'facing possible dissolution'",
+      "summary": "Min Hyeong-bae, mayor of Jeonnam-Gwangju Integrated Special City, said on the 28th that three options are under review for the professional football club Gwangju FC: dissolution, conversion to a corporate-owned club, and a cooperative-style citizens' club. Min criticized the fact that no one knows how the debt built up and no one is taking responsibility. Gwangju FC's capital is completely eroded, and it has 3.8 billion won in outstanding borrowings including interest. The club was founded in 2010 with shares sold to citizens, and last year it became the first Korean club owned by a local government or citizens to reach the quarterfinals of the Asian Champions League. The club is due to discuss at a board meeting on the 29th whether to accept a reform plan, and Min said he would decide on a direction within this week.",
+      "figures": [
+        "10 billion won in operating support for next year",
+        "3.8 billion won in borrowings including interest"
+      ]
+    },
+    "https://www.jnilbo.com/news/articleView.html?idxno=90000099741": {
+      "title": "Year-end giving 'slows': Gwangju's Love Thermometer 3.1 degrees below last year",
+      "summary": "Gwangju's Love Thermometer donation tower stood at 41.9 degrees as of the 27th, below the 45 degrees of the same period last year. According to the Gwangju branch of the Community Chest of Korea, 2.26423 billion won was raised from the 1st to the 27th. This year's target is 5.4 billion won. Individual donations fell 21.3%, from 5,982 to 4,710. Corporate donations also declined, from 280 to 258. Citizens cited tighter household finances and companies cited the weak economy as reasons it has become harder to give.",
+      "figures": [
+        "41.9 degrees, 2.26423 billion won in total (Gwangju Community Chest, as of the 27th)",
+        "4,710 individual donations (5,982 in the same period last year)"
+      ]
+    },
+    "https://www.cctoday.co.kr/news/articleView.html?idxno=2242903": {
+      "title": "Daejeon to issue 1.5 trillion won in Ontong Daejeon next year... cashback of up to 16%",
+      "summary": "Daejeon City will increase next year's issuance of its local currency, 'Ontong Daejeon 2.0', to 1.5 trillion won or more. The monthly top-up limit is 500,000 won and the basic cashback rate is 11%. Cashback will be raised to as much as 16% during major holidays and events to promote spending. Traditional market shoppers and welfare recipients will get an extra 2% at ordinary times as well. Eligibility and operating periods may change depending on the budget.",
+      "figures": [
+        "1.5 trillion won or more to be issued next year",
+        "Basic cashback 11%, up to 16%",
+        "Monthly top-up limit 500,000 won"
+      ]
+    },
+    "https://www.daejonilbo.com/news/articleView.html?idxno=2323656": {
+      "title": "[On the scene] A wait harder than the cold... year-end in Daejeon's jjokbang village",
+      "summary": "Residents of the jjokbang (tiny-room housing) village in Daejeon's Dong-gu are going through another winter as a public housing project is delayed. The project at the village by Daejeon Station was originally due for completion this month. But the target has been pushed back to 2033 because of compensation issues, poor project feasibility and other factors. A shelter has showers and laundry facilities, but they are not enough for more than 300 residents. Groups of residents and landowners merged early this month, and discussions have begun on forming a residents' representative council. Daejeon Mayor Heo Tae-jeong visited the site on the 28th and said the project would be carried out without setbacks.",
+      "figures": [
+        "Target completion moved from December 2026 to 2033",
+        "Some 300 jjokbang village residents"
+      ]
+    },
+    "https://www.daejonilbo.com/news/articleView.html?idxno=2323633": {
+      "title": "Daejeon manufacturers' outlook for the new year also gloomy... focus on sound internal management",
+      "summary": "Daejeon manufacturers' business outlook index for the first quarter of next year stood at 73, down 21 points from the previous quarter. The figure comes from a Daejeon Chamber of Commerce and Industry survey of local manufacturers, and a reading below 100 means more companies expect business to get worse. The outlooks for sales, operating profit, facility investment and funding were all below the baseline. Asked about their management strategy for next year, 62.7% chose 'defensive management', the largest share, and 18.7% 'aggressive management'. Companies cited weak domestic demand as their biggest burden.",
+      "figures": [
+        "Outlook index for first quarter of next year 73 (94 in previous quarter)",
+        "Defensive management 62.7%, aggressive management 18.7%",
+        "Daejeon Chamber of Commerce and Industry survey"
+      ]
+    },
+    "https://www.iusm.co.kr/news/articleView.html?idxno=1072083": {
+      "title": "Sanitation worker in their 60s dies in Ulsan while checking truck before early morning shift",
+      "summary": "At about 1:50 a.m. on the 28th, a sanitation worker in their 60s employed by a household waste contractor was found collapsed and unconscious at a public parking lot in Jung-gu, Ulsan. The worker was taken to a hospital but died. According to police, the worker had been checking the waste handling device at the back of the collection truck before work with the engine running. A colleague in the passenger seat found the worker about 10 minutes later and reported it. The truck had no rear camera, and the parking lot's security cameras did not cover the spot. Police are looking into the possibility that the worker was caught in the equipment and plan to determine the cause of death through an autopsy and other means.",
+      "figures": [
+        "Report received at about 1:50 a.m. on the 28th (police)"
+      ]
+    },
+    "https://www.iusm.co.kr/news/articleView.html?idxno=1072080": {
+      "title": "Bugulsan Station to central Busan 'in one ride without transfers' from the 31st",
+      "summary": "The Donghae Line metropolitan railway will run to Bugulsan Station in Ulsan from the first train on the 31st. The terminus moves 9.7 km north from Taehwagang Station, allowing passengers to travel from Bugulsan Station to Bujeon Station in Busan without changing trains. It is the first extension in the five years since the line opened to Taehwagang Station in 2021. There will be 92 services on weekdays and 86 on weekends at Bugulsan Station. Ulsan City will increase the number of city bus routes serving the station from nine to 14. The recently released draft of the fifth national railway network plan also includes an extension to Ahwa Station in Gyeongju.",
+      "figures": [
+        "9.7 km extension, total cost of 41.8 billion won (29.3 billion won in state funds, 12.5 billion won in city funds)",
+        "92 services on weekdays, 86 on weekends"
+      ]
+    },
+    "https://www.iusm.co.kr/news/articleView.html?idxno=1072084": {
+      "title": "Scaled-down waste landfill plan revived in Onsan, Ulju; conflict among residents deepens",
+      "summary": "Conflict among residents is growing as a waste landfill project in Onsan-eup, Ulju County, Ulsan, is being pursued again on a smaller scale. The developer held a residents' briefing on the small-scale environmental impact assessment report on the 28th, attended by about 70 residents. The landfill capacity is 1,407,610 cubic meters, nearly 30% less than originally planned. Opponents said more residents would leave if a landfill were put in a green belt created to block pollution. Residents of Sanseong Village, which is part of the project site, said they had suffered environmental damage for more than 30 years and appealed for their relocation not to be delayed any further. The developer plans to submit a project plan to Ulsan City by the end of February next year.",
+      "figures": [
+        "Landfill area of 56,748 square meters, capacity of 1,407,610 cubic meters (developer's plan)"
+      ]
+    },
+    "https://www.sjsori.com/news/articleView.html?idxno=90504": {
+      "title": "\"At least five CTX stations in Sejong\"... land ministry issues notice",
+      "summary": "A Ministry of Land, Infrastructure and Transport notice calls for at least five stations in the Sejong section of the Chungcheong metropolitan express railway (CTX). On the 28th the ministry published the project's designation for private investment and a request for third-party proposals. The five include a transfer station at Jochiwon Station, and all are to be planned as underground stations. The construction period is 72 months, including land compensation and test runs, and the target for breaking ground is 2029. Sejong City said it will work to have residents' transport demand reflected in station locations during the selection of an operator and negotiations.",
+      "figures": [
+        "At least 5 stations in Sejong section",
+        "Construction period 72 months",
+        "Groundbreaking targeted for 2029"
+      ]
+    },
+    "https://www.sjsori.com/news/articleView.html?idxno=90484": {
+      "title": "Sejong legal town to take shape in Bangok-dong and Sodam-dong in four years...",
+      "summary": "The National Agency for Administrative City Construction has secured 6.8 billion won in next year's budget for building the Sejong District Court and the Sejong District Prosecution Office. The court's share is 5.8 billion won, while 1 billion won for the prosecution office's basic survey and design was included for the first time. The court, with a total project cost of 104.2 billion won, is planned to break ground in the first half of 2028 and open on March 1, 2031. The prosecution office is to be built on a site next to the court, with opening targeted for the second half of 2031. The agency expects the time and cost burden on residents to fall because trials and prosecution work can be handled in Sejong.",
+      "figures": [
+        "Next year's budget 6.8 billion won (court 5.8 billion, prosecution office 1 billion)",
+        "Court's total project cost 104.2 billion won",
+        "Target openings: court in March 2031, prosecution office in second half of 2031"
+      ]
+    },
+    "https://www.sjsori.com/news/articleView.html?idxno=90508": {
+      "title": "\"President nominee Park Chun-su also qualified\"... Sejong City Council confirmation hearing",
+      "summary": "The Sejong City Council held a confirmation hearing on the 28th for Park Chun-su, the nominee for president of the Sejong urban transport corporation, and adopted a progress report with a 'suitable' opinion. Some members voiced concern that the nominee lacks hands-on experience in transport and urban development. Others said the answers were general and offered no specific alternatives. The posts of president and other key executives at the corporation had been vacant for about six months. Park has served as spokesperson for the National Agency for Administrative City Construction and as head of management at the integrated operation support center of the National Museum Complex, among other posts.",
+      "figures": [
+        "8 special hearing committee members",
+        "Executive posts vacant for about 6 months"
+      ]
+    },
+    "https://www.kyeongin.com/article/1777793": {
+      "title": "Danger right ahead in the snow... string of accidents on icy underpasses",
+      "summary": "A string of collisions occurred at underpass entrances and exits in Gyeonggi on the 27th, when heavy snow fell. At about 6 p.m., vehicles slid at the exit of Seodun Underpass in Suwon, bringing about eight cars to a stop. Vehicles also collided near the entrance of Jungang Underpass in Ansan. According to the Korea Road Traffic Authority, accidents in the province on frosty, icy or snow-covered roads rose from 365 in 2023 to 590 in 2025. Local governments install brine sprayers or road heating cables in some places, but say space and maintenance problems make it hard to put them everywhere.",
+      "figures": [
+        "Accidents on icy and similar roads in the province: 365 in 2023, 538 in 2024, 590 in 2025",
+        "Korea Road Traffic Authority Traffic Accident Analysis System data"
+      ]
+    },
+    "https://www.kihoilbo.co.kr/news/articleView.html?idxno=3045474": {
+      "title": "Gyeonggi fire headquarters builds nation's first AI-based emergency medical management system",
+      "summary": "The Gyeonggi-do Fire and Disaster Headquarters said on the 28th that it has completed an artificial intelligence (AI)-based emergency medical management platform and is putting it into operation. The AI shows paramedics and the control room, in real time, which hospitals to prioritize according to the severity of the patient's condition. It was trained on the past year's ambulance records and cases in which hospitals could not take patients, and also analyzes each hospital's available resources and traffic information. In major disasters, it is to be used to spread patients across several hospitals. The headquarters said this is the first time in the country that AI has been introduced in emergency medical management.",
+      "figures": [
+        "Project cost 680 million won",
+        "Built over 6 months (from June)"
+      ]
+    },
+    "https://www.kmib.co.kr/article/20261228501047": {
+      "title": "Red-light district to be returned to citizens... Paju begins compensation for 'gender equality space'",
+      "summary": "Paju City has begun securing land for a project to turn part of the Yeonpung-ri red-light district into public space. From the 28th it is going through the compensation plan notice, appraisal and negotiated compensation. The project covers about 14,000 square meters. The city plans to create a multipurpose space there for care, education and community exchange. In May it gave public notice of approval of the implementation plan for a family center and other social welfare facilities and roads. 'Gender equality space' is a provisional name, and the official name will be chosen through a public contest after completion.",
+      "figures": [
+        "Project area about 14,000 square meters",
+        "Compensation procedures began on the 28th"
+      ]
+    },
+    "https://www.kado.net/news/articleView.html?idxno=2094046": {
+      "title": "18.5 cm of snow in Bangsan, Yanggu... another 1 to 2 cm to come nationwide",
+      "summary": "Heavy snow fell in inland and mountain areas of Gangwon from noon on the 27th to 5 a.m. on the 28th. Snow depth was 18.5 cm in Bangsan, Yanggu; 16.1 cm in Pyeonghwa, Hwacheon; 13.1 cm in Cheondo, Inje; and 12.6 cm at Budarigogae in Chuncheon. Gangwon Province activated Level 1 of its disaster and safety countermeasures headquarters at about 8 p.m. on the 27th. Snow clearing involved 627 pieces of equipment and 794 personnel. The Korea Meteorological Administration expects many icy roads and black ice as temperatures stay low for the time being, and urged drivers to slow down.",
+      "figures": [
+        "Bangsan, Yanggu 18.5 cm; Pyeonghwa, Hwacheon 16.1 cm (5 a.m. on the 28th)",
+        "627 pieces of snow removal equipment, 794 personnel",
+        "184 disaster-prone areas checked"
+      ]
+    },
+    "https://www.kwnews.co.kr/article/20261228501103": {
+      "title": "Yanggu and Hoengseong designated investment leading districts... boost for 347.2 billion won in development projects",
+      "summary": "A sports and administrative complex by the station in Yanggu and a future mobility specialized complex in Hoengseong have been designated investment leading districts by the Ministry of Land, Infrastructure and Transport. Such districts are regional development projects that receive regulatory exemptions, tax breaks, state funding and other support. Yanggu-gun will spend 117.9 billion won to build a sports industry hub and a residential area around Yanggu Station on the East-West High-Speed Railway, which is due to open in 2029. Hoengseong-gun plans to spend 229.3 billion won to attract an e-mobility testing and certification body and create research and manufacturing zones. Three places nationwide were designated this time, including Jeonju in North Jeolla.",
+      "figures": [
+        "Total project cost 347.2 billion won",
+        "Yanggu 117.9 billion won, 193,730 square meters",
+        "Hoengseong 229.3 billion won, 723,307 square meters"
+      ]
+    },
+    "https://www.kado.net/news/articleView.html?idxno=2094087": {
+      "title": "Chuncheon-Hwacheon section of National Route 5 opens on the 30th, cutting trip from 18 to 12 minutes... better transport for border area",
+      "summary": "A 19.5 km section of National Route 5 linking Owol-ri in Seo-myeon, Chuncheon, and Woncheon-ri in Hanam-myeon, Hwacheon-gun, will open at 3 p.m. on the 30th. The project widened and improved a narrow, winding section with a high risk of accidents. The road will have two lanes from Chuncheon toward Hwacheon and one lane in the opposite direction. Eleven bridges and six tunnels were newly built, cutting travel time from 18 minutes to 12. The road is expected to make it easier to reach the Hwacheon Sancheoneo Ice Festival and other tourist sites, and for border area residents to use medical and educational facilities in Chuncheon.",
+      "figures": [
+        "19.5 km section",
+        "Project cost 421.9 billion won",
+        "Travel time cut from 18 minutes to 12 (Ministry of Land, Infrastructure and Transport)"
+      ]
+    },
+    "https://www.jbnews.com/news/articleView.html?idxno=1519021": {
+      "title": "Trailer accident at Chungju logistics center... driver in their 70s dies",
+      "summary": "A trailer driver in their 70s was found caught between the vehicle and a container at a logistics center in Eomjeong-myeon, Chungju, at about 10:05 a.m. on the 28th. The driver was taken to a hospital while receiving CPR but died. The driver had been working to detach a 25-ton trailer. Police believe the accident happened when the vehicle moved forward during the work, and are investigating the exact circumstances.",
+      "figures": [
+        "1 killed",
+        "Occurred at about 10:05 a.m. on the 28th"
+      ]
+    },
+    "https://www.cctoday.co.kr/news/articleView.html?idxno=2242909": {
+      "title": "Fallout from second round of public institution relocations in North Chungcheong... backlash spreads over exclusion of north and southeast",
+      "summary": "A backlash is growing in the northern and southeastern areas of North Chungcheong, which were left out of the second round of public institution relocations. Under the government plan, the 16 institutions moving to the province will be split evenly, eight each, between Cheongju and the innovation city in Jincheon and Eumseong. In a joint statement on the 28th, lawmakers Park Deok-heum, Lee Jong-bae and Eom Tae-yeong called for a full review of the plan and disclosure of the selection criteria. Four provincial council members from Jecheon, from both the ruling and opposition parties, also held a news conference and said the institutions were concentrated in Cheongju. They said the allocation of 16 institutions was itself welcome, but urged the province to keep its promise to relocate its affiliated agencies.",
+      "figures": [
+        "16 institutions moving to North Chungcheong",
+        "Cheongju 8, Chungbuk Innovation City 8"
+      ]
+    },
+    "https://www.cctoday.co.kr/news/articleView.html?idxno=2242879": {
+      "title": "Boeun-gun to support transportation costs for emergency and pediatric care from next year",
+      "summary": "From January 1 next year, Boeun-gun will help cover transportation costs for residents who use medical institutions in other areas. Residents treated at emergency rooms in other areas will receive 50,000 won per visit, up to 250,000 won a year. For children under 7 who see a pediatric specialist in another area, the support is 50,000 won per visit, up to 200,000 won a year. Both programs cover only one visit a day. Applications can be made at a public health center, branch or clinic within three months of the date of treatment.",
+      "figures": [
+        "50,000 won per visit",
+        "Emergency care: up to 250,000 won a year",
+        "Pediatric care: up to 200,000 won a year (under 7)"
+      ]
+    },
+    "https://www.cctoday.co.kr/news/articleView.html?idxno=2242919": {
+      "title": "Chungnam Science High School's conversion to KAIST gifted school confirmed... to open in 2029",
+      "summary": "Chungnam Science High School in Gongju will be converted into a science academy for gifted students affiliated with the Korea Advanced Institute of Science and Technology (KAIST). It was selected in a Ministry of Science and ICT competition along with the Gyeongnam, Gyeongsan and Jeonbuk science high schools. Preparations will begin next year for a planned opening in 2029, and the school will specialize in semiconductors and future mobility. With South Chungcheong's only science high school becoming a gifted school, setting up a new science high school has emerged as a task. The South Chungcheong education office intends to pursue one, but its location and opening date have not been decided.",
+      "figures": [
+        "4 schools selected nationwide",
+        "Opening planned for 2029"
+      ]
+    },
+    "https://www.cctoday.co.kr/news/articleView.html?idxno=2242918": {
+      "title": "From selective promotions to regional ties... controversy over South Chungcheong Province's regular reshuffle",
+      "summary": "The South Chungcheong Province civil servants' union issued a statement on the 28th questioning the criteria and fairness of the regular personnel reshuffle for Grade 4 and above. The union said three of the eight officials promoted to Grade 4 director were selective promotions, which it said differs from the '20% limit' the governor mentioned in a personal letter in August. It also raised concerns that people from a particular area are being singled out for promotion and placed in key posts. A provincial official said the decisions took into account job ability, contribution to provincial administration, promotion opportunities and other factors. The official said no one is selected for promotion because they come from a particular area.",
+      "figures": [
+        "3 of 8 promotions to Grade 4 director were selective (37.5%, union count)",
+        "All 11 general-service officials promoted to Grade 4 work at headquarters (union count)"
+      ]
+    },
+    "https://www.cctoday.co.kr/news/articleView.html?idxno=2242884": {
+      "title": "South Chungcheong residents' life satisfaction at 6.61 points... 'intention to live here in 10 years' also up",
+      "summary": "South Chungcheong residents' satisfaction with life stood at 6.61 points, up 0.02 points from last year. The figure comes from the 2026 social survey released by South Chungcheong Province on the 28th. Willingness to still be living in the province in 10 years rose from 7.05 points to 7.17. Satisfaction with income and jobs also rose. By contrast, the perception of social safety fell from 6.09 points to 5.86, and the perception of information security was only 4.91. The survey was conducted from April 8 to May 4 and covered people aged 15 or older in 15,000 households in the province.",
+      "figures": [
+        "Life satisfaction 6.61 points (6.59 last year)",
+        "Willingness to stay 7.17 points (7.05 last year)",
+        "Perception of social safety 5.86 points (6.09 last year)"
+      ]
+    },
+    "https://www.fnnews.com/news/202612281817595946": {
+      "title": "Lighter deposits and half the monthly rent: North Jeolla to build its own 'youth housing'",
+      "summary": "Jeonbuk Development Corporation is building 'Banhal Housing', to be rented to young people and newlyweds at about half the market rate. It will go up in five areas with shrinking populations: Namwon, Jinan, Jangsu, Imsil and Sunchang. Tenants will get interest-free support of up to 50 million won for deposits and priority to buy the home after living there for 10 years. The project began last year and runs through 2031 at a total cost of 201.2 billion won. The corporation signed a basic agreement with Sunchang County on the 14th to build 100 units in Sunchang-eup.",
+      "figures": [
+        "201.2 billion won in total (98.3 billion won from Jeonbuk Development Corporation, 62.9 billion won from cities and counties, 40 billion won from the province)",
+        "Interest-free support of up to 50 million won for deposits"
+      ]
+    },
+    "https://www.domin.co.kr/news/articleView.html?idxno=1580140": {
+      "title": "North Jeolla lands 'KAIST-affiliated school for the gifted'",
+      "summary": "Jeonbuk Science High School in Iksan will be converted into a school for the gifted affiliated with KAIST. The North Jeolla education office said on the 28th that it had been selected in the Ministry of Science and ICT's competition for gifted schools affiliated with institutes of science and technology. It will be North Jeolla's first school for the gifted, with opening targeted for March 2029. The new school is to design its curriculum jointly with KAIST and run classes linked to the region's strategic industries, such as physical AI. The education office will also seek to set up a new science high school to avoid a gap in places at science-track high schools.",
+      "figures": [
+        "Opening targeted for March 2029 (North Jeolla education office)"
+      ]
+    },
+    "https://www.domin.co.kr/news/articleView.html?idxno=1580155": {
+      "title": "Replacement of aging security cameras left out of Jeonju's tight budget; expanding crime prevention infrastructure a challenge",
+      "summary": "Jeonju's budget for installing new security cameras next year has been cut 48.4%, from 550 million won this year to 283.62 million won. About 200 million won the city had sought to replace aging equipment was also left out of the main budget because of its financial situation. The city plans to install 54 new cameras at 21 locations next year, fewer than this year's 113 at 43 locations. Of 356 locations where installation was requested over the past three years, 239 still have no cameras. The city is in talks with telecom companies on turning discounts on communication charges into investment in facilities.",
+      "figures": [
+        "New installation budget down 48.4% (Jeonju City)",
+        "Installation completed at 114 of 356 requested locations (32.0%)"
+      ]
+    },
+    "https://www.namdonews.com/news/articleView.html?idxno=933357": {
+      "title": "Yeosu fisheries industry 'speaks with one voice' to attract National Federation of Fisheries Cooperatives",
+      "summary": "About 80 members of fisheries groups in the Yeosu area held a campaign at the Yeosu fisheries cooperative on the 28th calling for the National Federation of Fisheries Cooperatives to move to Yeosu. The government's second plan for relocating public institutions to the regions, announced on the 23rd, includes moving the federation to Jeonnam-Gwangju Integrated Special City. The groups stressed that Yeosu has seven fisheries cooperatives, the most in the country, with 12,385 members. Yeosu City also plans to pursue a strategy to attract the federation, including support for a site and living conditions. The groups plan to hold a rally on January 2 at the Yeosu cooperative's first auction of the year.",
+      "figures": [
+        "7 fisheries cooperatives in the Yeosu area, 12,385 members",
+        "More than 270 billion won in annual consigned seafood sales"
+      ]
+    },
+    "https://www.namdonews.com/news/articleView.html?idxno=933339": {
+      "title": "Largest surviving 'gilt-bronze Buddhist shrine of Cheoneunsa, Gurye' becomes National Treasure; 9 items including Yeonggwang and Naju statues named Treasures",
+      "summary": "The gilt-bronze portable Buddhist shrine of Cheoneunsa in Gurye has been elevated to National Treasure, 18 years after it was designated a Treasure. It is the largest such shrine still in existence. It is shaped like a miniature temple hall, and the names of the artisans who made the Buddha statue and the shrine and a record of donations are engraved on the back. The Korea Heritage Service also designated as Treasures the wooden seated Shakyamuni Buddha triad and enshrined relics of Yeonheungsa in Yeonggwang and the wooden seated Ksitigarbha Bodhisattva of Yeongcheonsa in Naju. The Yeonheungsa statues were made in 1667 under the monk sculptor Huijang and are his last surviving work as lead sculptor.",
+      "figures": [
+        "1 item elevated to National Treasure, 9 designated as Treasures (Korea Heritage Service)",
+        "Cheoneunsa gilt-bronze shrine designated a Treasure in 2008"
+      ]
+    },
+    "https://www.namdonews.com/news/articleView.html?idxno=933383": {
+      "title": "[News analysis] 'Red light' for older pedestrians' safety in Jeonnam-Gwangju: 71 killed or injured in 3 years",
+      "summary": "Eight places in the South Jeolla area and four in the Gwangju area were identified as accident hot spots for older pedestrians, according to data released by the Korea Road Traffic Authority on the 28th. These are spots with five or more accidents within a 100-meter radius in which pedestrians aged 65 or over were killed or seriously injured. In the South Jeolla area, Yeosu has the most with three, while Suncheon, Hwasun, Haenam, Hampyeong and Yeonggwang have one each. The eight South Jeolla spots saw 45 accidents from 2023 to 2025 that killed one person and injured 49. The authority plans measures such as adding facilities to prevent jaywalking and lengthening pedestrian signals.",
+      "figures": [
+        "8 spots in South Jeolla area: 45 accidents, 1 dead and 49 injured (Korea Road Traffic Authority, 2023-2025)",
+        "4 spots in Gwangju area: 21 accidents, 2 dead and 19 injured"
+      ]
+    },
+    "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4095825": {
+      "title": "Winds of up to 25 meters per second forecast for New Year's Day; Pohang's Homigot sunrise festival canceled entirely",
+      "summary": "Pohang City has canceled the entire Homigot sunrise festival, which had been scheduled from the 31st to January 1. Peak gusts of 18 to 25 meters per second are forecast between 3 a.m. and 9 a.m. on the 1st. There is also serious concern that rain from the day before will freeze and leave roads icy. The eve performances, midnight fireworks and sharing of rice cake soup are all canceled, and shuttle buses will not run. Individual visits are not barred, and vehicle traffic will be restricted on three sections around the sunrise plaza from 2 p.m. on the 31st to 10 a.m. on the 1st.",
+      "figures": [
+        "Expected peak gusts of 18 to 25 meters per second, wind chill below minus 10 degrees Celsius (Pohang City)",
+        "20 hours of vehicle traffic restrictions"
+      ]
+    },
+    "https://www.fnnews.com/news/202612282154590247": {
+      "title": "Fire at pig farm in Goryeong, North Gyeongsang, kills 1,020 pigs; Level 1 response lifted after 1 hour 43 minutes",
+      "summary": "A fire broke out at about 6:40 p.m. on the 28th at a pig farm in Daegaya-eup, Goryeong County, North Gyeongsang. According to the North Gyeongsang fire headquarters, one of the four pig barns burned down completely and about half of another was burned. The fire killed 1,020 pigs. Fire authorities, concerned that the fire would spread quickly, issued a Level 1 response at about 7:06 p.m. and lifted it at about 8:49 p.m. Police and fire authorities plan to investigate the cause and the extent of property damage.",
+      "figures": [
+        "1,020 pigs killed (North Gyeongsang fire headquarters)",
+        "36 personnel and 17 pieces of equipment deployed"
+      ]
+    },
+    "https://www.imaeil.com/page/view/2026122808575409643": {
+      "title": "Solution found to 20-year east coast fishing conflict as North Gyeongsang restructures marine and fisheries industry",
+      "summary": "From July 1 next year, the fishing zones of coastal purse seiners and offshore small purse seiners off the east coast will be divided at 3 nautical miles from shore. North Gyeongsang Province said on the 28th that a revision to the Enforcement Decree of the Fisheries Act containing the change passed the Cabinet on the 24th of last month. Offshore small purse seiners will not be allowed to fish inside the 3-mile line, and coastal purse seiners will not be allowed to fish outside it. Coastal purse seine fishers from North Gyeongsang and Gangwon and offshore small purse seine fishers from South Gyeongsang had been in conflict for more than 20 years over overlapping zones. The province expects local fishers to have more opportunities to catch fish. It will also seek to retire 16 more offshore fishing vessels.",
+      "figures": [
+        "Fishing zone boundary of 3 nautical miles (about 5.56 km)",
+        "Herring caught by offshore small purse seiners in North Gyeongsang waters: 27,884 tons, worth 29.1 billion won (2022 to October this year)"
+      ]
+    },
+    "https://www.gnnews.co.kr/news/articleView.html?idxno=652470": {
+      "title": "South Gyeongsang and its 18 cities and counties protest, 'urging review of second public institution relocation'",
+      "summary": "South Gyeongsang Province and the heads of its 18 cities and counties issued a joint resolution on the 28th urging the government to fully review its second plan for relocating public institutions. Under the plan announced on the 23rd, six of 174 institutions were assigned to South Gyeongsang. They called on the government to disclose its regional placement criteria and the grounds for its selections, and to assign institutions linked to the province's strategic industries. Governor Park Wan-su said the presidential office and the Ministry of Land, Infrastructure and Transport had not explained the reasons for the assignments. Park said the government keeps repeating that it will actively look after local issues if they are proposed.",
+      "figures": [
+        "6 of 174 institutions assigned to South Gyeongsang (3.4%)"
+      ]
+    },
+    "https://www.gnnews.co.kr/news/articleView.html?idxno=652468": {
+      "title": "Most of South Gyeongsang now 'super-aged', with 24.57% aged 65 or over",
+      "summary": "Sixteen of South Gyeongsang's 18 cities and counties, all except Gimhae and Geoje, have passed the 20% share of older residents that defines a super-aged society. The figures are from the Ministry of the Interior and Safety's resident registration statistics as of November this year. The share of people aged 65 or over in the province was 24.57%, continuing to rise from 21.82% in 2024 and 23.24% in 2025. Hapcheon County was highest at 49.53%, followed by Sancheong County and Uiryeong County. Yangsan became a super-aged society for the first time this year at 20.28%. The share of young people aged 19 to 34 was 15.02%, the lowest after North Gyeongsang.",
+      "figures": [
+        "783,207 people aged 65 or over, 24.57% (Ministry of the Interior and Safety, as of November)",
+        "Hapcheon 49.53%, Gimhae 17.45%"
+      ]
+    },
+    "https://www.gnnews.co.kr/news/articleView.html?idxno=652457": {
+      "title": "South Gyeongsang special judicial police catch 7 auto repair businesses over unauthorized modification and illegal painting",
+      "summary": "South Gyeongsang Province's special judicial police have caught seven businesses in the province and are investigating them on suspicion of painting vehicles or modifying truck cargo beds without registration. They said on the 28th that a targeted investigation from the 9th of last month to the 22nd of this month found 10 violations. Seven were violations of the Motor Vehicle Management Act and three of the Clean Air Conservation Act. One business was found to have released harmful gases from painting work in an urban area without purifying them. Another serviced diesel particulate filters without registration while advertising itself as a legitimate business.",
+      "figures": [
+        "7 businesses, 10 violations (South Gyeongsang special judicial police)"
+      ]
+    },
+    "https://www.jejusori.net/news/articleView.html?idxno=509720": {
+      "title": "Oil spilled off Jindo reaches 13 km from Jeju Port; cleanup on emergency footing",
+      "summary": "At about 11:46 a.m. on the 28th, several clumps of oil were found at sea about 13 km northeast of Jeju Port. The spot is about 19 km closer to the port than where an oil slick was found the day before. The Jeju Regional Coast Guard presumes the oil leaked from a ship collision off Jindo, South Jeolla, on the 25th. The Coast Guard had collected about 2,280 kg of waste, including spilled oil, by 3 p.m. that day. It deployed 25 vessels, seven aircraft and 198 people for searches on land. The Coast Guard is focusing on collecting as much oil as possible before it reaches the coast of the main island.",
+      "figures": [
+        "About 13 km northeast of Jeju Port (Jeju Regional Coast Guard)",
+        "About 2,280 kg of waste collected (as of 3 p.m. on the 28th)"
+      ]
+    },
+    "https://www.jejusori.net/news/articleView.html?idxno=509701": {
+      "title": "Jeju sports high school confirmed: Wimi Middle School to be converted, with opening planned for 2032",
+      "summary": "The Jeju education office will pursue a plan to convert Wimi Middle School in Namwon-eup, Seogwipo, into a public sports high school opening in March 2032. Superintendent Go Ui-suk announced the plan at a press conference on the 28th. Jeju and Sejong were the only two of the country's 17 provinces and major cities without a sports high school. The new school will be a boarding school with about 150 students in total. The education office estimates the cost through 2032 at 90 billion to 110 billion won, with the cost of building a swimming pool separate. It will seek to merge Wimi Middle School with a nearby school, on condition that students, parents and residents agree.",
+      "figures": [
+        "Estimated cost of 90 billion to 110 billion won (Jeju education office)",
+        "2 classes per grade, about 150 students in total"
+      ]
+    },
+    "https://www.jejunews.com/news/articleView.html?idxno=2229722": {
+      "title": "6 in 10 Jeju residents say 'low birth rate and population decline are serious'; good jobs 'top priority'",
+      "summary": "Of Jeju residents, 60.5% see the low birth rate as a serious problem and 60.0% say the same of population decline. The results are from the '2026 Jeju Social Indicators' published by Jeju Province on the 28th. The survey covered 4,992 people aged 15 or over in a sample of 3,000 households. Creating good jobs that young people want was the most cited policy the province should work on, at 65.1%. Life satisfaction averaged 6.60 out of 10, the highest since 2021. The share viewing growth in the de facto population negatively rose from 17.8% to 22.0%.",
+      "figures": [
+        "Low birth rate serious 60.5%, population decline serious 60.0% (Jeju Province)",
+        "Life satisfaction 6.60 points"
+      ]
+    }
+  },
+  "nums": [
+    {
+      "k": "KOSPI close",
+      "d": "−107.34 (−2.05%)"
+    },
+    {
+      "k": "KOSDAQ close",
+      "d": "+0.47 (+0.06%)"
+    },
+    {
+      "k": "KRW per USD",
+      "d": "+0.4 won vs the 24th (+0.03%)"
+    },
+    {
+      "k": "Dubai crude",
+      "d": "−$2.71 (−3.21%)"
+    },
+    {
+      "k": "Gasoline, national avg",
+      "d": "−0.86 won vs previous day"
+    },
+    {
+      "k": "BOK base rate",
+      "d": "+0.25%p (3.00%→3.25% a year)"
+    }
+  ],
+  "agenda": [
+    {
+      "t": "Mostly clear nationwide but windy and cold · morning lows of minus 11 to 0°C, daytime highs of 0 to 8°C, Seoul minus 6 to 2°C · less than 1 cm of snow or less than 1 mm of rain in South Chungcheong and western North Jeolla in the early hours · dry weather advisories mainly along the east coast of Gangwon and North Gyeongsang; beware of fires (Korea Meteorological Administration, Money Today, reported on the 28th)"
+    },
+    {
+      "t": "Constitutional Court's first preparatory hearing in the impeachment trial of Chief Justice Cho Hee-dae (3 p.m.) · Justices Cheong Hyungsik and Chung Kyesun are scheduled to organize both sides' arguments and evidence · the court said on the 28th that all nine justices will take part in the case, with none recusing themselves · it is undecided whether the 32 witnesses requested by the National Assembly side will be admitted · the National Assembly side seeks removal from office after sufficient witness examination, while Chief Justice Cho's side seeks dismissal before a hearing on the merits (Kyunghyang Shinmun, Money Today, Financial News, reported on the 28th)"
+    },
+    {
+      "t": "Second anniversary of the 12·29 Jeju Air passenger plane disaster at Muan Airport · the bereaved families' council to hold its own remembrance ceremony at 9:03 a.m. on the second floor of Muan International Airport · respecting the families' wishes, the government withdrew its plan to host a memorial ceremony and will attend the remembrance ceremony (Kyunghyang Shinmun, reported on the 28th) · a pilgrimage to the disaster site at 11 a.m. and a Catholic Mass at 3 p.m. are scheduled to follow (Namdo Ilbo, reported on the 20th)"
+    },
+    {
+      "t": "National Assembly plenary session · the Democratic Party is seeking to pass eight sunset bills, including the Depositor Protection Act, the Local Education Subsidy Act and the Special Act on the Promotion of Youth Employment · the People Power Party has decided to filibuster every bill except the troop dispatch motions and will make a final decision at a general meeting of its lawmakers at 11 a.m. · it says it will withdraw if a resolution canceling the Chief Justice's impeachment is put before the plenary (Money Today, SBS, reported on the 28th)"
+    },
+    {
+      "t": "Cabinet meeting (10 a.m.) · Ministry of Finance and Economy to announce the 2027 treasury bond issuance plan and policy direction for the treasury bond market · Ministry of Health and Welfare to brief on the first basic plan for integrated community care support (2026–2030) (2 p.m., Government Complex Sejong) (Etoday, reported on the 27th, weekly ministry schedules)"
+    },
+    {
+      "t": "Ex-dividend date for year-end dividends of listed companies whose dividend record date is December 31 (Financial News, Money Today, reported on the 27th)"
+    },
+    {
+      "t": "Student general assemblies related to the impeachment of the Chief Justice (continuing through the 30th) · on the 29th, University of Ulsan (3 p.m.) and UNIST (8 p.m.) (Financial News, reported on the 28th), Chungnam National University, Chungbuk National University, Inha University, Keimyung University and others (reported on the 27th) · on the 30th, Kyungil University (6 p.m., Maeil Shinmun, reported on the 28th), Wonkwang University, Kongju National University, Soonchunhyang University and others (reported on the 27th) · each is valid only if a quorum is met"
+    },
+    {
+      "t": "Korea housing landlords' association to hold a press conference at the Constitutional Court and file a constitutional complaint · it targets the revision of the Enforcement Decree of the Income Tax Act that reduced or abolished the special exemption from heavier capital gains tax for purchased rental apartments in areas subject to adjustment (Financial News, reported on the 28th)"
+    },
+    {
+      "t": "Ministry of Data and Statistics to release November industrial activity trends (Korea Economic Daily, reported on the 27th) · last trading day of the year on the domestic stock market · minutes of the December US Federal Open Market Committee (FOMC) meeting to be released (local time, after the domestic stock market closes) (Financial News, reported on the 27th)"
+    },
+    {
+      "t": "Fair Trade Commission scheduled to reach a decision on its review of the Naver Financial-Dunamu business combination and announce the result by the 30th · early last month it sent both companies a review report raising concerns about restricted competition in the domestic online simple payment and digital asset exchange markets (Fair Trade Commission Chairperson Ju Biung-ghi, Financial News, reported on the 28th)"
+    },
+    {
+      "t": "People Power Party lawmaker Kim Jang-kyom and the Youth Sovereignty Forum to hold a panel discussion with university students who issued declarations on the state of affairs (10 a.m., National Assembly Members' Office Building) · students from Kyungpook National University, Dongguk University, Seoul National University, Yonsei University, Inha University and Chungbuk National University are scheduled to take part as panelists (Maeil Shinmun, reported on the 28th)"
+    },
+    {
+      "t": "Chungnam National University's university council to reconsider the proposal to submit an application for merger with Kongju National University (3 p.m.) · the item was voted down on the 14th with 5 in favor and 11 against · the deadline for submission to the Ministry of Education is the 31st, and if it is missed, about 103.2 billion won of Glocal University 30 funding will be cut (Chungcheong Today, reported on the 28th)"
+    },
+    {
+      "t": "Martial law-related trials (most courts nationwide are in winter recess until January 8): first-trial hearing for former First Deputy National Security Adviser Kim Tae-hyo at 10 a.m. on the 30th; final first-trial hearing for Cho Sung-hyun (colonel), former head of the 1st Security Group of the Capital Defense Command, at 2 p.m. on the 31st; first-trial hearing for former Prosecutor General Shim Woo-jung and others at 10 a.m. on January 5; former President Yoon Suk Yeol and former National Security Adviser Shin Won-sik to be examined as witnesses in each other's cases at 2 p.m. on January 7 (all at the Seoul Central District Court, Aju Business Daily, Seoul Shinmun, reported on the 27th)"
+    },
+    {
+      "t": "Justice Minister Lee Yong-cheol says the candidate for prosecutor general, who will be the first head of the Public Prosecution Office, will be recommended to the president before the year is out · one of the four people recommended by the candidate recommendation committee on the 28th: acting Prosecutor General Lee Jeong-hyun, Seoul Central District Public Prosecution Office chief Park Cheol-woo, and lawyers Seong Chang-ik and Yeo Un-kook · the date of the recommendation is undecided (Financial News, Money Today, reported on the 28th)"
+    },
+    {
+      "t": "Ministry of Data and Statistics to release consumer price trends for December and the full year (8 a.m.) · consumer prices for January–November rose 2.7% from the same period last year (Hankook Jungkyung Shinmun, reported on the 27th) · domestic stock market closed for year-end (Financial News, reported on the 27th); on January 4, the first trading day of next year, the regular session opens at 10 a.m. (Korea Exchange, Etoday, reported on the 17th)"
+    },
+    {
+      "t": "Taehwagang–Bugulsan section (9.7 km) of the Donghae Line metropolitan railway opens · the line that ran from Bujeon Station in Busan to Taehwagang Station in Ulsan is extended to Bugulsan Station · 92 runs a day on weekdays and 86 on weekends, as counted at Bugulsan Station (Maeil Shinmun, reported on the 28th)"
+    },
+    {
+      "t": "Seoul city government to hold the New Year's Eve bell-ringing ceremony at Bosingak Pavilion · New Year countdown video from 11:59:25 p.m. at 16 locations, including electronic billboards in the Gwanghwamun and Myeong-dong areas · Seoul subways and city buses to run until 2 a.m. on the 1st (Kyunghyang Shinmun, Financial News, reported on the 28th) · in Busan, a bell-ringing ceremony at Yongdusan Park and a drone show at Gwangalli, with urban rail Lines 1–4 extended by up to 104 minutes (Financial News, reported on the 28th) · in Daegu, an event from 10 p.m. in front of the Dalgubeol Grand Bell (Kyongbuk Ilbo, reported on the 27th)"
+    },
+    {
+      "t": "New Year sunrise events · a show with 1,800 drones at 5:50 a.m. at Ganjeolgot Cape in Ulsan, and sunrise events along the east coast of Gangwon and in various parts of Ulsan and Busan (Financial News, reported on the 28th) · the Homigot sunrise festival in Pohang is fully canceled over concerns about strong winds and ice, with maximum gusts of 18–25 m per second expected from 3 to 9 a.m. on the 1st · vehicle restrictions on three sections around the venue will be in force from 2 p.m. on the 31st to 10 a.m. on the 1st (Kukmin Ilbo, reported on the 28th)"
+    },
+    {
+      "t": "Separate disposal of paper cartons takes effect at apartment complexes subject to the requirement, such as those with 300 or more units (Segye Ilbo, reported on the 27th) · 2027 minimum wage of 10,700 won an hour takes effect (up 380 won, or 3.7%, from this year), and the National Pension contribution rate rises from 9.5% to 10% (Bridge Economy, reported on the 16th) · December export figures released (SBS Biz, reported on the 24th)"
+    },
+    {
+      "t": "2026 export control modernization act, which strengthens US controls on semiconductor exports to China, expected to take effect · President Trump said he would not sign it and also hinted that he would not exercise his veto · China's Foreign Ministry criticized it as going against the common understanding of the two countries' leaders (Kukmin Ilbo, reported on the 28th)"
+    },
+    {
+      "t": "Current investigation period of the election commission special counsel expires · it will run to February 3 if the president approves a second extension · the special counsel has also asked the National Assembly to revise the special counsel act to extend the period to a maximum of 180 days (Law Times, reported on the 24th)"
+    },
+    {
+      "t": "Application period for regular admissions to universities for the 2027 academic year (January 4–7) · each university accepts applications for at least three days within this period, so applicants need to check the admissions guidelines of the universities they are applying to (Korean Council for University Education, 2027 university admissions implementation plan)"
+    },
+    {
+      "t": "Quadrantid meteor shower, best observed in the early hours · viewing conditions are good before the moon rises at 4:48 a.m., as there is no interference from moonlight (Korea Astronomy and Space Science Institute, Chungcheong Today, reported on the 28th)"
+    },
+    {
+      "t": "Consumer electronics and IT show CES 2027 opens in Las Vegas, US (6th–9th, local time) · KAIST is scheduled to run an exhibition hall with nine startups taking part (Financial News, reported on the 28th) · Samsung Electronics is expected to unveil a humanoid robot at a pre-show event on the 4th (The Korea Herald, citing industry sources), and Kia is scheduled to present Hyundai Motor Group's robotics business strategy at its media day on the 5th (Money Today) (reported on the 27th)"
+    },
+    {
+      "t": "US Bureau of Labor Statistics to release the December employment report (8:30 a.m. local time, 10:30 p.m. Korean time) (Bureau of Labor Statistics release schedule)"
+    },
+    {
+      "t": "Hwacheon Sancheoneo Ice Festival opens in Gangwon (Kukje News, reported on the 20th) · through January 31, Hwacheoncheon Stream area (Money Today Broadcasting, reported on the 1st)"
+    }
+  ],
+  "themes": {
+    "us-cuba-airstrike-1228": "US airstrikes on Cuba and the responses of other countries and the South Korean government",
+    "chief-justice-impeachment-1228": "All nine Constitutional Court justices to take part in the impeachment trial of Chief Justice Cho Hee-dae, with none recusing themselves. First preparatory hearing scheduled for the 29th. Student general assemblies spread to Kyungpook National University and others; Democratic Party leader Kim Min-seok hints at disciplinary action over calls to withdraw the impeachment",
+    "cloud-hack-spread-1228": "Signs that an administrator account was also hijacked at Kakao Cloud, with users' personal information leaked. The Naver Cloud breach has spread to a supplier of AI platforms to universities"
+  },
+  "notes": "This morning edition was automatically published at 6 a.m. on December 29. Source articles for the national, IT, regional and media-comparison sections were collected until 11:59 p.m. on December 28. Because breaking news on the US airstrikes on Cuba continued until late at night on the 28th, President Trump's press conference remarks and Cuba's declaration that it was severing diplomatic relations were confirmed only through breaking news headlines issued before midnight on the 28th. The reasons for the airstrikes and the damage are given separately according to the announcements of the US and Cuban governments. KOSPI, KOSDAQ and won-dollar exchange rate figures are closing values on December 28, and the exchange rate change is measured against the close of daytime trading on the 24th. Attendance figures for student general assemblies and the number of universities that passed condemnation resolutions differ by outlet, so the differing figures are given together. On the cloud breaches, the items leaked and the circumstances are presented by separating company notices from media reporting."
+}
