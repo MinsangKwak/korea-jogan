@@ -745,7 +745,7 @@ def how(issues: list[dict]) -> dict:
         '<section aria-labelledby="cost"><h2 id="cost">비용과 한계</h2><dl class="discovery-facts">'
         '<div><dt>운영 비용</dt><dd>Cloudflare Pages·GitHub Actions 무료 범위, 이메일은 무료 한도(100명) 안에서 운영</dd></div>'
         '<div><dt>수집 횟수</dt><dd>하루 1회. 원문 링크 상태도 배포 때 한 번만 확인</dd></div>'
-        '<div><dt>독자 설정</dt><dd>읽음 표시·저장·관심 분야는 서버 없이 이 브라우저에만 저장</dd></div>'
+        '<div><dt>독자 설정</dt><dd>읽음 표시·화면 모드·글자 크기는 서버 없이 이 브라우저에만 저장</dd></div>'
         '<div><dt>한계</dt><dd>자동 발행 호는 사람이 원문을 대조하기 전이므로 정정 기록으로 바로잡습니다</dd></div>'
         '</dl></section>')
     content += (
