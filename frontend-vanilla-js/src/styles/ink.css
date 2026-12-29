@@ -220,10 +220,12 @@ html.dlg-open{overflow:hidden}
   .article__intro,.article__intro:has(#artArt:not([hidden])){display:flex;flex-direction:column;gap:0;padding-top:16px}
   #artLead{display:contents}
   #artLead p:first-child{order:1;font-size:1.25rem}
-  #artArt{order:2;margin:0 0 16px;max-width:200px}
+  #artArt{order:2;margin:0 0 16px;width:100%}
+  #artArt .pic{aspect-ratio:auto;height:200px}
   #artLead p+p{order:3;font-size:1.0625rem}
   .article__text{font-size:1.0625rem}
-  .kms-dialog__actions{padding:12px 16px calc(12px + env(safe-area-inset-bottom));gap:8px}
+  .kms-dialog__actions{padding:12px 16px calc(12px + env(safe-area-inset-bottom));gap:6px}
+  .kms-dialog__actions .kms-btn,[data-view="edition"] .kms-dialog__actions a.kms-btn{padding:0 10px;gap:6px;font-size:.9375rem}
   body[data-view="edition"]{font-size:1rem}
   .wrap{width:calc(100% - 32px)}
   .dateline{font-size:.75rem}
