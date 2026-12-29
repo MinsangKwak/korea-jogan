@@ -163,6 +163,17 @@ const TRACKER_PREFIX = 't:';
 function renderMembers(list) {
   const rows = $('favMembers');
   rows.replaceChildren();
+  // 조회 실패는 회원 0명과 다르게 보인다
+  if (!list) {
+    $('favMemberCount').textContent = '—';
+    const tr = document.createElement('tr');
+    const td = text('td', '회원 기록을 불러오지 못했습니다. ');
+    td.colSpan = 4;
+    td.append(button('다시 불러오기', () => load().catch(() => { $('favMessage').textContent = '후보 목록을 불러오지 못했습니다.'; })));
+    tr.append(td);
+    rows.append(tr);
+    return;
+  }
   $('favMemberCount').textContent = `${list.length}명`;
   if (!list.length) {
     const tr = document.createElement('tr');
@@ -209,10 +220,10 @@ function renderMembers(list) {
 
 async function load() {
   const fav = window.KJFavorites;
-  const [tallied, people] = await Promise.all([fav.api('GET', '/admin/state'), fav.api('GET', '/admin/members').catch(() => ({ members: [] }))]);
+  const [tallied, people] = await Promise.all([fav.api('GET', '/admin/state'), fav.api('GET', '/admin/members').catch(() => null)]);
   state = tallied;
   render();
-  renderMembers(Array.isArray(people.members) ? people.members : []);
+  renderMembers(Array.isArray(people?.members) ? people.members : null);
   $('favMessage').textContent = `카카오 로그인 사용자 표 기준 · 최근 ${state.window_days}일 · 지금 시각으로 다시 센 값입니다.`;
 }
 
