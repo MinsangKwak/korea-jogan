@@ -35,7 +35,12 @@
     if (art) art.hidden = true;
     else fallback(event.target);
   }, true);
-  for (const img of document.querySelectorAll('.pic[data-fallback]')) if (img.complete && !img.naturalWidth && img.loading !== 'lazy') fallback(img);
+  // 스크립트보다 먼저 깨진 사진은 오류 알림이 지나갔다. 지연 사진은 아직 안 받은 것과 구분되지 않아 같은 주소를 다시 넣어 알림을 받는다
+  for (const img of document.querySelectorAll('.pic[data-fallback]')) {
+    if (!img.complete || img.naturalWidth) continue;
+    if (img.loading === 'lazy') img.src = img.getAttribute('src');
+    else fallback(img);
+  }
 
   // 영어 번역본의 글을 한국어 호 위에 덧씌운다. 번역이 없는 칸은 한국어 그대로 남는다
   function localize(issue, en) {

@@ -152,5 +152,8 @@ for (const row of document.querySelectorAll('.discovery-table--history tbody tr'
 for (const img of document.querySelectorAll('img[data-fallback]')) {
   const swap = () => { img.src = img.dataset.fallback; img.removeAttribute('data-fallback'); };
   img.addEventListener('error', swap, { once: true });
-  if (img.complete && !img.naturalWidth && img.loading !== 'lazy') swap();
+  if (!img.complete || img.naturalWidth) continue;
+  // 지연 사진은 아직 안 받은 것과 구분되지 않아 같은 주소를 다시 넣어 오류 알림을 받는다
+  if (img.loading === 'lazy') img.src = img.getAttribute('src');
+  else swap();
 }
