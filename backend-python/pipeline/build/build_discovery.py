@@ -35,6 +35,17 @@ TITLE_MAX = 60
 REGION_ISSUES = 14
 
 
+# 분야 → 삽화. build_front.ART와 같은 순서다
+ART = (
+    ("날씨", "regions"), ("지역", "regions"), ("사건", "judgment"), ("법", "justice"), ("정치", "assembly"),
+    ("경제", "economy"), ("생활", "economy"), ("국제", "world"), ("사회", "justice"),
+)
+
+
+def art_of(cat) -> str:
+    return next((name for word, name in ART if word in str(cat or "")), "news")
+
+
 def esc(value) -> str:
     return html.escape(str(value if value is not None else ""), quote=True)
 
@@ -111,6 +122,24 @@ def heading(kicker: str, title: str, lead: str, meta: str = "", tip: str = "") -
         + (f'<p class="discovery-meta">{meta}</p>' if meta else "")
         + "</header>"
     )
+
+
+def actions(*items: str) -> str:
+    """한 묶음의 단추 줄. 첫 단추만 채우고 나머지는 외곽선이다(pages.css .page-actions)."""
+    shown = [item for item in items if item]
+    return '<p class="page-actions">' + "".join(shown) + "</p>" if shown else ""
+
+
+def button(href: str, label: str, *, line: bool = False, extra: str = "") -> str:
+    return f'<a class="btn{" btn--line" if line else ""}" href="{esc(href)}"{extra}>{label}</a>'
+
+
+def outside_button(url, label: str, name: str, *, line: bool = False) -> str:
+    href = safe_url(url)
+    if not href:
+        return ""
+    return button(href, f'{label} <span aria-hidden="true">↗</span>', line=line,
+                  extra=f' target="_blank" rel="noopener noreferrer" aria-label="{esc(name)} (새 창)"')
 
 
 def lead_url(issue: dict) -> str:
@@ -231,23 +260,24 @@ def topic(item: dict, updated: str, others: list[dict] | None = None) -> dict:
     # 디자인 가이드: breadcrumb → figure+panel 머리 → description list → 탭(구역 이동) → 구역별 section heading
     content = (f'<nav class="topic-crumbs" aria-label="현재 위치"><ol><li><a href="/topics/">이슈 추적</a></li>'
                f'<li aria-current="page">{esc(name)}</li></ol></nav>')
+    upcoming = sorted((s for s in steps if not s.get("done") and date_value(s.get("d")) and s["d"] >= updated), key=lambda s: s["d"])
+    plan = f'{date_html(upcoming[0]["d"])} {esc(step_brief(upcoming[0]))}' if upcoming else "확정된 일정 없음"
     content += (
         '<header class="discovery-head">'
         f'<p class="discovery-kicker">{esc(item.get("status") or "추적 중")} · 기록 갱신 {date_html(updated)}</p>'
-        f'<h1>{esc(item["title"])}</h1>'
-        + (f'<p class="discovery-lead"><strong>{date_html(latest["d"])} 최근 변경</strong> · {esc(step_brief(latest))}</p>' if latest else "")
+        f'<h1>{esc(name)}</h1>'
+        + (f'<p class="discovery-lead"><strong>{date_html(latest["d"])} 최근 변경</strong> {esc(step_brief(latest))}</p>' if latest else "")
+        + f'<p class="discovery-meta"><strong>다음 일정</strong> {plan}</p>'
+        + actions(button("#timeline", f"진행 기록 {len(steps)}건") if steps else "",
+                  button("#sources", f"근거 기사 {len(links)}건", line=bool(steps)) if links else "")
         + '</header>'
-        f'<details class="topic-background"{"" if latest else " open"}><summary>배경과 경과 요약</summary><p>{esc(item["summary"])}</p></details>'
+        f'<details class="topic-background"{"" if latest else " open"}><summary>배경과 경과 요약</summary>'
+        + (f'<p><strong>{esc(item["title"])}</strong></p>' if item["title"] != name else "")
+        + f'<p>{esc(item["summary"])}</p></details>'
     )
-    facts = [("상태", esc(item.get("status") or "추적 중")), ("진행 기록", f"{len(steps)}건"), ("관련 기사", f"{len(links)}건")]
-    if latest:
-        facts.append(("최근 기록", date_html(latest["d"])))
     if date_value(item.get("since")):
-        facts.append(("추적 시작", date_html(item["since"])))
-    content += ('<dl class="kms-facts topic-facts" aria-label="한눈에 보기">'
-                + "".join(f'<div class="kms-facts__item"><dt>{label}</dt><dd>{value}</dd></div>' for label, value in facts) + '</dl>')
-    if item.get("sinceLabel"):
-        content += f'<p class="topic-facts__note">추적 기준 · {esc(item["sinceLabel"])}</p>'
+        content += (f'<p class="topic-facts__note">추적 시작 {date_html(item["since"])}'
+                    + (f' · {esc(item["sinceLabel"])}' if item.get("sinceLabel") else "") + '</p>')
     content += topic_records(item, updated)
     rest = [other for other in (others or []) if other is not item]
     if rest:
@@ -366,6 +396,15 @@ def indicator_rows(issues: list[dict], key: str) -> list[tuple[dict, dict]]:
     return rows
 
 
+# 값에 단위가 없는 지수만 pt를 붙인다. 다른 지표의 값은 단위를 이미 담고 있다
+UNITS = {"kospi": "pt", "kosdaq": "pt"}
+
+
+def value_html(slug: str, value) -> str:
+    unit = UNITS.get(slug)
+    return esc(value) + (f' <span class="unit">{unit}</span>' if unit else "")
+
+
 def indicator_cards(series: list[tuple[str, str, list]], modified: str) -> dict:
     lead = "호마다 수록한 값과 자료 기준일을 나란히 확인합니다. 발행일과 시세·통계의 기준일은 서로 다를 수 있습니다."
     content = heading("경제 숫자", "기준일과 출처로 읽는 핵심 지표", lead)
@@ -374,7 +413,7 @@ def indicator_cards(series: list[tuple[str, str, list]], modified: str) -> dict:
         issue, number = rows[0]
         source = number.get("src") or {}
         lines.append(row(f'<a href="/indicators/{slug}/">{esc(title)}</a>',
-                         f'<p class="discovery-value">{esc(number["v"])}</p><p>{esc(number.get("d", ""))}</p>'
+                         f'<p class="discovery-value">{value_html(slug, number["v"])}</p><p>{esc(number.get("d") or "변동 미수집")}</p>'
                          f'<p class="row__meta">자료 기준 {esc(source.get("base") or "미기록")} · {date_html(issue["date"])}호 수록 · {len(rows)}개 호 기록</p>'))
     content += '<ul class="rows">' + "".join(lines) + '</ul>'
     return page("indicators/index.html", "경제 지표 기록 · 코스피·환율·유가·기준금리", lead, content, modified, "indicators")
@@ -384,22 +423,29 @@ def indicator(slug: str, title: str, rows: list[tuple[dict, dict]]) -> dict:
     latest, number = rows[0]
     source = number.get("src") or {}
     lead = f'{latest["date"]}호 수록 값은 {number["v"]}입니다. 자료 기준: {source.get("base") or "미기록"}. 각 호의 근거와 확인 상태를 함께 읽으세요.'
-    content = heading("경제 숫자", f"{title} · 기준일별 수록 기록", lead, f'{len(rows)}개 호 · {date_html(rows[-1][0]["date"])} ~ {date_html(latest["date"])} 발행 기록')
-    content += '<section class="discovery-card" aria-labelledby="latest-value"><h2 id="latest-value">최신 호에 수록한 값</h2>'
-    content += f'<p class="discovery-value">{esc(number["v"])}</p><p>{esc(number.get("d", ""))}</p>'
+    content = ('<header class="discovery-head"><p class="discovery-kicker">경제 숫자</p>'
+               f'<h1>{esc(title)} · 기준일별 수록 기록</h1>'
+               f'<p class="figure-now"><span class="discovery-value discovery-value--big">{value_html(slug, number["v"])}</span> <span>{esc(number.get("d") or "변동 미수집")}</span></p>'
+               f'<p class="discovery-meta">자료 기준 {esc(source.get("base") or "미기록")} · {date_html(latest["date"])}호 수록 · 호별 기록이며 실시간 시세가 아닙니다.</p>'
+               + actions(button("#history", '기준일별 기록 <span aria-hidden="true">↓</span>'),
+                         outside_button(source.get("url"), "근거 보기", source.get("name") or "근거 링크", line=True))
+               + '</header>')
+    content += '<section class="discovery-card" aria-labelledby="latest-value"><h2 id="latest-value">최신 호에 수록한 값의 근거</h2>'
     content += '<dl class="discovery-facts">'
-    content += f'<div><dt>자료 기준</dt><dd>{esc(source.get("base") or "미기록")}</dd></div>'
     content += f'<div><dt>자료 발표일</dt><dd>{date_html(source.get("pub"))}</dd></div>'
     content += f'<div><dt>기록된 출처</dt><dd>{source_link(source.get("url"), source.get("name") or "근거 링크")}</dd></div>'
     content += f'<div><dt>발행 확인 상태</dt><dd>{esc(review_text(latest))}</dd></div></dl>'
     content += f'<p>{esc(number.get("ref", ""))}</p>'
     if source.get("title"):
         content += f'<p class="discovery-meta">근거 설명: {esc(source["title"])}</p>'
+    content += f'<p class="discovery-meta">{len(rows)}개 호 · {date_html(rows[-1][0]["date"])} ~ {date_html(latest["date"])} 발행 기록</p>'
     content += "</section>"
     content += '<p class="discovery-note">실시간 시세가 아닌 호별 수록 기록입니다. 같은 기준일의 값이 여러 호에 반복될 수 있으며 연속 거래일 시계열이 아닙니다. 시초가·지난주 종가처럼 항목명이 다른 값은 이 표에 섞지 않습니다. 잠정치·기사 인용 여부와 매체별 차이는 각 근거 설명을 확인하세요.</p>'
     table_rows = []
-    for issue, value in rows:
+    for index, (issue, value) in enumerate(rows):
         src = value.get("src") or {}
+        older = (rows[index + 1][1].get("src") or {}) if index + 1 < len(rows) else {}
+        same = " · 앞 호와 같은 자료 기준일" if src.get("base") and src.get("base") == older.get("base") else ""
         detail = []
         if value.get("ref"):
             detail.append(f'<p>{esc(value["ref"])}</p>')
@@ -411,10 +457,10 @@ def indicator(slug: str, title: str, rows: list[tuple[dict, dict]]) -> dict:
         table_rows.append(
             f'<tr><th scope="row" data-label="발행 호"><a href="/{issue["date"]}">{date_html(issue["date"])}</a></th>'
             f'<td data-label="수록 값·변동"><strong>{esc(value["v"])}</strong><br>{esc(value.get("d", ""))}</td>'
-            f'<td data-label="자료 기준·발표">{esc(src.get("base") or "기준 미기록")}<p class="discovery-meta">발표 {date_html(src.get("pub"))}</p></td>'
+            f'<td data-label="자료 기준·발표">{esc(src.get("base") or "기준 미기록")}{same}<p class="discovery-meta">발표 {date_html(src.get("pub"))}</p></td>'
             f'<td data-label="근거·확인 상태">{source_link(src.get("url"), src.get("name") or "근거 링크")}<p class="discovery-meta">{esc(review_text(issue))}</p>{details}</td></tr>'
         )
-    content += '<section aria-labelledby="history"><h2 id="history">호별 값과 자료 기준</h2><div class="discovery-table-wrap"><table class="discovery-table"><caption>최신 호부터 정리한 ' + esc(title) + ' 기록</caption><thead><tr><th scope="col">발행 호</th><th scope="col">수록 값·변동</th><th scope="col">자료 기준·발표</th><th scope="col">근거·확인 상태</th></tr></thead><tbody data-paged="20">' + "".join(table_rows) + "</tbody></table></div></section>"
+    content += '<section aria-labelledby="history"><h2 id="history">호별 값과 자료 기준</h2><div class="discovery-table-wrap"><table class="discovery-table discovery-table--history"><caption>최신 호부터 정리한 ' + esc(title) + ' 기록</caption><thead><tr><th scope="col">발행 호</th><th scope="col">수록 값·변동</th><th scope="col">자료 기준·발표</th><th scope="col">근거·확인 상태</th></tr></thead><tbody data-paged="20">' + "".join(table_rows) + "</tbody></table></div></section>"
     content += '<p class="discovery-links"><a href="/indicators/">다른 경제 지표 읽기</a> · <a href="/archive/">지난 호 모아보기</a></p>'
     return page(f"indicators/{slug}/index.html", f"{title} 기록 · 기준일·변동·출처", lead, content, latest["date"], "indicator")
 
@@ -447,31 +493,42 @@ def region_cards(series: list[tuple[str, str, list]], modified: str) -> dict:
     return page("regions/index.html", "지역 뉴스 · 17개 시도별 주요 소식", lead, content, modified, "regions")
 
 
-def region(slug: str, name: str, rows: list[tuple[dict, list[dict]]]) -> dict:
+def region(slug: str, name: str, rows: list[tuple[dict, list[dict]]], areas: list[tuple[str, str]] | None = None) -> dict:
     latest, items = rows[0]
     line = ((latest.get("regions") or {}).get("summary") or {}).get(name) or ""
     lead = line or f'{latest["date"]}호에 실린 {name} 소식 {len(items)}건을 포함해 최근 기록을 날짜순으로 정리했습니다.'
     shown = rows[:REGION_ISSUES]
-    content = heading("지역 뉴스", f"{name} 뉴스 · 날짜별 주요 소식", lead,
-                      f'{len(shown)}개 호 · {date_html(shown[-1][0]["date"])} ~ {date_html(latest["date"])} 발행 기록')
+    others = "".join(f'<li><a href="/regions/{s}/"{" aria-current=\"page\"" if s == slug else ""}>{esc(n)}</a></li>' for s, n in areas or [])
+    content = f'<details class="region-switch"><summary>지역 변경</summary><ul>{others}</ul></details>' if others else ""
+    content += heading("시도별 뉴스", f"{name} 뉴스 · 날짜별 주요 소식", lead,
+                       f'{date_html(latest["date"])}호 · 최근 {len(shown)}개 호')
+    dates = "".join(f'<li><a href="#d{issue["date"]}">{day_label(issue["date"])}</a></li>' for issue, _ in shown)
+    content += actions(button(f'#d{latest["date"]}', '최신 기사 보기 <span aria-hidden="true">↓</span>'))
+    content += f'<details class="region-switch"><summary>날짜 선택</summary><ul>{dates}</ul></details>'
     content += '<p class="discovery-note">각 호는 발행 전날까지 보도된 기사를 요약한 기록입니다. 요약은 원문을 대신하지 않으며, 본문을 읽지 못한 기사는 제목에서 확인되는 내용만 적었습니다.</p>'
-    for issue, group in shown:
+    for index, (issue, group) in enumerate(shown):
         date = issue["date"]
         summary = ((issue.get("regions") or {}).get("summary") or {}).get(name)
-        content += f'<section aria-labelledby="d{date}"><h2 id="d{date}"><a href="/{date}">{date_html(date)}호</a>에 실린 {esc(name)} 소식</h2>'
-        if summary and issue is not latest:
-            content += f'<p>{esc(summary)}</p>'
         entries = []
         for item in group:
             figures = [str(f) for f in (item.get("figures") or []) if str(f).strip()]
+            url = safe_url(item.get("url"))
+            thumb = (f'<img class="region-thumb" src="/assets/images/thumb/{art_of(item.get("cat"))}.webp" alt="" width="100" height="86" loading="lazy" decoding="async"'
+                     f'{f" data-story=" + chr(34) + esc(url) + chr(34) if url and index == 0 else ""}>')
             entries.append(
-                '<li><h3>' + source_link(item.get("url"), item["title"]) + '</h3>'
+                f'<li class="region-entry">{thumb}<div><h3>' + source_link(item.get("url"), item["title"]) + '</h3>'
                 + f'<p class="discovery-meta">{esc(item.get("cat") or "분류 미기록")} · {esc(item.get("outlet") or "매체 미기록")} · 보도 {date_html(item.get("date"))} · {read_text(item.get("body_read"))}</p>'
                 + (f'<p>{esc(item["summary"])}</p>' if item.get("summary") else "")
                 + (f'<p class="discovery-meta">기사에 실린 숫자: {esc(" / ".join(figures))}</p>' if figures else "")
-                + '</li>'
+                + '</div></li>'
             )
-        content += '<ul class="discovery-timeline">' + "".join(entries) + '</ul><p class="discovery-meta">' + esc(review_text(issue)) + '</p></section>'
+        body = '<ul class="discovery-timeline">' + "".join(entries) + '</ul><p class="discovery-meta">' + esc(review_text(issue)) + '</p>'
+        title = f'<h2 id="d{date}"><a href="/{date}">{date_html(date)}호</a>에 실린 {esc(name)} 소식</h2>'
+        if index == 0:
+            content += f'<section aria-labelledby="d{date}">{title}{body}</section>'
+        else:
+            body = (f'<p>{esc(summary)}</p>' if summary else "") + body
+            content += f'<section aria-labelledby="d{date}">{title}<details class="region-day"><summary>{day_label(date)} 기사 {len(group)}건 보기</summary>{body}</details></section>'
     content += '<p class="discovery-links"><a href="/regions/">다른 시도 읽기</a> · <a href="/archive/">지난 호 모아보기</a> · <a href="/">오늘의 조간 읽기</a></p>'
     return page(f"regions/{slug}/index.html", f"{name} 뉴스 · 날짜별 주요 소식과 원문 링크", lead, content, latest["date"], "region")
 
@@ -524,7 +581,7 @@ def diff_tables(theme: dict) -> str:
             head = "".join(f'<th scope="col">{esc(col)}</th>' for col in cols)
             body = "".join(
                 "<tr>" + "".join(
-                    (f'<th scope="row" data-label="{esc(cols[i])}">{esc(cell)}</th>' if i == 0 else f'<td data-label="{esc(cols[i])}">{esc(cell)}</td>')
+                    (f'<th scope="row" data-label="{esc(cols[i])}">{esc(cell)}</th>' if i == 0 else f'<td data-label="{esc(cols[i])}">{esc(cell or "확인되지 않음")}</td>')
                     for i, cell in enumerate(row)) + "</tr>"
                 for row in rows)
             out += ('<div class="discovery-table-wrap"><table class="discovery-table"><caption>' + esc(diff["q"])
@@ -533,15 +590,21 @@ def diff_tables(theme: dict) -> str:
     return out
 
 
+def outlets(theme: dict) -> int:
+    return len({a.get("outlet") for a in theme.get("articles") or [] if isinstance(a, dict) and a.get("outlet")})
+
+
 def compare_cards(rows: list[tuple[dict, dict, str]]) -> dict:
     lead = "같은 사안을 여러 매체가 어떻게 전했는지, 숫자의 기준이 어디서 갈렸는지 주제별로 읽습니다."
     content = heading("보도 비교", "매체마다 갈린 숫자와 기준", lead, f'주제 {len(rows)}건 · 최신 호 {date_html(rows[0][0]["date"])}')
     lines = []
     for issue, theme, slug in rows:
         questions = [diff["q"] for diff in (theme.get("diffs") or []) if isinstance(diff, dict) and diff.get("q")]
-        basis = f'비교 기준 {esc(questions[0])} · ' if questions else ""
+        basis = f'비교 항목 {len(questions)}개 · {esc(questions[0])} · ' if questions else ""
+        count = outlets(theme)
+        source = "단일 출처" if count == 1 else f"매체 {count}곳"
         lines.append(row(day_label(issue["date"]), f'<h2><a href="/compare/{slug}/">{esc(theme["title"])}</a></h2>'
-                         f'<p class="row__meta">{basis}기사 {len(theme.get("articles") or [])}건</p>'))
+                         f'<p class="row__meta">{basis}{source} · 기사 {len(theme.get("articles") or [])}건</p>'))
     content += '<ol class="rows" data-paged="20">' + "".join(lines) + "</ol>"
     return page("compare/index.html", "언론 보도 비교 · 매체마다 다른 숫자와 기준", lead, content, rows[0][0]["date"], "compare")
 
@@ -551,14 +614,23 @@ def compare(issue: dict, theme: dict, slug: str) -> dict:
     paragraphs = [text for text in (theme.get("summary") or []) if str(text).strip()]
     lead = paragraphs[0] if paragraphs else theme["title"]
     articles = [a for a in (theme.get("articles") or []) if isinstance(a, dict) and a.get("title")]
-    meta = f'<a href="/{date}">{date_html(date)}호</a> 수록 · {esc(theme.get("period") or "기간 미기록")} · {esc(review_text(issue))}'
-    content = heading("보도 비교", theme["title"], lead, meta)
+    period = " ".join(str(theme.get("period") or "").split())
+    basis, detail = (re.split(r"\. |: ", period, maxsplit=1) + [""])[:2]
+    single = outlets(theme) == 1
+    tables = "" if single else diff_tables(theme)
+    content = ('<header class="discovery-head">'
+               f'<p class="discovery-kicker">보도 비교 · <a href="/{date}">{date_html(date)}호</a></p>'
+               f'<h1>{esc(theme["title"])}</h1>'
+               f'<p class="discovery-lead"><strong>보도 기준</strong> {esc(basis or "기간 미기록")}</p>'
+               f'<p class="discovery-meta">{"단일 출처" if single else f"매체 {outlets(theme)}곳"} · 기사 {len(articles)}건 · {esc(review_text(issue))}</p>'
+               + actions(button("#articles", '출처별 비교 보기 <span aria-hidden="true">↓</span>') if articles else "",
+                         button("#diffs", "갈린 기준 보기", line=True) if tables else "")
+               + '</header>')
     content += '<p class="discovery-note">발행 전날까지의 보도를 정리한 당시 기록입니다. 이후 달라진 사실은 반영하지 않았으며, 주장·추정·전망과 확인된 사실의 구분은 본문 표기를 따릅니다.</p>'
-    if len(paragraphs) > 1:
-        content += '<section aria-labelledby="summary"><h2 id="summary">정리</h2>' + "".join(f"<p>{esc(text)}</p>" for text in paragraphs[1:]) + "</section>"
-    tables = diff_tables(theme)
     if tables:
-        content += '<section aria-labelledby="diffs"><h2 id="diffs">기준이 갈린 숫자</h2>' + tables + "</section>"
+        content += '<section aria-labelledby="diffs"><h2 id="diffs">다른 설명과 기준</h2>' + tables + "</section>"
+    if paragraphs:
+        content += '<section aria-labelledby="summary"><h2 id="summary">사건 개요</h2>' + "".join(f"<p>{esc(text)}</p>" for text in paragraphs) + "</section>"
     if articles:
         rows = "".join(
             f'<tr><td data-label="매체">{esc(a.get("outlet") or "매체 미기록")}<p class="discovery-meta">{esc(a.get("region") or "")}</p></td>'
@@ -568,6 +640,8 @@ def compare(issue: dict, theme: dict, slug: str) -> dict:
         content += ('<section aria-labelledby="articles"><h2 id="articles">이 주제를 다룬 기사</h2><div class="discovery-table-wrap"><table class="discovery-table">'
                     f'<caption>{len(articles)}개 기사 · 제목과 링크만 싣습니다</caption><thead><tr><th scope="col">매체</th><th scope="col">기사·원문</th><th scope="col">보도일·확인 범위</th></tr></thead><tbody>'
                     + rows + "</tbody></table></div></section>")
+    if detail:
+        content += f'<p class="discovery-meta">수집 범위: {esc(detail)}</p>'
     keywords = [str(word) for word in (theme.get("keywords") or []) if str(word).strip()]
     if keywords:
         content += f'<p class="discovery-meta">관련 검색어: {esc(" · ".join(keywords))}</p>'
@@ -577,15 +651,22 @@ def compare(issue: dict, theme: dict, slug: str) -> dict:
 
 def it_article(issue: dict, item: dict, slug: str, siblings: list[tuple[dict, dict, str]], related: list[dict] | None = None) -> dict:
     date = issue["date"]
-    meta = (f'{esc(item.get("cat") or "IT")} · {esc(item.get("outlet") or "매체 미기록")} · 보도 {date_html(item.get("date"))}'
-            f' · <a href="/{date}">{date_html(date)}호</a> 수록 · {esc(review_text(issue))}')
-    content = heading("IT 브리핑", item["title"], item["summary"], meta)
+    outlet = item.get("outlet") or "매체 미기록"
+    read = "원문 본문을 읽고 요약했습니다." if item.get("body_read") else "원문 제목과 공개 요약만 확인했습니다."
+    link = outside_button(item.get("url"), "원문 보기", f"{outlet} {item['title']} 원문")
+    content = ('<header class="discovery-head">'
+               f'<p class="discovery-kicker">IT 브리핑 · {esc(item.get("cat") or "IT")} · <a href="/{date}">{date_html(date)}호</a></p>'
+               f'<h1>{esc(item["title"])}</h1><p class="discovery-lead">{esc(item["summary"])}</p>'
+               f'<p class="discovery-meta">{esc(outlet)} · 보도 {date_html(item.get("date"))} · 자동 요약</p>'
+               + actions(link, button("/it/", "IT 목록", line=bool(link)))
+               + f'<p class="discovery-meta">{esc(review_text(issue))} · '
+               + (esc(read) if link else f"{esc(outlet)} 원문 주소를 확인할 수 없습니다.")
+               + '</p></header>')
     figures = [str(text) for text in (item.get("figures") or []) if str(text).strip()]
     if figures:
         content += '<section aria-labelledby="figures"><h2 id="figures">숫자로 보기</h2><ul>' + "".join(f"<li>{esc(text)}</li>" for text in figures) + "</ul></section>"
-    read = "원문 본문을 읽고 요약했습니다." if item.get("body_read") else "원문 제목과 공개 요약만 확인했습니다."
     content += (f'<section aria-labelledby="source"><h2 id="source">원문</h2><p>{source_link(item["url"], item["title"] + " · " + (item.get("outlet") or "원문"))}</p>'
-                f'<p class="discovery-meta">{esc(read)} 자세한 내용과 이후 달라진 사실은 원문에서 확인하세요.</p></section>')
+                '<p class="discovery-meta">자세한 내용과 이후 달라진 사실은 원문에서 확인하세요.</p></section>')
     # 방문 한 번에 1.05페이지만 읽어(2026-11 GA4 30일) 원문 바로 아래에 다음 기사 한 건을 크게 둔다
     # 순서는 IT 브리핑 목록 그대로(최신 호부터, 호 안에서는 번호 순)라 호의 마지막 기사는 앞선 호의 첫 기사로 이어진다
     order = [other_slug for _, _, other_slug in siblings]
@@ -616,13 +697,20 @@ def it_hub(rows: list[tuple[dict, dict, str]]) -> dict:
     dates = list(dict.fromkeys(issue["date"] for issue, _, _ in rows))[:IT_HUB_ISSUES]
     lead = "AI·반도체·보안·통신 소식을 날짜별로 짧게 읽고, 기사마다 원문으로 이어 갑니다."
     content = heading("IT 브리핑", "최근 IT 뉴스 요약", lead, f'최근 {len(dates)}개 호 · 최신 {date_html(dates[0])}')
-    content += '<nav class="tabs" aria-label="날짜 이동">' + "".join(f'<a href="#it-{date}">{day_label(date)}</a>' for date in dates) + '</nav>'
+    content += '<nav class="tabs" aria-label="날짜 이동">' + "".join(f'<a href="#it-{date}"{" aria-current=\"true\"" if date == dates[0] else ""}>{day_label(date)}</a>' for date in dates) + '</nav>'
     for date in dates:
-        items = "".join(
-            row(esc(item.get("cat") or "IT"), f'<h3><a href="/it/{slug}/">{esc(item["title"])}</a></h3>'
-                f'<p class="row__meta">{esc(item.get("outlet") or "")}</p>'
-                f'<details><summary>요약 펼치기</summary><p>{esc(description(item["summary"]))}</p></details>')
-            for issue, item, slug in rows if issue["date"] == date)
+        lines = []
+        for issue, item, slug in rows:
+            if issue["date"] != date:
+                continue
+            outlet = item.get("outlet") or ""
+            facts = [esc(outlet)] if outlet else []
+            if date_value(item.get("date")):
+                facts.append(f'보도 {date_html(item["date"])}')
+            if safe_url(item.get("url")):
+                facts.append(f'<a href="{esc(safe_url(item["url"]))}" target="_blank" rel="noopener noreferrer" aria-label="{esc(outlet)} {esc(item["title"])} 원문 (새 창)">원문 <span aria-hidden="true">↗</span></a>')
+            lines.append(row(esc(item.get("cat") or "IT"), f'<h3><a href="/it/{slug}/">{esc(item["title"])}</a></h3><p class="row__meta">{" · ".join(facts)}</p>'))
+        items = "".join(lines)
         content += f'<section aria-labelledby="it-{date}"><h2 id="it-{date}">{date_html(date)}</h2><ol class="rows">{items}</ol></section>'
     content += '<p class="discovery-links"><a href="/">오늘의 조간 읽기</a> · <a href="/archive/">지난 호 모아보기</a></p>'
     return page("it/index.html", "최근 IT 뉴스 요약 · 날짜별 IT 브리핑", lead, content, dates[0], "it")
@@ -693,7 +781,7 @@ def pages(issues: list[dict], trackers: dict) -> list[dict]:
             areas.append((slug, name, rows))
     if areas:
         result.append(region_cards(areas, max(rows[0][0]["date"] for _, _, rows in areas)))
-        result.extend(region(slug, name, rows) for slug, name, rows in areas)
+        result.extend(region(slug, name, rows, [(s, n) for s, n, _ in areas]) for slug, name, rows in areas)
     themes = theme_rows(published)
     if themes:
         result.append(compare_cards(themes))

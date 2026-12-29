@@ -132,3 +132,25 @@ document.addEventListener('auxclick', countSourceOpen);
     show(Number(new URL(location.href).searchParams.get('page')));
   }
 }
+
+// 좁은 화면의 지표 기록은 날짜와 값을 먼저 보이고 발표일·근거는 줄마다 펼친다
+for (const row of document.querySelectorAll('.discovery-table--history tbody tr')) {
+  const date = row.querySelector('th time')?.textContent || '';
+  const cell = row.querySelector('td');
+  if (!cell) continue;
+  const more = document.createElement('button');
+  more.type = 'button';
+  more.className = 'btn btn--line table-more';
+  more.textContent = `${date} 발표일·근거`;
+  more.setAttribute('aria-expanded', 'false');
+  row.classList.add('is-closed');
+  cell.append(more);
+  more.addEventListener('click', () => more.setAttribute('aria-expanded', String(!row.classList.toggle('is-closed'))));
+}
+
+// 원문 사진이 열리지 않으면 분야 삽화로 한 번만 바꾼다
+for (const img of document.querySelectorAll('img[data-fallback]')) {
+  const swap = () => { img.src = img.dataset.fallback; img.removeAttribute('data-fallback'); };
+  img.addEventListener('error', swap, { once: true });
+  if (img.complete && !img.naturalWidth && img.loading !== 'lazy') swap();
+}

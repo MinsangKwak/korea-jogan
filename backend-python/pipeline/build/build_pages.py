@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import html
 import json
 import re
 import shutil
@@ -279,17 +280,31 @@ def with_reader_tools(page: str) -> str:
     return re.sub(pattern, lambda _: block, page, count=1, flags=re.S)
 
 
-def discovery_page(template: str, item: dict) -> str:
+REGION_THUMB = re.compile(r'<img class="region-thumb" src="([^"]+)"([^>]*?) data-story="([^"]+)">')
+
+
+def with_photos(body: str, images: dict) -> str:
+    """지역 지면의 최신 호 기사에 원문 대표 사진을 건다. 주소가 없으면 분야 삽화 그대로다."""
+    def swap(m):
+        photo = images.get(html.unescape(m[3]))
+        if not photo:
+            return f'<img class="region-thumb" src="{m[1]}"{m[2]}>'
+        return f'<img class="region-thumb" src="{esc(photo)}"{m[2]} data-photo="1" data-fallback="{m[1]}" referrerpolicy="no-referrer">'
+    return REGION_THUMB.sub(swap, body)
+
+
+def discovery_page(template: str, item: dict, images: dict | None = None) -> str:
     path = item["path"].removesuffix("index.html")
     url = SITE + path
     panel = reader_panel.markup(SITE, contained=True)
-    body = item["body"]
+    body = with_photos(item["body"], images or {})
     if item.get("questionId"):
         query = urlencode({"subject": item["title"], "body": url}, quote_via=quote)
         copy_link = (
             '<div class="question-share"><label for="questionPermalink">이 질문의 고정 주소</label>'
             f'<div class="reader-tools__copy"><input id="questionPermalink" type="text" inputmode="url" value="{esc(url)}" readonly>'
             '<button class="kj-btn kj-btn--secondary" type="button" id="questionLinkCopy" hidden>질문 링크 복사</button></div>'
+            '<p class="page-actions"><a class="btn" href="#question-change">사례 읽기 <span aria-hidden="true">↓</span></a></p>'
             '<p class="reader-tools__status" id="questionCopyStatus" role="status"></p></div>'
         )
         body = body.replace("</header>", copy_link + "</header>", 1)
@@ -487,7 +502,7 @@ def build() -> list[Path]:
     for item in extra:
         out = PUBLIC / item["path"]
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(discovery_page(template, item), encoding="utf-8")
+        out.write_text(discovery_page(template, item, build_front.load_images(PUBLIC, issues[0]["date"])), encoding="utf-8")
         written.append(out)
     # AI 수집·위젯·독자 기능이 읽는 정적 파일(llms.txt, feed.json, it/today.json, 기사별 .md 등)
     build_it_extras.write(PUBLIC, issues)
