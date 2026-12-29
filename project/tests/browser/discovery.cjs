@@ -150,7 +150,8 @@ async function sweep(state, visit) {
       }));
       await button.focus();
       await button.press('Enter');
-      await page.waitForFunction(() => document.getElementById('questionCopyStatus').textContent === '복사했습니다.');
+      await page.waitForFunction(() => document.getElementById('questionCopyStatus').textContent === '질문 링크를 복사했습니다.');
+      assert.equal(await field.isHidden(), true);
       assert.equal(await page.evaluate(() => window.copiedPermalink), 'https://korea-jogan.com' + routePath);
       await page.evaluate(() => Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined }));
       await button.press('Space');

@@ -68,7 +68,15 @@ const questionCopy = document.getElementById('questionLinkCopy');
 if (questionCopy) {
   const permalink = document.getElementById('questionPermalink');
   const status = document.getElementById('questionCopyStatus');
-  questionCopy.addEventListener('click', () => copyField(permalink, questionCopy, status));
+  // 주소 칸은 평소 감추고, 자동 복사가 막힌 때만 펼쳐 직접 고르게 한다
+  const share = permalink.closest('.question-share');
+  share.classList.add('is-quiet');
+  questionCopy.addEventListener('click', async () => {
+    if (await copyField(permalink, questionCopy, status)) { status.textContent = '질문 링크를 복사했습니다.'; return; }
+    share.classList.remove('is-quiet');
+    permalink.focus();
+    permalink.select();
+  });
   questionCopy.hidden = false;
 }
 
