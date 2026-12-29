@@ -576,7 +576,10 @@
   "핵심 쟁점": "Key issue",
   "호별 값과 자료 기준": "Values by issue and data dates",
   "확인되지 않음": "Not confirmed",
-  "확정된 일정 없음": "No confirmed date"
+  "확정된 일정 없음": "No confirmed date",
+  "이 문서의 절": "Sections",
+  "오늘 조간": "Today's issue",
+  "맞는 기사가 없습니다.": "No matching stories."
  },
  "patterns": [
   [
