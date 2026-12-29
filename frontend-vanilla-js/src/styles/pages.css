@@ -2,7 +2,7 @@
 :root{color-scheme:light;--paper:#fafaf8;--ink:#202326;--sub:#55595c;--act:#303437;--rule:#232629;--hair:#dcddd8;--well:#f4f4f1;--field:#fff;--on-act:#fff;
   --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif;
   --serif:"Jogan Serif","Noto Serif KR","Noto Serif CJK KR",AppleMyungjo,serif}
-:root[data-theme="dark"]{color-scheme:dark;--paper:#232629;--ink:#fafaf8;--sub:#c3c5c6;--act:#e6e6e4;--rule:#e6e6e4;--hair:#45494c;--well:#2c3033;--field:#1d2022;--on-act:#202326}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#202427;--ink:#f5f6f6;--sub:#c2ccd4;--act:#e6e6e4;--rule:#e6e6e4;--hair:#45494c;--well:#2c3033;--field:#1d2022;--on-act:#202326}
 :root{--color-brand:var(--act);--color-brand-text:var(--ink);--color-on-brand:var(--on-act);--color-surface:var(--field);--color-sunken:var(--well);--color-bg:var(--paper);--color-text:var(--ink);--color-text-muted:var(--sub);--color-text-subtle:var(--sub);--color-border:var(--hair);--color-edge:#85857f;--focus-ring:2px solid var(--ink);--radius-box:5px;--radius-control:5px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--tap:44px;--text-xs:.8125rem;--text-sm:.875rem;--text-base:1rem;--text-lg:1.125rem}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:140px}
 body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.7 var(--sans);letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}

@@ -6,7 +6,8 @@ const labels = { proposed: '법률안 제안', promulgated: '법률 공포', eff
 const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(new Date());
 const initialQuery = (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 200);
 const pageSize = 12;
-let selected = today;
+const asked = new URLSearchParams(location.search).get('date') || '';
+let selected = /^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(asked) && asked >= '2025-01-01' ? asked : today;
 let scope = initialQuery ? 'search' : 'day';
 let kind = 'all';
 let query = initialQuery;

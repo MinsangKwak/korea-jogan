@@ -169,6 +169,28 @@ async function check(name, options, run) {
     assert.ok(await page.locator('#itCards a.open[href^="http"]').count() > 0);
     assert.ok(await page.locator('#natCards a.open[href^="http"]').count() > 0);
   });
+  await check('기사 창의 앞뒤 이동은 고른 분야 안에서만 · 머리기사는 이동 없음', { width: 1280 }, async (page) => {
+    await page.goto('http://jogan.test/');
+    await ready(page);
+    await page.locator('#front .actions .btn').click();
+    await page.waitForFunction(() => document.getElementById('artDlg').open);
+    assert.equal(await page.locator('#artPrev').isDisabled(), true);
+    assert.equal(await page.locator('#artNext').isDisabled(), true);
+    await page.keyboard.press('Escape');
+    const tab = page.locator('#general .tab').nth(1);
+    await tab.click();
+    const shown = page.locator('#natCards > li:not([hidden]) .open');
+    const titles = await shown.allTextContents();
+    await shown.first().click();
+    await page.waitForFunction(() => document.getElementById('artDlg').open);
+    for (let i = 1; i < titles.length; i += 1) {
+      await page.locator('#artNext').click();
+      await page.waitForFunction((t) => document.getElementById('artTitle').textContent === t, titles[i]);
+    }
+    assert.equal(await page.locator('#artNext').isDisabled(), true);
+    const box = await page.locator('.kms-dialog__actions').boundingBox();
+    assert.ok(box.y + box.height <= page.viewportSize().height);
+  });
   await check('기사 창 열기·앞뒤 이동·닫고 포커스 복귀·읽음 표시', { width: 1280 }, async (page) => {
     await page.goto('http://jogan.test/');
     await ready(page);

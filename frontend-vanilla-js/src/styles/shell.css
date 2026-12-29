@@ -1,7 +1,7 @@
 /* 모든 지면이 함께 쓰는 머리말과 구독 띠. 색은 여기 안에서만 정해 다른 지면의 토큰과 섞이지 않는다 */
 .hd-bar{--paper:#fafaf8;--ink:#202326;--sub:#55595c;--act:#303437;--rule:#232629;--hair:#dcddd8;--field:#fff;
   --sans:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",system-ui,sans-serif}
-:root[data-theme="dark"] .hd-bar{--paper:#232629;--ink:#fafaf8;--sub:#c3c5c6;--act:#e6e6e4;--rule:#e6e6e4;--hair:#45494c;--field:#1d2022}
+:root[data-theme="dark"] .hd-bar{--paper:#202427;--ink:#f5f6f6;--sub:#c2ccd4;--act:#e6e6e4;--rule:#e6e6e4;--hair:#45494c;--field:#1d2022}
 .hd-bar *,.signup *{box-sizing:border-box}
 .hd-bar .wrap,.hd.wrap{width:min(1200px,100% - 56px);margin-inline:auto}
 .hd-bar [hidden]{display:none!important}
@@ -40,17 +40,19 @@
 .signup form{display:flex;flex-wrap:wrap;gap:8px}
 .signup .reader-tools__whole{flex:1;min-width:220px}
 .signup .reader-tools__status{width:100%;font-size:.875rem}
-.signup label{position:absolute;left:-999px}
+.signup label{display:block;width:100%;margin-bottom:8px;font-weight:700}
+.signup .reader-tools__whole{flex-wrap:wrap}
+.signup .reader-tools__error{width:100%;margin:8px 0 0;font-size:.875rem;color:#ffd7d7}
 .signup .reader-tools__whole{display:flex}
 .signup input[type="email"]{flex:1;min-width:0;min-height:48px;border:0;border-radius:5px;padding:0 16px;font:inherit;font-size:1rem}
-.signup button.btn{background:#fff;color:#232629;border-color:#fff}
+.reader-tools .signup button.btn{background:#fff;color:#232629;border-color:#fff}
 .signup h2{font-family:"Jogan Serif Page","Jogan Serif","Noto Serif KR",serif;font-weight:700;line-height:1.4;margin:0;color:#fff}
 .signup button.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid #fff;border-radius:5px;font-weight:700;cursor:pointer}
 /* 자료실: 청색 머리말. 펼침 창은 본문 색을 그대로 쓴다 */
-.hd-bar--library{--paper:#1b3d5f;--ink:#fff;--sub:#d6e4f0;--act:#a9cdec;--rule:#7f9bb5}
+.hd-bar--library{--paper:#193e60;--ink:#fff;--sub:#d6e4f0;--act:#a9cdec;--rule:#7f9bb5}
 :root[data-theme="dark"] .hd-bar--library{--paper:#17324d;--ink:#fff;--sub:#d6e4f0;--act:#a9cdec;--rule:#6f8aa3}
 .hd-bar--library .hd-pop{--paper:#fafaf8;--ink:#202326;--sub:#55595c;--act:#204e74;--hair:#dcddd8;--field:#fff;color:var(--ink)}
-:root[data-theme="dark"] .hd-bar--library .hd-pop{--paper:#232629;--ink:#fafaf8;--sub:#c3c5c6;--act:#a9cdec;--hair:#45494c;--field:#1d2022}
+:root[data-theme="dark"] .hd-bar--library .hd-pop{--paper:#202427;--ink:#f5f6f6;--sub:#c2ccd4;--act:#a9cdec;--hair:#45494c;--field:#1d2022}
 .hd-bar--library .logo--light{display:none}
 .hd-bar--library .logo--dark{display:block}
 :root:has(.hd-bar--library){--act:#204e74;--well:#eef3f9;--on-act:#fff}
@@ -80,6 +82,6 @@
 .kms-to-top[hidden]{display:none}
 .kms-to-top:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .kms-to-top svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
-:root[data-theme="dark"] .kms-to-top{border-color:#e6e6e4;background:#232629;color:#fafaf8}
+:root[data-theme="dark"] .kms-to-top{border-color:#e6e6e4;background:#202427;color:#f5f6f6}
 @media (prefers-reduced-motion:reduce){.kms-to-top{transition:none}}
 @media print{.kms-to-top{display:none}}

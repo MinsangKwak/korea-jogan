@@ -161,26 +161,27 @@ document.documentElement.classList.replace('no-js', 'js');
 
 <dialog class="kms-dialog article" id="artDlg" aria-labelledby="artTitle">
   <div class="article__body">
-    <button class="kms-icon-btn article__close" type="button" id="artClose" aria-label="닫기">
+    <div class="article__head">
+      <button class="kms-icon-btn article__close" type="button" id="artClose" aria-label="닫기">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
-    <div class="article__head">
-      <div class="article__headline">
-        <p class="article__cat" id="artCat"></p>
-        <h2 class="kms-dialog__title" id="artTitle" tabindex="-1"></h2>
-        <p class="article__meta" id="artMeta"></p>
-      </div>
-      <div class="article__art" id="artArt" aria-hidden="true"></div>
+      <p class="article__cat" id="artCat"></p>
+      <p class="article__meta" id="artMeta"></p>
     </div>
     <div class="article__main">
+      <h2 class="kms-dialog__title" id="artTitle" tabindex="-1"></h2>
+      <div class="article__intro">
+        <div id="artLead"></div>
+        <div class="article__art" id="artArt" aria-hidden="true" hidden></div>
+      </div>
       <div class="article__text" id="artText"></div>
       <ul class="article__facts" id="artFigs" aria-label="핵심 숫자"></ul>
       <div class="kms-fav-panel" id="artFav" hidden></div>
-      <div class="kms-dialog__actions">
-        <button class="kms-btn kms-btn--outline" type="button" id="artPrev">이전 기사</button>
-        <button class="kms-btn kms-btn--outline" type="button" id="artNext">다음 기사</button>
-        <a class="kms-btn" id="artLink" href="/" target="_blank" rel="noopener">원문 보기 <span aria-hidden="true">↗</span></a>
-      </div>
+    </div>
+    <div class="kms-dialog__actions">
+      <button class="kms-btn kms-btn--outline" type="button" id="artPrev"><span aria-hidden="true">←</span> 이전 기사</button>
+      <button class="kms-btn kms-btn--outline" type="button" id="artNext">다음 기사 <span aria-hidden="true">→</span></button>
+      <a class="kms-btn" id="artLink" href="/" target="_blank" rel="noopener">원문 보기 <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </dialog>
