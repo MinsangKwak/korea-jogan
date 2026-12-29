@@ -57,3 +57,9 @@
   .law-topic-related {margin-top: .5rem;}
   .law-compare-pair {gap: 0;}
 }
+.law-topic-point {max-width: 720px; margin: 0 0 1.6rem;}
+.law-topic-point .law-topic-terms {display: flex; flex-wrap: wrap; gap: 8px 18px;}
+.law-remove-all, .law-undo {display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 1rem;}
+.law-remove-all p {flex-basis: 100%; margin: 0;}
+.law-undo:empty {display: none;}
+.law-reading-case .law-reading-actions {justify-content: flex-start; flex-wrap: wrap; gap: 8px;}

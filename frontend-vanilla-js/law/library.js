@@ -25,7 +25,7 @@ function isSaved(id) {
 
 function showState(button, saved) {
   button.setAttribute('aria-pressed', String(saved));
-  button.textContent = saved ? '보관됨' : '보관';
+  button.textContent = saved ? button.dataset.savedLabel || '보관됨' : '보관';
 }
 
 function announceFailure() {
@@ -78,7 +78,7 @@ window.addEventListener('pageshow', event => {
   window.dispatchEvent(new Event('jogan-law-saved'));
 });
 
-function loadCatalogue(theme) {
+export function loadCatalogue(theme) {
   if (!catalogues.has(theme)) {
     const url = new URL('data/' + themes[theme].file, import.meta.url);
     const pending = fetch(url).then(async response => {
@@ -162,13 +162,58 @@ function comparison(records, selected) {
   return compare;
 }
 
+function textButton(text, action) {
+  const item = element('button', 'law-clear', text);
+  item.type = 'button';
+  item.addEventListener('click', action);
+  return item;
+}
+
+// 전체 삭제는 지워질 범위와 되돌리는 법을 먼저 보여 준 뒤 실행한다
+function removeAll(entries, notice) {
+  const box = element('div', 'law-remove-all');
+  const ask = textButton('전체 삭제', () => {
+    const confirm = textButton(entries.length + '건 삭제', () => {
+      try {
+        for (const { id } of entries) localStorage.removeItem(prefix + id);
+      } catch {
+        announceFailure();
+        return;
+      }
+      const undo = textButton('되돌리기', () => {
+        try {
+          for (const { id, theme } of entries) localStorage.setItem(prefix + id, theme);
+        } catch {
+          announceFailure();
+          return;
+        }
+        notice.replaceChildren();
+        window.dispatchEvent(new Event('jogan-law-saved'));
+      });
+      notice.replaceChildren(element('p', '', '보관한 판례 ' + entries.length + '건을 지웠습니다.'), undo);
+      window.dispatchEvent(new Event('jogan-law-saved'));
+      undo.focus();
+    });
+    const cancel = textButton('취소', () => {
+      box.replaceChildren(ask);
+      ask.focus();
+    });
+    box.replaceChildren(element('p', '', '이 브라우저에 보관한 판례 ' + entries.length + '건을 모두 지웁니다. 지운 뒤에는 이 화면의 ‘되돌리기’로 복구할 수 있고, 화면을 벗어나면 복구할 수 없습니다.'), confirm, cancel);
+    cancel.focus();
+  });
+  box.append(ask);
+  return box;
+}
+
 let detachLibrary;
 export function renderLibrary(root) {
   detachLibrary?.();
   document.title = '내 판례 보관함 | 대한민국 조간';
   const header = readingHeader('내 판례 보관함', '이 브라우저에 보관한 판례의 판시사항을 비교하고 국가법령정보센터의 원문을 확인하세요.');
   const body = element('div', 'law-saved-body');
-  root.replaceChildren(header, body);
+  const notice = element('div', 'law-undo');
+  notice.setAttribute('role', 'status');
+  root.replaceChildren(header, notice, body);
   let generation = 0;
   const selected = ['', ''];
   async function update() {
@@ -206,11 +251,14 @@ export function renderLibrary(root) {
       const source = link(record ? record.title : '공식 판례 ' + id, officialCaseUrl(data), 'law-reading-source');
       source.rel = 'noreferrer';
       meta.append(source, element('p', 'law-reading-meta', record ? [themes[theme].label, record.court, record.date, record.number].join(' · ') : themes[theme].label + ' · 판례 정보 미확인'));
-      item.append(meta, createSaveButton(data, theme));
+      const remove = createSaveButton(data, theme);
+      remove.dataset.savedLabel = '보관 해제';
+      showState(remove, true);
+      item.append(meta, remove);
       list.append(item);
     }
     const section = element('section', 'law-saved-section');
-    section.append(element('h2', '', '보관한 판례 ' + rows.length + '건'), list);
+    section.append(element('h2', '', '보관한 판례 ' + rows.length + '건'), list, removeAll(entries, notice));
     if (loaded.some(result => result.status === 'rejected')) {
       const error = element('div', 'law-reading-empty');
       const retry = element('button', 'law-clear', '다시 불러오기');

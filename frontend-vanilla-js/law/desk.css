@@ -62,16 +62,10 @@ button, input, select {color: inherit;}
 .desk-link {text-decoration: underline; text-underline-offset: 3px;}
 .desk-more {margin: .8rem 0;}
 .desk-record {padding: 1.1rem 0;}
-.desk-record-header {display: flex; justify-content: space-between; align-items: flex-start; gap: .7rem;}
 .desk-record h3 {margin: .22rem 0 .35rem; font: 750 clamp(1.2rem, 1.9vw, 1.52rem)/1.45 var(--serif); letter-spacing: -.035em;}
-.desk-record h3 a {text-decoration-thickness: 1px; text-underline-offset: .16em;}
 .desk-source-label {display: inline-block; margin-inline-start: .5rem; color: var(--accent); font: 650 .78rem/1.5 var(--sans); white-space: nowrap;}
-.desk-record h3 a:hover {color: var(--accent);}
 .desk-meta {margin: 0; font-size: .85rem; color: var(--muted);}
-.desk-record details {margin-top: .4rem;}
-.desk-record summary {cursor: pointer; width: fit-content; min-height: 2.5rem; padding: .4rem 0; color: var(--accent); font-size: .92rem; font-weight: 650;}
-.desk-record mark {color: var(--ink); background: transparent; font-weight: 750; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .16em;}
-.desk-record details p {padding: .8rem 1rem; background: var(--tint); margin: .15rem 0 0; line-height: 1.8;}
+.law-panel mark {color: var(--ink); background: transparent; font-weight: 750; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .16em;}
 .desk-pager {display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.2rem; font-size: .9rem;}
 .desk-pager button {min-height: 2.75rem; background: var(--panel); color: var(--ink); border: 1px solid var(--rule); padding: .45rem .9rem;}
 .desk-pager button:disabled {background: transparent; color: var(--muted);}
@@ -117,15 +111,13 @@ button, input, select {color: inherit;}
 .law-facts dd {margin: 0;}
 .desk-search {border: 0; border-radius: 5px; background: var(--well); padding: 18px 20px;}
 /* 긴 사건명은 여러 줄로 읽고 보관 단추는 줄을 바꾸지 않는다 */
-.desk-record-header > :first-child {flex: 1; min-width: 0;}
-.desk-record-header button {flex: none; white-space: nowrap;}
 .desk-input {gap: 8px;}
 .desk-input input {border: 2px solid var(--rule); border-radius: 5px; background: var(--field);}
 .desk-input button, .cal-page .cal-primary {border-radius: 5px; background: var(--act); border: 1px solid var(--act); color: var(--on-act); font-weight: 700;}
 .desk-sidebar h2, .desk-work h2 {font: 700 1.375rem/1.45 var(--serif);}
 .desk-result-head {border-bottom: 2px solid var(--rule);}
 .desk-record h3 {font: 700 1.1875rem/1.5 var(--sans);}
-.desk-record details p, .desk-related-news {border-radius: 5px;}
+.law-panel p, .desk-related-news {border-radius: 5px;}
 .desk-pager button {border-radius: 5px;}
 .desk-record, .cal-records > li {content-visibility: auto; contain-intrinsic-size: auto 140px;}
 .desk-footer, .cal-foot {margin-top: 48px; border-top: 6px solid var(--act);}
@@ -144,3 +136,17 @@ button, input, select {color: inherit;}
 }
 /* 목록을 스크립트가 채우는 동안 꼬리말이 밀리지 않게 자리를 잡아 둔다 */
 #lawResults {min-height: 80vh;}
+
+.law-facts {gap: 2px 18px; padding: 10px 14px; font-size: .875rem;}
+.desk-actions {display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: .6rem;}
+.law-disclose, .desk-source, .desk-actions .law-save {display: inline-flex; align-items: center; min-height: 2.75rem; padding: .4rem .9rem; border: 1px solid var(--rule); border-radius: 5px; background: none; color: var(--ink); font-size: .92rem; font-weight: 700; text-decoration: none; white-space: nowrap;}
+.law-disclose::after {content: "+"; margin-left: .6rem;}
+.law-disclose[aria-expanded="true"]::after {content: "−";}
+.desk-actions .law-save[aria-pressed="true"] {border-color: var(--act); color: var(--act);}
+.law-panel {max-width: 720px;}
+.law-panel p {margin: .6rem 0 0; padding: .8rem 1rem; background: var(--tint); line-height: 1.8;}
+.desk-selected {display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: .6rem 0;}
+.desk-selected[hidden] {display: none;}
+.desk-chip {min-height: 2.5rem; padding: .3rem .8rem; border: 1px solid var(--rule); border-radius: 5px; background: var(--tint); font-weight: 700;}
+.desk-recovery {display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: .6rem;}
+.desk-layout > * {min-width: 0;}

@@ -33,8 +33,12 @@
 .cal-grid td {padding: 0; border-bottom: 1px solid var(--rule); vertical-align: top;}
 .cal-day {display: flex; flex-flow: column; align-items: center; justify-content: start; gap: .08rem; width: 100%; min-height: clamp(3.8rem, 5.6vw, 5.3rem); padding: .45rem .05rem; border: 1px solid transparent; background: transparent; line-height: 1.4; color: var(--ink);}
 .cal-day:hover {background: var(--tint);}
-.cal-day[aria-pressed="true"] {background: var(--panel); border: 2px solid var(--accent); padding-top: calc(.45rem - 1px);}
-.cal-day[aria-current="date"] .cal-digit {background: var(--accent); color: var(--accent-ink);}
+.cal-day[aria-pressed="true"] {background: var(--accent); color: var(--accent-ink); border-color: var(--accent);}
+.cal-day[aria-pressed="true"] .cal-count {color: inherit;}
+.cal-day[aria-current="date"] .cal-digit {outline: 2px solid currentColor; border-radius: 3px;}
+.cal-picked {font-size: .72rem; font-weight: 700;}
+.cal-empty {display: flex; flex-wrap: wrap; gap: .5rem; padding: .8rem 0;}
+.cal-empty[hidden] {display: none;}
 .cal-digit {font-size: 1.1rem; padding: .05rem .2rem; font-weight: 650;}
 .cal-count {font-size: .8rem; color: var(--accent); font-weight: 650;}
 .cal-sheet-foot {display: flex; align-items: start; flex-wrap: wrap; justify-content: space-between; gap: .65rem; padding: 1rem 0;}

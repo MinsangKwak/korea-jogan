@@ -2,7 +2,7 @@ import { themes, themeIds, isThemeId, searchCases, parseCases, officialCaseUrl, 
 import { renderLibrary, createSaveButton } from './library.js';
 import { renderTopics } from './topics.js';
 import { issues } from './topics-data.js';
-import { element, link } from './reading-dom.js';
+import { element, link, disclosure } from './reading-dom.js';
 
 const byId = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -216,20 +216,14 @@ function downloadMemo() {
 
 function recordRow(record) {
   const row = element('li', 'desk-record');
-  const head = element('div', 'desk-record-header');
-  const info = element('div');
-  info.append(element('p', 'desk-meta', [themes[record.theme].label, record.court, record.date.replace(/-/g, '.'), record.number].join(' · ')));
-  const title = element('h3');
-  const source = link(record.title, officialCaseUrl(record));
+  const meta = element('p', 'desk-meta', [record.court, record.date.replace(/-/g, '.'), record.number, themes[record.theme].label].join(' · '));
+  const source = link('공식 원문 ↗', officialCaseUrl(record), 'desk-source');
   source.setAttribute('aria-label', record.title + ' 공식 판례 원문 · ' + record.number);
   source.rel = 'noreferrer';
-  source.append(element('span', 'desk-source-label', '원문 보기'));
-  title.append(source);
-  info.append(title);
-  head.append(info, createSaveButton(record, record.theme));
-  const details = element('details');
-  details.append(element('summary', '', '판시사항 읽기'), summaryExcerpt(record.summary));
-  row.append(head, details);
+  const [toggle, panel] = disclosure('판시사항 읽기', 'law-case-' + record.id, body => body.append(summaryExcerpt(record.summary)));
+  const actions = element('div', 'desk-actions');
+  actions.append(toggle, source, createSaveButton(record, record.theme));
+  row.append(meta, element('h3', '', record.title), actions, panel);
   addNewsLinks(row, record.id);
   return row;
 }
@@ -264,6 +258,7 @@ function landing() {
   byId('lawReset').hidden = true;
   byId('lawMemo').hidden = true;
   byId('lawPager').hidden = true;
+  byId('lawSelected').hidden = true;
   byId('lawResultTitle').textContent = '생활 질문에서 시작하기';
   const list = element('ul', 'desk-issue-list');
   for (const issue of issues.slice(0, 3)) {
@@ -277,17 +272,44 @@ function landing() {
   byId('lawOutput').replaceChildren(list, all);
 }
 
+function clearConditions() {
+  byId('lawQuery').value = query = '';
+  theme = 'all';
+  topic = '전체';
+  clearError();
+  clearSharedQuery();
+  reflectTheme();
+  landing();
+  byId('lawQuery').focus();
+}
+
+// 고른 분야와 주제를 결과 위에 남기고 하나씩 지울 수 있게 한다
+function reflectSelected() {
+  const chips = [];
+  function chip(name, action) {
+    const control = button(name + ' ×', action, 'desk-chip');
+    control.setAttribute('aria-label', name + ' 조건 지우기');
+    chips.push(control);
+  }
+  if (theme !== 'all') chip(themes[theme].label, () => { selectTheme('all'); headingFocus(); });
+  if (topic !== '전체') chip(topic, () => { topic = '전체'; refresh(true); });
+  const box = byId('lawSelected');
+  box.hidden = !chips.length;
+  box.replaceChildren(...chips, ...(chips.length ? [button('조건 지우기', clearConditions, 'desk-link')] : []));
+}
+
 function resultRecovery(failed) {
+  const box = element('div', 'desk-recovery');
   if (failed.length) {
-    return button('자료 다시 불러오기', () => refresh(true), 'desk-link');
+    box.append(button('다시 시도', () => refresh(true), 'desk-link'));
+    return box;
   }
+  box.append(button('조건 지우기', clearConditions, 'desk-link'));
   if (theme !== 'all' && query) {
-    return button('전체 분야에서 같은 검색어 찾기', () => { selectTheme('all'); headingFocus(); }, 'desk-link');
+    box.append(button('전체 분야에서 같은 검색어 찾기', () => { selectTheme('all'); headingFocus(); }, 'desk-link'));
   }
-  if (topic !== '전체') {
-    return button('주제 필터 해제', () => { topic = '전체'; refresh(true); }, 'desk-link');
-  }
-  return link('국가법령정보센터에서 판례 찾기', 'https://www.law.go.kr/precSc.do', 'desk-link');
+  box.append(link('국가법령정보센터에서 판례 찾기', 'https://www.law.go.kr/precSc.do', 'desk-link'));
+  return box;
 }
 
 async function refresh(moveFocus) {
@@ -297,6 +319,7 @@ async function refresh(moveFocus) {
   const failed = [];
   page = 1;
   reflectTheme();
+  reflectSelected();
   byId('lawReset').hidden = !query;
   byId('lawMemo').hidden = true;
   const label = theme === 'all' ? '전체 분야' : themes[theme].label;
@@ -385,7 +408,7 @@ function openDesk() {
 const issueSlug = params.get('issue');
 const view = issueSlug ? 'issues' : params.get('view');
 if (view === 'saved' || view === 'issues') {
-  byId('lawSearchPage').hidden = true;
+  byId('lawSearchPage').remove();
   const supplement = byId('lawSupplement');
   supplement.hidden = false;
   const nav = document.querySelector('.press-nav');
