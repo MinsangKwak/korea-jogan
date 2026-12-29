@@ -22,6 +22,10 @@ function displayDate(value) {
   return year + '년 ' + month + '월' + (day ? ' ' + day + '일' : '');
 }
 
+function weekday(value) {
+  return '일월화수목금토'[new Date(value + 'T00:00:00Z').getUTCDay()] + '요일';
+}
+
 function normal(value) {
   return value.normalize('NFKC').replace(/[\s-]+/g, '').toLocaleLowerCase('ko');
 }
@@ -73,6 +77,7 @@ function drawMonth() {
     button.setAttribute('aria-label', displayDate(date) + ' ' + countText);
     button.append(element('span', 'cal-digit', day + '일'));
     if (count) button.append(' ', element('span', 'cal-count', count.toLocaleString('ko-KR') + '건'));
+    if (scope === 'day' && selected === date) button.append(element('span', 'cal-picked', '선택'));
     cell.append(button);
   }
   byId('days').replaceChildren(rows);
@@ -113,10 +118,17 @@ function recordRow(event) {
   return row;
 }
 
+// 자료 기준일 뒤의 날짜는 수록 범위 밖일 수 있어 '일정 없음'으로 말하지 않는다
+function emptyText() {
+  const reach = scope === 'day' ? selected : scope === 'month' ? selected.slice(0, 7) + '-31' : '';
+  if (reach > data.asOf) return '자료 기준일 뒤의 날짜라 일정 유무를 확인하지 못했습니다.';
+  return '조건에 맞는 수록 일정이 없습니다.';
+}
+
 function drawResults() {
   const month = selected.slice(0, 7);
   const heading = scope === 'search' ? '전체 기간 검색 결과' : scope === 'future' ? '다가오는 시행 일정' :
-    scope === 'month' ? displayDate(month) + ' 전체 일정' : displayDate(selected) + ' 일정';
+    scope === 'month' ? displayDate(month) + ' 전체 일정' : displayDate(selected) + ' ' + weekday(selected) + ' 일정';
   const list = matching.filter((event) => {
     if (scope === 'day') return event.date === selected;
     if (scope === 'month') return event.date.startsWith(month);
@@ -128,7 +140,8 @@ function drawResults() {
   const pages = Math.ceil(list.length / pageSize);
   byId('result-title').textContent = heading;
   byId('total').textContent = failed ? '' : !data ? '입법 자료를 불러오는 중입니다.' :
-    list.length ? '수록 일정 ' + list.length.toLocaleString('ko-KR') + '건' : '조건에 맞는 수록 일정이 없습니다.';
+    list.length ? '수록 일정 ' + list.length.toLocaleString('ko-KR') + '건' : emptyText();
+  byId('empty').hidden = !data || list.length > 0;
   byId('records').replaceChildren(...list.slice((page - 1) * pageSize, page * pageSize).map(recordRow));
   byId('pages').hidden = pages < 2;
   byId('pages').querySelector('span').textContent = page + ' / ' + pages + ' 페이지';
@@ -245,7 +258,7 @@ byId('future').addEventListener('click', () => {
   kind = 'effective'; query = ''; byId('q').value = ''; prepareMatches(); update('future', 'results');
 });
 byId('today').addEventListener('click', () => {
-  selected = today; kind = 'all'; query = ''; byId('q').value = ''; prepareMatches(); update('day');
+  selected = today; update('day');
 });
 for (const button of document.querySelectorAll('[data-kind]')) {
   button.addEventListener('click', () => {
@@ -263,6 +276,14 @@ byId('search').addEventListener('submit', (event) => {
 });
 byId('clear').addEventListener('click', () => {
   query = ''; byId('q').value = ''; prepareMatches(); update('day'); byId('q').focus();
+});
+byId('empty-today').addEventListener('click', () => {
+  selected = today; update('day', 'day');
+});
+byId('empty-range').addEventListener('click', () => {
+  const range = byId('coverage').closest('details');
+  range.open = true;
+  range.querySelector('summary').focus();
 });
 byId('retry').addEventListener('click', () => { byId('result-title').focus(); readData(); });
 update(scope);
