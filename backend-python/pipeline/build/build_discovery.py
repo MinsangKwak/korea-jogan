@@ -100,6 +100,12 @@ def page(path: str, title: str, summary: str, content: str, modified: str, kind:
     }
 
 
+def with_toc(content: str) -> str:
+    # 안내 문서는 제목·기준일 아래에서 원하는 절로 바로 간다
+    links = "".join(f'<a href="#{anchor}">{title}</a>' for anchor, title in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', content))
+    return content.replace("</header>", f'</header><nav class="tabs" aria-label="이 문서의 절">{links}</nav>', 1)
+
+
 # 이슈 추적과 추적 요청의 관계를 제목 오른쪽 툴팁으로 알린다(site.css .kms-tip, site.js)
 TRACK_TIP = (
     '<span class="kms-tip"><button type="button" class="kms-tip__btn" aria-label="추적 요청과 이슈 추적" aria-expanded="false" aria-describedby="trackTip">i</button>'
@@ -842,7 +848,7 @@ def how(issues: list[dict]) -> dict:
         '<li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">최근 IT 요약 전문</a> · <a href="/feed.json">JSON Feed</a> · <a href="/it/feed.xml">IT RSS</a> · <a href="/feed.xml">호별 RSS</a></li>'
         '<li><a href="/api/v1/index.json">공개 읽기 API</a> · <a href="/api/openapi.json">OpenAPI 명세</a></li>'
         f'<li><a href="{REPO}">저장소</a> · 코드 MIT, 글 CC BY 4.0</li></ul></section>')
-    return page("about/how/index.html", "작동 원리 · 수집부터 공개까지", lead, content, latest, "about")
+    return page("about/how/index.html", "작동 원리 · 수집부터 공개까지", lead, with_toc(content), latest, "about")
 
 
 def privacy(issues: list[dict]) -> dict:
@@ -882,4 +888,4 @@ def privacy(issues: list[dict]) -> dict:
         '<section aria-labelledby="contact"><h2 id="contact">문의와 삭제 요청</h2><p>개인정보 문의와 기사·사진의 수정이나 삭제 요청은 '
         '<a href="mailto:minsangwork0821@gmail.com">minsangwork0821@gmail.com</a>이나 '
         f'<a href="{REPO}/issues">GitHub 저장소 이슈</a>로 보내 주세요. 이슈는 누구나 볼 수 있으니 개인정보는 메일로 보내 주세요. 서비스 구조는 <a href="/about/how/">작동 원리</a>에 있습니다.</p></section>')
-    return page("about/privacy/index.html", "개인정보 처리방침", lead, content, latest, "about")
+    return page("about/privacy/index.html", "개인정보 처리방침", lead, with_toc(content), latest, "about")

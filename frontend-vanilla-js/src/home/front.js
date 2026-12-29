@@ -95,7 +95,11 @@
         issue = localize(issue, english && english.date === issue.date ? english : null);
       }
       return prepare(issue);
-    })();
+    })().catch((error) => {
+      // 실패한 요청을 남겨 두면 다시 시도할 수 없다
+      loading = null;
+      throw error;
+    });
     return loading;
   };
 
@@ -141,6 +145,7 @@
         count += li.hidden ? 0 : 1;
       }
       region = name;
+      history.replaceState({ ...history.state, region: name }, '');
       $('regNone').hidden = !name || count > 0;
       for (const tab of regions.querySelectorAll('.tabs .tab')) tab.setAttribute('aria-pressed', String(tab.dataset.region === name));
       $('regSelect').value = name;
@@ -151,6 +156,8 @@
       if (name) load().then((d) => { if (region !== name) return; lead.textContent = d.regions?.summary?.[name] || ''; lead.hidden = !lead.textContent; });
       track('region_pick', name || '전국');
     };
+    const kept = history.state?.region;
+    if (kept && [...$('regSelect').options].some((o) => o.value === kept)) pick(kept);
     $('regNone').querySelector('button').addEventListener('click', () => { pick(''); regions.querySelector('.tabs .tab').focus(); });
     regions.querySelector('.tabs').addEventListener('click', (event) => { const tab = event.target.closest('.tab'); if (tab) pick(tab.dataset.region); });
     $('regSelect').addEventListener('change', () => pick($('regSelect').value));
@@ -316,26 +323,52 @@
   const searchBtn = $('searchBtn');
   const q = $('q');
   function search() {
+    // 기사를 받기 전에 친 글자는 받은 뒤 한 번에 찾는다
+    if (!ready) return;
     const term = q.value.trim().toLowerCase();
     $('searchPop').hidden = !!term;
     if (!term) { $('results').innerHTML = ''; $('searchStatus').textContent = L(`이 호의 기사 ${ALL.length}건에서 찾습니다.`, `Searching ${ALL.length} stories in this issue.`); return; }
-    const hit = ALL.filter((a) => `${a.title} ${a.summary} ${a.outlet} ${a.cat} ${a.region || ''} ${tr(a.outlet)} ${tr(a.cat)} ${tr(a.region)}`.toLowerCase().includes(term)).slice(0, 30);
-    $('searchStatus').textContent = hit.length ? L(`${hit.length}건 찾음`, `${hit.length} found`) : L('맞는 기사가 없습니다. 다른 말로 찾아 보세요.', 'No matching stories. Try other words.');
+    const all = ALL.filter((a) => `${a.title} ${a.summary} ${a.outlet} ${a.cat} ${a.region || ''} ${tr(a.outlet)} ${tr(a.cat)} ${tr(a.region)}`.toLowerCase().includes(term));
+    const hit = all.slice(0, 30);
+    const word = q.value.trim().slice(0, 30);
+    const shown = all.length > hit.length ? L(` · 앞 ${hit.length}건 표시`, ` · showing ${hit.length}`) : '';
+    $('searchStatus').textContent = all.length ? L(`‘${word}’ · 이 호 ${ALL.length}건 중 ${all.length}건 찾음${shown}`, `“${word}” · ${all.length} of ${ALL.length} stories${shown}`)
+      : L(`‘${word}’ · 맞는 기사가 없습니다. 이 호 안에서 다른 말로 찾아 보세요.`, `No stories match “${word}” in this issue. Try other words.`);
     $('results').innerHTML = hit.map((a) => `<li><button type="button" class="kms-search__option" data-n="${a.n}"><b>${esc(a.title)}</b><small>${esc(a.region ? `${tr(a.region)} · ` : '')}${esc(tr(a.cat))} · ${esc(tr(a.outlet))}</small></button></li>`).join('');
   }
-  async function openSearch() {
-    if (searchDialog.open) return;
-    await load();
-    if (dialog.open) dialog.close();
+  let ready = false;
+  async function fillSearch() {
+    ready = false;
+    $('results').innerHTML = '';
+    $('searchPop').hidden = true;
+    $('searchStatus').textContent = L('기사를 불러오고 있습니다.', 'Loading stories.');
+    try {
+      await load();
+    } catch {
+      $('searchStatus').textContent = L('기사를 불러오지 못했습니다. ', 'Could not load the stories. ');
+      const retry = document.createElement('button');
+      retry.type = 'button';
+      retry.className = 'btn btn--line';
+      retry.textContent = L('다시 시도', 'Try again');
+      retry.addEventListener('click', () => { q.focus(); fillSearch(); });
+      $('searchStatus').append(retry);
+      return;
+    }
+    ready = true;
     $('searchThemes').innerHTML = [...document.querySelectorAll('#themes > li > a')].map((link) =>
       `<li><a href="${esc(link.getAttribute('href'))}">${esc(link.querySelector('b')?.textContent)}<span>${esc(link.querySelector('.state')?.textContent || '')}</span></a></li>`).join('');
     $('searchThemes').hidden = $('searchThTitle').hidden = !$('searchThemes').children.length;
     const cats = [...new Set(ALL.map((a) => tr(a.cat)).filter(Boolean))].slice(0, 10);
     $('searchChips').innerHTML = cats.map((c) => `<li><button type="button" class="chip">${esc(c)}</button></li>`).join('');
+    search();
+  }
+  async function openSearch() {
+    if (searchDialog.open) return;
+    if (dialog.open) dialog.close();
     openDlg(searchDialog);
     q.select();
-    search();
     track('search_open');
+    await fillSearch();
   }
   searchBtn?.addEventListener('click', openSearch);
   $('searchClose').addEventListener('click', () => searchDialog.close());

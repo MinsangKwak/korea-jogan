@@ -262,3 +262,5 @@ html.dlg-open{overflow:hidden}
   .kms-dialog__actions>.kms-btn{flex:1}
   #artLink{flex-basis:100%;margin:0}
 }
+.back-today{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.dateline .back-today{margin-right:auto}

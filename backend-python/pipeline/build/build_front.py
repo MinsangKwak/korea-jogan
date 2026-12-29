@@ -180,10 +180,14 @@ class Front:
         picked = "".join(f'<li><small>{esc(k)}</small>{v}</li>' for k, v in picks)
         count = len(self.it) + len(self.national) + len(self.regions)
         past = "" if self.latest else self.L(" · 지난 호", " · past issue")
-        return (f'<p class="dateline"><time datetime="{esc(d["date"])}">{esc(self.long(self.date))}{past}</time>'
+        # 지난 호는 발행일 옆에 오늘 호로 가는 링크를 두고 머리기사를 오늘 것처럼 부르지 않는다
+        home = self.L("/", "/en/")
+        back = "" if self.latest else f' <a class="back-today" href="{home}">{self.L("오늘로 돌아가기", "Back to today")}</a>'
+        kicker = self.L("오늘의 머리기사", "Top story") if self.latest else self.L("이 호의 머리기사", "Top story of this issue")
+        return (f'<p class="dateline"><time datetime="{esc(d["date"])}">{esc(self.long(self.date))}{past}</time>{back}'
                 f'<span id="leadToday">{self.L("오전 6시 자동 발행", "Published 6 a.m. KST")} · {self.L(f"기사 {count}건", f"{count} stories")}</span></p>'
                 f'<section class="lead" id="front" aria-labelledby="leadH">'
-                f'<div class="lead-text"><p class="kicker">{self.L("오늘의 머리기사", "Top story")}</p>'
+                f'<div class="lead-text"><p class="kicker">{kicker}</p>'
                 f'<h1 id="leadH">{esc(headline)}</h1><p class="stand">{esc(stand)}</p>{meta}<div class="actions">{actions}</div></div>'
                 f'<figure class="lead-pic">{self.img(lead.get("url") or "", kicker, 640, 360, eager=True, art="court" if "법" in kicker else "", key=-1)}</figure>'
                 f'<aside class="picks" aria-labelledby="picksH"><h2 id="picksH">{self.L("주요 소식", "More to read")}</h2><ol id="briefs">{picked}</ol></aside></section>')
