@@ -240,7 +240,9 @@ html.dlg-open{overflow:hidden}
   .ticket{padding:14px}
   .ticket dl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .ticket dl div{padding-left:10px}
-  .ticket dd{font-size:1.1875rem}
+  .ticket dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ticket dd{font-size:1.1875rem;white-space:normal}
+  .ticket dd em{display:inline-block}
   .sec{margin:36px 0}
   .sec-head h2{font-size:1.5rem}
   .sec-head a{font-size:.875rem}
