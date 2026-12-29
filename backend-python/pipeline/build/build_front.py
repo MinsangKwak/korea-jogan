@@ -30,6 +30,7 @@ ART = (
     ("생활", "economy"), ("국제", "world"), ("안보", "world"), ("외교", "world"), ("사회", "justice"),
 )
 MAIN_REGIONS = ("서울", "경기", "인천")
+ALL_REGIONS = ("서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주")
 NUM_KEYS = (("코스피",), ("코스닥",), ("원·달러", "환율"), ("기준금리",))
 
 
@@ -160,7 +161,7 @@ class Front:
         stand = "".join(sentences(str(lead.get("standfirst") or "").split("\n")[0])[:2]).strip()
         actions = self.open(-1, f'{self.L("요약 읽기", "Read summary")} <span aria-hidden="true">→</span>', "btn")
         if href:
-            actions += f'<a class="plain" data-source href="{esc(href)}" target="_blank" rel="noopener">{self.L("원문 보기", "Original")} <span aria-hidden="true">↗</span></a>'
+            actions += f'<a class="plain" data-source href="{esc(href)}" target="_blank" rel="noopener" aria-label="{self.L("원문 보기 (새 창)", "Original (new window)")}">{self.L("원문 보기", "Original")} <span aria-hidden="true">↗</span></a>'
         meta = ""
         if href:
             meta = (f'<p class="meta">{esc(self.tr(source.get("outlet")))} · {esc(self.short(source.get("date")))}{self.L(" 보도", "")}</p>')
@@ -176,14 +177,12 @@ class Front:
             t = items[0]
             picks.append((self.L("이슈 추적", "Issue tracker"),
                           f'<a href="/topics/{t["id"]}/">{esc(t.get("shortTitle") or t["title"])}</a><small>{esc(self.tr(t.get("status")))}</small>'))
-        picked = "".join(f'<li><span class="num" aria-hidden="true">{i:02d}</span><div><small>{esc(k)}</small>{v}</div></li>'
-                         for i, (k, v) in enumerate(picks, 1))
-        long = " is-long" if len(headline) > (90 if self.en else 45) else ""
+        picked = "".join(f'<li><small>{esc(k)}</small>{v}</li>' for k, v in picks)
         count = len(self.it) + len(self.national) + len(self.regions)
         past = "" if self.latest else self.L(" · 지난 호", " · past issue")
         return (f'<p class="dateline"><time datetime="{esc(d["date"])}">{esc(self.long(self.date))}{past}</time>'
                 f'<span id="leadToday">{self.L("오전 6시 자동 발행", "Published 6 a.m. KST")} · {self.L(f"기사 {count}건", f"{count} stories")}</span></p>'
-                f'<section class="lead{long}" id="front" aria-labelledby="leadH">'
+                f'<section class="lead" id="front" aria-labelledby="leadH">'
                 f'<div class="lead-text"><p class="kicker">{self.L("오늘의 머리기사", "Top story")}</p>'
                 f'<h1 id="leadH">{esc(headline)}</h1><p class="stand">{esc(stand)}</p>{meta}<div class="actions">{actions}</div></div>'
                 f'<figure class="lead-pic">{self.img(lead.get("url") or "", kicker, 640, 360, eager=True, art="court" if "법" in kicker else "", key=-1)}</figure>'
@@ -203,7 +202,11 @@ class Front:
         cells = []
         for n in chosen:
             move = re.search(r"\(([+−-][\d.]+%p?)\)", str(n.get("d") or ""))
-            cells.append(f'<div><dt>{esc(n["k"])}</dt><dd>{esc(n["v"])}{f" <em>{esc(move[1])}</em>" if move else ""}</dd></div>')
+            arrow = {"up": "▲", "down": "▼"}.get(n.get("dir"), "") if move else ""
+            base = self.short(((n.get("src") or {}).get("base")) or "")
+            note = f'<small>{self.L(f"{base} 기준", f"as of {base}")}</small>' if base else ""
+            mark = f' <em><span aria-hidden="true">{arrow}</span> {esc(move[1])}</em>' if move else ""
+            cells.append(f'<div><dt>{esc(n["k"])}</dt><dd>{esc(n["v"])}{mark}{note}</dd></div>')
         return (f'<section class="ticket" id="numbers" aria-labelledby="numTitle"><div class="ticket-head"><h2 id="numTitle">{self.L("경제 지표", "Markets")}</h2>'
                 f'<a href="/indicators/">{self.L("기록 보기", "History")} <span aria-hidden="true">→</span></a></div><dl id="nums">{"".join(cells)}</dl></section>')
 
@@ -232,6 +235,7 @@ class Front:
             rows.append(f'<li><a href="/topics/{item["id"]}/"><span class="state">{esc(self.tr(item.get("status") or "추적 중"))}</span>'
                         f'<span class="what"><b>{esc(item.get("shortTitle") or item["title"])}</b>'
                         + ("" if korean else f'<span>{esc(brief)}</span>')
+                        + (f'<small>{self.L("최근 기록", "Latest")} {esc(str(latest.get("d") or "").replace("-", "."))}</small>' if latest else "")
                         + f'</span><span class="count">{self.L("기록", "Records")} {len(build_discovery.tracker_steps(item))}{self.L("건", "")} · '
                           f'{self.L("기사", "Articles")} {len(build_discovery.tracker_links(item))}{self.L("건", "")} <span aria-hidden="true">→</span></span></a></li>')
         return (f'<section class="sec" id="issues" aria-labelledby="thTitle">{self.title("thTitle", self.L("이슈 추적", "Issue tracker"), "/topics/", self.L("진행 기록 보기", "Timelines"))}'
@@ -252,13 +256,15 @@ class Front:
             rows.append(self.card("li", n, a, label, "region-card", f'data-region="{esc(name)}"{" data-default" if shown else " hidden"}'))
         tabs = f'<button type="button" class="tab" aria-pressed="true" data-region="">{self.L("전국", "All")}</button>'
         tabs += "".join(f'<button type="button" class="tab" aria-pressed="false" data-region="{esc(n)}">{esc(self.tr(n))}</button>' for n in main)
-        options = "".join(f'<option value="{esc(n)}">{esc(self.tr(n))}</option>' for n in names)
+        options = "".join(f'<option value="{esc(n)}">{esc(self.tr(n))}{"" if n in names else self.L(" (기사 없음)", " (no stories)")}</option>'
+                          for n in list(dict.fromkeys([*ALL_REGIONS, *names])))
         label = self.L("지역 선택", "Choose region")
         return (f'<section class="sec" id="regions" aria-labelledby="regTitle">{self.title("regTitle", self.L("지역 소식", "Regions"), "/regions/", self.L("17개 시도", "17 regions"))}'
                 f'<div class="tabs" role="group" aria-label="{label}">{tabs}<select id="regSelect" aria-label="{label}"><option value="">{label}</option>{options}</select></div>'
                 f'<p class="reg-sum" id="regLead" hidden></p><div class="reg-cols">'
                 f'<details class="reg-map" id="regMap"><summary>{self.L("지도에서 고르기", "Pick on the map")}</summary><div></div></details>'
-                f'<ul id="regTrack">{"".join(rows)}</ul></div></section>')
+                f'<div><p class="reg-none" id="regNone" hidden>{self.L("선택한 지역의 오늘 기사가 없습니다.", "No stories from this region today.")} <button type="button" class="btn btn--line" data-region="">{self.L("전국 보기", "Show all")}</button></p>'
+                f'<ul id="regTrack">{"".join(rows)}</ul></div></div></section>')
 
     def compare(self) -> str:
         themes = [t for t in self.d.get("themes") or [] if t.get("id") and t.get("title")]
@@ -279,32 +285,34 @@ class Front:
     def law(self) -> str:
         chips = "".join(f'<a href="/law/?q={q}">{q}</a>' for q in ("전세보증금 반환", "퇴직금", "상속포기"))
         return (f'<section class="sec" id="law" aria-labelledby="lawTitle">{self.title("lawTitle", self.L("판례 검색", "Case law"), "/law/", self.L("자료실", "Library"))}'
-                f'<div class="well"><form class="field" action="/law/" method="get" role="search"><input name="q" type="search" aria-label="{self.L("생활 속 표현이나 사건번호", "Phrase or case number")}" placeholder="{self.L("생활 속 표현이나 사건번호", "Phrase or case number (Korean)")}">'
-                f'<button class="btn" type="submit">{self.L("검색", "Search")}</button></form><p class="chips" lang="ko">{chips}</p></div>'
+                f'<div class="well"><form action="/law/" method="get" role="search"><label for="lawHomeQ">{self.L("검색어 또는 사건번호", "Phrase or case number")}</label><div class="field"><input id="lawHomeQ" name="q" type="search" placeholder="{self.L("예: 전세보증금", "Korean phrase or case number")}">'
+                f'<button class="btn" type="submit">{self.L("검색", "Search")}</button></div></form><p class="chips" lang="ko">{chips}</p></div>'
                 f'<ul><li class="line"><h3><a href="/law/?issue=rental-deposit" lang="ko">보증금을 받기 전에 이사했다면?</a></h3></li>'
                 f'<li class="line"><h3><a href="/law/?issue=retirement-pay" lang="ko">퇴직금은 어떤 돈을 기준으로 계산할까?</a></h3></li></ul></section>')
 
     def law_calendar(self) -> str:
         iso = self.d["date"]
         laws = self.calendar.get("laws") or []
-        today = [(x, "시행" if x.get("effective") == iso else "공포") for x in laws if iso in (x.get("effective"), x.get("promulgated"))]
+        today = [(x, self.L("시행", "Effective") if x.get("effective") == iso else self.L("공포", "Promulgated")) for x in laws if iso in (x.get("effective"), x.get("promulgated"))]
         upcoming = sorted(x["effective"] for x in laws if str(x.get("effective") or "") > iso)
+        asof = self.short(self.calendar.get("asOf"))
         if today:
             body = "<ul>" + "".join(f'<li lang="ko">{kind} · {esc(x["title"])}</li>' for x, kind in today[:3]) + "</ul>"
+        elif iso > str(self.calendar.get("asOf") or ""):
+            body = f'<p>{self.L(f"자료 기준일({asof}) 이후라 일정이 아직 담기지 않았을 수 있습니다.", f"After the data date ({asof}); entries may be missing.")}</p>'
         else:
-            body = f'<p>{self.L("수록된 일정이 없습니다.", "No entries for this date.")}</p>'
-        asof = self.short(self.calendar.get("asOf"))
+            body = f'<p>{self.L("이 날짜의 수록 일정은 0건입니다.", "No entries for this date.")}</p>'
         rows = ""
         if upcoming:
             day = dt.date.fromisoformat(upcoming[0])
             count = upcoming.count(upcoming[0])
-            rows += (f'<li class="line"><h3><a href="/law/calendar/">{self.L(f"{day.month}월 {day.day}일 시행 일정 {count}건 보기", f"{count} laws take effect {MONTHS[day.month - 1]} {day.day}")}</a></h3></li>')
+            rows += (f'<li class="line"><h3><a href="/law/calendar/?date={upcoming[0]}">{self.L(f"{day.month}월 {day.day}일 시행 일정 {count}건 보기", f"{count} laws take effect {MONTHS[day.month - 1]} {day.day}")}</a></h3></li>')
         for x in (self.d.get("agenda") or [])[:3]:
-            text = sentences(str(x.get("t") or "").split("·")[0])[0].strip()
+            text = sentences(re.split(r"(?<!\d)·|·(?!\d)", str(x.get("t") or ""))[0])[0].strip()
             rows += f'<li class="line agenda"><small>{esc(x.get("day"))} {esc(self.tr(x.get("dow")))} · {esc(self.tr(x.get("cat")))}</small><p>{esc(text)}</p></li>'
-        return (f'<section class="sec" id="calendar" aria-labelledby="calTitle">{self.title("calTitle", self.L("입법 캘린더", "Legislative calendar"), "/law/calendar/", self.L("이달 전체", "This month"))}'
-                f'<div class="well"><h3>{self.date.month}{self.L("월 ", "/")}{self.date.day}{self.L("일", "")} {self.weekday(self.date)}</h3>{body}'
-                f'<small>{self.L("자료 기준", "Data as of")} {asof} · {self.L("미수집 일정이 있을 수 있습니다.", "Some entries may be missing.")}</small></div><ul>{rows}</ul></section>')
+        return (f'<section class="sec" id="calendar" aria-labelledby="calTitle">{self.title("calTitle", self.L("입법 캘린더", "Legislative calendar"), f"/law/calendar/?date={iso}", self.L("이달 일정 보기", "This month"))}'
+                f'<div class="well"><small>{self.L("선택한 날짜 · 법률 공포와 시행", "Selected date · promulgation and effect")}</small><h3>{self.date.month}{self.L("월 ", "/")}{self.date.day}{self.L("일", "")} {self.weekday(self.date)}</h3>{body}'
+                f'<small>{self.L("자료 기준일", "Data as of")} {asof}</small></div><ul>{rows}</ul></section>')
 
     def archive(self) -> str:
         rows = []
@@ -317,7 +325,7 @@ class Front:
                         f'<small>{self.L(f"{count}건", f"{count} stories")} <span aria-hidden="true">→</span></small></a></li>')
         if not rows:
             return ""
-        return (f'<section class="sec" id="archive" aria-labelledby="arcTitle">{self.title("arcTitle", self.L("지난 호", "Past issues"), "/archive/", self.L("날짜별로 보기", "By date"))}'
+        return (f'<section class="sec" id="archive" aria-labelledby="arcTitle">{self.title("arcTitle", self.L("지난 호", "Past issues"), "/archive/", self.L("날짜별 전체 보기", "All by date"))}'
                 f'<ul class="past">{"".join(rows)}</ul></section>')
 
     def html(self) -> str:

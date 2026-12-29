@@ -235,7 +235,7 @@ body:has(.admin-shell) { background: var(--color-bg); color: var(--color-text); 
 
 /* 2026-12-28 A안: 독자 지면과 같은 먹색·선·활자. kit.css 부품은 그대로 두고 색 토큰만 바꾼다 */
 :root{--fill-strength:100%;--color-bg:#fafaf8;--color-surface:#fff;--color-sunken:#f4f4f1;--color-text:#202326;--color-text-muted:#55595c;--color-text-subtle:#55595c;--color-border:#dcddd8;--color-edge:#85857f;--color-brand:#303437;--color-brand-strong:#202326;--color-brand-text:#202326;--color-brand-subtle:#f4f4f1;--color-on-brand:#fff;--radius-control:5px;--radius-box:5px;--radius-panel:5px}
-:root[data-theme="dark"]{--color-bg:#232629;--color-surface:#1d2022;--color-sunken:#2c3033;--color-text:#fafaf8;--color-text-muted:#c3c5c6;--color-text-subtle:#c3c5c6;--color-border:#45494c;--color-brand:#e6e6e4;--color-brand-strong:#fff;--color-brand-text:#fafaf8;--color-brand-subtle:#2c3033;--color-on-brand:#202326}
+:root[data-theme="dark"]{--color-bg:#202427;--color-surface:#1d2022;--color-sunken:#2c3033;--color-text:#f5f6f6;--color-text-muted:#c2ccd4;--color-text-subtle:#c2ccd4;--color-border:#45494c;--color-brand:#e6e6e4;--color-brand-strong:#fff;--color-brand-text:#f5f6f6;--color-brand-subtle:#2c3033;--color-on-brand:#202326}
 body{background:var(--color-bg);color:var(--color-text)}
 .admin-title h1{font-family:"Jogan Serif","Noto Serif KR",serif;font-weight:700}
 .admin-main{padding-top:24px}

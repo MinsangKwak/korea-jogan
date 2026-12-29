@@ -28,7 +28,13 @@
     img.classList.add('pic--art');
     img.src = art;
   };
-  document.addEventListener('error', (event) => { if (event.target.classList?.contains('pic')) fallback(event.target); }, true);
+  document.addEventListener('error', (event) => {
+    if (!event.target.classList?.contains('pic')) return;
+    // 기사 창은 삽화를 두지 않고 사진 칸을 접는다
+    const art = event.target.closest('#artArt');
+    if (art) art.hidden = true;
+    else fallback(event.target);
+  }, true);
   for (const img of document.querySelectorAll('.pic[data-fallback]')) if (img.complete && !img.naturalWidth && img.loading !== 'lazy') fallback(img);
 
   // 영어 번역본의 글을 한국어 호 위에 덧씌운다. 번역이 없는 칸은 한국어 그대로 남는다
@@ -96,6 +102,11 @@
   // 분야 거르기와 펼치기
   for (const box of document.querySelectorAll('[data-tabs]')) {
     const list = $(box.dataset.tabs);
+    // 고른 분야의 결과 수를 화면낭독기에 알린다
+    const status = document.createElement('p');
+    status.className = 'sr-only';
+    status.setAttribute('role', 'status');
+    box.after(status);
     box.addEventListener('click', (event) => {
       const button = event.target.closest('.tab');
       if (!button) return;
@@ -104,7 +115,9 @@
       list.classList.toggle('is-filtered', !!cat);
       for (const li of list.children) li.hidden = !!cat && li.dataset.cat !== cat;
       const expand = document.querySelector(`[data-expand="${list.id}"]`);
-      if (expand) expand.hidden = !!cat;
+      if (expand) expand.hidden = !!cat || list.classList.contains('is-open');
+      const count = [...list.children].filter((li) => !li.hidden).length;
+      status.textContent = L(`${cat ? button.textContent : '전체'} ${count}건`, `${cat ? button.textContent : 'All'}: ${count}`);
       track(`chip_${list.id === 'itCards' ? 'it' : 'national'}`, cat || '전체');
     });
   }
@@ -122,16 +135,23 @@
   if (regions) {
     let region = '';
     const pick = (name) => {
-      for (const li of $('regTrack').children) li.hidden = name ? li.dataset.region !== name : !li.hasAttribute('data-default');
+      let count = 0;
+      for (const li of $('regTrack').children) {
+        li.hidden = name ? li.dataset.region !== name : !li.hasAttribute('data-default');
+        count += li.hidden ? 0 : 1;
+      }
       region = name;
+      $('regNone').hidden = !name || count > 0;
       for (const tab of regions.querySelectorAll('.tabs .tab')) tab.setAttribute('aria-pressed', String(tab.dataset.region === name));
       $('regSelect').value = name;
       for (const area of regions.querySelectorAll('.kmap__area')) area.classList.toggle('is-on', area.dataset.region === name);
       const lead = $('regLead');
       lead.hidden = true;
-      if (name) load().then((d) => { lead.textContent = d.regions?.summary?.[name] || ''; lead.hidden = !lead.textContent; });
+      // 늦게 온 응답이 방금 고른 지역을 덮지 않게 한다
+      if (name) load().then((d) => { if (region !== name) return; lead.textContent = d.regions?.summary?.[name] || ''; lead.hidden = !lead.textContent; });
       track('region_pick', name || '전국');
     };
+    $('regNone').querySelector('button').addEventListener('click', () => { pick(''); regions.querySelector('.tabs .tab').focus(); });
     regions.querySelector('.tabs').addEventListener('click', (event) => { const tab = event.target.closest('.tab'); if (tab) pick(tab.dataset.region); });
     $('regSelect').addEventListener('change', () => pick($('regSelect').value));
     // 지도는 펼칠 때만 받는다. 넓은 화면은 구역이 가까워지면 바로 펼쳐 둔다
@@ -140,7 +160,12 @@
     map.addEventListener('toggle', async () => {
       const box = map.querySelector('div');
       if (!map.open || box.firstChild) return;
-      box.innerHTML = await (await fetch('/assets/images/korea-map.svg')).text();
+      // 지도를 못 받아도 선택 상자로 같은 지역을 고를 수 있다
+      try {
+        const response = await fetch('/assets/images/korea-map.svg');
+        if (!response.ok) return;
+        box.innerHTML = await response.text();
+      } catch { return; }
       mark();
     });
     map.addEventListener('click', (event) => {
@@ -180,51 +205,99 @@
       if (a && read.has(a.url)) button.closest('li')?.classList.add('is-read');
     }
   };
+  // 이전·다음은 처음 누른 목록 안에서만 움직인다. 거르기·접힘으로 안 보이는 카드는 뺀다
+  let nav = [];
+  let request = 0;
+  const numbersIn = (box) => [...box.querySelectorAll('.open[data-n]')].map((el) => Number(el.dataset.n));
+  function listOf(from, n) {
+    const list = from.closest('#itCards, #natCards, #regTrack');
+    if (list) {
+      const open = list.matches('.is-open, .is-filtered');
+      return [...list.children].filter((li) => !li.hidden && (open || !li.classList.contains('more'))).flatMap(numbersIn);
+    }
+    const box = from.closest('#briefs, #results');
+    if (box) return [...box.querySelectorAll('[data-n]')].map((el) => Number(el.dataset.n));
+    return [n];
+  }
+  // 「이름 숫자단위」 꼴의 짧은 값만 숫자 칸으로 나눈다. 문장은 목록 그대로 둔다
+  const FIGURE = /^([^\d(),·]{2,16}?) (\d[\d,.]*(?:만|억|조)?\d*(?:건|명|곳|%|원|달러|석|편|개|㎞))$/;
+  function paintFigures(figures) {
+    const box = $('artFigs');
+    const cells = figures.map((f) => String(f).match(FIGURE));
+    const split = cells.length > 1 && cells.every(Boolean);
+    box.classList.toggle('is-cells', split);
+    box.innerHTML = split
+      ? cells.map((m) => `<li><small>${esc(m[1])}</small> <b>${esc(m[2])}</b></li>`).join('')
+      : figures.map((f) => `<li>${esc(f)}</li>`).join('');
+    box.hidden = !figures.length;
+  }
+  // 같은 기사 번호를 단 사진을 쓴다. 분야 삽화뿐이면 사진 칸을 접는다
+  function paintPhoto(n) {
+    const box = $('artArt');
+    box.textContent = '';
+    const shown = document.querySelector(`main .pic[data-pic="${n}"]:not(.pic--art)`);
+    box.hidden = !shown;
+    if (!shown) return;
+    const img = shown.cloneNode();
+    for (const name of ['loading', 'fetchpriority', 'data-fallback', 'data-pic']) img.removeAttribute(name);
+    // 세로에 가깝거나 정사각형인 사진(인물·도표)은 자르지 않는다
+    const fit = () => img.classList.toggle('pic--whole', img.naturalWidth < img.naturalHeight * 1.2);
+    img.addEventListener('load', fit);
+    box.append(img);
+  }
+  const paragraph = (text) => { const p = document.createElement('p'); p.textContent = text.trim(); return p; };
   async function openArticle(n, from) {
+    const mine = ++request;
+    if (from) { opener = from; nav = listOf(from, n); }
     await load();
+    if (mine !== request) return;
     const a = n === -1 ? LEAD : ALL[n];
     if (!a) return;
     current = a;
-    if (from) opener = from;
-    // 같은 기사 번호를 단 사진을 쓴다. 주요 소식처럼 사진 없는 링크에서 열어도 같은 사진이 나온다
-    const shown = document.querySelector(`main .pic[data-pic="${n}"]`);
-    $('artArt').innerHTML = shown ? shown.outerHTML.replace(' loading="lazy"', '').replace(' fetchpriority="high"', '') : '';
+    paintPhoto(n);
+    $('artLink').hidden = true;
+    $('artLink').removeAttribute('href');
     $('artCat').textContent = a.region ? `${tr(a.region)} · ${tr(a.cat)}` : tr(a.cat);
     $('artTitle').textContent = a.title;
     $('artMeta').textContent = a.outlet ? L(`${a.outlet} · ${shortDate(a.date)} 보도 · 자동 요약`, `${tr(a.outlet)} · reported ${shortDate(a.date)} · machine summary`) : '';
+    // 첫 문장과 이어지는 두 문장은 사진 옆에, 나머지는 세 문장씩 아래에 둔다
     const parts = sentences(a.summary);
-    const paras = [];
-    for (let i = 1; i < parts.length; i += 3) paras.push(parts.slice(i, i + 3).join(''));
-    $('artText').innerHTML = `<p>${esc(parts[0])}</p>` + paras.map((t) => `<p>${esc(t)}</p>`).join('');
-    $('artFigs').innerHTML = (a.figures || []).map((f) => `<li>${esc(f)}</li>`).join('');
-    $('artFigs').hidden = !(a.figures || []).length;
+    $('artLead').replaceChildren(...[parts[0], parts.slice(1, 3).join('')].filter(Boolean).map(paragraph));
+    const rest = [];
+    for (let i = 3; i < parts.length; i += 3) rest.push(paragraph(parts.slice(i, i + 3).join('')));
+    $('artText').replaceChildren(...rest);
+    paintFigures(a.figures || []);
     const href = safeSourceHref(a.url);
     $('artLink').hidden = !href;
     if (href) $('artLink').href = href;
     $('artLink').setAttribute('aria-label', L(`${a.outlet} 원문 보기 (새 창)`, `Read the source at ${tr(a.outlet)} (new window)`));
-    const group = ALL.filter((x) => x.group === a.group);
-    const i = group.indexOf(a);
+    const i = nav.indexOf(n);
     $('artPrev').disabled = i <= 0;
-    $('artNext').disabled = i < 0 || i >= group.length - 1;
+    $('artNext').disabled = i < 0 || i >= nav.length - 1;
     // 추적 요청 구역(favorites.js)에 지금 기사를 알린다
     document.dispatchEvent(new CustomEvent('kj:article', { detail: { url: href ? a.url : '', title: a.title } }));
     openDlg(dialog);
-    dialog.scrollTop = 0;
-    $('artTitle').focus();
+    dialog.querySelector('.article__main').scrollTop = 0;
+    $('artTitle').focus({ preventScroll: true });
     if (a.url) { read.add(a.url); store.set('yz-read', JSON.stringify([...read].slice(-300))); markRead(); }
     track('article_open', a.group);
   }
   const step = (delta) => {
-    const group = ALL.filter((x) => x.group === current?.group);
-    const next = group[group.indexOf(current) + delta];
-    if (next) openArticle(next.n);
+    const i = nav.indexOf(current?.n);
+    const next = i < 0 ? undefined : nav[i + delta];
+    if (next !== undefined) openArticle(next);
+  };
+  // 처음 누른 단추가 사라졌으면 그 구역의 눌린 탭으로 돌아간다
+  const restoreFocus = () => {
+    const back = opener?.isConnected && opener.getClientRects().length ? opener : opener?.closest('.sec')?.querySelector('.tab[aria-pressed="true"]');
+    back?.focus({ preventScroll: true });
   };
   $('artPrev').addEventListener('click', () => step(-1));
   $('artNext').addEventListener('click', () => step(1));
   $('artClose').addEventListener('click', () => dialog.close());
   $('artLink').addEventListener('click', () => track('source_open', current?.group));
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-  dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+  dialog.addEventListener('close', () => { request += 1; restoreFocus(); });
   dialog.addEventListener('keydown', (event) => {
     if (event.target.closest('a, button') && event.key.startsWith('Arrow')) return;
     if (event.key === 'j' || event.key === 'ArrowRight') step(1);
@@ -273,7 +346,12 @@
   $('searchChips').addEventListener('click', (event) => { const b = event.target.closest('button'); if (b) { q.value = b.textContent; search(); q.focus(); } });
   $('results').addEventListener('click', (event) => {
     const b = event.target.closest('[data-n]');
-    if (b) { searchDialog.close(); openArticle(Number(b.dataset.n), searchBtn); }
+    if (!b) return;
+    // 목록은 창을 닫기 전에 잡는다
+    const found = listOf(b, Number(b.dataset.n));
+    searchDialog.close();
+    openArticle(Number(b.dataset.n), searchBtn);
+    nav = found;
   });
   document.addEventListener('keydown', (event) => {
     if (event.target.matches?.('input, textarea, select') || dialog.open || searchDialog.open) return;

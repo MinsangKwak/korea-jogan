@@ -131,6 +131,11 @@
       box.innerHTML = '<span></span><button type="button" class="kms-fav-toast__act"></button>';
       box.querySelector('button').addEventListener('click', () => { box.hidden = true; openLogin(); });
       document.body.append(box);
+    // 기사 창 위에서 연 로그인 창은 닫으면 기사 창 안으로 돌아간다
+    box.addEventListener('close', () => {
+      const art = document.getElementById('artDlg');
+      if (art?.open && !art.contains(document.activeElement)) art.querySelector('#artFav .kms-fav, #artTitle')?.focus();
+    });
     }
     box.querySelector('span').textContent = text;
     const act = box.querySelector('button');
@@ -141,9 +146,11 @@
     toastTimer = setTimeout(() => { box.hidden = true; }, 5000);
   }
 
+  // 저장이 끝나기 전의 두 번째 누르기는 받지 않는다
+  const busy = new Set();
   async function toggle(button) {
     const key = button.dataset.favKey;
-    if (!key) return;
+    if (!key || busy.has(key)) return;
     const tracker = key.startsWith('t:');
     const item = tracker ? { key, kind: 'tracker' } : { key, kind: 'story', url: button.dataset.favUrl, title: button.dataset.favTitle || '' };
     if (!loggedIn()) {
@@ -156,6 +163,7 @@
     // 먼저 바꿔 보이고, 실패하면 되돌린다
     if (on) { state.mine.delete(key); state.delta.set(key, (state.delta.get(key) || 0) - 1); }
     else { state.mine.add(key); state.delta.set(key, (state.delta.get(key) || 0) + 1); }
+    busy.add(key);
     await paintAll();
     // 요청할 때만 깃발이 흔들리고 둥근 물결이 퍼진다
     if (!on) for (const same of document.querySelectorAll('.kms-fav')) {
@@ -177,6 +185,8 @@
       else { state.mine.delete(key); state.delta.set(key, (state.delta.get(key) || 0) - 1); }
       toast(L('요청을 저장하지 못했어요. 잠시 뒤 다시 눌러 주세요.', 'Could not save the request. Please try again.'));
       paintAll();
+    } finally {
+      busy.delete(key);
     }
   }
 
@@ -204,8 +214,8 @@
     // 기사 창 아래 구역: 요청 단추(디자인 가이드 외곽선 작은 단추) | 안내, 로그인 전이면 단추가 로그인 창을 연다
     panel.innerHTML = `<button type="button" class="kms-fav kms-fav--btn kms-btn kms-btn--outline kms-btn--sm" data-fav-url="${esc(current.url)}" data-fav-title="${esc(current.title)}"></button>`
       + `${meter(key)}<p class="kms-fav-panel__note">${loggedIn()
-        ? L('추적 요청은 하루 한 번 모아 이슈 추적 후보를 정합니다.', 'Requests are gathered once a day to pick issue tracker candidates.')
-        : L('추적 요청은 카카오로 로그인한 분만 할 수 있습니다. 한 사람이 기사마다 한 번, 여러 독자가 요청한 기사는 이슈 추적 후보가 됩니다.', 'Requesting needs a Kakao log-in. One request per person per story; stories many readers request become issue tracker candidates.')}</p>`;
+        ? L('하루 한 번 요청을 모아 이슈 추적 후보를 정합니다.', 'Requests are gathered once a day to pick issue tracker candidates.')
+        : L('하루 한 번 요청을 모아 이슈 추적 후보를 정합니다. 요청은 카카오 로그인 후 기사마다 한 번입니다.', 'Requests are gathered once a day to pick issue tracker candidates. Kakao log-in needed, one per story.')}</p>`;
     const button = panel.querySelector('.kms-fav');
     button.dataset.favKey = key;
     paint(button);

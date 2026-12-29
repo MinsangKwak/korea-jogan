@@ -29,6 +29,28 @@ if (panel) {
   const emailForm = panel.querySelector('#readerEmail');
   if (emailForm) {
     emailForm.addEventListener('submit', () => subscribe(emailForm));
+    // 잘못된 주소는 브라우저 말풍선 대신 입력 칸 바로 아래에 알린다
+    const input = emailForm.querySelector('#readerEmailInput');
+    const error = document.createElement('p');
+    error.id = 'readerEmailError';
+    error.className = 'reader-tools__error';
+    error.setAttribute('role', 'alert');
+    error.hidden = true;
+    input.after(error);
+    input.addEventListener('invalid', (event) => {
+      event.preventDefault();
+      const en = document.documentElement.lang === 'en';
+      error.textContent = input.value ? (en ? 'Check the email address format.' : '이메일 주소 형식을 확인해 주세요.') : (en ? 'Enter your email address.' : '이메일 주소를 입력해 주세요.');
+      error.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+      input.setAttribute('aria-describedby', error.id);
+      input.focus();
+    });
+    input.addEventListener('input', () => {
+      error.hidden = true;
+      input.removeAttribute('aria-invalid');
+      input.removeAttribute('aria-describedby');
+    });
   }
   // 지면 스크립트가 나중에 그린 링크(IT 브리핑 끝 등)도 받도록 문서에서 한 번에 받는다
   document.addEventListener('click', (event) => {
