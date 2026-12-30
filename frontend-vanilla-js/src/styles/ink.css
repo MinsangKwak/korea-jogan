@@ -55,6 +55,8 @@ a.open{color:inherit;text-decoration:none}
 .ticket-head{flex:0 0 20%}
 .ticket-head h2{font-size:1.25rem}
 .ticket-head a{font-size:.875rem}
+.ticket-rows{display:flex;flex:1;flex-direction:column;gap:14px;min-width:0}
+.ticket .ticket-world{padding-top:14px;border-top:1px solid var(--hair)}
 .ticket dl{display:flex;flex:1}
 .ticket dl div{flex:1;padding-left:26px;border-left:1px solid var(--hair);min-width:0}
 .ticket dt{font-size:.875rem;color:var(--sub)}
