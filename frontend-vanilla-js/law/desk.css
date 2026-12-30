@@ -69,10 +69,6 @@ button, input, select {color: inherit;}
 .desk-pager {display: flex; justify-content: center; align-items: center; gap: 1rem; margin-top: 1.2rem; font-size: .9rem;}
 .desk-pager button {min-height: 2.75rem; background: var(--panel); color: var(--ink); border: 1px solid var(--rule); padding: .45rem .9rem;}
 .desk-pager button:disabled {background: transparent; color: var(--muted);}
-.desk-footer {display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-block: 1rem 1.5rem; border-top: 1px solid var(--line);}
-.desk-footer strong {font: 700 1.05rem var(--serif); white-space: nowrap;}
-.desk-footer p, .desk-footer a {margin: 0; color: var(--muted); font-size: .8rem;}
-.desk-footer a {white-space: nowrap;}
 @media (max-width: 47.99rem) {
   .press-inner {width: calc(100% - 32px);}
   .press-nav {gap: 0 .9rem;}
@@ -82,7 +78,6 @@ button, input, select {color: inherit;}
   .desk-sidebar h2, .desk-theme-list {display: none;}
   .desk-mobile-field {display: flex; align-items: center; gap: .75rem; font-size: .9rem; font-weight: 700;}
   .desk-mobile-field select {min-height: 2.75rem; min-width: 0; flex: 1; border: 1px solid var(--rule); background: var(--panel); padding: .4rem .55rem;}
-  .desk-footer {display: grid; gap: .4rem;}
 }
 @media (max-width: 24rem) {
   .press-nav {gap: 0 .74rem;}
@@ -120,7 +115,6 @@ button, input, select {color: inherit;}
 .law-panel p, .desk-related-news {border-radius: 5px;}
 .desk-pager button {border-radius: 5px;}
 .desk-record, .cal-records > li {content-visibility: auto; contain-intrinsic-size: auto 140px;}
-.desk-footer, .cal-foot {margin-top: 48px; border-top: 6px solid var(--act);}
 .cal-page .cal-intro h1 {font: 700 2.25rem/1.38 var(--serif);}
 .cal-search-panel {border: 0; border-radius: 5px; background: var(--well); padding: 16px 18px;}
 .cal-search-row input {border-radius: 5px; background: var(--field); border: 1px solid var(--color-edge); margin-right: 8px;}

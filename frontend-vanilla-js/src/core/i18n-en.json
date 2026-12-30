@@ -579,7 +579,13 @@
   "확정된 일정 없음": "No confirmed date",
   "이 문서의 절": "Sections",
   "오늘 조간": "Today's issue",
-  "맞는 기사가 없습니다.": "No matching stories."
+  "맞는 기사가 없습니다.": "No matching stories.",
+  "매일 아침 6시 자동 발행": "Published automatically at 6 a.m. KST",
+  "바닥글": "Footer",
+  "지면": "Sections",
+  "서비스 소개": "About the Service",
+  "업데이트 노트": "Update Notes",
+  "RSS 리더에 아래 주소를 추가하면 새 호를 확인할 수 있습니다.": "Add this address to your RSS reader to see new issues."
  },
  "patterns": [
   [

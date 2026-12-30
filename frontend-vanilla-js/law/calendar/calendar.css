@@ -65,9 +65,7 @@
 .cal-sources dd {margin: 0;}
 .cal-sources #cal-gazette {color: var(--ink); margin: .7rem 0;}
 .cal-source-links {display: flex; gap: .5rem 1.25rem; flex-wrap: wrap; font-size: .92rem;}
-.cal-source-links a,.cal-foot a {text-underline-offset: .2em;}
-.cal-foot {border-top: 1px solid var(--rule); color: var(--muted); font-size: .9rem;}
-.cal-foot > div {padding: 1rem 0 2rem; display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap;}
+.cal-source-links a {text-underline-offset: .2em;}
 @media (max-width: 58rem) {
   .cal-spread {grid-template-columns: minmax(0, 1fr);}
 }
