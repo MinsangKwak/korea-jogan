@@ -32,6 +32,12 @@ ATOM = """<?xml version="1.0" encoding="utf-8"?>
 <entry><title>Old</title><link href="https://b.example/y"/><updated>2026-10-16T03:00:00Z</updated></entry>
 </feed>"""
 
+SITEMAP = """<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+<url><loc> https://c.example/1 </loc><news:news><news:publication_date>2026-10-18T18:00:00+01:00</news:publication_date><news:title><![CDATA[사이트맵 기사]]></news:title></news:news></url>
+<url><loc>https://c.example/section</loc></url>
+</urlset>"""
+
 FEEDS = [
     {"outlet": "가짜신문", "region": "국내", "scope": "전국", "url": "https://a.example/rss"},
     {"outlet": "Fake Times", "region": "해외", "scope": "아시아", "url": "https://b.example/atom"},
@@ -63,6 +69,14 @@ class FeedParseTest(unittest.TestCase):
         self.assertEqual(items[0]["published"].isoformat(), "2026-10-18T12:00:00+09:00")
 
 
+    def test_news_sitemap(self):
+        items = fetch_rss.parse_feed(SITEMAP.encode())
+        self.assertEqual([(i["title"], i["url"]) for i in items], [("사이트맵 기사", "https://c.example/1")])
+        self.assertEqual(items[0]["published"].isoformat(), "2026-10-19T02:00:00+09:00")
+        clock = fetch_rss.parse_feed(SITEMAP.encode(), kst_clock=True)
+        self.assertEqual(clock[0]["published"].isoformat(), "2026-10-18T18:00:00+09:00")
+
+
 class CollectionRunTest(unittest.TestCase):
     def run_feeds(self, feeds=FEEDS, allowed=lambda url: True, fetch=fake_fetch, keep_all=False):
         return fetch_rss.run(feeds, ISSUE, keep_all, fetch=fetch, allowed=allowed)
@@ -90,6 +104,15 @@ class CollectionRunTest(unittest.TestCase):
         failed = self.run_feeds(fetch=broken)
         self.assertEqual(failed["items"], [])
         self.assertTrue(all("연결 끊김" in s["error"] for s in failed["feeds"]))
+
+    def test_date_from_url_and_utm_and_it_priority(self):
+        feed = ("<rss><channel><item><title>t</title><link>https://d.example/news/20261018/a?utm_source=rss</link>"
+                "<pubDate>Mon, 19 Oct 2026 09:00:00 +0900</pubDate></item></channel></rss>").encode()
+        base = {"region": "국내", "url": "https://d.example/rss", "dateFromUrl": True}
+        feeds = [dict(base, outlet="종합", scope="전국"), dict(base, outlet="전문", scope="IT")]
+        result = self.run_feeds(feeds=feeds, fetch=lambda _: feed)
+        self.assertEqual([(i["outlet"], i["url"], i["published"]) for i in result["items"]],
+                         [("전문", "https://d.example/news/20261018/a", "2026-10-18T12:00+09:00")])
 
     def test_duplicate_links_kept_once(self):
         twice = FEEDS[:1] + [dict(FEEDS[0], outlet="같은신문 다른 피드")]
@@ -136,7 +159,8 @@ class FeedListTest(unittest.TestCase):
         feeds = json.loads(fetch_rss.FEEDS.read_text(encoding="utf-8"))["feeds"]
         self.assertGreater(len(feeds), 10)
         for f in feeds:
-            self.assertEqual(set(f), {"outlet", "region", "scope", "url"})
+            self.assertLessEqual({"outlet", "region", "scope", "url"}, set(f))
+            self.assertLessEqual(set(f), {"outlet", "region", "scope", "url", "dateFromUrl", "kstClock"})
             self.assertIn(f["region"], ("국내", "해외"))
             self.assertTrue(f["url"].startswith("https://"))
         self.assertEqual(len({f["url"] for f in feeds}), len(feeds))

@@ -26,7 +26,7 @@
 | 법률 자료실 | [판례 검색·보관·비교](../../../frontend-vanilla-js/law/) · [입법 캘린더](../../../frontend-vanilla-js/law/calendar/) | 독자가 연 화면에 필요한 수록본을 읽어 브라우저에서 검색 |
 | 관리자 | [관리자 화면](../../../frontend-vanilla-js/admin/) · [운영 문서](ga4-admin.md) | 발행·법률 파일 상태 표시, Google 권한을 연결하면 GA4·검색 실적 조회 |
 | 기사 저장·조회 | [백엔드 API](article-api.md) · [첫 화면 찾기 창](../../../frontend-vanilla-js/src/home/front.js) | 발행일과 원문 보도일을 분리해 SQLite에 기록하고, 지면과 함께 배포한 JSON을 날짜별 검색에 사용 |
-| 수집 | [RSS·ECOS](../../../backend-python/pipeline/collect/) · [판례·입법](../../../backend-python/pipeline/law/) | RSS 중복 제거·피드별 실패 기록, ECOS 본문 오류 확인, 법률 수록본과 검수 목록 생성 |
+| 수집 | [RSS·ECOS](../../../backend-python/pipeline/collect/) · [판례·입법](../../../backend-python/pipeline/law/) | RSS·뉴스 사이트맵 중복 제거·피드별 실패 기록, ECOS 본문 오류 확인, 법률 수록본과 검수 목록 생성 |
 | 생성·발행 | [빌드](../../../backend-python/pipeline/build/) · [검사와 발행](../../../backend-python/pipeline/publish/) | 호별 HTML·IT 기사별 고정 페이지(`/it/`)·RSS·사이트맵 생성, 일일 데이터 선별, 배포 뒤 공개된 호와 소스 버전 대조 |
 | 추적 요청 | [Cloudflare Worker + D1](../../../backend-worker/) · [지면 단추](../../../frontend-vanilla-js/src/core/favorites.js) | 카카오 로그인으로 한 사람 한 표를 받고, 기준을 넘은 기사를 관리자 승인 대기 후보로 올림. 지면은 배포 때 `/tally`를 한 번 읽은 `favorites.json`만 씀 |
 
