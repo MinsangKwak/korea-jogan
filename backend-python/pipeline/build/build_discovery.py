@@ -7,6 +7,7 @@ import json
 import pathlib
 import re
 import build_it_extras
+import reader_panel
 from build_it_extras import it_rows
 from build_security import safe_url
 
@@ -866,9 +867,12 @@ def about(issues: list[dict]) -> dict:
                 '<div><dt>언론사와의 관계</dt><dd>제휴한 서비스가 아닙니다. 기사의 저작권은 각 언론사에 있고, 요약과 원문 링크를 제공합니다.</dd></div>'
                 '<div><dt>내 기록</dt><dd>읽음 표시와 화면 설정은 이 브라우저에만 남습니다. 자세한 내용은 <a href="/about/privacy/">개인정보 처리방침</a>에 있습니다.</dd></div>'
                 '</dl></section>')
-    content += ('<section aria-labelledby="follow"><h2 id="follow">받아보기</h2>'
-                '<p>메일 구독은 이 페이지 아래에서 신청할 수 있습니다. RSS로도 새 호를 받습니다.</p>'
-                + actions(button("/feed.xml", "호별 RSS", line=True), button("/it/feed.xml", "IT RSS", line=True)) + '</section>')
+    # 구독 폼은 배포 환경에 따라 없을 수 있다. 없으면 RSS 단추만 둔다
+    mail = reader_panel.newsletter_name() and not reader_panel.newsletter_full()
+    intro = "메일이나 RSS로 새 호를 받습니다." if mail else "RSS로 새 호를 받습니다."
+    content += (f'<section aria-labelledby="follow"><h2 id="follow">받아보기</h2><p>{intro}</p>'
+                + actions(button("#readerEmail", '메일 구독 <span aria-hidden="true">↓</span>') if mail else "",
+                          button("/feed.xml", "호별 RSS", line=True), button("/it/feed.xml", "IT RSS", line=True)) + '</section>')
     content += ('<section aria-labelledby="maker"><h2 id="maker">만드는 사람</h2>'
                 '<p>기획부터 화면, 발행 자동화까지 한 사람이 만들고 운영합니다. 코드는 공개돼 있습니다.</p>'
                 + actions(button("https://minsangkwak.com/projects/korea-jogan.html", "프로젝트 소개", line=True),
