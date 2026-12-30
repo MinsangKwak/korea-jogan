@@ -60,13 +60,15 @@ details>summary{display:flex;align-items:center;gap:8px;min-height:44px;font-wei
 details>summary::-webkit-details-marker{display:none}
 details>summary::after{content:"＋"}
 details[open]>summary::after{content:"－"}
+/* 펼침 단추. 푸터의 구독 펼침은 푸터 스타일이 맡는다 */
+details:not(.reader-tools__subscribe,.ft-limits)>summary{width:fit-content;max-width:100%;padding:0 16px;border:1px solid var(--act);border-radius:5px}
 
 .btn,.kj-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border:1px solid var(--act);border-radius:5px;background:var(--act);color:var(--on-act);font-weight:700;font-size:1rem;cursor:pointer}
 .btn--line,.kj-btn--secondary{background:none;color:var(--ink)}
 .btn:disabled,.kj-btn:disabled{opacity:.45;cursor:default}
 .pager{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:28px}
-.discovery-links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:36px;font-weight:700}
-.discovery-links a{display:inline-flex;align-items:center;min-height:44px}
+.discovery-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px;font-weight:700}
+.discovery-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--act);border-radius:5px;font-size:.9375rem;text-decoration:none}
 .discovery-next{margin-top:32px}
 .discovery-next a{display:grid;gap:4px;background:var(--well);border-radius:5px;padding:18px 22px;text-decoration:none}
 

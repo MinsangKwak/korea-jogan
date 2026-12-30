@@ -59,7 +59,7 @@ button, input, select {color: inherit;}
 .desk-issue-list li, .desk-record {border-bottom: 1px solid var(--rule);}
 .desk-issue-list a {display: flex; align-items: center; gap: .75rem; padding: 1rem 0; text-decoration: none; font: 700 1.16rem/1.5 var(--serif);}
 .desk-issue-list small {flex: 0 0 4.4rem; font: 650 .8rem/1.5 var(--sans); color: var(--accent);}
-.desk-link {text-decoration: underline; text-underline-offset: 3px;}
+.desk-chips button, .desk-filters button, .desk-link {display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--accent); border-radius: 5px; text-decoration: none;}
 .desk-more {margin: .8rem 0;}
 .desk-record {padding: 1.1rem 0;}
 .desk-record h3 {margin: .22rem 0 .35rem; font: 750 clamp(1.2rem, 1.9vw, 1.52rem)/1.45 var(--serif); letter-spacing: -.035em;}
