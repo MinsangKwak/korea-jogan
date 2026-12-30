@@ -721,6 +721,30 @@
     {
       "k": "BOK base rate",
       "d": "+0.25%p (3.00%→3.25% a year)"
+    },
+    {
+      "k": "S&P 500",
+      "d": "−11.96 (−0.16%)"
+    },
+    {
+      "k": "Nasdaq Composite",
+      "d": "−96.52 (−0.38%)"
+    },
+    {
+      "k": "Dow Jones",
+      "d": "−57.23 (−0.11%)"
+    },
+    {
+      "k": "Seoul apartment prices (weekly)",
+      "d": "week-on-week change"
+    },
+    {
+      "k": "Seoul apartment jeonse (weekly)",
+      "d": "week-on-week change"
+    },
+    {
+      "k": "COFIX (new loans)",
+      "d": "from previous month (+0.12%p)"
     }
   ],
   "agenda": [
