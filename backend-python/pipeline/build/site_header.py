@@ -26,8 +26,8 @@ def switch(kind, control_id, label):
 
 # 한국어·영어 짝 주소. 영어 정적 지면(/en/)은 빌드가 두 링크를 실제 짝 주소로 바꾸고 EN을 현재 언어로 표시한다
 LANG_SWITCH = ('<div class="kms-lang" role="group" aria-label="언어 Language">'
-               '<a class="kms-lang__opt" href="?lang=en" hreflang="en" lang="en" data-lang="en">EN</a>'
-               '<a class="kms-lang__opt" href="?lang=ko" hreflang="ko" lang="ko" aria-current="true" data-lang="ko">KO</a></div>')
+               '<a class="kms-lang__opt" href="?lang=en" rel="nofollow" hreflang="en" lang="en" data-lang="en">EN</a>'
+               '<a class="kms-lang__opt" href="?lang=ko" rel="nofollow" hreflang="ko" lang="ko" aria-current="true" data-lang="ko">KO</a></div>')
 
 # 언어는 읽기 설정 안의 스위치로 바꾼다. 스위치를 누르면 site.js가 숨겨 둔 반대 언어 링크로 옮긴다
 LANG_ROW = ('<button class="kms-switch" type="button" id="langToggle" role="switch" aria-checked="false" data-lang-toggle>'

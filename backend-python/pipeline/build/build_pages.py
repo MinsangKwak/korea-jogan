@@ -246,6 +246,16 @@ def issue_page(template: str, issue: dict, index: dict, options: dict | None = N
     return secure_page(embed_data(with_article(page, issue, url, desc), issue, index))
 
 
+def it_links(issue: dict) -> str:
+    """그 호의 IT 기사 고정 페이지를 호 지면에서 잇는다. /it/ 모음은 최근 7호만 실어 지난 기사는 여기서 닿는다."""
+    rows = build_it_extras.it_rows([issue])
+    if not rows:
+        return ""
+    items = "".join(f'<li><a href="/it/{slug}/">{esc(item["title"])}</a></li>' for _, item, slug in rows)
+    return (f'<details class="ft-limits kms-footer__it"><summary>이 호의 IT 기사 {len(rows)}건 따로 보기</summary>'
+            f'<ul>{items}</ul></details>')
+
+
 def with_discovery_links(page: str, issue: dict, index: dict) -> str:
     dates = index["issues"]
     position = dates.index(issue["date"])
@@ -271,7 +281,7 @@ def with_discovery_links(page: str, issue: dict, index: dict) -> str:
     jump = (f'<div class="kms-footer__jump"><label for="issueJump">지난 호</label>{prev_link}'
             f'<select id="issueJump" data-issue-jump>{options}</select>{next_link}</div>')
     block = ('<!-- kj:discovery -->\n<div class="kms-footer__discovery"><nav class="kms-footer__links" aria-label="주제별 지면">'
-             + "".join(links) + '</nav>' + jump + '</div>\n<!-- /kj:discovery -->')
+             + "".join(links) + '</nav>' + jump + it_links(issue) + '</div>\n<!-- /kj:discovery -->')
     return DISCOVERY.sub(lambda _: block, page, count=1)
 
 
@@ -496,11 +506,11 @@ def build() -> list[Path]:
         if issue["date"] in english:
             page = build_english.with_alternates(page, SITE + issue["date"], SITE + "en/" + issue["date"])
         built[issue["date"]] = page
-        out.write_text(page, encoding="utf-8")
+        out.write_text(build_english.link_english(page, f"/en/{issue['date']}") if issue["date"] in english else page, encoding="utf-8")
         written.append(out)
     built["home"] = build_english.with_alternates(home_page(template, issues[0], index, front_options(issues, issues[0], trackers)), SITE, SITE + "en/")
     # 첫 화면 제목에 쓰는 글자만 담은 글꼴. 영어 지면은 라틴 조각만 쓰므로 영어 지면을 만든 뒤에 붙인다
-    home.write_text(build_front.page_font(built["home"], PUBLIC), encoding="utf-8")
+    home.write_text(build_front.page_font(build_english.link_english(built["home"], "/en/"), PUBLIC), encoding="utf-8")
     written.append(home)
     # 영어 지면(/en/)은 검색 도착 페이지 검사 대상이 아니어서 written에 넣지 않는다
     build_english.write(PUBLIC, issues, index, built, lambda issue: front_options(issues, issue, trackers))
