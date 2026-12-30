@@ -513,8 +513,8 @@ def region(slug: str, name: str, rows: list[tuple[dict, list[dict]]], areas: lis
     content += heading("시도별 뉴스", f"{name} 뉴스 · 날짜별 주요 소식", lead,
                        f'{date_html(latest["date"])}호 · 최근 {len(shown)}개 호')
     dates = "".join(f'<li><a href="#d{issue["date"]}">{day_label(issue["date"])}</a></li>' for issue, _ in shown)
-    content += actions(button(f'#d{latest["date"]}', '최신 기사 보기 <span aria-hidden="true">↓</span>'))
-    content += f'<details class="region-switch"><summary>날짜 선택</summary><ul>{dates}</ul></details>'
+    content += ('<div class="page-row">' + actions(button(f'#d{latest["date"]}', '최신 기사 보기 <span aria-hidden="true">↓</span>'))
+                + f'<details class="region-switch"><summary>날짜 선택</summary><ul>{dates}</ul></details></div>')
     content += '<p class="discovery-note">각 호는 발행 전날까지 보도된 기사를 요약한 기록입니다. 요약은 원문을 대신하지 않으며, 본문을 읽지 못한 기사는 제목에서 확인되는 내용만 적었습니다.</p>'
     for index, (issue, group) in enumerate(shown):
         date = issue["date"]

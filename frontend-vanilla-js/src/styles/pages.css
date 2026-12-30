@@ -120,6 +120,12 @@ details:not(.reader-tools__subscribe,.ft-limits)>summary{width:fit-content;max-w
 .steps__time{font-weight:700;font-size:.875rem;color:var(--sub)}
 
 .question-share{margin-top:16px}
+/* 단추는 가로로 놓고, 좁으면 줄을 넘긴다 */
+.question-share.is-quiet{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px}
+.question-share.is-quiet .reader-tools__copy,.question-share.is-quiet .page-actions,.page-row .page-actions{margin:0}
+.question-share.is-quiet .reader-tools__status{flex-basis:100%}
+.page-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin-top:20px}
+.page-row details[open]{flex-basis:100%}
 .question-share.is-quiet label,.question-share.is-quiet input{display:none}
 .region-switch ul{display:flex;flex-wrap:wrap;gap:0 18px}
 .region-switch li a{display:inline-flex;align-items:center;min-height:44px}
