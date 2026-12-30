@@ -655,9 +655,6 @@ def compare(issue: dict, theme: dict, slug: str) -> dict:
                     + rows + "</tbody></table></div></section>")
     if detail:
         content += f'<p class="discovery-meta">수집 범위: {esc(detail)}</p>'
-    keywords = [str(word) for word in (theme.get("keywords") or []) if str(word).strip()]
-    if keywords:
-        content += f'<p class="discovery-meta">관련 검색어: {esc(" · ".join(keywords))}</p>'
     content += f'<p class="discovery-links"><a href="/compare/">다른 보도 비교 읽기</a> · <a href="/{date}">{date}호 전체 읽기</a></p>'
     return page(f"compare/{slug}/index.html", f'{short_title(theme["title"])} · {date} 보도 비교', lead, content, date, "theme")
 
