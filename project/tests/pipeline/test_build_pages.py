@@ -161,8 +161,8 @@ class PagesTest(unittest.TestCase):
         self.assertEqual(json.loads(body)["lead"]["headline"], self.issue["lead"]["headline"])
 
     def test_home_metadata_stays_stable_when_latest_issue_changes(self):
-        title = "언론 중립, 데이터 기반 뉴스정보 | 대한민국 조간"
-        description = "AI·반도체·보안 소식을 IT 브리핑으로 읽고, 종합 뉴스와 이슈 추적, 경제 지표, 판례·입법 자료에서 원문을 확인하세요."
+        title = "대한민국 조간 | 매일 아침 IT·시사 뉴스 요약"
+        description = "대한민국 조간은 매일 아침 6시에 나오는 광고 없는 조간신문입니다. IT 브리핑과 주요 뉴스 요약, 이슈 추적, 경제 지표를 원문 링크와 함께 확인하세요."
         share_description = "오늘의 IT 뉴스를 짧게 읽고, 전국 뉴스와 관련 판례까지 원문과 함께 확인해 보세요."
         home_path = build_pages.PUBLIC / "index.html"
         for day in (DATE, "2026-10-20"):
