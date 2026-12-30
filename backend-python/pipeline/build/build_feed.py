@@ -69,6 +69,12 @@ def published() -> list[dict]:
     return sorted(issues, key=lambda x: x["date"], reverse=True)
 
 
+def title_only(issues: list[dict]) -> set[str]:
+    """본문을 못 읽어 제목만 확인한 IT 기사 페이지. 페이지는 두고 사이트맵에서만 빼 수집 순서를 내용 있는 지면에 쓴다."""
+    return {f"it/{slug}/" for _, item, slug in build_it_extras.it_rows(issues)
+            if "제목·주소·게시 시각만 확인" in str(item.get("summary", ""))}
+
+
 def build_sitemap() -> str:
     issues = published()
     # 첫 화면은 최신 호를 보여 주므로 최신 호 날짜를 마지막 수정일로 쓴다
@@ -83,7 +89,8 @@ def build_sitemap() -> str:
     trackers_file = PUBLIC / "data" / "trackers.json"
     trackers = json.loads(trackers_file.read_text(encoding="utf-8")) if trackers_file.exists() else {"items": []}
     urls += [(SITE + item["path"].removesuffix("index.html"), item["modified"], None)
-             for item in build_politics.pages(issues, trackers, build_politics.load(PUBLIC))]
+             for item in build_politics.pages(issues, trackers, build_politics.load(PUBLIC))
+             if item["path"].removesuffix("index.html") not in title_only(issues)]
     urls += [(SITE + path, None, None) for path in ("law/", "law/calendar/")
              if (PUBLIC / path / "index.html").is_file()]
     rows = "".join(
@@ -123,7 +130,8 @@ def build_news_sitemap(now: dt.datetime | None = None) -> str:
         title = (issue.get("lead") or {}).get("headline") or issue.get("headline") or issue["date"] + "호"
         # 호 페이지 다음에 그 호 IT 기사 고정 페이지(/it/<발행일-번호>/)를 같은 공개 시각으로 싣는다
         entries = [(SITE + issue["date"], title)]
-        entries += [(f"{SITE}it/{slug}/", item["title"]) for _, item, slug in build_it_extras.it_rows([issue])]
+        entries += [(f"{SITE}it/{slug}/", item["title"]) for _, item, slug in build_it_extras.it_rows([issue])
+                    if f"it/{slug}/" not in title_only([issue])]
         rows += "".join(
             "  <url>\n"
             f"    <loc>{escape(loc)}</loc>\n"

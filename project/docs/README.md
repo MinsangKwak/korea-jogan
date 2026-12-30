@@ -31,6 +31,7 @@
 
 - [독자 유입과 측정](planning/growth.md) · 28일 목표, 검색 색인 점검, 재방문 알림
 - [AI 수집과 검색 등록](planning/ai-discovery.md) · `llms.txt`·구조화 데이터, Google·네이버·Bing 등록
+- [구글 색인 점검](planning/search-indexing.md)
 - [통계 기반 개선](planning/stats-improvements.md) · GA4 숫자에서 고른 공개·관리자 개선
 
 ## 디자인 자산과 작업 규칙

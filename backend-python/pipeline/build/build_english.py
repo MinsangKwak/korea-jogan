@@ -206,10 +206,15 @@ def with_alternates(page: str, ko_url: str, en_url: str) -> str:
 
 def lang_switch(page: str, ko_href: str, en_href: str) -> str:
     """머리 막대 세그먼트를 실제 짝 주소로 잇고 EN을 현재 언어로 표시한다."""
-    page = page.replace('href="?lang=ko" hreflang="ko" lang="ko" aria-current="true" data-lang="ko"',
+    page = page.replace('href="?lang=ko" rel="nofollow" hreflang="ko" lang="ko" aria-current="true" data-lang="ko"',
                         f'href="{esc(ko_href)}" hreflang="ko" lang="ko" data-lang="ko"')
-    return page.replace('href="?lang=en" hreflang="en" lang="en" data-lang="en"',
+    return page.replace('href="?lang=en" rel="nofollow" hreflang="en" lang="en" data-lang="en"',
                         f'href="{esc(en_href)}" hreflang="en" lang="en" aria-current="true" data-lang="en"')
+
+
+def link_english(page: str, en_href: str) -> str:
+    """영어 짝이 있는 한국어 지면의 EN 링크를 실제 영어 주소로 잇는다. 검색 로봇이 ?lang= 주소 대신 /en/을 따라간다."""
+    return page.replace('href="?lang=en" rel="nofollow" hreflang="en"', f'href="{esc(en_href)}" hreflang="en"')
 
 
 def english_ld(page: str, issue: dict, url: str, title: str, desc: str, translated: bool) -> str:
