@@ -1,4 +1,4 @@
-"""언론사 RSS(backend-python/pipeline/collect/feeds.json)에서 발행일 전날 나온 기사의 제목·링크·날짜만 모은다.
+"""언론사 RSS·뉴스 사이트맵(backend-python/pipeline/collect/feeds.json)에서 발행일 전날 나온 기사의 제목·링크·날짜만 모은다.
 
 사용: python backend-python/pipeline/collect/fetch_rss.py [--date YYYY-MM-DD] [--all]
 결과는 backend-python/pipeline/collect/raw/rss/YYYY-MM-DD.json. --all이면 날짜로 거르지 않는다(피드 점검용).
@@ -34,6 +34,9 @@ KST = dt.timezone(dt.timedelta(hours=9))
 USER_AGENT = "korea-jogan-rss/1.0 (+https://github.com/MinsangKwak/korea-jogan)"
 TIMEOUT = 20
 ATOM = "{http://www.w3.org/2005/Atom}"
+SITEMAP = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+NEWS = "{http://www.google.com/schemas/sitemap-news/0.9}"
+URL_DATE_RE = re.compile(r"/(20\d{2})(\d{2})(\d{2})/")
 TAG_RE = re.compile(r"<[^>]+>")
 PHRASE_END = r"(?=(?:에서는|에서|에선|에는|까지|부터|으로|은|는|이|가|을|를|의|에|도|로|만|과|와)?(?:\W|$))"
 
@@ -59,7 +62,7 @@ def clean(text: str | None) -> str:
     return " ".join(html.unescape(TAG_RE.sub(" ", text or "")).split())
 
 
-def parse_date(text: str | None) -> dt.datetime | None:
+def parse_date(text: str | None, kst_clock: bool = False) -> dt.datetime | None:
     text = (text or "").strip()
     if not text:
         return None
@@ -71,20 +74,20 @@ def parse_date(text: str | None) -> dt.datetime | None:
         except ValueError:
             return None
     # 시간대가 없는 날짜는 국내 피드 관행대로 한국 시간으로 본다
-    if when.tzinfo is None:
+    if when.tzinfo is None or kst_clock:
         when = when.replace(tzinfo=KST)
     return when.astimezone(KST)
 
 
-def parse_feed(data: bytes) -> list[dict]:
-    """RSS 2.0과 Atom에서 (제목, 링크, 시각)만 꺼낸다."""
-    root = ET.fromstring(data)
+def parse_feed(data: bytes, kst_clock: bool = False) -> list[dict]:
+    """RSS 2.0, Atom, 뉴스 사이트맵에서 (제목, 링크, 시각)만 꺼낸다."""
+    root = ET.fromstring(data.strip())
     out = []
     for item in root.iter("item"):
         out.append({
             "title": clean(item.findtext("title")),
             "url": (item.findtext("link") or item.findtext("guid") or "").strip(),
-            "published": parse_date(item.findtext("pubDate") or item.findtext("{http://purl.org/dc/elements/1.1/}date")),
+            "published": parse_date(item.findtext("pubDate") or item.findtext("{http://purl.org/dc/elements/1.1/}date"), kst_clock),
         })
     for entry in root.iter(f"{ATOM}entry"):
         link = entry.find(f"{ATOM}link[@rel='alternate']")
@@ -93,9 +96,35 @@ def parse_feed(data: bytes) -> list[dict]:
         out.append({
             "title": clean(entry.findtext(f"{ATOM}title")),
             "url": (link.get("href") if link is not None else "").strip(),
-            "published": parse_date(entry.findtext(f"{ATOM}published") or entry.findtext(f"{ATOM}updated")),
+            "published": parse_date(entry.findtext(f"{ATOM}published") or entry.findtext(f"{ATOM}updated"), kst_clock),
+        })
+    for node in root.iter(f"{SITEMAP}url"):
+        out.append({
+            "title": clean(node.findtext(f"{NEWS}news/{NEWS}title")),
+            "url": (node.findtext(f"{SITEMAP}loc") or "").strip(),
+            "published": parse_date(node.findtext(f"{NEWS}news/{NEWS}publication_date"), kst_clock),
         })
     return [x for x in out if x["title"] and x["url"].startswith(("https://", "http://"))]
+
+
+def url_date(url: str) -> dt.datetime | None:
+    """주소의 /YYYYMMDD/를 그날 정오로 읽는다. 시각은 알 수 없다."""
+    found = URL_DATE_RE.search(url)
+    if not found:
+        return None
+    try:
+        return dt.datetime(*map(int, found.groups()), 12, tzinfo=KST)
+    except ValueError:
+        return None
+
+
+def clean_url(url: str) -> str:
+    """같은 기사가 RSS와 사이트맵에서 겹치지 않도록 utm_ 꼬리표를 뗀다."""
+    parts = urllib.parse.urlsplit(url)
+    if "utm_" not in parts.query:
+        return url
+    query = [(k, v) for k, v in urllib.parse.parse_qsl(parts.query, keep_blank_values=True) if not k.startswith("utm_")]
+    return urllib.parse.urlunsplit(parts._replace(query=urllib.parse.urlencode(query)))
 
 
 def window(issue: dt.date) -> tuple[dt.datetime, dt.datetime]:
@@ -110,12 +139,14 @@ def collect(feed: dict, span: tuple[dt.datetime, dt.datetime] | None, fetch=get,
         status["error"] = "robots.txt가 이 수집기를 막음"
         return status, []
     try:
-        entries = parse_feed(fetch(feed["url"]))
+        entries = parse_feed(fetch(feed["url"]), feed.get("kstClock", False))
     except Exception as e:
         status["error"] = f"{type(e).__name__}: {e}"[:200]
         return status, []
     items = []
     for x in entries:
+        if feed.get("dateFromUrl"):
+            x["published"] = url_date(x["url"])
         if x["published"] is None:
             status["skipped_no_date"] += 1
             continue
@@ -126,7 +157,7 @@ def collect(feed: dict, span: tuple[dt.datetime, dt.datetime] | None, fetch=get,
             "region": feed["region"],
             "scope": feed["scope"],
             "title": x["title"],
-            "url": x["url"],
+            "url": clean_url(x["url"]),
             "published": x["published"].isoformat(timespec="minutes"),
         })
     status.update(ok=True, count=len(items))
@@ -163,7 +194,8 @@ def run(feeds: list[dict], issue: dt.date, keep_all: bool = False, fetch=get, al
         results = list(pool.map(lambda f: collect(f, span, fetch, allowed), feeds))
     seen: set[str] = set()
     items = []
-    for _status, found in results:
+    # IT 전문 피드를 먼저 봐서, 종합 목록에도 있는 기사가 IT 구분을 잃지 않게 한다
+    for _status, found in sorted(results, key=lambda r: not (r[1] and r[1][0]["scope"] == "IT")):
         for it in found:
             if it["url"] in seen:
                 continue
