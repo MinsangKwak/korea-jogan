@@ -21,6 +21,7 @@ from pathlib import Path
 
 from build_it_extras import esc
 import build_front
+import outlets
 from build_security import secure_page
 import build_discovery
 
@@ -288,6 +289,7 @@ def page(ko_page: str, issue: dict, en: dict | None, *, home: bool, dates: list[
     p = re.sub(r'<ul id="limits">.*?</ul>', lambda _: ('<ul id="limits">' if translated and en.get("limits") else '<ul id="limits" lang="ko">')
                + "".join(f"<li>{esc(x)}</li>" for x in limits) + "</ul>", p, count=1, flags=re.S)
     p = re.sub(r'(<span id="footLimitCount">).*?(</span>)', lambda m: m[1] + f"({len(limits)})" + m[2], p, count=1)
+    p = outlets.apply(p, "en")
     p = re.sub(r'<p class="ft-meta ft-photo">사진은.*?</p>',
                lambda _: ('<p class="ft-meta ft-photo">Card photos are loaded straight from each outlet\'s own lead image; copyright stays with the outlet. '
                           'Summaries are machine-assisted condensations of Korean reporting translated into English, so please check the original before relying on them. '

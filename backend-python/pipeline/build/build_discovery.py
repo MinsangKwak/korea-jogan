@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 import html
 import re
+from pathlib import Path
 import build_it_extras
 from build_it_extras import it_rows
 from build_security import safe_url
@@ -799,6 +800,7 @@ def pages(issues: list[dict], trackers: dict) -> list[dict]:
         result.extend(it_article(issue, item, slug, it, nearby.get(slug)) for issue, item, slug in it)
     result.append(how(published))
     result.append(privacy(published))
+    result.append(updates(published))
     return result
 
 
@@ -849,6 +851,42 @@ def how(issues: list[dict]) -> dict:
         '<li><a href="/api/v1/index.json">공개 읽기 API</a> · <a href="/api/openapi.json">OpenAPI 명세</a></li>'
         f'<li><a href="{REPO}">저장소</a> · 코드 MIT, 글 CC BY 4.0</li></ul></section>')
     return page("about/how/index.html", "작동 원리 · 수집부터 공개까지", lead, with_toc(content), latest, "about")
+
+
+UPDATES_FILE = Path(__file__).resolve().parents[3] / "project/docs/dev/updates.md"
+
+
+def table_rows(lines: list[str]) -> list[list[str]]:
+    """마크다운 표에서 제목 줄과 구분 줄을 뺀 칸들을 꺼낸다."""
+    rows = [[cell.strip() for cell in line.strip().strip("|").split("|")] for line in lines if line.startswith("|")]
+    return rows[2:]
+
+
+def update_notes(text: str) -> list[tuple[str, str, list[list[str]]]]:
+    """업데이트 노트의 요약 표를 (기간, 한 줄 요약, 그날의 비교표)로 읽는다. 개발용 상세 설명은 저장소에만 둔다."""
+    head, *sections = re.split(r"^## ", text, flags=re.M)
+    compare = {}
+    for section in sections:
+        found = re.match(r"\d{4}\.(\d{2})\.(\d{2})", section)
+        if found:
+            compare[f"{int(found[1])}월 {int(found[2])}일"] = table_rows(section.splitlines())
+    return [(period.replace("\\~", "~"), summary, compare.get(period, [])) for period, summary in table_rows(head.splitlines())]
+
+
+def updates(issues: list[dict]) -> dict:
+    """방문자가 날짜별로 무엇이 바뀌었는지 보는 지면. 원본은 project/docs/dev/updates.md 하나다."""
+    latest = issues[0]["date"] if issues else ""
+    lead = "지면과 뉴스 수집에서 바뀐 것을 날짜별로 한 줄씩 적습니다."
+    content = heading("안내", "업데이트 노트", lead, "2026년 10월 19일 첫 공개부터")
+    items = ""
+    for period, summary, rows in update_notes(UPDATES_FILE.read_text(encoding="utf-8")):
+        items += f'<li><h2>{esc(period)}</h2><p>{esc(summary)}</p>'
+        if rows:
+            items += '<dl class="discovery-facts">' + "".join(
+                f'<div><dt>{esc(group)}</dt><dd>기존: {esc(before)}<br>추가: {esc(added)}</dd></div>' for group, before, added in rows) + '</dl>'
+        items += '</li>'
+    content += f'<ol class="how-steps">{items}</ol>'
+    return page("about/updates/index.html", "업데이트 노트 · 날짜별 바뀐 점", lead, content, latest, "about")
 
 
 def privacy(issues: list[dict]) -> dict:

@@ -8,7 +8,7 @@ ALL_PAGES = (
     ("today", (("/#it", "IT 브리핑"), ("/#general", "종합뉴스"), ("/#regions", "지역 소식"), ("/it/", "IT 모아보기"))),
     ("issues", (("/topics/", "이슈 추적"), ("/compare/", "보도 비교"), ("/politics/", "정치 질문"))),
     ("library", (("/law/", "판례 검색"), ("/law/calendar/", "입법 캘린더"), ("/indicators/", "경제 지표"), ("/regions/", "시도별 뉴스"))),
-    ("archive", (("/archive/", "지난 호"), ("/about/how/", "작동 원리"))),
+    ("archive", (("/archive/", "지난 호"), ("/about/how/", "작동 원리"), ("/about/updates/", "업데이트 노트"))),
 )
 # 편집국 전용 메뉴: 독자 지면 대신 업무 단위로 나눈다
 ADMIN = (("#publishTitle", "운영"), ("#glanceTitle", "독자 분석"), ("#campaignToolsTitle", "도구"), ("#authTitle", "연결 관리"))
