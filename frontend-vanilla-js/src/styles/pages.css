@@ -120,6 +120,18 @@ details:not(.reader-tools__subscribe,.ft-limits)>summary{width:fit-content;max-w
 .steps__time{font-weight:700;font-size:.875rem;color:var(--sub)}
 
 .question-share{margin-top:16px}
+.row--day .row__body{gap:0}
+.row__item{display:grid;gap:5px;padding:14px 0;border-top:1px solid var(--hair)}
+.row__item:first-child{padding-top:0;border-top:0}
+/* 업데이트 노트의 날짜별·분야별 탭 */
+.up-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.up-tabs>input{position:absolute;opacity:0;width:1px;height:1px}
+.up-tabs>label{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--act);border-radius:5px;font-weight:700;cursor:pointer}
+.up-tabs>input:checked+label{background:var(--act);color:var(--on-act)}
+.up-tabs>input:focus-visible+label{outline:2px solid var(--ink);outline-offset:3px}
+.up-panel{flex-basis:100%;margin-top:16px}
+#upDate:checked~.up-panel--field,#upField:checked~.up-panel--date{display:none}
+.up-panel section:first-child{margin-top:0}
 /* 단추는 가로로 놓고, 좁으면 줄을 넘긴다 */
 .question-share.is-quiet{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px}
 .question-share.is-quiet .reader-tools__copy,.question-share.is-quiet .page-actions,.page-row .page-actions{margin:0}

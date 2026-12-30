@@ -608,15 +608,17 @@ def outlets(theme: dict) -> int:
 def compare_cards(rows: list[tuple[dict, dict, str]]) -> dict:
     lead = "같은 사안을 여러 매체가 어떻게 전했는지, 숫자의 기준이 어디서 갈렸는지 주제별로 읽습니다."
     content = heading("보도 비교", "매체마다 갈린 숫자와 기준", lead, f'주제 {len(rows)}건 · 최신 호 {date_html(rows[0][0]["date"])}')
-    lines = []
+    days: dict[str, list[str]] = {}
     for issue, theme, slug in rows:
         questions = [diff["q"] for diff in (theme.get("diffs") or []) if isinstance(diff, dict) and diff.get("q")]
         basis = f'비교 항목 {len(questions)}개 · {esc(questions[0])} · ' if questions else ""
         count = outlets(theme)
         source = "단일 출처" if count == 1 else f"매체 {count}곳"
-        lines.append(row(day_label(issue["date"]), f'<h2><a href="/compare/{slug}/">{esc(theme["title"])}</a></h2>'
-                         f'<p class="row__meta">{basis}{source} · 기사 {len(theme.get("articles") or [])}건</p>'))
-    content += '<ol class="rows" data-paged="20">' + "".join(lines) + "</ol>"
+        days.setdefault(issue["date"], []).append(
+            f'<div class="row__item"><h2><a href="/compare/{slug}/">{esc(theme["title"])}</a></h2>'
+            f'<p class="row__meta">{basis}{source} · 기사 {len(theme.get("articles") or [])}건</p></div>')
+    content += ('<ol class="rows" data-paged="10">'
+                + "".join(row(day_label(date), "".join(items), "row--day") for date, items in days.items()) + "</ol>")
     return page("compare/index.html", "언론 보도 비교 · 매체마다 다른 숫자와 기준", lead, content, rows[0][0]["date"], "compare")
 
 
@@ -933,19 +935,37 @@ def update_notes(text: str) -> list[tuple[str, str, list[list[str]]]]:
     return [(period.replace("\\~", "~"), summary, compare.get(period, [])) for period, summary in table_rows(head.splitlines())]
 
 
+def update_fields(text: str) -> list[tuple[str, list[tuple[str, str]]]]:
+    """"## 분야별 업데이트" 절을 (분야, [(날짜, 한 줄)])로 읽는다."""
+    block = re.search(r"^## 분야별 업데이트\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    if not block:
+        return []
+    return [(part.split("\n", 1)[0].strip(), re.findall(r"^- ([^:\n]+): (.+)$", part, re.M))
+            for part in re.split(r"^### ", block[1], flags=re.M)[1:]]
+
+
 def updates(issues: list[dict]) -> dict:
     """방문자가 날짜별로 무엇이 바뀌었는지 보는 지면. 원본은 project/docs/dev/updates.md 하나다."""
     latest = issues[0]["date"] if issues else ""
-    lead = "지면과 뉴스 수집에서 바뀐 것을 날짜별로 한 줄씩 적습니다."
+    lead = "바뀐 것을 날짜별로 한 줄씩 적고, 분야별로도 모아 봅니다."
     content = heading("안내", "업데이트 노트", lead, "2026년 10월 19일 첫 공개부터")
     items = ""
-    for period, summary, rows in update_notes(UPDATES_FILE.read_text(encoding="utf-8")):
+    text = UPDATES_FILE.read_text(encoding="utf-8")
+    for period, summary, rows in update_notes(text):
         items += f'<li><h2>{esc(period)}</h2><p>{esc(summary)}</p>'
         if rows:
             items += '<dl class="discovery-facts">' + "".join(
                 f'<div><dt>{esc(group)}</dt><dd>기존: {esc(before)}<br>추가: {esc(added)}</dd></div>' for group, before, added in rows) + '</dl>'
         items += '</li>'
-    content += f'<ol class="how-steps">{items}</ol>'
+    fields = "".join(
+        f'<section aria-labelledby="field{number}"><h2 id="field{number}">{esc(name)}</h2><ul class="rows">'
+        + "".join(row(esc(date), f"<p>{esc(line)}</p>") for date, line in lines) + "</ul></section>"
+        for number, (name, lines) in enumerate(update_fields(text), 1))
+    # 탭은 스크립트 없이 라디오 단추와 CSS로 바꾼다
+    content += ('<div class="up-tabs"><input type="radio" name="up" id="upDate" checked><label for="upDate">날짜별</label>'
+                '<input type="radio" name="up" id="upField"><label for="upField">분야별</label>'
+                f'<div class="up-panel up-panel--date"><ol class="how-steps">{items}</ol></div>'
+                f'<div class="up-panel up-panel--field">{fields}</div></div>')
     content += '<p class="row__meta">뉴스를 모아 발행하는 과정은 <a href="/about/how/">작동 원리</a>에 있습니다.</p>'
     return page("about/updates/index.html", "업데이트 노트 · 날짜별 바뀐 점", lead, content, latest, "about")
 
