@@ -97,13 +97,13 @@ a.open{color:inherit;text-decoration:none}
 .region-card{display:flex;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid var(--hair)}
 .region-card .pic{width:150px;height:96px;flex:none}
 .reg-map{margin-top:12px;font-size:.9375rem}
-.reg-map summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:700}
+.reg-map summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0 16px;border:1px solid var(--act);border-radius:5px;font-weight:700}
 .kmap{display:block;width:100%;max-width:400px;margin:auto}
 .kmap__area{fill:var(--well);stroke:var(--sub);stroke-width:.8;cursor:pointer}
 .kmap__area:hover,.kmap__area.is-on{fill:var(--act)}
 @media (min-width:1000px){
   .reg-cols{grid-template-columns:340px minmax(0,1fr)}
-  .reg-map summary{cursor:default;list-style:none}
+  .reg-map summary{cursor:default;list-style:none;border:0;padding:0}
   .reg-map summary::-webkit-details-marker{display:none}
   .reg-map div{min-height:440px}
 }
@@ -150,7 +150,7 @@ html.dlg-open{overflow:hidden}
 .article__body{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:90dvh}
 .article__head{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;padding:20px 34px 0}
 .article__close{order:2;margin-left:auto}
-.kms-icon-btn{width:44px;height:44px;display:inline-grid;place-items:center;background:none;border:0;cursor:pointer;flex:none}
+.kms-icon-btn{width:44px;height:44px;display:inline-grid;place-items:center;background:none;border:1px solid var(--hair);border-radius:5px;cursor:pointer;flex:none}
 .kms-icon-btn svg,.kms-search__head>svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
 .article__cat{font-weight:700;font-size:1rem}
 .article__meta{font-size:.9375rem;color:var(--sub)}
@@ -266,3 +266,5 @@ html.dlg-open{overflow:hidden}
 }
 .back-today{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .dateline .back-today{margin-right:auto}
+/* 입력칸 안의 지우기(X)는 단추 테두리를 두지 않는다 */
+.kms-search__head .kms-icon-btn{border:0}

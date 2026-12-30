@@ -108,3 +108,5 @@
 }
 .kms-fav.kms-fav--btn:hover { color: var(--btn-text); background: var(--btn-bg-hover); border: var(--btn-border); }
 .kms-fav.kms-fav--btn[aria-pressed="true"] { --btn-bg: var(--color-brand); --btn-bg-hover: var(--color-brand-strong); --btn-text: var(--color-on-brand); --btn-border: 1px solid var(--color-brand); }
+/* 로그인 창·읽기 설정의 글자 단추에 외곽선을 둔다. 안내 문장 속 링크 모양은 그대로다 */
+button.kms-fav-link:not(.kms-fav-panel__note *) { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 44px; padding: 0 16px; border: 1px solid var(--act, #303437); border-radius: 5px; color: var(--act, #303437); text-decoration: none; }

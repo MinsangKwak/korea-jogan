@@ -254,3 +254,6 @@ body{background:var(--color-bg);color:var(--color-text)}
 .fav-admin__acts:has(.fav-admin__confirm) { width: 15rem; }
 .fav-admin__pending { display: inline-block; max-width: 11rem; white-space: normal; }
 .fav-admin__confirm { white-space: normal; overflow-wrap: anywhere; }
+/* kit.css의 여백·테두리 값이 비는 곳을 채워 단추 모양을 공개 지면과 맞춘다 */
+.kms-btn { --btn-px: var(--space-4, 16px); --btn-h: var(--tap, 44px); --radius-control: 5px; }
+.kms-btn--secondary { --btn-border: 1px solid var(--color-brand, #303437); }

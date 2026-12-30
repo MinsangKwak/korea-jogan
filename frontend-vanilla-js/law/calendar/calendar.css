@@ -19,7 +19,7 @@
 .cal-outline:hover, .cal-moving button:not(:disabled):hover, .cal-filters button:not([aria-pressed="true"]):hover {border-color: var(--muted); background: var(--tint);}
 .cal-page button:disabled {opacity: .5;}
 #cal-query-status {flex-basis: 100%; font-size: .9rem;}
-.cal-text-btn {background: none; border: 0; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; padding: .25rem .4rem;}
+.cal-text-btn {min-height: 44px; background: none; border: 1px solid var(--accent); border-radius: 5px; color: var(--accent); padding: 0 12px;}
 .cal-spread {display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(1.3rem, 3.3vw, 3.8rem); align-items: start; margin: 2rem 0;}
 .cal-spread > * {min-width: 0; border-top: 1px solid var(--line);}
 .cal-sheet-head, .cal-result-head {display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: 1rem 0 .85rem;}

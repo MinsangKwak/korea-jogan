@@ -122,7 +122,7 @@ async function sweep(state, visit) {
       // 좁은 화면에서는 메뉴 단추로 지면 메뉴를 열고 Esc로 닫는다
       const menu = page.locator('#menuBtn');
       await menu.press('Enter');
-      assert.equal(await page.locator('#mainNav a:visible').count(), 14);
+      assert.equal(await page.locator('#mainNav a:visible').count(), 15);
       await page.keyboard.press('Escape');
       assert.equal(await menu.getAttribute('aria-expanded'), 'false');
       assert.equal(await page.locator('#mainNav a:visible').count(), 0);
