@@ -886,6 +886,7 @@ def updates(issues: list[dict]) -> dict:
                 f'<div><dt>{esc(group)}</dt><dd>기존: {esc(before)}<br>추가: {esc(added)}</dd></div>' for group, before, added in rows) + '</dl>'
         items += '</li>'
     content += f'<ol class="how-steps">{items}</ol>'
+    content += '<p class="row__meta">뉴스를 모아 발행하는 과정은 <a href="/about/how/">작동 원리</a>에 있습니다.</p>'
     return page("about/updates/index.html", "업데이트 노트 · 날짜별 바뀐 점", lead, content, latest, "about")
 
 
