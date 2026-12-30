@@ -864,6 +864,7 @@ def about(issues: list[dict]) -> dict:
                 '<li><h3>원문으로 가기</h3><p>기사·통계·판결문 원문을 열어 직접 판단합니다.</p></li></ol></section>')
     content += ('<section aria-labelledby="trust"><h2 id="trust">알고 읽어 주세요</h2><dl class="discovery-facts">'
                 '<div><dt>자동 발행</dt><dd>사람이 원문을 대조하기 전의 호는 ‘자동 발행’으로 표시합니다.</dd></div>'
+                '<div><dt>AI 요약</dt><dd>여러 언론사 기사를 아침마다 빠르게 간추리려고 기사 요약과 영어 번역에 AI를 씁니다. 정확한 내용은 원문에서 확인해 주세요.</dd></div>'
                 '<div><dt>정정</dt><dd>공개 뒤 찾은 오류는 고치기 전후의 값과 이유를 남깁니다.</dd></div>'
                 '<div><dt>언론사와의 관계</dt><dd>제휴한 서비스가 아닙니다. 기사의 저작권은 각 언론사에 있고, 요약과 원문 링크를 제공합니다.</dd></div>'
                 '<div><dt>내 기록</dt><dd>읽음 표시와 화면 설정은 이 브라우저에만 남습니다. 자세한 내용은 <a href="/about/privacy/">개인정보 처리방침</a>에 있습니다.</dd></div>'
