@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import json
+import pathlib
 import re
 import build_it_extras
 from build_it_extras import it_rows
@@ -17,6 +19,7 @@ INDICATORS = (
     ("gasoline", "휘발유 전국 평균", "전국 평균 휘발유 가격"),
     ("base-rate", "한국은행 기준금리", "한국은행 기준금리"),
 )
+FEEDS = pathlib.Path(__file__).resolve().parent.parent / "collect" / "feeds.json"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 # 시도 이름은 호 JSON의 regions.items[].region 표기 그대로, 주소는 로마자 표기
 REGIONS = (
@@ -797,6 +800,7 @@ def pages(issues: list[dict], trackers: dict) -> list[dict]:
         result.append(it_hub(it))
         nearby = build_it_extras.related(it)
         result.extend(it_article(issue, item, slug, it, nearby.get(slug)) for issue, item, slug in it)
+    result.append(about(published))
     result.append(how(published))
     result.append(privacy(published))
     return result
@@ -818,6 +822,58 @@ HOW_STEPS = (
     ("알림", "06:10", "메일·텔레그램 구독자에게 보내고, 검색엔진(IndexNow)과 AI 도구가 읽을 피드를 갱신합니다.",
      [("notify_email.py", "backend-python/pipeline/publish/notify_email.py"), ("indexnow.py", "backend-python/pipeline/publish/indexnow.py"), ("llms.txt", "")]),
 )
+
+
+def outlet_count() -> int:
+    """수집 매체 수. 같은 언론사의 IT 주소("한국경제 IT")는 하나로 센다."""
+    feeds = json.loads(FEEDS.read_text(encoding="utf-8"))["feeds"]
+    return len({feed["outlet"].removesuffix(" IT") for feed in feeds})
+
+
+# 지면 이름, 주소, 한 줄 설명
+ABOUT_PAGES = (
+    ("IT 브리핑", "/it/", "AI·반도체·보안 등 6개 분야의 기사를 요약합니다. 기사마다 언론사, 보도일, 원문 링크가 있습니다."),
+    ("종합뉴스·지역", "/regions/", "전국 뉴스와 17개 시도 소식을 분야별로 읽습니다."),
+    ("이슈 추적", "/topics/", "진행 중인 사안을 결론이 날 때까지 날짜별로 기록합니다."),
+    ("보도 비교", "/compare/", "같은 사안을 두고 매체마다 다르게 쓴 숫자를 나란히 놓습니다."),
+    ("경제 지표", "/indicators/", "코스피·환율·유가·기준금리를 기준일과 함께 확인합니다."),
+    ("판례·입법", "/law/", "‘전세보증금’ 같은 생활어로 판례를 찾고, 법령의 제안·공포·시행 일정을 봅니다."),
+)
+
+
+def about(issues: list[dict]) -> dict:
+    """처음 온 독자가 무엇을 읽을 수 있고 어떻게 믿고 읽는지 한 장으로 안내한다. 만드는 과정은 how()가 맡는다."""
+    latest = issues[0]["date"] if issues else ""
+    lead = "대한민국 조간은 매일 아침 6시에 발행하는 광고 없는 신문입니다. 뉴스와 숫자를 짧게 읽고, 바로 원문을 확인할 수 있습니다."
+    content = ('<header class="discovery-head about-head"><p class="discovery-kicker">서비스 소개</p>'
+               '<h1>아침에 한 번,<br>출처와 함께 읽는 조간</h1>'
+               f'<p class="discovery-lead">{lead}</p>'
+               + actions(button("/", "오늘 신문 보기"), button("/about/how/", "작동 원리", line=True)) + '</header>')
+    facts = (("발행", "06:00", "매일 아침 새 호"), ("수집 매체", f"{outlet_count()}곳", "방송·신문·통신·IT 전문지"),
+             ("지난 호", f"{len(issues)}개", "날짜별로 다시 읽기"), ("광고", "없음", "가입 없이 무료"))
+    content += '<dl class="about-facts">' + "".join(
+        f'<div><dt>{name}</dt><dd><strong>{value}</strong><span>{note}</span></dd></div>' for name, value, note in facts) + '</dl>'
+    content += ('<section aria-labelledby="pages"><h2 id="pages">무엇을 읽을 수 있나요</h2><ul class="about-grid">'
+                + "".join(f'<li><a href="{href}"><h3>{name} <span aria-hidden="true">→</span></h3><p>{text}</p></a></li>' for name, href, text in ABOUT_PAGES)
+                + '</ul></section>')
+    content += ('<section aria-labelledby="read"><h2 id="read">이렇게 읽습니다</h2><ol class="about-steps">'
+                '<li><h3>짧게 훑기</h3><p>제목과 요약으로 오늘의 흐름을 먼저 봅니다.</p></li>'
+                '<li><h3>출처 보기</h3><p>어느 매체가 언제 보도했는지, 숫자의 기준일이 언제인지 확인합니다.</p></li>'
+                '<li><h3>원문으로 가기</h3><p>기사·통계·판결문 원문을 열어 직접 판단합니다.</p></li></ol></section>')
+    content += ('<section aria-labelledby="trust"><h2 id="trust">알고 읽어 주세요</h2><dl class="discovery-facts">'
+                '<div><dt>자동 발행</dt><dd>사람이 원문을 대조하기 전의 호는 ‘자동 발행’으로 표시합니다.</dd></div>'
+                '<div><dt>정정</dt><dd>공개 뒤 찾은 오류는 고치기 전후의 값과 이유를 남깁니다.</dd></div>'
+                '<div><dt>언론사와의 관계</dt><dd>제휴한 서비스가 아닙니다. 기사의 저작권은 각 언론사에 있고, 요약과 원문 링크를 제공합니다.</dd></div>'
+                '<div><dt>내 기록</dt><dd>읽음 표시와 화면 설정은 이 브라우저에만 남습니다. 자세한 내용은 <a href="/about/privacy/">개인정보 처리방침</a>에 있습니다.</dd></div>'
+                '</dl></section>')
+    content += ('<section aria-labelledby="follow"><h2 id="follow">받아보기</h2>'
+                '<p>메일 구독은 이 페이지 아래에서 신청할 수 있습니다. RSS로도 새 호를 받습니다.</p>'
+                + actions(button("/feed.xml", "호별 RSS", line=True), button("/it/feed.xml", "IT RSS", line=True)) + '</section>')
+    content += ('<section aria-labelledby="maker"><h2 id="maker">만드는 사람</h2>'
+                '<p>기획부터 화면, 발행 자동화까지 한 사람이 만들고 운영합니다. 코드는 공개돼 있습니다.</p>'
+                + actions(button("https://minsangkwak.com/projects/korea-jogan.html", "프로젝트 소개", line=True),
+                          button(REPO, "GitHub 저장소", line=True)) + '</section>')
+    return page("about/index.html", "서비스 소개", lead, content, latest, "about")
 
 
 def how(issues: list[dict]) -> dict:
