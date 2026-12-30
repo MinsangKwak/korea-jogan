@@ -85,3 +85,6 @@
 :root[data-theme="dark"] .kms-to-top{border-color:#e6e6e4;background:#202427;color:#f5f6f6}
 @media (prefers-reduced-motion:reduce){.kms-to-top{transition:none}}
 @media print{.kms-to-top{display:none}}
+
+/* 선택 상자: 기본 화살표는 여백을 줄 수 없어 직접 그린다. CSP 때문에 그림 파일 대신 그라데이션을 쓴다 */
+select:not([multiple]):not([size]){appearance:none;-webkit-appearance:none;padding-right:40px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:right 19px center,right 14px center;background-size:5px 5px;background-repeat:no-repeat}

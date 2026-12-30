@@ -266,3 +266,5 @@ html.dlg-open{overflow:hidden}
 }
 .back-today{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .dateline .back-today{margin-right:auto}
+/* 입력칸 안의 지우기(X)는 단추 테두리를 두지 않는다 */
+.kms-search__head .kms-icon-btn{border:0}
