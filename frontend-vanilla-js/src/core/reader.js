@@ -16,15 +16,16 @@ function subscribe(form) {
 
 const panel = document.querySelector('[data-reader-tools]');
 if (panel) {
-  const details = panel.querySelector('#readerSubscribe');
-  const field = panel.querySelector('#readerFeed');
-  const button = panel.querySelector('#readerFeedCopy');
-  const status = panel.querySelector('#readerFeedStatus');
+  // RSS 복사 칸은 바닥글 받아보기 열에 있어 문서에서 찾는다
+  const details = document.getElementById('readerSubscribe');
+  const field = document.getElementById('readerFeed');
+  const button = document.getElementById('readerFeedCopy');
+  const status = document.getElementById('readerFeedStatus');
   button.disabled = false;
   button.addEventListener('click', async () => {
     if (await copyField(field, button, status)) note('feed_copy');
   });
-  panel.querySelectorAll('[data-reader-action]').forEach((link) => link.addEventListener('click', () => note(link.dataset.readerAction)));
+  details.querySelectorAll('[data-reader-action]').forEach((link) => link.addEventListener('click', () => note(link.dataset.readerAction)));
   details.addEventListener('toggle', () => { if (details.open) note('subscribe_open'); });
   const emailForm = panel.querySelector('#readerEmail');
   if (emailForm) {

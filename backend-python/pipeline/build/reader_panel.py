@@ -36,11 +36,20 @@ def email_form(name: str, full: bool = False) -> str:
     </form>'''
 
 
-def markup(site: str, contained: bool = False, newsletter: str | None = None, full: bool | None = None) -> str:
+def feed_box(site: str) -> str:
+    """바닥글 받아보기 열의 RSS 단추와, 누르면 펼치는 주소 복사 칸."""
     feed = html.escape(site.rstrip('/') + '/feed.xml', quote=True)
+    return f'''<details class="reader-tools__subscribe" id="readerSubscribe"><summary class="ft-btn">RSS로 받아보기</summary><div class="reader-tools__rss">
+    <p>RSS 리더에 아래 주소를 추가하면 새 호를 확인할 수 있습니다.</p>
+    <label for="readerFeed">RSS 주소</label><div class="reader-tools__copy"><input type="url" id="readerFeed" value="{feed}" readonly><button class="btn btn--line" type="button" id="readerFeedCopy" disabled>주소 복사</button></div>
+    <p class="reader-tools__status" id="readerFeedStatus" role="status"></p><a class="ft-btn" href="/feed.xml" target="_blank" rel="noopener" data-reader-action="feed_open">RSS 직접 열기</a>
+    <noscript><p>주소를 직접 복사해 사용하거나 RSS 직접 열기를 선택해 주세요.</p></noscript>
+  </div></details>'''
+
+
+def markup(site: str, contained: bool = False, newsletter: str | None = None, full: bool | None = None) -> str:
     email = email_form(newsletter_name() if newsletter is None else newsletter, newsletter_full() if full is None else full)
-    rss_intro = 'RSS 리더를 쓴다면 아래 주소를 추가해도 됩니다.' if email else 'RSS 리더에 아래 주소를 추가하면 새 호가 발행됐을 때 확인할 수 있습니다. 이메일이나 회원가입 없이 이용합니다.'
-    # 첫면 아래의 구독 띠. 사이트 지도는 머리말의 전체 메뉴(☰)가 맡는다
+    # 바닥글 맨 위의 구독 띠. RSS 복사 칸은 feed_box가 바닥글 받아보기 열에 둔다
     newsletter = ""
     if email:
         newsletter = ('<section class="reader-tools__newsletter signup" aria-labelledby="readerNewsletterTitle">'
@@ -48,14 +57,7 @@ def markup(site: str, contained: bool = False, newsletter: str | None = None, fu
                       '<p class="reader-tools__desc">새 호의 주요 기사와 출처를 함께 받아보세요.'
                       + (' 선착순 100명까지 무료이며, 확인 메일의 링크를 눌러야 가입됩니다.' if 'id="readerEmail"' in email else '')
                       + f'</p></div><div>{email}</div></section>')
-    rss_title = 'RSS로 받아보기' if email else '매일 아침 새 호 받아보기'
     classes = 'reader-tools' if contained else 'reader-tools kj-wrap'
     return f'''<aside class="{classes}" data-reader-tools aria-label="이어서 읽기와 새 호 받아보기">
   {newsletter}
-  <details class="reader-tools__subscribe" id="readerSubscribe"><summary>{rss_title}</summary><div class="reader-tools__rss">
-    <p>{rss_intro}</p>
-    <label for="readerFeed">RSS 주소</label><div class="reader-tools__copy"><input type="url" id="readerFeed" value="{feed}" readonly><button class="btn btn--line" type="button" id="readerFeedCopy" disabled>주소 복사</button></div>
-    <p class="reader-tools__status" id="readerFeedStatus" role="status"></p><a href="/feed.xml" target="_blank" rel="noopener" data-reader-action="feed_open">RSS 직접 열기</a>
-    <noscript><p>주소를 직접 복사해 사용하거나 RSS 직접 열기를 선택해 주세요.</p></noscript>
-  </div></details>
 </aside>'''

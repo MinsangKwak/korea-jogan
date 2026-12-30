@@ -25,6 +25,8 @@ import build_discovery
 import build_it_extras
 import build_english
 import build_front
+import outlets
+import site_footer
 import site_header
 import reader_panel
 
@@ -255,7 +257,8 @@ def with_discovery_links(page: str, issue: dict, index: dict) -> str:
              ('<a href="/compare/">매체마다 갈린 숫자</a>'),
              ('<a href="/archive/">날짜별 뉴스 모아보기</a>'),
              ('<a href="/law/">판례 자료실</a>'),
-             ('<a href="/about/how/">작동 원리</a>')]
+             ('<a href="/about/how/">작동 원리</a>'),
+             ('<a href="/about/updates/">업데이트 노트</a>')]
     # 지난 호는 고르는 상자 하나로. site.js가 고르면 그 호로 옮기고, 링크 목록은 /archive/가 맡는다
     options = "".join(
         f'<option value="/{esc(date)}"{" selected" if date == issue["date"] else ""}>{esc(long_date(date))}{" · 최신 호" if i == 0 else ""}</option>'
@@ -315,7 +318,7 @@ def discovery_page(template: str, item: dict, images: dict | None = None) -> str
     graph = [node for node in graph if node.get("@type") in ("WebSite", "NewsMediaOrganization")]
     crumbs = [{"@type": "ListItem", "position": 1, "name": "대한민국 조간", "item": SITE}]
     parent = path.split("/")[0]
-    labels = {"politics": "정치 질문", "topics": "이슈 추적", "indicators": "경제 지표", "archive": "지난 호", "regions": "지역 뉴스", "compare": "보도 비교", "it": "IT 브리핑", "about": "작동 원리"}
+    labels = {"politics": "정치 질문", "topics": "이슈 추적", "indicators": "경제 지표", "archive": "지난 호", "regions": "지역 뉴스", "compare": "보도 비교", "it": "IT 브리핑", "about": "안내"}
     if len(path.strip("/").split("/")) > 1 and parent != "about":
         crumbs.append({"@type": "ListItem", "position": 2, "name": labels[parent], "item": SITE + parent + "/"})
     crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": item["title"].removesuffix(" | 대한민국 조간"), "item": url})
@@ -391,6 +394,7 @@ def discovery_page(template: str, item: dict, images: dict | None = None) -> str
 <link rel="stylesheet" href="/src/styles/pages.css">
 <link rel="stylesheet" href="/src/styles/serif.css">
 <link rel="stylesheet" href="/src/styles/shell.css">
+{site_footer.STYLE}
 {recall_assets}
 <script type="application/ld+json">
 {data}
@@ -405,7 +409,7 @@ def discovery_page(template: str, item: dict, images: dict | None = None) -> str
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 {site_header.markup(section, label=labels[parent], subscribe_here=True)}
 {body}
-<footer class="discovery-footer">{panel}<p><a href="/">대한민국 조간</a> · 출처와 기준일을 함께 읽습니다.</p><nav aria-label="운영 안내"><a href="/#limitsH">수집 방법과 한계</a><a href="/#fixH">정정 기록</a></nav><p>코드 MIT · 글 CC BY 4.0</p></footer>
+{site_footer.page_markup(panel)}
 </body>
 </html>
 '''
@@ -451,6 +455,7 @@ def build() -> list[Path]:
     # 이미 한 번 돌린 index.html이어도 요약·기사 정보만 바뀌므로 그대로 틀로 쓴다
     template = home.read_text(encoding="utf-8")
     template = build_english.strip_alternates(site_header.apply(build_front.FONT_RULE.sub("", template), "today", edition=True))
+    template = outlets.apply(site_footer.apply_edition(template))
     issues = published()
     trackers_file = PUBLIC / "data" / "trackers.json"
     trackers = json.loads(trackers_file.read_text(encoding="utf-8")) if trackers_file.exists() else {"items": []}
@@ -467,7 +472,7 @@ def build() -> list[Path]:
             stale.unlink()
     written = []
     for law_page in (PUBLIC / "law").rglob("index.html"):
-        law_page.write_text(secure_page(site_header.apply(law_page.read_text(encoding="utf-8"), "law", label="입법 캘린더" if law_page.parent.name == "calendar" else "판례·입법"), "law"), encoding="utf-8")
+        law_page.write_text(secure_page(site_footer.apply_law(site_header.apply(law_page.read_text(encoding="utf-8"), "law", label="입법 캘린더" if law_page.parent.name == "calendar" else "판례·입법")), "law"), encoding="utf-8")
     missing = PUBLIC / "404.html"
     if missing.exists():
         missing.write_text(secure_page(site_header.apply(missing.read_text(encoding="utf-8"))), encoding="utf-8")

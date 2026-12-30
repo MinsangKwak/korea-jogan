@@ -3,8 +3,12 @@ from __future__ import annotations
 
 import datetime as dt
 import html
+import json
+import pathlib
 import re
+from pathlib import Path
 import build_it_extras
+import reader_panel
 from build_it_extras import it_rows
 from build_security import safe_url
 
@@ -17,6 +21,7 @@ INDICATORS = (
     ("gasoline", "휘발유 전국 평균", "전국 평균 휘발유 가격"),
     ("base-rate", "한국은행 기준금리", "한국은행 기준금리"),
 )
+FEEDS = pathlib.Path(__file__).resolve().parent.parent / "collect" / "feeds.json"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 # 시도 이름은 호 JSON의 regions.items[].region 표기 그대로, 주소는 로마자 표기
 REGIONS = (
@@ -509,8 +514,8 @@ def region(slug: str, name: str, rows: list[tuple[dict, list[dict]]], areas: lis
     content += heading("시도별 뉴스", f"{name} 뉴스 · 날짜별 주요 소식", lead,
                        f'{date_html(latest["date"])}호 · 최근 {len(shown)}개 호')
     dates = "".join(f'<li><a href="#d{issue["date"]}">{day_label(issue["date"])}</a></li>' for issue, _ in shown)
-    content += actions(button(f'#d{latest["date"]}', '최신 기사 보기 <span aria-hidden="true">↓</span>'))
-    content += f'<details class="region-switch"><summary>날짜 선택</summary><ul>{dates}</ul></details>'
+    content += ('<div class="page-row">' + actions(button(f'#d{latest["date"]}', '최신 기사 보기 <span aria-hidden="true">↓</span>'))
+                + f'<details class="region-switch"><summary>날짜 선택</summary><ul>{dates}</ul></details></div>')
     content += '<p class="discovery-note">각 호는 발행 전날까지 보도된 기사를 요약한 기록입니다. 요약은 원문을 대신하지 않으며, 본문을 읽지 못한 기사는 제목에서 확인되는 내용만 적었습니다.</p>'
     for index, (issue, group) in enumerate(shown):
         date = issue["date"]
@@ -603,15 +608,17 @@ def outlets(theme: dict) -> int:
 def compare_cards(rows: list[tuple[dict, dict, str]]) -> dict:
     lead = "같은 사안을 여러 매체가 어떻게 전했는지, 숫자의 기준이 어디서 갈렸는지 주제별로 읽습니다."
     content = heading("보도 비교", "매체마다 갈린 숫자와 기준", lead, f'주제 {len(rows)}건 · 최신 호 {date_html(rows[0][0]["date"])}')
-    lines = []
+    days: dict[str, list[str]] = {}
     for issue, theme, slug in rows:
         questions = [diff["q"] for diff in (theme.get("diffs") or []) if isinstance(diff, dict) and diff.get("q")]
         basis = f'비교 항목 {len(questions)}개 · {esc(questions[0])} · ' if questions else ""
         count = outlets(theme)
         source = "단일 출처" if count == 1 else f"매체 {count}곳"
-        lines.append(row(day_label(issue["date"]), f'<h2><a href="/compare/{slug}/">{esc(theme["title"])}</a></h2>'
-                         f'<p class="row__meta">{basis}{source} · 기사 {len(theme.get("articles") or [])}건</p>'))
-    content += '<ol class="rows" data-paged="20">' + "".join(lines) + "</ol>"
+        days.setdefault(issue["date"], []).append(
+            f'<div class="row__item"><h2><a href="/compare/{slug}/">{esc(theme["title"])}</a></h2>'
+            f'<p class="row__meta">{basis}{source} · 기사 {len(theme.get("articles") or [])}건</p></div>')
+    content += ('<ol class="rows" data-paged="10">'
+                + "".join(row(day_label(date), "".join(items), "row--day") for date, items in days.items()) + "</ol>")
     return page("compare/index.html", "언론 보도 비교 · 매체마다 다른 숫자와 기준", lead, content, rows[0][0]["date"], "compare")
 
 
@@ -797,8 +804,10 @@ def pages(issues: list[dict], trackers: dict) -> list[dict]:
         result.append(it_hub(it))
         nearby = build_it_extras.related(it)
         result.extend(it_article(issue, item, slug, it, nearby.get(slug)) for issue, item, slug in it)
+    result.append(about(published))
     result.append(how(published))
     result.append(privacy(published))
+    result.append(updates(published))
     return result
 
 
@@ -818,6 +827,61 @@ HOW_STEPS = (
     ("알림", "06:10", "메일·텔레그램 구독자에게 보내고, 검색엔진(IndexNow)과 AI 도구가 읽을 피드를 갱신합니다.",
      [("notify_email.py", "backend-python/pipeline/publish/notify_email.py"), ("indexnow.py", "backend-python/pipeline/publish/indexnow.py"), ("llms.txt", "")]),
 )
+
+
+def outlet_count() -> int:
+    """수집 매체 수. 같은 언론사의 IT 주소("한국경제 IT")는 하나로 센다."""
+    feeds = json.loads(FEEDS.read_text(encoding="utf-8"))["feeds"]
+    return len({feed["outlet"].removesuffix(" IT") for feed in feeds})
+
+
+# 지면 이름, 주소, 한 줄 설명
+ABOUT_PAGES = (
+    ("IT 브리핑", "/it/", "AI·반도체·보안 등 6개 분야의 기사를 요약합니다. 기사마다 언론사, 보도일, 원문 링크가 있습니다."),
+    ("종합뉴스·지역", "/regions/", "전국 뉴스와 17개 시도 소식을 분야별로 읽습니다."),
+    ("이슈 추적", "/topics/", "진행 중인 사안을 결론이 날 때까지 날짜별로 기록합니다."),
+    ("보도 비교", "/compare/", "같은 사안을 두고 매체마다 다르게 쓴 숫자를 나란히 놓습니다."),
+    ("경제 지표", "/indicators/", "코스피·환율·유가·기준금리를 기준일과 함께 확인합니다."),
+    ("판례·입법", "/law/", "‘전세보증금’ 같은 생활어로 판례를 찾고, 법령의 제안·공포·시행 일정을 봅니다."),
+)
+
+
+def about(issues: list[dict]) -> dict:
+    """처음 온 독자가 무엇을 읽을 수 있고 어떻게 믿고 읽는지 한 장으로 안내한다. 만드는 과정은 how()가 맡는다."""
+    latest = issues[0]["date"] if issues else ""
+    lead = "대한민국 조간은 매일 아침 6시에 발행하는 광고 없는 신문입니다. 뉴스와 숫자를 짧게 읽고, 바로 원문을 확인할 수 있습니다."
+    content = ('<header class="discovery-head about-head"><p class="discovery-kicker">서비스 소개</p>'
+               '<h1>아침에 한 번,<br>출처와 함께 읽는 조간</h1>'
+               f'<p class="discovery-lead">{lead}</p>'
+               + actions(button("/", "오늘 신문 보기"), button("/about/how/", "작동 원리", line=True)) + '</header>')
+    facts = (("발행", "06:00", "매일 아침 새 호"), ("수집 매체", f"{outlet_count()}곳", "방송·신문·통신·IT 전문지"),
+             ("지난 호", f"{len(issues)}개", "날짜별로 다시 읽기"), ("광고", "없음", "가입 없이 무료"))
+    content += '<dl class="about-facts">' + "".join(
+        f'<div><dt>{name}</dt><dd><strong>{value}</strong><span>{note}</span></dd></div>' for name, value, note in facts) + '</dl>'
+    content += ('<section aria-labelledby="pages"><h2 id="pages">무엇을 읽을 수 있나요</h2><ul class="about-grid">'
+                + "".join(f'<li><a href="{href}"><h3>{name} <span aria-hidden="true">→</span></h3><p>{text}</p></a></li>' for name, href, text in ABOUT_PAGES)
+                + '</ul></section>')
+    content += ('<section aria-labelledby="read"><h2 id="read">이렇게 읽습니다</h2><ol class="about-steps">'
+                '<li><h3>짧게 훑기</h3><p>제목과 요약으로 오늘의 흐름을 먼저 봅니다.</p></li>'
+                '<li><h3>출처 보기</h3><p>어느 매체가 언제 보도했는지, 숫자의 기준일이 언제인지 확인합니다.</p></li>'
+                '<li><h3>원문으로 가기</h3><p>기사·통계·판결문 원문을 열어 직접 판단합니다.</p></li></ol></section>')
+    content += ('<section aria-labelledby="trust"><h2 id="trust">알고 읽어 주세요</h2><dl class="discovery-facts">'
+                '<div><dt>자동 발행</dt><dd>사람이 원문을 대조하기 전의 호는 ‘자동 발행’으로 표시합니다.</dd></div>'
+                '<div><dt>정정</dt><dd>공개 뒤 찾은 오류는 고치기 전후의 값과 이유를 남깁니다.</dd></div>'
+                '<div><dt>언론사와의 관계</dt><dd>제휴한 서비스가 아닙니다. 기사의 저작권은 각 언론사에 있고, 요약과 원문 링크를 제공합니다.</dd></div>'
+                '<div><dt>내 기록</dt><dd>읽음 표시와 화면 설정은 이 브라우저에만 남습니다. 자세한 내용은 <a href="/about/privacy/">개인정보 처리방침</a>에 있습니다.</dd></div>'
+                '</dl></section>')
+    # 구독 폼은 배포 환경에 따라 없을 수 있다. 없으면 RSS 단추만 둔다
+    mail = reader_panel.newsletter_name() and not reader_panel.newsletter_full()
+    intro = "메일이나 RSS로 새 호를 받습니다." if mail else "RSS로 새 호를 받습니다."
+    content += (f'<section aria-labelledby="follow"><h2 id="follow">받아보기</h2><p>{intro}</p>'
+                + actions(button("#readerEmail", '메일 구독 <span aria-hidden="true">↓</span>') if mail else "",
+                          button("/feed.xml", "호별 RSS", line=True), button("/it/feed.xml", "IT RSS", line=True)) + '</section>')
+    content += ('<section aria-labelledby="maker"><h2 id="maker">만드는 사람</h2>'
+                '<p>기획부터 화면, 발행 자동화까지 한 사람이 만들고 운영합니다. 코드는 공개돼 있습니다.</p>'
+                + actions(button("https://minsangkwak.com/projects/korea-jogan.html", "프로젝트 소개", line=True),
+                          button(REPO, "GitHub 저장소", line=True)) + '</section>')
+    return page("about/index.html", "서비스 소개", lead, content, latest, "about")
 
 
 def how(issues: list[dict]) -> dict:
@@ -849,6 +913,61 @@ def how(issues: list[dict]) -> dict:
         '<li><a href="/api/v1/index.json">공개 읽기 API</a> · <a href="/api/openapi.json">OpenAPI 명세</a></li>'
         f'<li><a href="{REPO}">저장소</a> · 코드 MIT, 글 CC BY 4.0</li></ul></section>')
     return page("about/how/index.html", "작동 원리 · 수집부터 공개까지", lead, with_toc(content), latest, "about")
+
+
+UPDATES_FILE = Path(__file__).resolve().parents[3] / "project/docs/dev/updates.md"
+
+
+def table_rows(lines: list[str]) -> list[list[str]]:
+    """마크다운 표에서 제목 줄과 구분 줄을 뺀 칸들을 꺼낸다."""
+    rows = [[cell.strip() for cell in line.strip().strip("|").split("|")] for line in lines if line.startswith("|")]
+    return rows[2:]
+
+
+def update_notes(text: str) -> list[tuple[str, str, list[list[str]]]]:
+    """업데이트 노트의 요약 표를 (기간, 한 줄 요약, 그날의 비교표)로 읽는다. 개발용 상세 설명은 저장소에만 둔다."""
+    head, *sections = re.split(r"^## ", text, flags=re.M)
+    compare = {}
+    for section in sections:
+        found = re.match(r"\d{4}\.(\d{2})\.(\d{2})", section)
+        if found:
+            compare[f"{int(found[1])}월 {int(found[2])}일"] = table_rows(section.splitlines())
+    return [(period.replace("\\~", "~"), summary, compare.get(period, [])) for period, summary in table_rows(head.splitlines())]
+
+
+def update_fields(text: str) -> list[tuple[str, list[tuple[str, str]]]]:
+    """"## 분야별 업데이트" 절을 (분야, [(날짜, 한 줄)])로 읽는다."""
+    block = re.search(r"^## 분야별 업데이트\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    if not block:
+        return []
+    return [(part.split("\n", 1)[0].strip(), re.findall(r"^- ([^:\n]+): (.+)$", part, re.M))
+            for part in re.split(r"^### ", block[1], flags=re.M)[1:]]
+
+
+def updates(issues: list[dict]) -> dict:
+    """방문자가 날짜별로 무엇이 바뀌었는지 보는 지면. 원본은 project/docs/dev/updates.md 하나다."""
+    latest = issues[0]["date"] if issues else ""
+    lead = "바뀐 것을 날짜별로 한 줄씩 적고, 분야별로도 모아 봅니다."
+    content = heading("안내", "업데이트 노트", lead, "2026년 10월 19일 첫 공개부터")
+    items = ""
+    text = UPDATES_FILE.read_text(encoding="utf-8")
+    for period, summary, rows in update_notes(text):
+        items += f'<li><h2>{esc(period)}</h2><p>{esc(summary)}</p>'
+        if rows:
+            items += '<dl class="discovery-facts">' + "".join(
+                f'<div><dt>{esc(group)}</dt><dd>기존: {esc(before)}<br>추가: {esc(added)}</dd></div>' for group, before, added in rows) + '</dl>'
+        items += '</li>'
+    fields = "".join(
+        f'<section aria-labelledby="field{number}"><h2 id="field{number}">{esc(name)}</h2><ul class="rows">'
+        + "".join(row(esc(date), f"<p>{esc(line)}</p>") for date, line in lines) + "</ul></section>"
+        for number, (name, lines) in enumerate(update_fields(text), 1))
+    # 탭은 스크립트 없이 라디오 단추와 CSS로 바꾼다
+    content += ('<div class="up-tabs"><input type="radio" name="up" id="upDate" checked><label for="upDate">날짜별</label>'
+                '<input type="radio" name="up" id="upField"><label for="upField">분야별</label>'
+                f'<div class="up-panel up-panel--date"><ol class="how-steps">{items}</ol></div>'
+                f'<div class="up-panel up-panel--field">{fields}</div></div>')
+    content += '<p class="row__meta">뉴스를 모아 발행하는 과정은 <a href="/about/how/">작동 원리</a>에 있습니다.</p>'
+    return page("about/updates/index.html", "업데이트 노트 · 날짜별 바뀐 점", lead, content, latest, "about")
 
 
 def privacy(issues: list[dict]) -> dict:

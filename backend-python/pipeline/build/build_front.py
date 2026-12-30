@@ -338,7 +338,7 @@ class Front:
                 + self.archive() + "\n<!-- /kj:front -->")
 
 
-SERIF_TEXT = re.compile(r'<(h1|h2)\b[^>]*>(.*?)</\1>|<h3 class="serif">(.*?)</h3>', re.S)
+SERIF_TEXT = re.compile(r'<(h1|h2)\b[^>]*>(.*?)</\1>|<h3 class="serif">(.*?)</h3>|<p class="ft-slogan">(.*?)</p>', re.S)
 SERIF_SOURCE = "serif-ko-700.*.woff2"
 # 앞선 빌드가 첫 화면에 붙인 글꼴 선언. 다시 만들 때 틀에서 걷어 낸다
 FONT_RULE = re.compile(r'<link rel="preload" href="/assets/fonts/serif-page-[^"]+" as="font" type="font/woff2" crossorigin>\n<style>@font-face\{font-family:"Jogan Serif Page"[^\n]*</style>\n')

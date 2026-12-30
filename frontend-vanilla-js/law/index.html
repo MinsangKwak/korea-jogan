@@ -32,6 +32,7 @@
   <script src="/src/core/metrics.js" data-law-pageview defer></script>
   <script type="module" src="/law/desk.js"></script>
   <script src="/src/core/site.js" defer></script>
+<link rel="stylesheet" href="/src/styles/footer.css">
 </head>
 <body class="law-paper">
   <a class="press-skip" href="#lawMain">본문으로 건너뛰기</a>
@@ -92,11 +93,8 @@
     <div id="lawSupplement" hidden></div>
     <noscript><p>판례 검색과 보관함을 사용하려면 자바스크립트를 켜 주세요. <a href="https://www.law.go.kr/precSc.do">국가법령정보센터 판례 검색</a></p></noscript>
   </main>
-  <footer class="press-inner desk-footer">
-    <strong>대한민국 조간</strong>
-    <p>판시사항은 공개 판례의 발췌문입니다. 판결의 전체 내용은 각 사건의 국가법령정보센터 원문에서 확인하세요. <a href="https://huggingface.co/datasets/joonhok-exo-ai/korean_law_open_data_precedents" rel="noreferrer">원자료 정리 · 김준호</a></p>
-    <a href="/">조간 첫면으로</a>
-    <a href="https://github.com/MinsangKwak/korea-jogan">GitHub 저장소</a>
-  </footer>
+  <!-- site-footer -->
+<footer class="ft ft--law press-inner"><div class="ft-top"><div class="ft-about"><a class="ft-brand" href="/"><img class="logo logo--light" src="/assets/images/logo-ko-light.svg" alt="대한민국 조간" width="284" height="44"><img class="logo logo--dark" src="/assets/images/logo-ko-dark.svg" alt="대한민국 조간" width="284" height="44" loading="lazy"></a><p class="ft-slogan">이슈의 흐름과 숫자의 기준을 함께.</p><p class="ft-meta"><span>매일 아침 6시 자동 발행</span></p></div><nav class="ft-cols" aria-label="바닥글"><div class="ft-col"><h2>지면</h2><ul><li><a href="/">오늘</a></li><li><a href="/it/">IT 모아보기</a></li><li><a href="/topics/">이슈 추적</a></li><li><a href="/compare/">보도 비교</a></li><li><a href="/archive/">지난 호</a></li></ul></div><div class="ft-col"><h2>자료실</h2><ul><li><a href="/law/">판례 검색</a></li><li><a href="/law/calendar/">입법 캘린더</a></li><li><a href="/indicators/">경제 지표</a></li><li><a href="/regions/">시도별 뉴스</a></li></ul></div><div class="ft-col"><h2>안내</h2><ul><li><a href="/about/">서비스 소개</a></li><li><a href="/about/how/">작동 원리</a></li><li><a href="/about/updates/">업데이트 노트</a></li><li><a href="https://github.com/MinsangKwak/korea-jogan/issues/new?template=correction.yml" rel="noopener">오류 신고</a></li><li><a href="/about/privacy/">개인정보 처리방침</a></li></ul></div><div class="ft-col"><h2>받아보기</h2><a class="ft-btn" href="/feed.xml">RSS로 받아보기</a><ul><li><a href="https://github.com/MinsangKwak/korea-jogan" rel="noopener">GitHub 저장소</a></li></ul></div></nav></div><div class="ft-fine"><p class="ft-law">판시사항은 공개 판례의 발췌문입니다. 판결의 전체 내용은 각 사건의 국가법령정보센터 원문에서 확인하세요. <a href="https://huggingface.co/datasets/joonhok-exo-ai/korean_law_open_data_precedents" rel="noreferrer">원자료 정리 · 김준호</a></p><p class="ft-meta">코드 MIT · 글 CC BY 4.0</p></div></footer>
+<!-- /site-footer -->
 </body>
 </html>
