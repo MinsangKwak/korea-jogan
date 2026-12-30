@@ -16,10 +16,16 @@ from build_security import safe_url
 INDICATORS = (
     ("kospi", "코스피 종가", "코스피 종가"),
     ("kosdaq", "코스닥 종가", "코스닥 종가"),
+    ("sp500", "S&P 500", "S&P 500 지수"),
+    ("nasdaq", "나스닥 종합", "나스닥 종합지수"),
+    ("dow", "다우 지수", "다우 지수"),
     ("usd-krw", "원·달러 환율", "원·달러 환율"),
     ("dubai-oil", "두바이유", "두바이유 가격"),
     ("gasoline", "휘발유 전국 평균", "전국 평균 휘발유 가격"),
     ("base-rate", "한국은행 기준금리", "한국은행 기준금리"),
+    ("cofix", "코픽스(신규취급액)", "코픽스 신규취급액"),
+    ("seoul-apt-price", "서울 아파트 매매가(주간)", "서울 아파트 주간 매매가"),
+    ("seoul-apt-jeonse", "서울 아파트 전세가(주간)", "서울 아파트 주간 전세가"),
 )
 FEEDS = pathlib.Path(__file__).resolve().parent.parent / "collect" / "feeds.json"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
@@ -408,7 +414,7 @@ def indicator_rows(issues: list[dict], key: str) -> list[tuple[dict, dict]]:
 
 
 # 값에 단위가 없는 지수만 pt를 붙인다. 다른 지표의 값은 단위를 이미 담고 있다
-UNITS = {"kospi": "pt", "kosdaq": "pt"}
+UNITS = {"kospi": "pt", "kosdaq": "pt", "sp500": "pt", "nasdaq": "pt", "dow": "pt"}
 
 
 def value_html(slug: str, value) -> str:
@@ -427,7 +433,10 @@ def indicator_cards(series: list[tuple[str, str, list]], modified: str) -> dict:
                          f'<p class="discovery-value">{value_html(slug, number["v"])}</p><p>{esc(number.get("d") or "변동 미수집")}</p>'
                          f'<p class="row__meta">자료 기준 {esc(source.get("base") or "미기록")} · {date_html(issue["date"])}호 수록 · {len(rows)}개 호 기록</p>'))
     content += '<ul class="rows">' + "".join(lines) + '</ul>'
-    return page("indicators/index.html", "경제 지표 기록 · 코스피·환율·유가·기준금리", lead, content, modified, "indicators")
+    return page("indicators/index.html", "경제 지표 기록 · 증시·환율·유가·금리·아파트값", lead, content, modified, "indicators")
+
+
+CLOSING = ("kospi", "kosdaq", "usd-krw", "sp500", "nasdaq", "dow")
 
 
 def indicator(slug: str, title: str, rows: list[tuple[dict, dict]]) -> dict:
@@ -473,7 +482,10 @@ def indicator(slug: str, title: str, rows: list[tuple[dict, dict]]) -> dict:
         )
     content += '<section aria-labelledby="history"><h2 id="history">호별 값과 자료 기준</h2><div class="discovery-table-wrap"><table class="discovery-table discovery-table--history"><caption>최신 호부터 정리한 ' + esc(title) + ' 기록</caption><thead><tr><th scope="col">발행 호</th><th scope="col">수록 값·변동</th><th scope="col">자료 기준·발표</th><th scope="col">근거·확인 상태</th></tr></thead><tbody data-paged="20">' + "".join(table_rows) + "</tbody></table></div></section>"
     content += '<p class="discovery-links"><a href="/indicators/">다른 경제 지표 읽기</a> · <a href="/archive/">지난 호 모아보기</a></p>'
-    return page(f"indicators/{slug}/index.html", f"{title} 기록 · 기준일·변동·출처", lead, content, latest["date"], "indicator")
+    # 검색하는 말에 맞춰 시장 값은 '최근 종가', 나머지는 '최근 값'으로 적는다
+    latest_word = "종가" if slug in CLOSING else "값"
+    name = title.removesuffix(" 종가")
+    return page(f"indicators/{slug}/index.html", f"{name} 최근 {latest_word}·날짜별 기록", lead, content, latest["date"], "indicator")
 
 
 def read_text(flag) -> str:

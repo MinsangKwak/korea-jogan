@@ -32,6 +32,8 @@ ART = (
 MAIN_REGIONS = ("서울", "경기", "인천")
 ALL_REGIONS = ("서울", "부산", "대구", "인천", "광주", "대전", "울산", "세종", "경기", "강원", "충북", "충남", "전북", "전남", "경북", "경남", "제주")
 NUM_KEYS = (("코스피",), ("코스닥",), ("원·달러", "환율"), ("기준금리",))
+# 둘째 줄은 해외 증시·부동산·대출금리. 호에 없으면 줄을 만들지 않는다
+WORLD_KEYS = (("S&P",), ("나스닥",), ("아파트 매매",), ("코픽스",))
 
 
 def art_of(cat: str) -> str:
@@ -195,24 +197,34 @@ class Front:
     def numbers(self) -> str:
         nums = self.d.get("nums") or []
         ko_names = [str(n.get("k")) for n in self.original.get("nums") or []]
-        chosen = []
-        for keys in NUM_KEYS:
-            hit = next((n for n, name in zip(nums, ko_names) if n not in chosen and any(k in name for k in keys)), None)
-            if hit:
-                chosen.append(hit)
-        chosen = chosen or nums[:4]
+
+        def pick(groups) -> list:
+            found = []
+            for keys in groups:
+                hit = next((n for n, name in zip(nums, ko_names) if n not in found and any(k in name for k in keys)), None)
+                if hit:
+                    found.append(hit)
+            return found
+
+        chosen = pick(NUM_KEYS) or nums[:4]
         if not chosen:
             return ""
+        world = pick(WORLD_KEYS)
+        second = f'<dl class="ticket-world">{self.cells(world)}</dl>' if world else ""
+        return (f'<section class="ticket" id="numbers" aria-labelledby="numTitle"><div class="ticket-head"><h2 id="numTitle">{self.L("경제 지표", "Markets")}</h2>'
+                f'<a href="/indicators/">{self.L("기록 보기", "History")} <span aria-hidden="true">→</span></a></div>'
+                f'<div class="ticket-rows"><dl id="nums">{self.cells(chosen)}</dl>{second}</div></section>')
+
+    def cells(self, nums: list) -> str:
         cells = []
-        for n in chosen:
+        for n in nums:
             move = re.search(r"\(([+−-][\d.]+%p?)\)", str(n.get("d") or ""))
             arrow = {"up": "▲", "down": "▼"}.get(n.get("dir"), "") if move else ""
             base = self.short(((n.get("src") or {}).get("base")) or "")
             note = f'<small>{self.L(f"{base} 기준", f"as of {base}")}</small>' if base else ""
             mark = f' <em><span aria-hidden="true">{arrow}</span> {esc(move[1])}</em>' if move else ""
             cells.append(f'<div><dt>{esc(n["k"])}</dt><dd>{esc(n["v"])}{mark}{note}</dd></div>')
-        return (f'<section class="ticket" id="numbers" aria-labelledby="numTitle"><div class="ticket-head"><h2 id="numTitle">{self.L("경제 지표", "Markets")}</h2>'
-                f'<a href="/indicators/">{self.L("기록 보기", "History")} <span aria-hidden="true">→</span></a></div><dl id="nums">{"".join(cells)}</dl></section>')
+        return "".join(cells)
 
     def briefing(self) -> str:
         if not self.it:
