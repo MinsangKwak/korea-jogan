@@ -31,6 +31,25 @@
 
 IT 기사 페이지는 짧은 자동 요약이라 구글이 가치를 낮게 볼 수 있습니다. 구글은 다른 글을 요약만 하고 더하는 것이 적은 지면을 낮게 평가한다고 안내합니다. 요약에 고유한 정리(흐름·숫자 비교)를 더하거나 오래된 기사 페이지를 사이트맵에서 빼는 방법이 있고, 2027년 1월 11일 재확인 때 수치를 보고 정합니다.
 
+## 구글 공식 문서 대조
+
+검색 작동 방식, 유용한 콘텐츠, 시작하기(일반·개발자), SEO 필요 여부, 크롤링·색인, SEO 기본 가이드 7개 문서를 사이트맵 전체 주소와 대조했습니다.
+
+이미 맞던 항목: HTTPS, 정적 본문, 크롤링 가능한 링크, canonical, hreflang, 사이트맵, 지면마다 다른 제목·설명, h1, 이미지 alt 속성, 파비콘, 404 응답.
+
+고친 항목:
+
+- 호 지면의 검색 제목과 설명을 화면 h1과 같은 머리기사로 맞춤(종전에는 IT 첫 기사)
+- 첫 화면 제목의 사이트 이름을 구조화 데이터와 같은 ‘대한민국 조간’으로 통일
+- 검색어를 늘어놓은 `alternateName`·NewsArticle `keywords`·보도 비교의 ‘관련 검색어’ 줄 제거
+- 호 지면과 판례·입법 지면에 BreadcrumbList 추가
+
+그대로 둔 항목:
+
+- meta keywords: 구글이 쓰지 않아 효과가 없습니다.
+- 기사 카드 사진의 빈 alt: 옆 제목과 겹치는 장식이고 사진은 언론사 소유입니다.
+- 작성 방식 안내: AI 요약임을 지면에 더 밝힐지는 운영 방침으로 정합니다.
+
 ## 참고 자료
 
 1. [Google · Crawl budget management](https://developers.google.com/crawling/docs/crawl-budget)
@@ -46,4 +65,7 @@ IT 기사 페이지는 짧은 자동 요약이라 구글이 가치를 낮게 볼
 11. [Google · Article structured data](https://developers.google.com/search/docs/appearance/structured-data/article)
 12. [Google · Discover](https://developers.google.com/search/docs/appearance/google-discover)
 13. [Onely · Discovered – currently not indexed](https://www.onely.com/blog/how-to-fix-discovered-currently-not-indexed-in-google-search-console/)
-14. [Search Engine Journal · Mueller의 페이지 가치 언급](https://www.searchenginejournal.com/asked-about-backlinks-googles-mueller-points-to-page-value-tools/603001/)
+14. [Google · 검색 작동 방식](https://developers.google.com/search/docs/fundamentals/how-search-works?hl=ko)
+15. [Google · 시작하기](https://developers.google.com/search/docs/fundamentals/get-started?hl=ko) · [개발자용](https://developers.google.com/search/docs/fundamentals/get-started-developers?hl=ko)
+16. [Google · SEO가 필요한가](https://developers.google.com/search/docs/fundamentals/do-i-need-seo?hl=ko) · [크롤링 및 색인](https://developers.google.com/search/docs/crawling-indexing?hl=ko)
+17. [Search Engine Journal · Mueller의 페이지 가치 언급](https://www.searchenginejournal.com/asked-about-backlinks-googles-mueller-points-to-page-value-tools/603001/)

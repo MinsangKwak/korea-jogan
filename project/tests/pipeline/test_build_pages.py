@@ -109,15 +109,13 @@ class PagesTest(unittest.TestCase):
         build_pages.build()
         self.assertIn('<h1 id="leadH"></h1>', (build_pages.PUBLIC / "index.html").read_text(encoding="utf-8"))
 
-    def test_edition_heading_prefers_it_and_falls_back_to_lead(self):
+    def test_edition_heading_uses_lead_and_falls_back_to_it(self):
         issue = {"date": DATE, "lead": {"headline": "종합 머리기사", "standfirst": "종합 요약"},
-                 "it": {"flow": ["IT 흐름 첫 문단"], "items": [{"title": "반도체 수출 늘어", "summary": "요약", "url": "https://example.com/a"}]}}
-        title, desc = build_pages.edition_heading(issue)
-        self.assertEqual(title, "반도체 수출 늘어 외 IT 뉴스 | 2026년 10월 19일 대한민국 조간")
-        self.assertTrue(desc.startswith("2026년 10월 19일 IT 뉴스 요약 1건. IT 흐름 첫 문단"))
-        issue["it"] = {}
-        issue["national"] = {"items": []}
-        self.assertEqual(build_pages.edition_heading(issue)[0], "종합 머리기사 | 2026년 10월 19일 대한민국 조간")
+                 "it": {"items": [{"title": "반도체 수출 늘어", "summary": "IT 요약", "url": "https://example.com/a"}]}}
+        self.assertEqual(build_pages.edition_heading(issue),
+                         ("종합 머리기사 | 2026년 10월 19일 대한민국 조간", "2026년 10월 19일 대한민국 조간. 종합 요약"))
+        issue["lead"] = {}
+        self.assertEqual(build_pages.edition_heading(issue)[0], "반도체 수출 늘어 | 2026년 10월 19일 대한민국 조간")
 
     def test_issue_page_has_own_head_and_front(self):
         build_pages.build()
@@ -127,10 +125,8 @@ class PagesTest(unittest.TestCase):
         self.assertIn(f'<link rel="canonical" href="{url}">', page)
         self.assertIn(f'<meta name="kj-date" content="{DATE}">', page)
         self.assertIn(f'<link rel="alternate" type="text/markdown" href="https://korea-jogan.com/{DATE}.md">', page)
-        items = build_pages.it_items(self.issue)
-        # 첫 화면이 IT 브리핑이라 IT 기사가 있으면 그 머리기사가 호의 제목이 된다
-        expected = (build_pages.build_discovery.short_title(items[0]["title"]) + " 외 IT 뉴스") if items else headline
-        title = build_pages.esc(expected + " | 2026년 10월 19일 대한민국 조간")
+        # 검색 결과 제목은 지면 h1의 머리기사와 같다
+        title = build_pages.esc(headline + " | 2026년 10월 19일 대한민국 조간")
         self.assertIn(f"<title>{title}</title>", page)
         self.assertIn(f'<meta property="og:title" content="{title}">', page)
         self.assertIn(f'<meta name="twitter:title" content="{title}">', page)
@@ -141,6 +137,9 @@ class PagesTest(unittest.TestCase):
         article = [g for g in self.ld(page)["@graph"] if g["@type"] == "NewsArticle"]
         self.assertEqual(len(article), 1)
         self.assertEqual(article[0]["url"], url)
+        self.assertNotIn("keywords", article[0])
+        crumbs = next(g for g in self.ld(page)["@graph"] if g["@type"] == "BreadcrumbList")
+        self.assertEqual([c["item"] for c in crumbs["itemListElement"]], [build_pages.SITE, build_pages.SITE + "archive/", url])
         description = build_pages.edition_heading(self.issue)[1]
         self.assertEqual(article[0]["description"], description)
         for key in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
@@ -162,7 +161,7 @@ class PagesTest(unittest.TestCase):
         self.assertEqual(json.loads(body)["lead"]["headline"], self.issue["lead"]["headline"])
 
     def test_home_metadata_stays_stable_when_latest_issue_changes(self):
-        title = "언론 중립, 데이터 기반 뉴스정보 | korea-jogan"
+        title = "언론 중립, 데이터 기반 뉴스정보 | 대한민국 조간"
         description = "AI·반도체·보안 소식을 IT 브리핑으로 읽고, 종합 뉴스와 이슈 추적, 경제 지표, 판례·입법 자료에서 원문을 확인하세요."
         share_description = "오늘의 IT 뉴스를 짧게 읽고, 전국 뉴스와 관련 판례까지 원문과 함께 확인해 보세요."
         home_path = build_pages.PUBLIC / "index.html"
@@ -183,7 +182,7 @@ class PagesTest(unittest.TestCase):
                 graph = self.ld(home)["@graph"]
                 website = next(node for node in graph if node["@type"] == "WebSite")
                 self.assertEqual(website["description"], description)
-                self.assertIn("오늘 뉴스 요약", website["alternateName"])
+                self.assertEqual(website["alternateName"], ["Korea Jogan", "korea-jogan"])
                 articles = [node for node in graph if node["@type"] == "NewsArticle"]
                 self.assertEqual(len(articles), 1)
                 issue = json.loads((self.issues / f"{day}.json").read_text(encoding="utf-8"))

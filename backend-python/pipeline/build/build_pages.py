@@ -142,12 +142,19 @@ def article_ld(issue: dict, url: str, desc: str) -> dict:
         "dateModified": published_at(issue),
         "inLanguage": "ko-KR",
         "image": [SITE + OG_IMAGE],
-        "keywords": keywords(issue),
         "articleSection": sections(issue),
         "isAccessibleForFree": True,
         "author": {"@id": SITE + "#org"},
         "publisher": {"@id": SITE + "#org"},
     }
+
+
+def issue_crumbs(date: str, url: str) -> dict:
+    """호별 페이지의 위치(첫 화면 › 지난 호 › 날짜)."""
+    trail = [("대한민국 조간", SITE), ("지난 호", SITE + "archive/"), (long_date(date) + "호", url)]
+    return {"@type": "BreadcrumbList", "@id": url + "#breadcrumb",
+            "itemListElement": [{"@type": "ListItem", "position": n, "name": name, "item": item}
+                                for n, (name, item) in enumerate(trail, 1)]}
 
 
 def set_attr(page: str, pattern: str, value: str) -> str:
@@ -163,7 +170,9 @@ def with_article(page: str, issue: dict, url: str, desc: str) -> str:
     if not m:
         raise ValueError("index.html에서 구조화 데이터(ld+json)를 찾지 못함")
     data = json.loads(m.group(1))
-    data["@graph"] = [g for g in data["@graph"] if g.get("@type") != "NewsArticle"] + [article_ld(issue, url, desc)]
+    data["@graph"] = [g for g in data["@graph"] if g.get("@type") not in ("NewsArticle", "BreadcrumbList")] + [article_ld(issue, url, desc)]
+    if url != SITE:
+        data["@graph"].append(issue_crumbs(issue["date"], url))
     # 데이터 안의 '</script>'가 태그를 닫지 못하게 '<'를 유니코드 이스케이프로 바꾼다
     body = json.dumps(data, ensure_ascii=False, indent=2).replace("<", "\\u003c")
     block = '<script type="application/ld+json">\n' + body + "\n</script>"
@@ -209,15 +218,13 @@ def home_page(template: str, issue: dict, index: dict, options: dict | None = No
 
 
 def edition_heading(issue: dict) -> tuple[str, str]:
-    """호별 페이지의 제목과 설명. 첫 화면이 IT 브리핑이므로 IT 기사가 있으면 그 머리기사와 흐름을 쓴다."""
+    """호별 페이지의 제목과 설명. 지면의 h1과 같은 머리기사를 쓴다. 머리기사가 없으면 IT 첫 기사를 쓴다."""
     date = issue["date"]
+    lead = issue.get("lead") or {}
     items = it_items(issue)
-    if items:
-        flow = (issue.get("it") or {}).get("flow") or []
-        title = f"{build_discovery.short_title(items[0]['title'])} 외 IT 뉴스 | {long_date(date)} 대한민국 조간"
-        return title, clip(f"{long_date(date)} IT 뉴스 요약 {len(items)}건. " + (flow[0] if flow else items[0].get("summary", "")))
-    headline = (issue.get("lead") or {}).get("headline") or issue.get("headline", "")
-    return f"{headline} | {long_date(date)} 대한민국 조간", clip(f"{long_date(date)} 대한민국 조간. " + (issue.get("lead") or {}).get("standfirst", ""))
+    headline = lead.get("headline") or issue.get("headline") or (build_discovery.short_title(items[0]["title"]) if items else "")
+    summary = lead.get("standfirst") or (items[0].get("summary", "") if items else "")
+    return f"{headline} | {long_date(date)} 대한민국 조간", clip(f"{long_date(date)} 대한민국 조간. " + summary)
 
 
 def issue_page(template: str, issue: dict, index: dict, options: dict | None = None) -> str:
