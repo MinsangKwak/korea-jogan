@@ -25,8 +25,8 @@ STATUSES = ("prototype", "draft", "published")
 # 00시 발행 호는 이 시각(발행일 한국 시간) 뒤에 모은 자료를 담지 않는다
 COLLECT_DEADLINE = dt.time(6, 0)
 CORRECTION_KEYS = ("date", "issue", "section", "before", "after", "reason")
-# 본문을 읽지 않고 제목·링크만 싣는 매체(feeds.json의 titleOnly). 이 날짜 호부터 검사한다
-TITLE_ONLY_FROM = "2026-12-31"
+# 본문을 읽지 않고 제목·링크만 싣는 매체(feeds.json의 titleOnly). 첫 호부터 모든 호를 검사한다
+TITLE_ONLY_FROM = "2026-10-19"
 
 
 def title_only_outlets() -> set[str]:
