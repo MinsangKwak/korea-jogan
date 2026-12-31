@@ -416,7 +416,7 @@ class DiscoveryTest(unittest.TestCase):
         self.assertNotIn(self.issues[-1]["lead"]["headline"], home.visible)
         for date in DATES:
             self.assertNotIn("/" + date, home.links)
-        embedded = re.search(r'<script type="application/json" id="issue-data">(.*?)</script>', home_source, re.S)
+        embedded = re.search(r'<script type="application/json" id="issue-index">(.*?)</script>', home_source, re.S)
         self.assertIsNotNone(embedded)
         self.assertIsNone(json.loads(embedded.group(1)))
 

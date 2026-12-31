@@ -303,9 +303,6 @@ def page(ko_page: str, issue: dict, en: dict | None, *, home: bool, dates: list[
     p = lang_switch(p, ko_href, "/en/" if home else f"/en/{date}")
     # 하위 폴더(/en/)에서도 자원을 찾게 상대 주소를 사이트 기준 주소로 바꾼다
     p = RELATIVE.sub(lambda m: f'{m[1]}="/{m[2]}"', p)
-    if en is not None:
-        body = json.dumps(en, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-        p = p.replace('<script type="application/json" id="issue-data">', f'<script type="application/json" id="issue-en">{body}</script>\n<script type="application/json" id="issue-data">', 1)
     p = translate_markup(p, words, patterns)
     return secure_page(p)
 
@@ -326,13 +323,14 @@ def write(public: Path, issues: list[dict], index: dict, built: dict[str, str], 
     written = []
     latest = issues[0]
     out = folder / "index.html"
-    out.write_text(page(built["home"], latest, english[latest["date"]], home=True, dates=dates, available=available, words=words, patterns=patterns, options=options(latest)), encoding="utf-8")
+    out.write_text(build_front.page_font(page(built["home"], latest, english[latest["date"]], home=True, dates=dates, available=available, words=words, patterns=patterns, options=options(latest)), public), encoding="utf-8")
     written.append(out)
     for issue in issues:
         if issue["date"] not in available:
             continue
         out = folder / f"{issue['date']}.html"
-        out.write_text(page(built[issue["date"]], issue, english[issue["date"]], home=False, dates=dates, available=available, words=words, patterns=patterns, options=options(issue)), encoding="utf-8")
+        text = page(built[issue["date"]], issue, english[issue["date"]], home=False, dates=dates, available=available, words=words, patterns=patterns, options=options(issue))
+        out.write_text(build_front.page_font(text, public) if issue is latest else text, encoding="utf-8")
         written.append(out)
     return written
 

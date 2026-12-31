@@ -78,7 +78,7 @@ class FeedTest(unittest.TestCase):
 
 
 class IssueDataParserTest(unittest.TestCase):
-    """첫 화면 HTML에 실은 호 JSON은 어떤 문자열이 와도 스크립트를 닫지 않고 그대로 되읽혀야 한다."""
+    """첫 화면 HTML에 남긴 발행 목록과 호 지문은 어떤 문자열이 와도 그대로 되읽혀야 한다."""
 
     @given(payload=st.dictionaries(st.text(max_size=8), TEXT, max_size=5), headline=TEXT)
     @example(payload={"x": "</script><script>alert(1)</script>"}, headline="<!--")
@@ -87,14 +87,14 @@ class IssueDataParserTest(unittest.TestCase):
         index = {"latest": "2026-11-30", "issues": ["2026-11-30"]}
         page = ('<span id="paperSection"></span><ul id="limits"></ul><span id="footLimitCount"></span>'
                 '<p class="kj-foot__edition" id="footEdition"></p>'
-                '<script type="application/json" id="issue-data">null</script>'
+                '<meta name="kj-edition" content="">'
                 '<script type="application/json" id="issue-index">null</script>')
         built = build_pages.embed_data(page, issue, index)
         parser = build_info.IssueDataParser()
         parser.feed(built)
-        self.assertEqual(json.loads(parser.values["issue-data"]), issue)
+        self.assertEqual(parser.values["kj-edition"], build_info.edition_mark(issue))
         self.assertEqual(json.loads(parser.values["issue-index"]), index)
-        self.assertEqual(built.lower().count("</script>"), 2)
+        self.assertEqual(built.lower().count("</script>"), 1)
 
 
 class TextHelpersTest(unittest.TestCase):

@@ -16,6 +16,9 @@ let data;
 let failed = false;
 let matching = [];
 let counts = new Map();
+// 읽었거나 읽는 중인 법률안 제안 월. 찾기는 전 기간이 필요해 null(전부)로 읽는다
+let months = new Set();
+let reading = 0;
 
 function displayDate(value) {
   const [year, month, day] = value.split('-').map(Number);
@@ -39,6 +42,10 @@ function prepareMatches() {
   });
   counts = new Map();
   for (const event of matching) counts.set(event.date, (counts.get(event.date) || 0) + 1);
+}
+
+function covered() {
+  return !months || (scope !== 'search' && months.has(selected.slice(0, 7)));
 }
 
 function monthDate() {
@@ -166,6 +173,7 @@ function update(next, focus) {
   byId('query-status').hidden = !query;
   byId('query-status').querySelector('strong').textContent = query;
   for (const button of document.querySelectorAll('[data-kind]')) button.setAttribute('aria-pressed', String(button.dataset.kind === kind));
+  if (!covered()) readData();
   drawMonth();
   drawResults();
   if (focus === 'day') byId('days').querySelector('[tabindex="0"]')?.focus();
@@ -213,6 +221,9 @@ function drawCoverage() {
 
 async function readData() {
   const controller = new AbortController();
+  const turn = ++reading;
+  if (scope === 'search') months = null;
+  else months?.add(selected.slice(0, 7));
   data = undefined;
   failed = false;
   prepareMatches();
@@ -220,8 +231,12 @@ async function readData() {
   drawResults();
   drawCoverage();
   try {
-    data = await loadLegislation(controller.signal);
+    const loaded = await loadLegislation(controller.signal, months && [...months]);
+    // 그새 다른 달을 골랐으면 나중 요청이 그린다
+    if (turn !== reading) return;
+    data = loaded;
   } catch {
+    if (turn !== reading) return;
     failed = true;
   }
   prepareMatches();
@@ -286,5 +301,5 @@ byId('empty-range').addEventListener('click', () => {
   range.querySelector('summary').focus();
 });
 byId('retry').addEventListener('click', () => { byId('result-title').focus(); readData(); });
+// 첫 update가 자료를 읽기 시작한다
 update(scope);
-readData();

@@ -8,6 +8,7 @@ import unittest
 from unittest import mock
 
 import verify_publication
+from build_info import edition_mark
 
 SHA = "a" * 40
 DATE = "2026-11-05"
@@ -18,7 +19,7 @@ class PublicationVerificationTest(unittest.TestCase):
         self.index = {"latest": DATE, "issues": [DATE]}
         self.info = {"environment": "production", "sourceSha": SHA, "issueDate": DATE, "builtAt": "2026-11-05T00:00:00Z"}
         self.issue = {"date": DATE, "status": "published", "review": {"auto": True}}
-        self.html = '<script id="issue-index" type="application/json">' + json.dumps(self.index) + '</script><script id="issue-data" type="application/json">' + json.dumps(self.issue) + '</script>'
+        self.html = '<script id="issue-index" type="application/json">' + json.dumps(self.index) + '</script><meta name="kj-edition" content="' + edition_mark(self.issue) + '">'
 
     def matches(self, **changes):
         values = dict(index=self.index, info=self.info, issue=self.issue, html=self.html, sha=SHA, date=DATE, built_at=self.info["builtAt"])
@@ -34,7 +35,7 @@ class PublicationVerificationTest(unittest.TestCase):
     def test_wrong_date_draft_and_changed_home_body_are_rejected(self):
         self.assertFalse(self.matches(index={"latest": "2026-11-04", "issues": ["2026-11-04"]}))
         self.assertFalse(self.matches(issue={**self.issue, "status": "draft"}))
-        self.assertFalse(self.matches(html=self.html.replace('"auto": true', '"auto": false')))
+        self.assertFalse(self.matches(html=self.html.replace(edition_mark(self.issue), edition_mark({**self.issue, "review": {}}))))
         self.assertFalse(self.matches(html="<main>로딩 중</main>"))
         self.assertFalse(self.matches(html=self.html + self.html))
 

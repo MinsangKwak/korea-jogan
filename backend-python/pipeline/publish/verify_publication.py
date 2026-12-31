@@ -12,7 +12,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "backend-python/pipeline/build"))
-from build_info import IssueDataParser, valid_date
+from build_info import IssueDataParser, valid_date, edition_mark
 from check_release import SHA
 
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -35,7 +35,7 @@ def snapshot_matches(index, info, issue, html: str, sha: str, date: str, built_a
     try:
         parser = IssueDataParser()
         parser.feed(html)
-        return json.loads(parser.values["issue-index"]) == index and json.loads(parser.values["issue-data"]) == issue
+        return json.loads(parser.values["issue-index"]) == index and parser.values["kj-edition"] == edition_mark(issue)
     except (KeyError, TypeError, ValueError):
         return False
 

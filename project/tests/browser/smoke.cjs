@@ -36,13 +36,11 @@ async function pageFor(options = {}) {
     const file = siteFile(options.root || web, url.pathname);
     try {
       let body = fs.readFileSync(file);
-      if (options.transformIssue && path.extname(file) === '.html') {
-        // 본문은 발행 때 구워져 있어 실린 호 자료만 바꾼다(기사 창·찾기가 읽는 값)
-        body = body.toString().replace(/(<script type="application\/json" id="issue-data">)(.*?)(<\/script>)/s, (_all, open, json, close) => {
-          const data = JSON.parse(json);
-          options.transformIssue(data);
-          return open + JSON.stringify(data).replace(/</g, '\\u003c') + close;
-        });
+      if (options.transformIssue && /\/data\/issues\/[\d-]+\.json$/.test(url.pathname)) {
+        // 본문은 발행 때 구워져 있어 호 자료만 바꾼다(기사 창·찾기가 읽는 값)
+        const data = JSON.parse(body);
+        options.transformIssue(data);
+        body = JSON.stringify(data);
       }
       return await route.fulfill({ body, contentType: contentType(file) });
     }
