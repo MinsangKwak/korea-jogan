@@ -110,56 +110,33 @@
     },
     "https://www.kmib.co.kr/article/20261215501408": {
       "title": "[Exclusive] Personal data leaked by hacking nears 50 million records… fines this year jump fourfold to ‘548.9 billion won’",
-      "summary": "The number of companies and institutions sanctioned this year for leaking personal data through hacking nearly doubled from last year. According to Personal Information Protection Commission data obtained by Kukmin Ilbo through the National Assembly National Policy Committee, there were 89 sanction cases from January to November this year, already exceeding last year's total of 45, and fines imposed came to 548.94 billion won, 3.8 times last year's roughly 143.9 billion won. The number of leaked records was 48,952,594, and this year's sanctions included the Coupang leak that occurred at the end of last year (fine of about 423.5 billion won). With 1,019 leak reports filed through October this year (163 from mid-sized and large companies) and sanctions taking from several months to two years, the article projected that the scale of sanctions could grow further next year.",
-      "figures": [
-        "89 sanctions over hacking leaks in January–November (45 last year)",
-        "Fines of 548.94 billion won (3.8 times last year's roughly 143.9 billion won)",
-        "48,952,594 personal data records leaked",
-        "1,019 leak reports this year (through October)"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210265": {
       "title": "String of hacking incidents at Incheon Airport subsidiaries… Douzone Bizon cloud security under scrutiny",
-      "summary": "The ERP server of Incheon International Airport Security, a subsidiary of Incheon International Airport Corporation, was infected with ransomware, raising the possibility that personal data of current and former employees was leaked. The infection occurred at around 10 p.m. on the 10th on a server operated under contract at Douzone Bizon's cloud center, and the information that may have been leaked includes resident registration numbers, salaries, family relationships and health information, but whether data was actually leaked and on what scale have not been confirmed. The company isolated the server, reported to KISA and others, and notified employees on the 12th. Earlier, Incheon Airport Facilities Management (November 20) and KAC Airport Service (November 6) also announced possible leaks resulting from a breach of Douzone Bizon's backup service, but any link to this infection has not been confirmed.",
-      "figures": [
-        "Infection around 10 p.m. on December 10",
-        "Earlier notices: Incheon Airport Facilities Management November 20, KAC Airport Service November 6"
-      ]
+      "summary": "Article published by DailySecu on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210262": {
       "title": "Artbox online mall ‘POOM’ hacked… personal data of about 46,000 members leaked",
-      "summary": "The online shopping mall 'POOM,' operated by Artbox, was hacked, and the personal data of about 46,000 members was leaked. According to details disclosed on the 15th, at around 1 a.m. on the 9th an attacker bypassed the web firewall's security filter and accessed five items: names, user IDs, mobile phone numbers, email addresses and hashed passwords. The company reported the incident to the Personal Information Protection Commission and KISA and enabled members to check for themselves on the POOM website whether their data was leaked. The company urged members to change their passwords, also change them on other sites where they use the same password, and watch out for phishing and smishing impersonating Artbox.",
-      "figures": [
-        "About 46,000 members affected",
-        "Intrusion around 1 a.m. on December 9",
-        "5 items leaked (name, ID, phone number, email, hashed password)"
-      ]
+      "summary": "Article published by DailySecu on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218480": {
       "title": "Malicious worm targeting AI coding agents infiltrates some 400 GitHub repositories",
-      "summary": "Malicious code designed to execute when AI coding agents read repositories was planted in some 400 GitHub repositories. Security firm AIR Research Lab said on the 10th (local time) that it discovered the 'AI Hulud' campaign, a variant of the 'Shai-Hulud' worm, in which attackers used stolen GitHub credentials to plant configuration files processed by tools such as Claude Code, Gemini CLI, Cursor and VS Code. On the 7th, 345 repositories across 39 accounts were infected within 44 minutes, rising to more than 400 across about 50 accounts as of the 10th, and the targets of theft are cloud credentials, security keys, browser login information and cryptocurrency wallets. The researchers advised that anyone suspecting infection check in a safe environment, then rotate credentials, and include agent configuration files in security reviews.",
-      "figures": [
-        "More than 400 repositories infected, about 50 accounts (as of the 10th)",
-        "345 repositories across 39 accounts infected within 44 minutes on the 7th"
-      ]
+      "summary": "Article published by AI Times on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210260": {
       "title": "Financial authorities require large electronic financial firms to disclose internal controls and FDS operations",
-      "summary": "From the 17th, payment gateway (PG) operators must entrust sellers' settlement funds to outside management through bank deposits, trusts or payment guarantee insurance, and large electronic financial business operators must disclose the status of their internal controls and fraud detection systems (FDS). The Financial Services Commission said an amendment to the Enforcement Decree of the Electronic Financial Transactions Act containing these measures was approved at the Cabinet meeting on the 15th. The external management ratio starts at 60% and rises to 80% in December 2027 and 100% in December 2028, and the minimum capital for PG operators with quarterly transactions exceeding 30 billion won rises from 1 billion won to 2 billion won. A procedure was also established for a managing institution to pay settlement funds to sellers first if a PG company goes bankrupt or closes, and detailed enforcement rules specifying disclosure items will take effect within the year.",
-      "figures": [
-        "Takes effect December 17",
-        "External management of settlement funds 60%→80% (Dec. 2027)→100% (Dec. 2028)",
-        "Minimum capital 1 billion→2 billion won (PGs with quarterly transactions over 30 billion won)",
-        "Large firms subject to disclosure: annual transactions of 2 trillion won or more, etc."
-      ]
+      "summary": "Article published by DailySecu on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218445": {
       "title": "Google launches personal 'Gemini Agent' for free... first available in 4 countries including Korea",
-      "summary": "Google launched its personal 'Gemini Agent,' which manages email and schedules and proactively reminds users of tasks, in the United States, Canada, Australia and Korea. In a blog post on the 14th (local time), Google said it combined general conversation and task handling in a single chat window and that, if users allow it, the agent uses information from Gmail, Calendar and Drive. In Korea it is provided free in Korean to users with personal accounts aged 18 or older, though usage limits were not disclosed, and Google Pay payments and calling businesses on the user's behalf are not supported in Korea. Important tasks such as sending messages and making payments require user approval, and it now competes for users with 'AI for All,' which launched the same day.",
-      "figures": [
-        "Launched in 4 countries (US, Canada, Australia, Korea)",
-        "Korea: personal accounts, aged 18 or older, free"
-      ]
+      "summary": "Article published by AI Times on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612152024015": {
       "title": "Samsung, LG and two other Korean firms to sell ‘Claude’ and enter AX business",
@@ -170,11 +147,8 @@
     },
     "https://www.kmib.co.kr/article/20261215501595": {
       "title": "‘AI for All’ still has a long way to go… glitches here and there on launch day",
-      "summary": "The government's public AI service 'AI for All' officially launched at 10 a.m. on the 15th, but on the first day some functions did not work as announced. Kukmin Ilbo found that KT's 'Ieum Cube,' SK Telecom's 'A.All' and Kakao's 'Toktok Baksa' had access restrictions or delayed responses for about the first hour. A.All provided KTX times and fares by phone but responded that bookings should be made on the app or web, and a request to mask the back digits when issuing a resident registration certificate was not reflected. Toktok Baksa handled everything from KTX booking to refunds but did not support editing the body text of Hangul word processor documents.",
-      "figures": [
-        "Service launched 10 a.m. on December 15",
-        "Access restrictions and delayed responses for about the first hour (3 services)"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612151838392732": {
       "title": "Beyond capacity and price competition… SK hynix opens era of 'integrated AI memory platform'",
@@ -185,11 +159,8 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218467": {
       "title": "Apple postpones Apple Watch AI features that listen to nearby conversations... privacy controversy",
-      "summary": "Apple postponed the official launch of two Apple Watch features that listen to nearby conversations and summarize them with AI. According to Bloomberg, the WSJ and others, on the 14th (local time) Apple delayed 'Siri Recap' and 'Live Rewind,' which shows the previous 15 seconds of speech as text, which it had planned to release with watchOS 27.3, and did not disclose an official launch schedule. Both features remain available in the developer and public betas. Although audio is not stored, conversations converted to text are sent to Apple's cloud to be summarized, prompting criticism that the remarks of people who have not consented are also recorded, an invasion of privacy.",
-      "figures": [
-        "2 features postponed (Siri Recap, Live Rewind)",
-        "Live Rewind: text of the previous 15 seconds of speech"
-      ]
+      "summary": "Article published by AI Times on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.hankyung.com/article/202612151615i": {
       "title": "Driverless taxis ‘really’ on the road, for free… third after the US and China [Jung Ji-eun's Tech Kick]",
@@ -203,11 +174,8 @@
     },
     "https://news.sbs.co.kr/news/endPage.do?news_id=N1008894499": {
       "title": "President Lee lends weight to Trump… laying groundwork for Korea-US summit?",
-      "summary": "At the first session of the G20 summit, President Lee Jae-myung repeatedly mentioned US President Trump's policy achievements, falling in step with him. According to SBS, in the 'Growth and Regulatory Innovation' session President Lee quoted the term 'superintelligence (SI)' proposed by President Trump and said that thanks to bold regulatory reform the United States is posting growth of over 4% in the third quarter of this year. With President Trump having said he will meet President Lee soon, it was interpreted as diplomatic groundwork ahead of pending issues such as nuclear fuel enrichment and reprocessing, the introduction of nuclear-powered submarines and the transfer of wartime operational control. President Lee then attends the second day of the G20 on the theme of 'Energy Abundance and Innovation.'",
-      "figures": [
-        "US third-quarter growth above 4% (President Lee's remarks)",
-        "G20 day-two theme 'Energy Abundance and Innovation'"
-      ]
+      "summary": "Article published by SBS on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612152056005": {
       "title": "North Korea discloses Kim Jong-un's ‘inspection of important nuclear weapons base’ timed to G20 opening day",
@@ -218,19 +186,13 @@
     },
     "https://www.mt.co.kr/policy/2026/12/15/2026121515242242878": {
       "title": "Interior Minister Han Jun-ho's first order upon taking office: 'preemptive response to heavy snow and cold waves'",
-      "summary": "New Minister of the Interior and Safety Han Jun-ho, on his first day in office on the 15th, issued as his first directive an order for a preemptive response to heavy snow and cold waves this winter. Minister Han inspected the snow removal base of Seoul's Seongdong Road Management Office and the Seongdong-gu Office cold-wave shelter 'Seongdong Chaekmaru,' and urged implementation of improvement measures so that the delayed advance spreading of deicing agents and the stranding of snow removal vehicles seen during the heavy snow in the capital area on December 4 last year do not recur. He also ordered advance inspections of facilities vulnerable to snow loads, such as greenhouses, livestock barns and traditional markets, immediate access control and evacuation in case of danger, and wellness checks on seniors living alone and residents of jjokbang (tiny-room) villages. The ministry decided to consider emergency financial support to secure equipment and personnel and financial support for cold-wave shelters.",
-      "figures": [
-        "Heavy snow advisory in the Gangwon mountains since the 13th"
-      ]
+      "summary": "Article published by Money Today on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.mt.co.kr/society/2026/12/15/2026121522010527765": {
       "title": "Why Lee Hwa-young, after 4 years and 3 months in prison, was left out of Christmas parole screening",
-      "summary": "Lee Hwa-young, former vice governor for peace affairs of Gyeonggi Province, who is serving a sentence over the Ssangbangwool remittances to North Korea case, was left out of Christmas parole screening because he did not meet the sentence-served requirement. According to Money Today, the Christmas parole review committee screened 1,479 inmates on the 15th, finding 837 (56%) eligible and 625 ineligible, and deferring 17. Lee's sentences of 7 years and 8 months in prison have been finalized, and the heavier sentence is served first; legal circles explain that he can become eligible only after completing the 7-year sentence and serving at least one-third of the 8-month term. Lee's side reportedly submitted a letter to the Minister of Justice that day urging his parole.",
-      "figures": [
-        "837 of 1,479 screened found eligible (56%)",
-        "625 ineligible, 17 deferred",
-        "Lee Hwa-young has served about 4 years and 3 months"
-      ]
+      "summary": "Article published by Money Today on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612151356001": {
       "title": "Prosecution and police ‘at the bottom’ in comprehensive integrity for 2nd straight year… HIRA grade 1 for 3rd straight year",
@@ -268,12 +230,8 @@
     },
     "https://www.mt.co.kr/society/2026/12/15/2026121517325988618": {
       "title": "[Tomorrow's weather] Winter rain across the country… more heavy snow for Gangwon mountains already under 1m of snow",
-      "summary": "On the 16th, rain is expected in most parts of the country from the afternoon, and heavy snow is forecast again for the Gangwon mountains, where more than 1m of snow has already piled up. According to the Korea Meteorological Administration, expected rainfall is 30–80㎜ in the Jeju mountains, 5–30㎜ in the southern regions and Chungcheong, and 5–20㎜ in the capital area and the Gangwon east coast, among others, and expected snowfall in the Gangwon mountains is 3–10㎝ (15㎝ or more in some places in the northern mountains). Wet, heavy snow is forecast to fall at 1–3㎝ per hour in the Gangwon mountains from the night of the 16th to early morning of the 17th, so caution is needed against structures collapsing. Temperatures will be higher than normal, with morning lows of 1–7°C and daytime highs of 5–12°C.",
-      "figures": [
-        "Gangwon mountains snowfall 3–10㎝ (15㎝ or more in some northern areas)",
-        "Jeju mountains 30–80㎜",
-        "Morning 1–7°C, daytime 5–12°C"
-      ]
+      "summary": "Article published by Money Today on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612151606265065": {
       "title": "KOSPI falls 2.36% as foreigners sell 3 trillion won… holds the 5,000 level",
@@ -409,31 +367,18 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000093813": {
       "title": "Gwangju's five autonomous districts: 'Financial burden has grown'... demand higher grants and fiscal compensation",
-      "summary": "In the process of integrating policies after the launch of the Jeonnam-Gwangju Integrated Special City, Gwangju's five autonomous districts complained of a growing financial burden and demanded a higher grant rate for fiscal adjustment grants and compensation for additional costs. On the 15th the city held a meeting chaired by Hwang Gi-yeon, vice mayor for administration and culture, attended by 16 people including officials from the Ministry of the Interior and Safety, the districts and experts, and the districts asked that the grant rate, frozen for about 10 years, be brought in line with reality and that the city take on the burden from higher unit costs and expanded eligibility for 27 programs, including free meals for older people and public-interest allowances for farmers and fishers. The city said it would review the proposals and turn them into concrete measures to strengthen autonomy and fiscal powers.",
-      "figures": [
-        "Grant rate frozen for about 10 years",
-        "27 programs with increased burden",
-        "16 meeting attendees"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000093550": {
       "title": "Will the Baegun–Maegok BRT gain speed? Resident acceptance is key",
-      "summary": "The Baegun–Maegok bus rapid transit (BRT) project, intended to prepare for large-scale development in the Gwangcheon area, has been sent back three times in the Ministry of the Interior and Safety's central investment screening and is expected to be delayed by about a year from the original plan. The project would install dedicated lanes and median stops along 8.67 km from the former Daedong High School in Nam-gu to Gwangju Technical High School in Buk-gu, with a total project cost of 45.3 billion won (50% each from national and local funds). The ministry sent it back in April over inadequate procedures for announcing the basic plan, and in July and in the recent third screening for additional gathering of residents' opinions, and the city will hold resident briefings in Buk-gu, Nam-gu and Seo-gu on the 16th and 17th.",
-      "figures": [
-        "Length 8.67 km",
-        "Total project cost 45.3 billion won",
-        "Sent back 3 times in central investment screening",
-        "Resident briefings December 16–17"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000093808": {
       "title": "Honam semiconductor national industrial complex finalized at 4.38 million pyeong... Min Hyung-bae: 'We will do our best to provide administrative support'",
-      "summary": "A plan to create a Honam semiconductor high-tech national industrial complex around the Gwangju military airport site was approved at a Cabinet meeting on the 15th, finalizing its size at 4.38 million pyeong (about 14.48 million m²). Adding 1.69 million pyeong of nearby expansion land to 2.69 million pyeong including the existing military airport site, it is 1.88 million pyeong (75.2%) larger than the original plan of 2.5 million pyeong, reflecting investing companies' requests for additional land. The government plans to pursue exemption from the preliminary feasibility study for public institutions and a fast track for permits, and Jeonnam-Gwangju City said it will expand infrastructure such as water and electricity as well as living conditions.",
-      "figures": [
-        "Complex size 4.38 million pyeong (about 14.48 million m²)",
-        "Expanded by 1.88 million pyeong (75.2%) from the original 2.5 million pyeong",
-        "Expansion land 1.69 million pyeong"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.cctoday.co.kr/news/articleView.html?idxno=2242158": {
       "title": "Daejeon to spend 138.1 billion won on free school meals... support for high school seniors' dinners takes first step",
@@ -654,32 +599,18 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000093848": {
       "title": "Jeonnam-Gwangju City's first 22 trillion won main budget settled at the last minute... passes budget committee after five days of wrangling",
-      "summary": "The Jeonnam-Gwangju Integrated Special City's first main budget bill passed the city council's budget and accounts committee on the night of the 15th. The 2027 budget is 22.0163 trillion won, up 1.2123 trillion won (5.8%) from this year, and agreement was reached on the fifth day of line-item adjustment, with the council withdrawing its demands for further increases. An increase of 11.9 billion won for the second-half portion of the Jeonnam-style basic birth income fell through, the budget for maintaining provincial roads rose by 10 billion won to 76.9 billion won, and construction costs for the Gwangju representative library were cut by 9 billion won, leaving only about 1.2 billion won. The budget bill is scheduled for final passage at the plenary session on the 16th, and the allocation of an integration fiscal support fund worth 5 trillion won remains an outstanding task.",
-      "figures": [
-        "Main budget 22.0163 trillion won (up 5.8%)",
-        "11.9 billion won increase for second-half basic birth income fell through",
-        "Provincial road maintenance 66.9 billion → 76.9 billion won",
-        "Gwangju representative library cut by 9 billion won",
-        "Plenary session December 16"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000093809": {
       "title": "Bribery over Hwasun solar permits... review committee member and developers sentenced to prison at first trial",
-      "summary": "A Hwasun County urban planning committee member and developers who exchanged bribes in the process of permitting solar power plants were sentenced to prison terms at first trial. On the 15th, the 13th Criminal Division of the Gwangju District Court sentenced a committee member in his 60s, who was indicted on charges of receiving 45 million won in cash, a used car and discounted presale rights, among other things, while reviewing development activity permits from 2016 to 2019, to three years and six months in prison and ordered him to forfeit 55.3 million won. Two developers each received one year and two months in prison, and a broker received 10 months in prison suspended for two years. The court said it took into account in sentencing that it was difficult to conclude that his opinion, as one of 24 committee members in total and 9 subcommittee members, had a decisive influence on the review outcomes.",
-      "figures": [
-        "3 years 6 months in prison, forfeiture of 55.3 million won",
-        "Received 45 million won in cash",
-        "2 developers: 1 year 2 months in prison",
-        "Broker: 10 months in prison, suspended for 2 years"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000093812": {
       "title": "Mayor Min Hyung-bae asks at Cabinet meeting for preemptive response to winter-rain crop damage",
-      "summary": "As frequent winter rain continued to damage crops in South Jeolla, Jeonnam-Gwangju Mayor Min Hyung-bae asked the government at a Cabinet meeting on the 15th for a preemptive response to prepare for reduced harvests next spring and supply instability. In 10 cities and counties of Jeonnam-Gwangju, 818 ha of soybean fields were damaged by pre-harvest sprouting and other problems, and there was also damage from overgrown onions and root rot in spinach. The vice minister of agriculture, food and rural affairs replied that next year's supply of onions, garlic, barley and other crops is expected to be affected and that the ministry would strengthen countermeasures, and reported support plans including prompt payment of recovery costs and disaster insurance payouts and low-interest loans of up to 50 million won.",
-      "figures": [
-        "818 ha of soybeans damaged (10 cities and counties)",
-        "Low-interest loans of up to 50 million won"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.imaeil.com/page/view/2026121515250605660": {
       "title": "Sea route to Ulleungdo cut off... Pohang Regional Office of Oceans and Fisheries moves to secure replacement passenger ship",
@@ -719,12 +650,8 @@
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=651709": {
       "title": "'Special school with no special-purpose rooms': severe overcrowding at Jinju Hyegwang School",
-      "summary": "A public hearing on splitting off and relocating Jinju Hyegwang School to resolve its overcrowding and aging facilities was held on the 15th. The principal said the school, which opened in 1981 with 9 classes and 150 students, now has 262 students in 48 classes, but with no facility expansion since 2007, even special-purpose rooms such as the computer room are being used as classrooms. The relocation promotion committee is pursuing a plan to establish a new special school with a newly created kindergarten and a separated elementary school, and hopes to use the site of Jinju Bongwon Middle School, which will be merged and closed in 2029, but the site has not been confirmed.",
-      "figures": [
-        "150 students at opening → now 262 students in 48 classes",
-        "Last expansion in 2007",
-        "About 250 public hearing attendees"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 15. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.ksilbo.co.kr/news/articleView.html?idxno=1075209": {
       "title": "Yangsan to provide postpartum care support per newborn from next year",

@@ -110,12 +110,8 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218726": {
       "title": "Anthropic launches 'Opus and Sonnet 5.6'... higher performance, same price",
-      "summary": "Anthropic on the 21st (local time) launched the AI models 'Claude Opus 5.6' and 'Claude Sonnet 5.6,' which raise performance while keeping prices unchanged. On the overall intelligence index of evaluation firm Artificial Analysis, Opus 5.6 ranked first with 65 points, ahead of its predecessor (55) and OpenAI's 'GPT-6.3 Astra' (61), while Sonnet 5.6 scored 59, level with Google's 'Gemini 4 Neon.' On the other hand, in a work automation evaluation published by Anthropic, Opus 5.6 scored 63%, short of Gemini 4 Neon (71%), and its hallucination rate in a factual knowledge evaluation fell from 50% to 31% but hallucinations still remain. Prices per 1 million tokens are $4 for input and $20 for output for Opus, and $2 for input and $10 for output for Sonnet, and Sonnet 5.6 has become the default model of the free service. Anthropic restricted outside users' research on large language model pretraining in Opus 5.6, and blocked some research that could be used for codebreaking in both models. Usage limits for paid subscribers will be up to doubled until January 3 next year (local time).",
-      "figures": [
-        "Overall intelligence index: Opus 5.6 65 points, Sonnet 5.6 59 points (Artificial Analysis)",
-        "Opus 5.6 hallucination rate 50% → 31%",
-        "Per 1 million tokens: Opus $4/$20, Sonnet $2/$10 (input/output)"
-      ]
+      "summary": "Article published by AI Times on December 22. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.segye.com/newsView/20261222519233": {
       "title": "SK hynix to build AI chip test bed in Silicon Valley",
@@ -150,11 +146,8 @@
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210444": {
       "title": "SPC affiliate Secta9ine confirms additional personal data leak... including resident registration, account and card information",
-      "summary": "Secta9ine, the IT and marketing affiliate of SPC Group, has confirmed while investigating a November hacking incident that resident registration numbers, account numbers and card-related information were also leaked. According to a company notice, the additional leak came to light on December 20 during an investigation into the cause and scope of the November 6 breach of a franchise store administrator account. Those affected are customers of its payment gateway (PG) service, and the leaked items number 14, including names, dates of birth, contact details, addresses, card numbers, card expiration dates and franchise store account passwords. The company explained that no leak of card passwords or security codes (CVC) has been confirmed. It did not disclose the number of customers affected, the scale by item or whether the franchise store passwords were encrypted. Secta9ine urged people not to click links in text messages or emails that cite settlement payments, account verification or refunds, and said it is cooperating with investigations by the relevant authorities.",
-      "figures": [
-        "14 additional leaked items (company notice)",
-        "Incident November 6 → additional leak confirmed December 20"
-      ]
+      "summary": "Article published by DailySecu on December 22. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.daejonilbo.com/news/articleView.html?idxno=2322551": {
       "title": "K-water hit by successive leaks of customer and employee personal data",
@@ -194,11 +187,8 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218742": {
       "title": "Google launches 'Antigravity' mobile app... controlling AI coding from a smartphone",
-      "summary": "Google has released Android and iOS apps for its AI coding agent 'Antigravity,' making it possible to assign coding work from a smartphone without keeping a PC on. The app, announced by Google on its official blog on the 21st (local time), gives new tasks to agents running on Google Cloud or remotely controls Antigravity running on macOS, Windows or Linux PCs. Users can view the progress of several agents on one screen, review code changes and test results, and approve or reject terminal commands. Anthropic in February and OpenAI in May had earlier added similar remote control features to their existing services, while Google opted for a separate dedicated app. It can also be used in Korea with a free personal account, but features and usage limits vary by plan. The European Economic Area, the UK and Switzerland, and Gemini Enterprise accounts are not supported.",
-      "figures": [
-        "Launched December 21 (local time), Android and iOS",
-        "Korea included; European Economic Area, UK and Switzerland excluded"
-      ]
+      "summary": "Article published by AI Times on December 22. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612222324090775": {
       "title": "One election commission employee arrested over 'forged or altered voting records'... warrants for two rejected",
@@ -234,19 +224,13 @@
     },
     "https://www.kmib.co.kr/article/20261222501894": {
       "title": "[Exclusive] Hanwha Solutions searched over ‘alleged theft of small company's technology’",
-      "summary": "Police have searched the headquarters of Hanwha Solutions, which faces allegations that it misappropriated a small company's technology. According to Kookmin Ilbo, the Chungnam Provincial Police on the 22nd searched the Hanwha Solutions headquarters in Seoul, its subsidiary Hanwha NxMD and other locations on suspicion of violating the Unfair Competition Prevention Act, and the warrant named Hanwha Group senior vice chairman Kim Dong-kwan and others as suspects. The allegation is that the company made similar products using technical information on smartphone heat-dissipation parts received during negotiations in 2021 to acquire the small company CGI, and the investigation began with a complaint filed by CGI in late 2024. A Hanwha Solutions official countered that the company had completed its own technology based on publicly known mass-production technology. The Seoul Serious Crimes Investigation Agency also searched Hanwha Ocean the same day over an alleged leak of Samsung Heavy Industries design drawings, and Hanwha Ocean said it had never received the materials. Both cases are at the investigation stage.",
-      "figures": [
-        "Acquisition talks in 2021 → complaint in late 2024",
-        "Initial acquisition offer 40 billion won (as reported)"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 22. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.mt.co.kr/society/2026/12/22/2026122217020382856": {
       "title": "[Tomorrow's weather] Below-freezing cold on the way to work... daytime highs up to 10°C",
-      "summary": "On the 23rd, morning temperatures are forecast to fall below freezing in most areas, with daytime highs rising to around 10°C. According to the Korea Meteorological Administration's forecast on the 22nd, morning lows on the 23rd will be 2°C in Seoul, minus 1°C in Daejeon and minus 2°C in Daegu and Chuncheon, and daytime highs will be 7°C in Seoul and 10°C in Daejeon, Daegu, Gwangju and Busan. Inland and mountainous Gangwon will drop to around minus 5°C in the morning. Caution is needed as icy roads and black ice may form where snow has accumulated. Fine dust is expected to be at ‘bad’ levels in Seoul, Gyeonggi, Sejong, North Chungcheong and Daegu, and at ‘bad’ levels until the morning in Incheon and South Chungcheong.",
-      "figures": [
-        "23rd: Seoul 2 to 7°C, Daegu −2 to 10°C (forecast)",
-        "Inland and mountainous Gangwon around −5°C in the morning"
-      ]
+      "summary": "Article published by Money Today on December 22. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.sedaily.com/article/20129980": {
       "title": "National bioethics committee recommends widening point for ending life-sustaining treatment to ‘terminal cancer’... Health Ministry to pursue law revision",
@@ -283,11 +267,8 @@
     },
     "https://www.mt.co.kr/future/2026/12/22/2026122209071740209": {
       "title": "Does satellite internet work better the more you launch? KAIST finds formula for optimal deployment",
-      "summary": "Korean research presenting a way to calculate with a simple formula the satellite deployment density at which satellite internet connects best has won an award from an international society. KAIST said on the 22nd that a joint research team of its professor Choi Jin-seok, Yonsei University professor Park Jeong-hun and POSTECH professor Lee Nam-yoon had received the ‘2026 IEEE Communications Society Asia-Pacific Outstanding Paper Award.’ Too many satellites can cause signals to interfere with one another and lower quality; the team expressed as a formula the probability of securing the desired communication quality and confirmed its validity with Starlink deployment data. The team expects the work to help cut unnecessary launch costs and to be used for communications in mountain and island areas and in 6G design. The paper was published in February 2023.",
-      "figures": [
-        "Paper published February 2023, award in 2026",
-        "First award in five years for a paper whose authors are all affiliated with Korean institutions"
-      ]
+      "summary": "Article published by Money Today on December 22. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612221632575602": {
       "title": "Now truly the 'era of Lee Kang-in'... tops Korean soccer for second straight year, ahead of Son Heung-min and Eom Ji-sung",
@@ -417,11 +398,8 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000096374": {
       "title": "Gwangju diving team wins five medals at Hong Kong Open, proving international competitiveness",
-      "summary": "The Gwangju Sports Council diving team won one gold, two silver and two bronze medals at the Hong Kong Open, held in Hong Kong from the 16th to the 20th. Hyun Ji-won and Han Ji-woo won the women's synchronized 10 m and added silver in the synchronized 3 m. Hyun also took silver with Kim Ji-wook in the mixed synchronized 10 m, and Kim added bronze in the team platform and, with Choi Kang-in, in the men's synchronized 3 m.",
-      "figures": [
-        "5 medals (1 gold, 2 silver, 2 bronze)",
-        "Event held December 16-20"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 22. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.cctoday.co.kr/news/articleView.html?idxno=2242652": {
       "title": "Daejeon's 500 billion won Seonhwa 1 zone redevelopment scrapped after 19 years",

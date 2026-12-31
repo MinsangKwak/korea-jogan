@@ -101,20 +101,13 @@
   "articles": {
     "https://www.aitimes.com/news/articleView.html?idxno=218580": {
       "title": "US House Democrats unveil 'AI Bill of Rights'... mandatory safety testing and a fee on tokens",
-      "summary": "The Democrats, who will become the majority party in the US House of Representatives in January next year, unveiled an 'AI Bill of Rights' that includes mandatory independent safety testing of frontier AI models. Incoming House Speaker Hakeem Jeffries on the 16th (local time) announced 10 policy principles prepared by the House Democrats' committee on AI and the innovation economy, and plans to introduce them as a resolution in the new Congress and draft regulatory bills based on them. They include shutdown mechanisms for dangerous models, oversight of AI recursive self-improvement, whistleblower protection, and measures requiring disclosure and allowing people to request human review when AI is used in consequential decisions such as hiring, lending and health care. Also included are a fee on AI tokens to ease workers' payroll tax burden and giving local communities veto power over data center construction. This runs in a different direction from the Trump administration, which has pursued voluntary safety evaluations, but actual implementation would require passage by the Senate and the president's signature.",
-      "figures": [
-        "10 policy principles",
-        "New Congress convenes January 2027"
-      ]
+      "summary": "Article published by AI Times on December 17. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kmib.co.kr/article/20261217501420": {
       "title": "OpenAI: “Defenders still have time to respond”… to train 1,000 AI security professionals in Korea",
-      "summary": "OpenAI announced 'Korea Cyber Action Plan 2.0' to train 1,000 AI-based cyber defense professionals in Korea next year. At a press conference in Seoul on the 17th, OpenAI Chief Strategy Officer Jason Kwon said that while attackers have also come to use powerful AI tools, defenders still have time to respond one step ahead, and said the company would provide hands-on training to 1,000 people, including security experts at financial institutions, white-hat hackers, developers and students. In an expert survey OpenAI commissioned from a Korea University research team, all 106 respondents who answered both questions saw the threat of AI misuse as serious, and 96% said adoption was urgent, but only 26% said their security teams use it in practice. Officials from the Korea Internet & Security Agency and Samsung SDS who attended the press conference recommended measures such as preemptive inspections using AI and a transition to post-quantum cryptography.",
-      "figures": [
-        "1,000 AI security professionals (2027)",
-        "AI adoption urgent 96%, used in practice 26%",
-        "144 experts responded to survey (106 answered both questions)"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 17. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612171835045214": {
       "title": "Samsung Electronics expands US chip investment to 180 trillion won… to build 3 more fabs [Korea-US chip cooperation strengthened]",
@@ -135,12 +128,8 @@
     },
     "https://www.mt.co.kr/world/2026/12/17/2026121721573686612": {
       "title": "EU fines TikTok 2.7 trillion won over 'addictive design'… orders end to infinite scroll",
-      "summary": "The European Commission imposed a fine of 1.91 billion euros (about 2.75 trillion won) on TikTok and ordered changes to its service design, saying it violated the Digital Services Act (DSA) by threatening users' health with addictive design such as infinite scroll and autoplay. According to CNBC and FT reports cited in the article, this is the largest fine since the DSA took effect. The Commission demanded the removal of addictive features, effective break mechanisms and restrictions on nighttime use by minors, and Executive Vice-President Henna Virkkunen said the EU is the first to force a platform to redesign. TikTok must submit a corrective plan by the end of May 2027, and if it fails to comply it could face daily periodic penalty payments.",
-      "figures": [
-        "Fine of 1.91 billion euros (about 2.75 trillion won)",
-        "Corrective plan due by end of May 2027",
-        "More than 189 million users in the EU"
-      ]
+      "summary": "Article published by Money Today on December 17. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612171518154128": {
       "title": "Kakao AI assistant 'Hearts' to begin pilot service at end of this month",
@@ -152,21 +141,13 @@
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210319": {
       "title": "PIPC strengthens response to AI hacking and quantum computing threats… technology development budget of 18.2 billion won next year",
-      "summary": "The Personal Information Protection Commission will raise its budget for research and development of personal data protection and use technologies next year by 36.7%, from 13.3 billion won this year to 18.2 billion won, and pursue new projects to prevent leak risks in advance. On the 17th in Seoul, the commission held the general meeting and results briefing of the 4th Personal Information Technology Forum and discussed leak threats from AI-based attacks and the need to adopt post-quantum cryptography (PQC). This year the forum prepared 'Guidelines for Preventing Personal Data Leaks' and a 'Procedure Manual for Initial Response to Leak Incidents,' and also published a report analyzing the risks when agentic AI and physical AI process personal data. The 4th forum will be active until December 2027.",
-      "figures": [
-        "R&D budget 13.3 billion won→18.2 billion won (up 36.7%)",
-        "About 80 attendees at the event",
-        "4th forum active until December 2027"
-      ]
+      "summary": "Article published by DailySecu on December 17. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210326": {
       "title": "Even the US Justice Department breached… emergency communication system compromised by AI hacking tool ‘Artex’",
-      "summary": "The US Department of Justice acknowledged on the 16th (local time) that its emergency communication system for federal employees was compromised in an attack using the AI-based hacking tool 'Artex,' and took the system offline. Israeli security firm Gambit Security analyzed records exposed on Artex servers and found traces that the attackers copied files on the 10th from the system's database hosted on AWS GovCloud, and there were indications that employees' phone numbers and text message contents were leaked. The Justice Department said it was an old system slated for decommissioning and there was no significant service disruption, but did not disclose the scale of the leak. Around the same time, attacks exploiting a vulnerability in Microsoft's IIS web server (CVE-2026-142748, CVSS 9.8) spread, and Huntress said at least 3,395 servers at 3,066 organizations were affected, but the Justice Department did not officially confirm which vulnerability was exploited in this case.",
-      "figures": [
-        "Traces of intrusion December 10",
-        "IIS vulnerability CVSS 9.8",
-        "3,395 servers at 3,066 organizations affected (Huntress)"
-      ]
+      "summary": "Article published by DailySecu on December 17. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.techm.kr/news/articleView.html?idxno=158462": {
       "title": "Samsung Electronics breaks into AI-RAN market... to build Japan's KDDI nationwide network",
@@ -187,17 +168,13 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218555": {
       "title": "Anthropic introduces real-time voice conversation in Claude Code...collaborating with developers by speech",
-      "summary": "Anthropic added a real-time voice conversation feature to its coding agent 'Claude Code,' so developers can give instructions by speaking and receive reports on results by voice. Anthropic said on the 16th (local time) that users can start a voice conversation by selecting 'Talk to Claude' in a web or desktop app session, and that both cloud and local sessions are supported. It is offered in beta on the Pro, Max, Ultra and Team plans, and the command-line version is not yet supported. A 'Broadcast mode' that hides email, IP addresses, payment information and API keys during screen sharing was also added to the desktop app in beta, but the company said it may not detect all information.",
-      "figures": [
-        "4 plans in beta (Pro, Max, Ultra, Team)"
-      ]
+      "summary": "Article published by AI Times on December 17. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218571": {
       "title": "Anthropic and Arm develop AI hardware connection standard...expanding to robots and factory equipment",
-      "summary": "Anthropic and Arm said on the 16th (local time) that they are jointly developing the 'Model Hardware Standard (MHS),' a common specification connecting AI agents with physical equipment such as robots and factory machinery. It was developed over a year with the Howard Hughes Medical Institute's Janelia Research Campus and first unveiled on August 27 as a research preview focused on connecting laboratory equipment, and the scope has now been expanded to robotics and industrial automation. Arm contributed technology for identifying and coordinating equipment functions and the ability to run directly on chips in small devices such as temperature sensors, and equipment operators can specify agents' access rights and permitted tasks. Infineon and Universal Robots are participating, AWS also plans to add support, and the two companies plan to release it as open source after testing and refinement.",
-      "figures": [
-        "Research preview first unveiled August 27"
-      ]
+      "summary": "Article published by AI Times on December 17. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612172057015/": {
       "title": "Korea and US reach consensus on ‘OPCON transfer in 2028’… differ on verifying whether capabilities are met",
@@ -219,10 +196,8 @@
     },
     "https://www.kmib.co.kr/article/20261217501636": {
       "title": "Han Jun-ho commands the SCIA that is investigating him⋯ Anti-Corruption Commission: “He should recuse himself from duties”",
-      "summary": "The Anti-Corruption and Civil Rights Commission concluded that Minister of the Interior and Safety Han Jun-ho is obligated to report a conflict of interest and apply to recuse himself from duties. In material submitted on the 17th to the office of People Power Party lawmaker Park Jun-tae, the commission explained that if the minister knew before his appointment of an investigation concerning himself by an agency under the ministry, he must report and apply for recusal within 14 days of the appointment date, and if he learned of it after his appointment, within 14 days of the date he became aware of it. The reason is that the minister has general command and supervisory authority over the external agency, so receiving reports or giving instructions could have the same effect as conducting the investigation directly. Minister Han has been accused, over allegations including falsely stating his educational background, to the Serious Crimes Investigation Agency that he commands, and lawmaker Park called for his voluntary resignation.",
-      "figures": [
-        "Deadline for reporting and recusal application: 14 days from date of awareness (Article 5(1) of the Conflict of Interest Prevention Act)"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 17. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612172104015/": {
       "title": "‘Recommendation’ that could allow up to 19 more nuclear reactors… decision rests with the government",
@@ -243,11 +218,8 @@
     },
     "https://news.sbs.co.kr/news/endPage.do?news_id=N1008897663": {
       "title": "Exploiting inspection loopholes… companies caught 'supplying 16.5 billion won worth of substandard traffic lights'",
-      "summary": "Two companies were caught supplying public institutions with substandard traffic signals vulnerable to strong winds while passing them off as normal products. The Anti-Corruption and Civil Rights Commission said on the 17th that its on-site investigation found the thickness of the companies' traffic light pole mounting brackets was 4.51–4.89㎜, short of the tolerance (6.21㎜) for the contract specification of 7.1㎜, and that they used cheap Chinese-made or lower-grade steel, and it referred the case to the National Police Agency and the Public Procurement Service. The companies were found to have exploited a loophole in which inspections checked only width and length, not thickness or material. The fraudulent supply is estimated at 2,842 cases worth about 16.5 billion won over five years, and the commission believes there may be more similar cases.",
-      "figures": [
-        "Bracket thickness 4.51–4.89㎜ (specification 7.1㎜, tolerance 6.21㎜)",
-        "2,842 cases over 5 years, about 16.5 billion won"
-      ]
+      "summary": "Article published by SBS on December 17. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612172046005/": {
       "title": "Weekend lows of minus 8 degrees as ‘true winter’ arrives… rain and snow in many places",
@@ -295,12 +267,8 @@
     },
     "https://www.kmib.co.kr/article/20261217501974": {
       "title": "Yoo Hai-jin is ‘2026's best film actor’… first No. 1 in 30 years since debut",
-      "summary": "Yoo Hai-jin ranked first for the first time in 30 years since his debut in Gallup Korea's survey on the 'film actor who was most active this year.' Gallup Korea said on the 17th that in a survey of 1,753 people aged 13 or older nationwide (excluding Jeju) from the 12th of last month to the 2nd of this month, in which respondents could name up to two people, Yoo received 35.5%. This year Yoo drew 16.94 million viewers with the film ‘The King's Warden.’ Park Ji-hoon (16.5%) of the same film was second and Ma Dong-seok (9.4%) was third, and among actresses Kim Go-eun (3.1%) ranked highest, at 11th. The survey was conducted by face-to-face interviews, with a sampling error of ±2.3 percentage points at the 95% confidence level and a response rate of 39.3%.",
-      "figures": [
-        "Yoo Hai-jin 35.5%, Park Ji-hoon 16.5%, Ma Dong-seok 9.4%",
-        "‘The King's Warden’ 16.94 million viewers",
-        "1,753 face-to-face interviews, ±2.3%p, response rate 39.3%"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 17. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612172042015": {
       "title": "Seoul to provide AI service passes to 500,000 young people",
@@ -409,20 +377,13 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000094725": {
       "title": "Gwangju autonomous driving pilot city builds cooperation framework with taxi industry",
-      "summary": "A council for mutual benefit that includes the taxi industry is being set up for the Gwangju autonomous driving pilot city project. On the 17th, the Jeonnam-Gwangju Integrated Special City and the Ministry of Land, Infrastructure and Transport signed a business agreement with 14 organizations, including four companies taking part in the pilot such as Hyundai Motor and six taxi industry groups, and will run the council regularly to discuss ways for the transport industry to take part when the service is commercialized. The pilot vehicles, which began operating on the 30th of last month, will increase to a cumulative 120 by the end of the year and 200 in January next year, and the ministry announced a roadmap to operate 3,000 pilot vehicles in four to five cities nationwide in 2027.",
-      "figures": [
-        "Agreement among 14 organizations (6 taxi groups)",
-        "Pilot vehicles: 120 by year-end → 200 in January next year",
-        "3,000 vehicles in 4–5 cities in 2027 (Land Ministry roadmap)"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 17. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000094766": {
       "title": "Gwangju and South Jeolla CSAT mock exams merged into one; first joint exam next year",
-      "summary": "The Grade 12 CSAT mock exams that Gwangju and South Jeolla had held separately will be merged into one. The Jeonnam-Gwangju Integrated Special City Office of Education said on the 17th that it will hold the first 'Jeonnam-Gwangju Regional Joint Academic Assessment' for Grade 12 students on September 30, 2027. The two existing mock exams had no computerized grading and left out some inquiry subjects, but the new assessment will grade all CSAT subjects by OMR and give students individual score reports including standard scores, percentiles and grades. It will be expanded to Grade 11 in the 2028 school year.",
-      "figures": [
-        "First exam September 30, 2027 (Grade 12)",
-        "Expanded to Grade 11 in the 2028 school year"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 17. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=932695": {
       "title": "[Breaking] Mother and son with intellectual disabilities fall victim to fraudulent loans... not someone else's problem",
@@ -639,20 +600,13 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000094786": {
       "title": "Jeonnam-Gwangju City seeks to bring used battery comprehensive management center to Naju",
-      "summary": "The Jeonnam-Gwangju Integrated Special City has set out to bring the Ministry of Land, Infrastructure and Transport's 'Used Battery Comprehensive Management Center' to Naju. On the 17th, the city signed a business agreement on the bid with Naju City and the Korea Transportation Safety Authority. The center is a facility the Land Ministry will build in 2027–2029 at a cost of 24.5 billion won (14.5 billion won in national funds and 10 billion won in local funds), and it will handle performance evaluation of electric vehicle batteries before removal, safety testing, and training for repair and scrapping businesses. Naju already has the Ministry of Trade, Industry and Energy's used battery industrialization support center, and the Ministry of Climate, Energy and Environment's integrated environmental information center is scheduled for completion in 2028.",
-      "figures": [
-        "Total project cost 24.5 billion won (14.5 billion national, 10 billion local)",
-        "Construction 2027–2029"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 17. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000094773": {
       "title": "Jeonnam-Gwangju City speeds up development of Yeosu and Gwangyang ports as Arctic shipping route hubs",
-      "summary": "The Jeonnam-Gwangju Integrated Special City has finalized four tasks to develop Yeosu and Gwangyang ports into the south coast's hub ports for the Arctic shipping route. On the 17th, the city held a meeting of the Yeosu-Gwangyang Port Arctic Route Promotion Committee and, based on the results of a research study, decided to focus on an energy hub port, a supply base for eco-friendly ship fuel, a repair shipbuilding cluster for medium and large vessels, and expanded logistics infrastructure in the port hinterland. It will pursue a pilot voyage of bulk cargo on the Arctic route next year and will also pursue deepening and widening the channel in time for the opening of the automated container terminal at Gwangyang Port in 2029.",
-      "figures": [
-        "4 key tasks",
-        "Pilot Arctic route bulk cargo voyage next year",
-        "Gwangyang Port automated terminal opening in 2029"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 17. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=932693": {
       "title": "Second anniversary of Jeju Air disaster... families to hold remembrance ceremony without government",

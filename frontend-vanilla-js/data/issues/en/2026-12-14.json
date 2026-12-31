@@ -101,56 +101,33 @@
   "articles": {
     "https://www.dailysecu.com/news/articleView.html?idxno=210213": {
       "title": "NICE Information & Telecommunication leaks 45,980 personal data records in hack… including employee IDs and passwords",
-      "summary": "Card payment intermediary (VAN) operator NICE Information & Telecommunication announced on the 13th that 45,980 records of personal information on employees of merchants, its headquarters and agencies were leaked in a hack. According to the company, an outside attacker began abnormally accessing the merchant add-on service 'Money Plus' and the terminal shipment management system from around 11:28 p.m. on the 9th, and the company first detected it at 6:59 a.m. on the 10th. The leak comprised 45,460 records of merchant employees and 520 records of headquarters and agency employees, and IDs and passwords were also taken from the shipment management system. The company said card numbers, account numbers and resident registration numbers were not included, but it did not disclose the intrusion route or whether passwords were encrypted. Merchants should change their passwords and verify any contact requesting a change of settlement account through the official customer center. The company has been notifying individuals since the 12th and will cover the premium for one year of phishing and hacking financial fraud compensation insurance for those who want it.",
-      "figures": [
-        "Total of 45,980 records leaked (45,460 merchant employees, 520 headquarters and agency employees)",
-        "Names only leaked: 9,899 records",
-        "Unauthorized access around 11:28 p.m. on December 9; detected at 6:59 a.m. on the 10th"
-      ]
+      "summary": "Article published by DailySecu on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210214": {
       "title": "Greenpeace also hit by MetaM hack… consultation histories remained more than two years after contracted work ended",
-      "summary": "The hack of call center contractor MetaM leaked the mobile phone numbers of 15 Greenpeace donors, and it emerged that consultation histories had remained undeleted even though the contract had ended more than two years earlier. In a notice on the 11th, Greenpeace said it had entrusted MetaM with calls encouraging donors to increase their donations from July 1 to October 30, 2024, and that MetaM became aware of the hack on November 12 and confirmed on December 8 that Greenpeace donor consultation histories had been exposed. MetaM explained that it had gone through the destruction procedure, but the consultation histories in the system remained. Whether the organizations that outsourced the work properly verified the destruction results after their contracts ended remains an issue for other client companies as well. Donors should beware of contacts impersonating Greenpeace or MetaM that ask for verification codes or account details, and Greenpeace plans to report the results of its further investigation to KISA.",
-      "figures": [
-        "15 donors affected (mobile phone numbers)",
-        "Contract period July 1–October 30, 2024",
-        "MetaM became aware of hack on November 12; reported to KISA on November 13"
-      ]
+      "summary": "Article published by DailySecu on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210209": {
       "title": "GitHub: about 4,300 internal repositories copied in May hack… 500 more than initial count",
-      "summary": "GitHub disclosed on the 10th that the final investigation of its May breach found the attacker copied about 4,300 internal repositories, roughly 500 more than the initial estimate of about 3,800. According to the article, on May 18 an authentication token was stolen from an employee's development environment through a malicious version (18.95.0) of the VS Code extension 'Nx Console,' and the attacker ran unauthorized GitHub Actions jobs in 11 internal repositories to extract secrets. Some internal repositories contained operational and administrative information provided by customers, as well as names and business contact details. GitHub said it found no evidence of access to customer-run organizations or repositories. Domestic corporate users should check whether they received individual notification at the security contact registered with GitHub.",
-      "figures": [
-        "About 4,300 internal repositories copied (initial estimate about 3,800)",
-        "11 internal repositories with unauthorized Actions runs",
-        "Initial breach May 18; final results disclosed December 10"
-      ]
+      "summary": "Article published by DailySecu on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210208": {
       "title": "Ryanair payment contractor hacked… names and booking numbers of about 500,000 passengers exposed",
-      "summary": "APEXX, the payment processor for European low-cost carrier Ryanair, was breached, exposing the names, contact details and booking numbers of about 500,000 passengers. Ryanair said on the 11th that an outsider accessed the APEXX database around December 3, that its own systems were not breached, and that payment and passport information was not included. The airline stopped using APEXX payments and partly blocked online changes so that name, date and route changes on affected bookings must go through the customer center. Because impersonation attempts using the exposed booking numbers are a concern, it is safer for Korean travelers who have used Ryanair to check through the airline's app or their usual booking channel rather than links in messages.",
-      "figures": [
-        "About 500,000 passengers exposed",
-        "Unauthorized DB access around December 3",
-        "Announced December 11"
-      ]
+      "summary": "Article published by DailySecu on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.mt.co.kr/industry/2026/12/13/2026121316431247652": {
       "title": "Samsung Electronics considering 300 billion won investment in domestic AI fabless Rebellions",
-      "summary": "Samsung Electronics is pursuing an equity investment of around 300 billion won in Rebellions, a designer of AI inference chips (NPUs), according to industry sources on the 13th. According to the article, the likely method is participating in Rebellions' third-party rights offering through its US subsidiary, with a stake estimated at 5–6% at a corporate valuation of around 5 trillion won. Samsung Venture Investment and Samsung Securities have previously taken part in the Series C round, but this would differ in being Samsung Electronics' first direct investment. Rebellions has built a foundry and HBM partnership with Samsung, including producing its next-generation chip 'Rebel 100' on Samsung's 4-nanometer process. The investment method and size are still being worked out, and this is not an official company announcement.",
-      "figures": [
-        "Investment of around 300 billion won (under consideration)",
-        "Rebellions valuation about 5 trillion won; stake estimated at 5–6%",
-        "Rebel 100 produced on Samsung 4-nanometer process"
-      ]
+      "summary": "Article published by Money Today on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kmib.co.kr/article/20261213500592": {
       "title": "Making 'eye contact' with people… LG Display wins CES 'Innovation Award'",
-      "summary": "LG Display said on the 13th that it will unveil its 'Real Face Display' for humanoid robot faces for the first time at CES 2027 in January next year. According to the company, existing robot face screens were simple curved surfaces with limited ability to show expressions, but this product is shaped like a human face, changes expressions through software alone without separate devices, and uses gaze tracking to respond to the user's position. It can switch to three-dimensional expressions during emotional interaction and to a sharp screen when information needs to be checked. The product won a CES Innovation Award in the robotics category, and the company said it would expand its automotive display technology into the robot market.",
-      "figures": [
-        "Unveiling at CES 2027 in January 2027",
-        "CES 2027 Innovation Award, robotics category"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612132017025/": {
       "title": "OpenAI in a hurry amid weak results… pursuing IPO, new model after 24 days",
@@ -181,21 +158,13 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218385": {
       "title": "Google to charge 25% extra for 'Gemini 4' cache storage... from January next year",
-      "summary": "From January 12 next year, Google will charge 1.25 times the base input price for prompt cache storage in the Gemini 4 API. In its API changelog on the 11th, Google said it will keep the 95% discount when stored tokens are reused and guarantee that the discount lasts at least five minutes. In the article's example, 'Gemini 4 Carbon,' with an input price of $4 per million tokens, costs $5 for storage and $0.2 for reuse. Because automatic caching is on by default, inputs of 4,096 tokens or more incur the extra charge unless developers change the setting, so services that process a different document each time may benefit from turning off storage with 'cache_control.' Models before Gemini 3 and the Batch API remain unchanged for the time being.",
-      "figures": [
-        "Cache storage price 1.25 times base input; 95% discount on reuse",
-        "Effective January 12, 2027",
-        "Automatic caching minimum input 4,096 tokens"
-      ]
+      "summary": "Article published by AI Times on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218389": {
       "title": "Midjourney launches 'V9'... fully introduces 'reasoning mode' to image generation",
-      "summary": "Image generation AI Midjourney released V9, which adds a 'reasoning mode' for handling complex instructions, and made it the default model. The company said on the 9th that V9 can process prompts up to four times longer than its predecessor V8.2 and can put paragraph-length text and simple charts into images. A real-time preview showing results while typing, a 4K upscaler, and an editing model that keeps characters' appearance consistent were also added. However, the GPU time needed for a single 2K image rose about 54%, from 1.3 minutes to 2 minutes, so users on usage-based pricing should check how much time they consume.",
-      "figures": [
-        "Prompt length up to 4 times that of V8.2",
-        "GPU time per 2K image 1.3 min→2 min (about 54% increase)",
-        "Released December 9 (local time)"
-      ]
+      "summary": "Article published by AI Times on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612132055005/": {
       "title": "\"Infringement of judicial independence, damage to separation of powers\": statements at 109 universities nationwide",
@@ -218,21 +187,13 @@
     },
     "https://www.mt.co.kr/society/2026/12/13/2026121316293991526": {
       "title": "\"Doesn't seem like sudden acceleration, I'm sorry\"… driver in his 60s in Yaksu Station crash that 'killed or injured 3' arrested",
-      "summary": "A driver in his 60s surnamed Park, who struck three pedestrians at the Yaksu Station intersection in Jung-gu, Seoul, killing two, was taken into custody on the 13th. The on-duty warrant judge at the Seoul Central District Court issued the warrant on charges of violating the Act on Special Cases Concerning the Settlement of Traffic Accidents (causing death), citing concern that he might flee. Park claimed sudden unintended acceleration right after the crash, but on his way to the warrant hearing that day, when asked whether he still claimed sudden acceleration, he replied, \"I don't think so. I'm sorry.\" Police confirmed Park was not under the influence of alcohol and are investigating the exact circumstances using dashcam and CCTV footage.",
-      "figures": [
-        "2 dead, 1 injured (around 2:20 p.m. on the 11th)",
-        "Charge: violation of the Act on Special Cases Concerning the Settlement of Traffic Accidents (causing death)",
-        "Not drunk (police test)"
-      ]
+      "summary": "Article published by Money Today on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kmib.co.kr/article/20261213501540": {
       "title": "Man in his 50s pushed colleague nearing retirement into road, killing him⋯ \"I don't remember\"",
-      "summary": "The death of a pedestrian in his 60s in Gwangju, initially presumed to be a simple traffic accident, turned out to be a crime committed by a work colleague, and the Gwangju Seobu Police Station said on the 13th that it had sought an arrest warrant on a murder charge for a man in his 50s, A. A is accused of pushing his colleague B, who had made his last commute to work ahead of retirement, from a sidewalk in Seo-gu, Gwangju, into the road at around 9:48 p.m. on the 11th, where B was struck by a car and killed. Police initially believed B had fallen while drunk, but confirmed the pushing in CCTV analysis and made an emergency arrest of A on the 12th. A reportedly stated, \"I don't remember,\" and police cited concerns over destruction of evidence and flight as grounds for the warrant request.",
-      "figures": [
-        "Incident at 9:48 p.m. on the 11th (Seo-gu, Gwangju)",
-        "Emergency arrest on the afternoon of the 12th",
-        "Charge: murder"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612132220001/": {
       "title": "Over 100 photos including military aircraft taken without permission at Jeju Airport··· Chinese mother and son arrested in emergency",
@@ -245,12 +206,8 @@
     },
     "https://www.mt.co.kr/society/2026/12/13/2026121317334449759": {
       "title": "[Tomorrow's weather] Cloudy Monday nationwide… 40cm of heavy snow in Gangwon mountains",
-      "summary": "On Monday the 14th, skies will be mostly cloudy nationwide, with over 40㎝ of snow forecast in places in the Gangwon mountains. According to the Korea Meteorological Administration, expected snowfall is 10–30㎝ in the Gangwon mountains (over 40㎝ in places), 3–10㎝ on the northern Gangwon east coast and 3–8㎝ in the northeastern North Gyeongsang mountains, and expected rainfall is 30–80㎜ on the Gangwon east coast and mountains, 10–60㎜ in Jeju, and 20–60㎜ in northeastern North Gyeongsang, Ulleungdo and Dokdo. Morning lows are expected at 3°C in Seoul and 8°C in Busan, and daytime highs at 8°C in Seoul and 12°C in Gwangju, so precautions are needed against icy mountain roads and driving on snow during the morning commute.",
-      "figures": [
-        "Gangwon mountains snowfall 10–30㎝ (over 40㎝ in places)",
-        "Gangwon east coast and mountains rainfall 30–80㎜, Jeju 10–60㎜",
-        "Seoul morning 3°C, daytime 8°C"
-      ]
+      "summary": "Article published by Money Today on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612132114035/": {
       "title": "'Super El Niño' threatens grocery prices again",
@@ -274,13 +231,8 @@
     },
     "https://www.kmib.co.kr/article/20261213501074": {
       "title": "Pro baseball's 'money war'⋯ first 100 billion won FA era in sight",
-      "summary": "With less than half of the players signed, the pro baseball FA market has reached a total of 81.7 billion won, raising the possibility of the first single-season total over 100 billion won. According to Kukmin Ilbo, 10 of 22 FA-eligible players had signed as of the 13th, and the all-time high is 98.9 billion won in 2021. SSG signed Koo Ja-wook for 30.8 billion won, the largest amount in KBO history; Won Tae-in signed with Samsung for 19.5 billion won, the most ever for a pitcher; and Hong Chang-ki signed with KIA for 10 billion won. KIA announced that day that it had signed MVP Kim Do-yeong to a salary of 800 million won for next year (a 220% raise), and the destinations of Kim Ho-ryung, Park Dong-won and Jung Soo-bin remain variables.",
-      "figures": [
-        "10 of 22 FA players signed, total 81.7 billion won (as of the 13th)",
-        "Record total 98.9 billion won (2021)",
-        "Koo Ja-wook 30.8 billion won, Won Tae-in 19.5 billion won, Hong Chang-ki 10 billion won",
-        "Kim Do-yeong salary 800 million won (up 220%)"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612132021005/": {
       "title": "DX: \"Fix the slump,\" DS: \"Expand foundry\"… Samsung Electronics holds Global Strategy Meeting from the 16th",
@@ -302,11 +254,8 @@
     },
     "https://www.mt.co.kr/world/2026/12/13/2026121315482255686": {
       "title": "Trump: \"Putin will join G20 summit by video… different from Zelensky\"",
-      "summary": "US President Donald Trump said on the 12th (local time) that Russian President Vladimir Putin will take part in the G20 summit by video via Zoom, Money Today reported, citing AFP. Russian Foreign Minister Lavrov will attend the Miami meeting as Russia's representative, and Ukraine was not invited. Trump said of President Zelensky, \"He is not a G20 member,\" and in response to reports of a military operation in Cuba, said, \"We're not thinking about that yet,\" while leaving open the possibility that something would happen in the near future.",
-      "figures": [
-        "Venue: Miami, Florida, US",
-        "Russia represented by Foreign Minister Lavrov"
-      ]
+      "summary": "Article published by Money Today on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612132035005": {
       "title": "First 'driverless' self-driving taxi to roam Seoul's Sangam from the 15th",
@@ -415,22 +364,13 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000092895": {
       "title": "Tragedy despite 8 dating violence reports... 2 women killed, 1 seriously injured at Gwangju apartment",
-      "summary": "In the early hours of the 13th, a man in his 50s wielded a knife at an apartment in Ochi-dong, Buk-gu, Gwangju, killing two women in their 50s and seriously injuring his girlfriend. According to Gwangju Bukbu Police Station, A (57) was arrested in the act on charges of murder and attempted murder for allegedly committing the crime during a drinking session at his home around 3:03 a.m., and he reportedly stated, in effect, that he became angry because the women at the table ignored his girlfriend and spoke to her disrespectfully. There had been eight reports, including of dating violence, involving A and his girlfriend since December 2023, and an arrest warrant requested by police on the 7th of last month was not sought by prosecutors. Safety measures for the victim had ended on the 7th, six days before the crime, after the victim declined to extend them.",
-      "figures": [
-        "2 dead, 1 seriously injured",
-        "8 reports related to dating violence (since Dec. 2023)",
-        "Arrest warrant not sought on Nov. 7",
-        "Safety measures ended Dec. 7"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000092748": {
       "title": "Gwangju city bus routes readjusted after 44 days... '30-minute transfer' remains a problem",
-      "summary": "Gwangju-area city bus routes, fully overhauled on Oct. 31 for the first time in nine years, will change again from the 14th. The South Jeolla-Gwangju Integrated Special City said on the 13th that it will change the routes and stops of 24 of all 115 lines and also adjust the timetables of 17 lines on weekdays and 5 lines on Saturdays and holidays. Buses 34 and 37 will stop running inside the Chosun University campus and move their terminuses to Jeungsimsa and Wollam-dong, and Express 06 will run only as far as Maewol-dong, while Bus 61 will instead be extended via Seochang and Daechon. Longer intervals between buses resulting from an overhaul without additional buses, and blind spots in the '30-minute free transfer', remain unresolved problems.",
-      "figures": [
-        "24 routes changed from the 14th (115 in total)",
-        "Timetables changed for 17 weekday and 5 holiday routes",
-        "Routes increased 103→115 in Oct. 31 overhaul"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=932200": {
       "title": "[Into the Field] Bereaved families' clocks stopped on that day... 1st anniversary of Gwangju Representative Library disaster",
@@ -503,11 +443,8 @@
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210203": {
       "title": "Haengbok ICT hacking damage widens... leak of Sejong Local Food farmers' personal data and settlement accounts officially confirmed",
-      "summary": "Haengbok ICT, which operates Sejong Local Food's member and producer management system under contract, was hacked, and it has been confirmed that farmers' names, dates of birth, phone numbers and addresses, as well as their sales settlement accounts and business registration numbers, were leaked. The two sides detected signs of a leak on the 4th, confirmed the actual leak on the 8th and posted a notice on their website on the 11th. They did not disclose the number of affected farms or the attack route. Warning of possible impersonation scams such as requests to change settlement accounts, they urged people to verify any such request through official phone lines, set up deposit and withdrawal alerts and change passwords.",
-      "figures": [
-        "Signs of leak on the 4th, confirmed on the 8th",
-        "Additional notice on the 11th"
-      ]
+      "summary": "Article published by DailySecu on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.daejonilbo.com/news/articleView.html?idxno=2320457": {
       "title": "National Museum of Urbanism and Architecture, opening in Sejong next year, previewed in Seoul",
@@ -695,32 +632,18 @@
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=651531": {
       "title": "Greenhouse farming also 'helpless' against record winter rain... farmers devastated",
-      "summary": "Record winter rain and prolonged cloudy weather are stunting the growth of cucumbers, watermelons, tomatoes and other crops at greenhouse farms in South Gyeongsang. According to the local farming sector on the 13th, concerns over lower marketability and disease are growing due to lack of sunshine and excess moisture in key greenhouse horticulture areas along the Nakdong River, including cucumber farms in Haman, Daesan-myeon in Changwon, and Namji and Docheon in Changnyeong. Rainfall in Changnyeong rose from 19.3mm in November and 11.1mm in December last year to 76.3mm this November and 97.1mm so far in December. During similar weather in 2024, the damaged area in the province reached 1,270 ha, and the government recognized damage from insufficient sunshine as an agricultural disaster.",
-      "figures": [
-        "Changnyeong December rainfall 97.1mm (11.1mm last December)",
-        "2024 damage 1,270 ha (Haman 344, Changwon 248, Miryang 160)",
-        "Changnyeong greenhouse vegetables about 400 ha"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=651519": {
       "title": "Haman County urgently injects 1.37 billion won from agricultural development fund for dried persimmon farms",
-      "summary": "Haman County will provide 1.37 billion won in emergency loans from its agricultural development fund to 'Haman Gotgam' (dried persimmon) farms hit by moisture damage during the winter rainy spell. Applications will be accepted at town and township offices from the 14th to the 23rd, and affected farmers with addresses in Haman are eligible. Limits are 50 million won each for farmers' operating funds and facility funds, and 100 million won for operating funds and 200 million won for facility funds for corporations and producer groups, with support of up to 5% at a fixed interest rate. Recipients will be finalized at the end of this month and loans made from January to March next year through NH NongHyup Bank's Haman County branch; farms face a heavy burden because moldy dried persimmons must all be discarded.",
-      "figures": [
-        "Loans of 1.37 billion won",
-        "Applications on the 14th-23rd",
-        "Limit of 50 million won each for farmers' operating and facility funds",
-        "Loans in January-March 2027"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=651521": {
       "title": "Miryang strengthens honors for Korean War veterans... pushes 50,000 won raise in honorary allowance",
-      "summary": "Miryang is pushing to revise an ordinance to raise the honorary allowance for Korean War veterans from 150,000 won to 200,000 won a month per person. The city said on the 13th that it gave advance legislative notice on the 9th of the 'ordinance on support for war veterans and others' and will accept opinions until the 29th. The allowance for spouses of deceased veterans will be clarified from 'up to 70,000 won a month' to '70,000 won a month'. Among allowances funded by cities and counties in South Gyeongsang, Sancheong County pays the most at 280,000 won, Geoje, Haman, Goseong and Geochang pay 180,000 won, and the rest pay 150,000 won; Miryang aims to pay the increase from March next year after a city council vote.",
-      "figures": [
-        "Honorary allowance 150,000 won → 200,000 won a month",
-        "Spouses 70,000 won a month",
-        "Opinions accepted until the 29th",
-        "Aiming to pay from March 2027"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 13. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jejunews.com/news/articleView.html?idxno=2229411": {
       "title": "Demolition of Ido Jugong Complexes 2 and 3 completed... reconstruction to 'break ground' in January",

@@ -110,12 +110,8 @@
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210190": {
       "title": "CU customer center hack leaks 497 personal data records; BGF Retail shuts down system",
-      "summary": "The customer center system of BGF Retail, operator of the CU convenience store chain, was hacked, leaking 497 records of customers' personal data, and the company shut down the system. In an apology on the 11th, BGF Retail said it confirmed the leak around 6 p.m. on the 10th during forensic analysis and that the leak is estimated to have occurred on the 2nd. By item, 330 names, 44 mobile phone numbers and 156 email addresses leaked (with overlap), and the company said it is difficult to notify individually the 316 cases in which only names leaked, as there is no additional identifying information. The company said member data is safe because this system is separate from the CU membership system. It reported to the Personal Information Protection Commission and KISA, is investigating with outside specialists whether more data leaked, and plans to announce immediately if further leaks are confirmed. Users who have contacted the customer center should check the company's notice and be wary of impersonation texts.",
-      "figures": [
-        "497 records leaked (330 names, 44 mobile numbers, 156 emails, with overlap)",
-        "Individual notice difficult for 316 name-only cases",
-        "Leak estimated Dec. 2, confirmed around 6 p.m. Dec. 10"
-      ]
+      "summary": "Article published by DailySecu on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.imaeil.com/page/view/2026121117015653856": {
       "title": "Financial authorities begin on-site inspection of Hyundai Card over 800,000 leaked records",
@@ -128,11 +124,8 @@
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210181": {
       "title": "Government responds urgently to string of budget mobile carrier hacks; joint public-private mock hacking to start within the year",
-      "summary": "After a series of hacks and personal data leaks at budget mobile carriers, the government is conducting security checks on all such carriers and will begin joint public-private inspections, including mock hacking, within the year. The Ministry of Science and ICT held an emergency security inspection meeting on the 11th at Altteulphone Square in Seoul with KISA, the Korea Mobile Virtual Network Operators Association and 21 major budget mobile carriers. The ministry will distribute a self-inspection checklist on information protection to all carriers and examine each carrier's security vulnerabilities, management systems and compliance with legal obligations on user protection. Budget mobile carriers process personal data in subscriber management, billing and identity verification, so a breach can lead to further harm such as identity theft. Budget mobile users should check their carrier's leak notices and services to prevent identity theft.",
-      "figures": [
-        "21 budget mobile carriers at emergency security meeting",
-        "Joint public-private inspection including KISA mock hacking within the year"
-      ]
+      "summary": "Article published by DailySecu on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.sedaily.com/article/20125806": {
       "title": "Facing AI hacking and smart-glasses threats, government strengthens defenses against advanced technology leaks",
@@ -151,42 +144,23 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218345": {
       "title": "Anthropic officially launches work agent 'Claude Duet' in 153 countries including Korea",
-      "summary": "Anthropic has officially launched 'Claude Duet', an AI agent that finds and handles needed tasks without waiting for instructions, in 153 countries including Korea, with no waitlist. In a blog post on the 10th (local time), Anthropic said it ended the research preview about 50 days after unveiling it on October 21. Duet, a separate app, reviews email, calendars and work messengers to suggest schedules and draft materials, and runs in a cloud environment so it keeps working while the user is away. The official version cuts the number of approval requests before tasks by about a third compared with the preview, but high-risk tasks such as payments and data deletion still require approval. Pro, Max, Ultra and Team subscribers can use it on iOS, Android, Mac and the web at no extra charge, but it shares usage limits with existing Claude, so users may hit the limits sooner. It will be enabled by default for Team plans from the 17th, and it is not yet available in the European Economic Area, the UK or Switzerland.",
-      "figures": [
-        "Available in 153 countries (including Korea)",
-        "Approval requests cut by about a third vs. preview",
-        "More than 15,000 connectors and plugins",
-        "Enabled by default for Team plans from Dec. 17"
-      ]
+      "summary": "Article published by AI Times on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218361": {
       "title": "Anthropic changes AI research automation risk from 'low' to 'uncertain'",
-      "summary": "Anthropic has changed its assessment of the catastrophic risk of AI research automation using its own models from 'low' to 'uncertain'. Updating an assessment published in August, Anthropic said on the 10th (local time), \"We can no longer say with confidence that the risk is low,\" while explaining that 'medium' or 'high' would be excessive. The basis is an unreleased internal model, 'Model 7', which the company judged to have actually met, in capability, the R&D automation threshold under its safety policy. Its main reason was the difficulty of protecting model weights from top-tier attackers; it kept misalignment risk at 'low' but said its confidence had decreased. In response, it delayed pretraining of its next flagship model by at least six weeks and is also testing waiting 14 days before putting a new model to work on research to improve performance. The risk assessment is the company's own judgment, and the article does not mention any external verification process.",
-      "figures": [
-        "Risk assessment 'low'→'uncertain' (updated Dec. 10 local time)",
-        "Next-generation model pretraining delayed at least 6 weeks",
-        "Testing a 14-day wait before using new models in research"
-      ]
+      "summary": "Article published by AI Times on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218350": {
       "title": "Nscale temporarily halts Anthropic data center construction amid delay in Nvidia credit guarantee",
-      "summary": "British AI cloud company Nscale is temporarily halting construction of a large data center it was building in the US to supply computing resources to Anthropic. In a statement on the 9th (local time), Nscale said it is scaling back and halting construction of the 'Monarch Compute Campus' in West Virginia in stages, saying financing is taking longer than expected and that it expects to complete financing and resume construction in the first quarter of next year. Planned investment is more than $69 billion (about 92 trillion won), and Anthropic signed a computing contract worth up to $44.6 billion there in August, which allows it to terminate the affected portion if supply is delayed beyond a certain period. According to Reuters and others, negotiations over an Nvidia credit guarantee for loans have been delayed. Nscale has pushed its IPO to next year and also withdrawn its plan to acquire Anyscale for $1.65 billion. The case has heightened concerns about a funding squeeze in AI infrastructure and was also cited as a factor behind the plunge in Korean stocks on the 11th.",
-      "figures": [
-        "Planned Monarch campus investment over $69 billion (about 92 trillion won)",
-        "Anthropic computing contract up to $44.6 billion",
-        "Anyscale acquisition of $1.65 billion (about 2.2 trillion won) withdrawn",
-        "Construction to resume in Q1 next year (company estimate)"
-      ]
+      "summary": "Article published by AI Times on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000092483": {
       "title": "Foreigners dump 2.7 trillion won on AI investment jitters; KOSPI plunges over 5% on 'Black Friday'",
-      "summary": "Amid US-driven jitters over AI infrastructure investment, the KOSPI plunged 5.36% on the 11th, with chip stocks taking a direct hit. According to Korea Exchange, the KOSPI closed down 286.77 points at 5064.32, and a sell-side sidecar was triggered around 9:07 a.m. Samsung Electronics fell 5.89%, SK hynix 8.12% and SK Square 8.60%, and the electrical and electronics sector dropped 6.64%. Foreigners net sold 2.6909 trillion won, extending their selling streak to six trading days, while individuals net bought 2.3548 trillion won. Overnight, the Philadelphia Semiconductor Index fell 4.69%, and the halt of data center construction by Nscale and Rowan Digital Infrastructure coincided with expectations of prolonged tightening by the US Fed. The KOSDAQ also closed down 3.53% at 707.88. As long as concerns over AI investment financing persist, volatility in the chip-heavy Korean stock market could grow.",
-      "figures": [
-        "KOSPI 5064.32 (-286.77p, -5.36%), KOSDAQ 707.88 (-3.53%)",
-        "Samsung Electronics -5.89%, SK hynix -8.12%, SK Square -8.60%",
-        "Foreign net selling on KOSPI 2.6909 trillion won (6th straight trading day)",
-        "Philadelphia Semiconductor Index -4.69%"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.hankyung.com/article/2026121150851": {
       "title": "AI employees handle the work: Hancom unveils 'Nomadian'",
@@ -199,27 +173,18 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218324": {
       "title": "'Text, images and voice in one': Kakao unveils 1.3B ultra-light omni-modal model",
-      "summary": "Kakao has released as open source on Hugging Face 'Kanana-2-o-1.3b', a 1.3-billion-parameter on-device omni-modal model that understands text, images and voice together. Kakao said on the 11th that it also released a 4-bit quantized model that cuts memory use to about a third and an auxiliary model to accelerate inference. It runs inference on devices such as smartphones, processing photos and voice without sending them to external servers, and supports real-time transcription and translation and meeting minutes that distinguish multiple speakers. The company said that in its evaluation, the model's average scores in Korean image and audio were 74.1 and 65.6, respectively, the highest among the models compared. It uses the 'Kanana Open License', allowing commercial use under certain conditions, so Korean developers can use it to build Korean voice and image features on devices.",
-      "figures": [
-        "1.3 billion parameters (1.3B)",
-        "4-bit quantization cuts memory to about a third",
-        "Korean image 74.1, audio 65.6 (company evaluation)"
-      ]
+      "summary": "Article published by AI Times on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://news.sbs.co.kr/news/endPage.do?news_id=N1008889051": {
       "title": "President Lee calls some ruling party members' 'roundabout Cheonghae Unit deployment' claim 'highly inappropriate'",
-      "summary": "In a post on X on the 11th, President Lee Jae-myung said the claim by some in the ruling party of a 'roundabout deployment' over the motion to extend the Cheonghae Unit's dispatch was highly inappropriate. Lee pointed out that the motion explicitly states the precondition 'when a permissive environment (such as the end of the war) is created', and that it is inappropriate to hide this while claiming the government is attempting a roundabout deployment to intervene in the Iran war. Earlier, former party leader Jung Chung-rae on the 9th and Rep. Kim Yong-min on the 8th took issue with the expansion of the operational area and mine clearance. Party leader Kim Min-seok said senior presidential secretary for political affairs Choi In-ho and Kang Geon-jak, first deputy director of the National Security Office, visited him to convey concern and regret and asked that it not happen again.",
-      "figures": [
-        "Precondition: 'a permissive environment (such as the end of the war)'",
-        "Issue raised by former leader Jung Chung-rae on the 9th and Rep. Kim Yong-min on the 8th"
-      ]
+      "summary": "Article published by SBS on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kmib.co.kr/article/20261211500287": {
       "title": "Kang Kum-sil: 'If appointed NIS director, a US visit first… Korea-US intelligence cooperation is key to peace'",
-      "summary": "At her confirmation hearing before the National Assembly Intelligence Committee on the 11th, National Intelligence Service director nominee Kang Kum-sil said she would first seek a visit to the US if she takes office, saying stronger Korea-US intelligence cooperation is the key to keeping peace on the Korean Peninsula. Kang explained that NIS officials are currently in the US discussing ways to strengthen intelligence cooperation, and said denuclearization of the Korean Peninsula is a goal that cannot be abandoned and that relations with North Korea should be approached from a pragmatic perspective centered on national interest. She named political neutrality as a key task for the NIS, saying she would aim for 'an intelligence agency recognized for its competence, not an agency of power.' Kukmin Ilbo reported that her emphasis on the Korea-US alliance is interpreted as an attempt to draw a line against the opposition's 'pro-China' attacks.",
-      "figures": [
-        "National Assembly Intelligence Committee confirmation hearing on the 11th"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612112136001/": {
       "title": "US Trade Representative Greer: 'Korea harms the US by laundering Chinese parts… Trump's overcapacity tariffs justified'",
@@ -232,12 +197,8 @@
     },
     "https://www.kmib.co.kr/article/20261211500398": {
       "title": "Netanyahu's 19-year rule ends as Eisenkot's new government takes office",
-      "summary": "Israel's Knesset (parliament) approved Prime Minister Gadi Eisenkot's government on the 10th (local time) by 58 votes in favor, 50 against and 11 abstentions, ending former Prime Minister Benjamin Netanyahu's 19 years in power, Kukmin Ilbo reported, citing the Times of Israel (TOI). Eisenkot, who took office as the 15th prime minister, pledged to scrap legislation curbing the judiciary's powers and to set up a state commission of inquiry into the Hamas surprise attack of October 7, 2023. US President Trump spoke with Prime Minister Eisenkot by phone and said he would meet him in person soon. However, the article noted that Eisenkot is also a security hawk and that there are concerns about cracks in the coalition, including over ultra-Orthodox parties' demands for military service exemptions.",
-      "figures": [
-        "58 for, 50 against, 11 abstentions",
-        "Netanyahu in power 19 years",
-        "15th prime minister"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612111610001/": {
       "title": "Car plows into pedestrians at Yaksu Station intersection in Seoul, killing two in their 50s and 60s",
@@ -258,12 +219,8 @@
     },
     "https://www.mt.co.kr/society/2026/12/11/2026121117470387192": {
       "title": "Supreme Court to broadcast live Dec. 14 ruling for former minister Lee Sang-min over 'cutting power and water to media outlets'",
-      "summary": "The Supreme Court's Second Division (presiding Justice Kim Seong-su) has decided to broadcast live its ruling at 11 a.m. on the 14th in the appeal of former Interior and Safety Minister Lee Sang-min on charges including engaging in critical duties of an insurrection, Money Today reported on the 11th, citing legal circles. The decision follows a request for a broadcast filed the previous day by the insurrection special counsel team; it is the third live broadcast of a ruling by a Supreme Court petty bench, after former President Yoon Suk Yeol's obstruction-of-arrest case and Kim Keon-hee's case. Lee was sentenced to seven years in prison at first instance and nine years on appeal on charges including telling the National Fire Agency commissioner to carry out orders to cut power and water to four media outlets and the pollster Flower Research. His detention period expires on the 18th.",
-      "figures": [
-        "Ruling 11 a.m. on the 14th",
-        "7 years at first instance, 9 years on appeal",
-        "Detention expires on the 18th"
-      ]
+      "summary": "Article published by Money Today on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612111712572234": {
       "title": "[Weekend weather] Weekend mornings plunge to minus 5°C… rain in the south on Sunday",
@@ -295,12 +252,8 @@
     },
     "https://news.sbs.co.kr/news/endPage.do?news_id=N1008889225": {
       "title": "Couples who won 'newborn special supply' can also apply for special supply once more after giving birth",
-      "summary": "At a ministerial meeting on youth policy chaired by Prime Minister Han Seong-sook on the 11th, the government discussed measures to ease the marriage penalty, including allowing couples who won a newborn special supply or similar to apply once more for special supply (newborn, multi-child, newlywed or elderly-parent) if they have another child. A man and woman who each owned one small home before marriage (for apartments, 60 square meters or less of exclusive area and an official price of 100 million won or less, 160 million won in the capital area) will be treated as a homeless household when applying for subscriptions, but must dispose of at least one home before registering the home they win. The repayment threshold income for income-contingent student loans is set to rise 6.7%, from 30.37 million won this year to 32.4 million won next year. Five youth savings programs across ministries will also be improved and linked, and 'first step into society' education for high school seniors will be fully implemented from next year.",
-      "figures": [
-        "Repayment threshold income 30.37 million→32.4 million won (6.7%)",
-        "Small apartments with official price of 100 million won or less (160 million in capital area)",
-        "5 youth savings programs"
-      ]
+      "summary": "Article published by SBS on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.segye.com/newsView/20261211514539": {
       "title": "'Everything came crashing down': An Se-young in tears after 'shock defeat' that stunned the world",
@@ -321,12 +274,8 @@
     },
     "https://www.kmib.co.kr/article/20261211500314": {
       "title": "Seoul's winter rain sets longest record in 53 years, totaling 89.1mm",
-      "summary": "Winter rain that fell on Seoul for seven straight days ended on the 11th, setting new December records for both consecutive rainy days and daily rainfall; cumulative rainfall since the 5th was 89.1mm, and the 42.5mm on the 5th beat the previous December daily record of 31.1mm (Dec. 15, 2023). Dobong (116.0mm), Gwanak (108.5mm) and Gangbuk (108.0mm) exceeded 100mm, and the weather agency expects rain to return to Seoul on the 16th.",
-      "figures": [
-        "89.1mm cumulative",
-        "42.5mm on the 5th",
-        "Dobong 116.0mm"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.busan.com/view/busan/view.php?code=2026121108162893451": {
       "title": "Yangsan urban rail line officially opens on the 31st... 'linking Busan and Yangsan more closely'",
@@ -424,22 +373,13 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000092470": {
       "title": "Jeonnam-Gwangju city says incinerator site 'selection process was lawful' amid fairness dispute",
-      "summary": "After Samgeo-dong in Gwangsan-gu was again chosen as the final site for the Gwangju-area regional resource recovery facility (incinerator), the Jeonnam-Gwangju Integrated Special City said on the 11th that the process was lawful, explaining that the feasibility study contractor was hired by competitive bidding under a 2023 delegation from the site selection committee and retained by committee resolution on October 19 after the fourth call for applications. It said representatives from the five districts with the nine original candidate sites took part, joined by local residents' representatives once the list narrowed to four, and that 23 evaluation criteria in five areas were used; opposing residents still question the fairness of the study and contractor selection.",
-      "figures": [
-        "Site: Samgeo-dong, Gwangsan-gu",
-        "23 evaluation criteria in 5 areas",
-        "9 candidate sites originally applied"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000092424": {
       "title": "'Why did you die, brother'... tearful first memorial for Gwangju Representative Library disaster",
-      "summary": "A memorial marking the first anniversary of the Gwangju Representative Library collapse, which killed four workers, was held at the site in Chipyeong-dong, Seo-gu, on the 11th, and Jeonnam-Gwangju Mayor Min Hyung-bae formally apologised. Bereaved families said they had not received the apology and answers requested at an October meeting with the mayor and called for disclosure of the recovery process and measures against recurrence; Min said a detailed safety inspection was under way and pledged to strengthen safety accountability starting with public construction sites. The structure collapsed during concrete pouring on the rooftop floor on December 11 last year; police referred 51 people to prosecutors, and four contractor firms and 11 individuals are on trial.",
-      "figures": [
-        "4 victims",
-        "51 people referred to prosecutors",
-        "4 firms and 11 individuals indicted",
-        "Total project cost 51.6 billion won"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.cctoday.co.kr/news/articleView.html?idxno=2242000": {
       "title": "Two Daejeon regional emergency medical centers get B grade; Cheonan has Chungcheong's only A grade",
@@ -648,11 +588,8 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000092447": {
       "title": "Jeonnam-Gwangju education office begins study on reusing Mokpo High and Mokpo Girls' High sites",
-      "summary": "Ahead of the merger and relocation of Mokpo High School and Mokpo Girls' High School in March 2028, the Jeonnam-Gwangju Integrated Special City education office launched a feasibility and master plan study on the 11th for the vacated sites. Options include a convention complex for conferences, performances and exhibitions on the Mokpo High and former Cheongho Middle School sites, and an education community complex for youth activities, career education and childcare on the Mokpo Girls' High site, possibly also housing the Mokpo education support office; resident surveys and a consultative body will shape the plan.",
-      "figures": [
-        "Merger and relocation March 2028",
-        "3 sites under review (Mokpo High, former Cheongho Middle, Mokpo Girls' High)"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 11. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=932077": {
       "title": "Jeonnam-Gwangju plans unified grandchild care allowance of 300,000 won a month in 2027",

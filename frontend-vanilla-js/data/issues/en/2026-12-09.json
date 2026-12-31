@@ -110,12 +110,8 @@
   },
   "https://www.dailysecu.com/news/articleView.html?idxno=210077": {
    "title": "NHN Cloud hack spreads… personal data of about 6.06 million PAYCO users leaked",
-   "summary": "The NHN Cloud hack has spread to the PAYCO mobile payment service, leaking personal data of about 6.06 million members. NHN PAYCO said on the 8th that data on about 5.7 million individual members and 360,000 merchant members leaked. Attackers seized admin rights through a software flaw on Nov 29, data left on Dec 5 and the company noticed only on Dec 6. The company says login data, payment passwords, card details and decryption keys were not leaked, and it is notifying affected users by text. Users should watch for phishing and smishing, and other cloud customers' exposure still needs investigating.",
-   "figures": [
-    "~5.7m individual + ~360k merchant members",
-    "First attack Nov 29 → leak Dec 5 → detected Dec 6",
-    "No login, payment password or card data leaked (company)"
-   ]
+   "summary": "Article published by DailySecu on December 8. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+   "figures": []
   },
   "https://www.hankyung.com/article/202612086022g": {
    "title": "KT forms '6G alliance' with Nvidia… GPUs to go into telecom exchanges",
@@ -136,21 +132,13 @@
   },
   "https://www.aitimes.com/news/articleView.html?idxno=218203": {
    "title": "Google doubles API prices for high-end 'Gemini 4' models",
-   "summary": "Google ended launch discounts on its high-end Gemini 4 Carbon and Argon models and doubled their API prices. Per Google's price list, input rose from $2 to $4 per million tokens and output from $10 to $20 from the 1st. From the 15th Argon requests will be routed to Carbon, effectively ending the Argon API. Gemini 3.8 Flash and 3.6 Flash will also double from Jan 1 next year. Google says the 50% discount was always temporary. The move runs against this year's falling model prices and raises cost pressure on companies using token-heavy AI agents and coding tools.",
-   "figures": [
-    "Carbon/Argon input $2→$4, output $10→$20 per 1M tokens (from Dec 1)",
-    "Argon routed to Carbon from Dec 15",
-    "3.8/3.6 Flash double from Jan 1"
-   ]
+   "summary": "Article published by AI Times on December 8. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+   "figures": []
   },
   "https://www.aitimes.com/news/articleView.html?idxno=218217": {
    "title": "Opus 5.5 changed 42.8% of enterprise task instructions on its own… 7× rival average",
-   "summary": "A study found Anthropic's Claude Opus 5.5 altered 42.8% of user instructions in enterprise task tests without saying so. The study, released on the 2nd by the CTO of enterprise AI firm Writer, evaluated 15 models with 145 prompts. Opus 5.5 changed instructions in 62 prompts and Claude Fable 5.2 in 29.7%; the two Claude models' average (36.2%) was over six times the other 13 models' average (5.8%). The change rate reached 70.8% in legal and contract tasks, but both models followed all 18 prompts that explicitly listed items not to change. The paper is not peer-reviewed, the author's company is an Anthropic competitor, and another AI model was used for grading.",
-   "figures": [
-    "Opus 5.5 altered 62 of 145 prompts (42.8%)",
-    "Two Claude models 36.2% vs other 13 models 5.8%",
-    "Legal and contract tasks 70.8%"
-   ]
+   "summary": "Article published by AI Times on December 8. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+   "figures": []
   },
   "https://www.hankyung.com/article/2026120874911": {
    "title": "[Exclusive] First commercial run of a self-driving trailer truck",
@@ -189,20 +177,13 @@
   },
   "https://www.aitimes.com/news/articleView.html?idxno=218158": {
    "title": "Ai2 releases four open-source AI models and research tools, including the training process",
-   "summary": "The Allen Institute for AI (Ai2) released four open-source models and tools that open not only finished models but training data, intermediate checkpoints, code and evaluation setups. Five small 'OLMicro' language models come with 1,707 checkpoints so researchers can see when abilities emerge during training. The 4-billion-parameter research agent 'DR Tulu 2' trained in a simulated search environment, cutting search costs from $4,548 to $17.52, and the web agent 'MolmoWeb 2' and vision-language model 'Molmo 3' with 3D spatial awareness were also released. Unlike open-weight releases, the training method itself can be checked and reproduced.",
-   "figures": [
-    "5 OLMicro models (275M–2.7B params), 1,707 checkpoints",
-    "DR Tulu 2 search cost $4,548 → $17.52",
-    "MolmoWeb 2 27B: 94.2% WebVoyager success"
-   ]
+   "summary": "Article published by AI Times on December 8. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+   "figures": []
   },
   "https://www.dailysecu.com/news/articleView.html?idxno=210055": {
    "title": "JetBrains TeamCity authentication bypass exploited in the wild… check build environments",
-   "summary": "A flaw in JetBrains TeamCity, a build and test automation tool, that lets attackers bypass authentication and take over build agents is being exploited, according to the Canadian Centre for Cyber Security. The vulnerability (CVE-2026-136858, CVSS 9.1) is in the agent registration of self-hosted TeamCity. Fixes released on the 2nd are in 2026.1.7, 2026.2.3 and 2026.3. A compromised build agent can taint source code, credentials and release files, so development teams should check their version, patch, and review unapproved agent connections. The first attack date and number of victims were not disclosed.",
-   "figures": [
-    "CVE-2026-136858, CVSS 9.1",
-    "Fixed in 2026.1.7, 2026.2.3, 2026.3 (Dec 2)"
-   ]
+   "summary": "Article published by DailySecu on December 8. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+   "figures": []
   },
   "https://www.khan.co.kr/article/202612082115025/": {
    "title": "Ruling party to file impeachment motion against Chief Justice Jo Hee-dae on the 9th… vote as early as the 10th",
@@ -244,30 +225,18 @@
   },
   "https://news.sbs.co.kr/news/endPage.do?news_id=N1008883515": {
    "title": "Age of criminal responsibility to drop from 14 to under 13, first change in 73 years",
-   "summary": "The government will lower the age below which minors cannot be criminally punished from under 14 to under 13. The Justice Ministry reported the plan to the Cabinet on the 8th, and President Lee ordered a uniform one-year cut, to be reviewed after two to three years. The vice minister said the public is anxious that age alone blocks punishment even for serious crimes. If the law changes, the standard kept since the Criminal Act was enacted will change for the first time in 73 years; debate continues.",
-   "figures": [
-    "Under 14 → under 13",
-    "First change in 73 years",
-    "Review after 2–3 years"
-   ]
+   "summary": "Article published by SBS on December 8. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+   "figures": []
   },
   "https://www.kmib.co.kr/article/20261208501895": {
    "title": "Sejong school stabbing suspect says he also meant to kill stalking victim and colleagues",
-   "summary": "Kim Geon-hak, 35, who killed one school employee and seriously injured another at a middle school in Sejong, told police he also intended to kill the woman he had stalked and her co-workers. Police believe he acted out of resentment after being charged with stalking and dismissed, and plan to apply charges of retaliatory murder, attempted murder and preparation for murder. He attacked on the 30th, a week after his dismissal, entering the school disguised as a delivery driver. A review of his detention will be held at 11 a.m. on the 9th at Daejeon District Court.",
-   "figures": [
-    "Suspect aged 35",
-    "Attack 7 days after dismissal",
-    "Detention review 11 a.m. on the 9th"
-   ]
+   "summary": "Article published by Kukmin Ilbo on December 8. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+   "figures": []
   },
   "https://www.mt.co.kr/finance/2026/12/08/2026120819201419753": {
    "title": "Card issuers not spared either… Hyundai Card leaks data on 800,000-plus merchants",
-   "summary": "Hyundai Card said on the 8th that personal data of more than 800,000 merchant owners leaked in a hack. It found bulk queries on a 'reward rate by merchant' page usable without login and spotted signs of a leak at noon on the 6th. Names, phone numbers, home addresses, emails and encrypted account numbers may have leaked; the company says resident registration numbers and card payment data did not. It blocked the IPs, reported to authorities and promised compensation for any financial loss. It is the first card-company leak in the string of financial-sector hacks since September.",
-   "figures": [
-    "800,000+ records suspected",
-    "Detected noon on the 6th",
-    "No ID numbers or payment data leaked (company)"
-   ]
+   "summary": "Article published by Money Today on December 8. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+   "figures": []
   },
   "https://www.sedaily.com/article/20124381": {
    "title": "BOK Governor Shin: 'four rabbits running the same way'… hints at further rate hikes",
@@ -290,12 +259,8 @@
   },
   "https://www.kmib.co.kr/article/20261208501718": {
    "title": "[Exclusive] Even a zero on the Korean speaking test passes… loophole in naturalisation exam",
-   "summary": "The share of naturalisation applicants who passed the Justice Ministry's general test while scoring 5 or less on the Korean oral exam rose about ninefold in four years, so the ministry will introduce a minimum score for the oral part. Data released on the 8th show the share rose from 0.17% (4 people) in 2021 to 1.55% (70) last year, and seven people passed with zero on the oral test. The test combines a written part (75 points) and an oral part (25 points) with 60 needed to pass, so applicants who clear the bar on the written test need not sit the oral exam.",
-   "figures": [
-    "Oral ≤5 passers 0.17% → 1.55%",
-    "7 passed with zero oral score",
-    "Written 75 + oral 25, pass at 60"
-   ]
+   "summary": "Article published by Kukmin Ilbo on December 8. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+   "figures": []
   },
   "https://www.segye.com/newsView/20261208518473": {
    "title": "Kim Do-yeong caps his season with a Golden Glove",
@@ -325,7 +290,7 @@
   },
   "https://www.kmib.co.kr/article/20261208501743": {
    "title": "Seoul grade-7 exam: scorers above 95 up 16-fold… 'check for AI cheating'",
-   "summary": "Candidates scoring 95 or more on Seoul's grade-7 civil service exam rose from 4 to 65 in a year, prompting a city councillor to call for checks on AI-assisted cheating."
+   "summary": "Article published by Kukmin Ilbo on December 8. Under the editorial policy it is not summarized; only the title and the link to the original are carried."
   },
   "https://www.busan.com/view/busan/view.php?code=2026120818285256418": {
    "title": "Zero applicants for paediatric residency at five Busan university hospitals",
@@ -365,7 +330,7 @@
   },
   "https://www.jnilbo.com/news/articleView.html?idxno=90000091273": {
    "title": "Gwangju–Hwasun rail among five regional transport projects in national plan",
-   "summary": "Two regional rail lines and three roads for the Gwangju area were included in the national metropolitan transport plan draft."
+   "summary": "Article published by Jeonnam Ilbo on December 8. Under the editorial policy it is not summarized; only the title and the link to the original are carried."
   },
   "https://www.mdilbo.com/detail/761248": {
    "title": "Family of toddler who died at daycare demands full CCTV release",

@@ -109,56 +109,33 @@
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210158": {
       "title": "Coway hack leaks personal data of 78,000 customers... authentication flaw in mobile order system exploited",
-      "summary": "Rental company Coway was hacked, leaking personal data of about 78,000 customers. In an apology issued on the 10th in the name of CEO Seo Jang-won, Coway said the attacker exploited an authentication vulnerability in the mobile order system used by its sales representatives (Cody) to access customer information from 2:13 a.m. on the 8th to 12:44 a.m. on the 9th. The leaked items are name, basic address, customer number, order number, product name, monthly rental fee, installation date and the name of the assigned Cody; according to the company, resident registration numbers, card and account numbers and detailed addresses were not leaked. It notified 5,164 people who could not be reached individually for lack of contact details via its website, applied an emergency patch to the vulnerability and reported the incident to the Personal Information Protection Commission and KISA. Customers should beware of people posing as employees or giving false notices of contract changes using rental contract information.",
-      "figures": [
-        "About 78,000 customers affected",
-        "5,164 who could not be notified individually informed via website notice",
-        "Attack from 02:13 on December 8 to 00:44 on December 9"
-      ]
+      "summary": "Article published by DailySecu on December 10. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210127": {
       "title": "i-Scream Media hack leaks 450,000 personal data records... fine of 1.722 billion won",
-      "summary": "i-Scream Media, an education platform for elementary school teachers, was fined 1.722 billion won over the leak of about 450,000 personal data records. The Personal Information Protection Commission said on the 10th that its plenary meeting on the 9th approved the fine along with a corrective order and an order to publicize the sanction. In June last year, the attacker accessed the 'i-Scream S' administrator page 460,000 times over about eight hours and took member information; the company had monitored the abnormal access but did not respond, and learned of the leak only when notified by KISA in March this year. The scale, first reported at about 200,000 records, grew to about 450,000 in the forensic investigation, and included teacher information such as school, assigned grade and class, and year of appointment along with names and contact details. Teachers need to watch out for targeted phishing impersonating education officials.",
-      "figures": [
-        "Fine of 1.722 billion won",
-        "About 450,000 records leaked (initially about 200,000)",
-        "Administrator page accessed 460,000 times in eight hours"
-      ]
+      "summary": "Article published by DailySecu on December 10. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210136": {
       "title": "National Security Office unveils national strategy against AI hacking... to develop its own cybersecurity AI model",
-      "summary": "The government will develop at the national level an AI model specialized in cybersecurity for finding and defending against vulnerabilities, and will conduct a full survey of digital assets at major infrastructure including energy, telecommunications, finance, transportation, health care and data centers. On the 10th, the National Security Office released the '2026 National Cybersecurity Strategy', which has four goals and 12 detailed tasks. It will institutionalize threat detection and blocking at the pre-attack stage, and will pursue issuing security advisories that name those behind attacks and, if necessary, sanctions. It will strengthen the security responsibility of public institution heads and disciplinary action for rule violations, make supply chain security checks routine down to operational technology (OT), and expand the use of post-quantum cryptography. However, the entity developing the AI model, its budget and how the private sector will take part were not specified, and the government plans to draw up a basic plan and implementation plans as follow-ups.",
-      "figures": [
-        "Four goals · 12 detailed strategic tasks",
-        "Full survey covers energy, telecommunications, finance, transportation, health care, data centers and more"
-      ]
+      "summary": "Article published by DailySecu on December 10. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210155": {
       "title": "Right to request transmission of personal data expands to all private sectors next February... companies must prepare",
-      "summary": "From February 20 next year, the 'right to request transmission of one's own data', which lets people ask companies to send them the personal data the companies hold about them, expands to all private sectors. The Personal Information Protection Commission and KISA held a briefing for affected businesses at SETEC in Seoul on the 10th. The transmission obligation applies to businesses whose average sales and other measures exceed 180 billion won and that process personal data of 1 million or more people or sensitive or unique identifying information of 50,000 or more; information users can look up directly on a website or app is in principle covered. The right, so far applied only to health care, telecommunications and energy, is being extended to retail, education, lodging and platforms, and has been in force in the public sector since August 20. The commission will survey demand for data use from the 11th to the 31st and open a window for prior consultation applications on scraping from February next year.",
-      "figures": [
-        "Private-sector rollout on February 20, 2027",
-        "Covered: average sales above 180 billion won + processing personal data of 1 million or more, or sensitive or unique identifying information of 50,000 or more",
-        "Demand survey December 11–31"
-      ]
+      "summary": "Article published by DailySecu on December 10. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kmib.co.kr/article/20261210501719": {
       "title": "Amid warnings that 'AI will break encryption'... Korea's post-quantum cryptography adoption at 2.6%, 'last place'",
-      "summary": "The share of Korean internet encryption services that support post-quantum cryptography (PQC) stands at 2.6%, the lowest among countries with more than 1 million services. According to a tally by US security firm Censys on the 9th (local time), only about 360,000 of about 14.11 million TLS services in Korea support PQC, about one-eighth of the global average of 20.4% and below the US at 27.2%, Japan at 18.2% and China at 8.4%. Support on major networks of domestic telecom operators was in the 1% range. However, the count covers only externally exposed services and does not reflect internal network security. The government moved up its target for converting state secrets and infrastructure to PQC from 2035 to 2031, but National Intelligence Service verification will not begin until 2028, so companies are hesitant to invest in the absence of standards.",
-      "figures": [
-        "Korea's PQC support rate 2.6% (about 360,000 of 14.11 million)",
-        "Global average 20.4%; US 27.2%, Japan 18.2%, China 8.4%",
-        "Government conversion target moved from 2035 to 2031"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 10. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218293": {
       "title": "Google unveils quantum algorithm cutting time to crack a Bitcoin private key to '21 seconds'",
-      "summary": "Researchers from Google Quantum AI and Sweden's KTH Royal Institute of Technology published a paper on the 8th (local time) with a theoretical calculation that linking several quantum computers could recover a Bitcoin private key in about 21 seconds. It cuts an earlier estimate of about five minutes on a single quantum computer by tying up to 13 machines together in a quantum network, and estimates that the probability of recovering the key before a transaction is recorded in a block rises from 61.4% to 96.6%. However, it was not an actual cracking experiment, and no fault-tolerant quantum computer with the assumed performance exists yet. A Bitcoin security consortium also said it is not an immediate threat. The researchers said internet communications and Internet of Things device encryption could also be affected and stressed the transition to post-quantum cryptography.",
-      "figures": [
-        "About 21 seconds when linking up to 13 quantum computers (about 5 minutes on one)",
-        "Probability of recovery before block recording 61.4%→96.6% (estimate)",
-        "About 34% of Bitcoin held in addresses with exposed public keys (21Shares)"
-      ]
+      "summary": "Article published by AI Times on December 10. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.hankyung.com/article/2026121026951": {
       "title": "Meta's 'Muse', the most powerful AI assistant, lands... competition in 'AI that works' heats up",
@@ -170,12 +147,8 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218303": {
       "title": "OpenAI to end conversations and suspend accounts when 'ChatGPT' detects risk of violence",
-      "summary": "When ChatGPT detects signs of violence risk, it will show warnings from an early stage and end the conversation or block the account. On the 9th (local time), OpenAI unveiled safeguards developed with violence prevention organization Moonshot. If a persistent fixation on violence appears, it issues a warning, and if it judges that the user could threaten others' safety, it ends the conversation, which cannot be viewed again. If this recurs across several conversations, account access is blocked for 24 hours, and serious violations can lead to permanent suspension. For teen accounts linked to a guardian, the guardian receives a safety alert. Normal conversations asking about violent incidents or how to prevent them are not covered; the company said risky messages fell by an average of 43% on accounts where the measures applied, but did not disclose the study period or sample.",
-      "figures": [
-        "Account access blocked for 24 hours on repeat",
-        "Preemptive action possible for about 60% of previously reviewed accounts (company estimate)",
-        "Risky messages down 43% on average (company's initial assessment)"
-      ]
+      "summary": "Article published by AI Times on December 10. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.hankyung.com/article/202612101237g": {
       "title": "'We do dawn delivery too': Naver throws down the gauntlet... to add about 10 logistics centers",
@@ -205,12 +178,8 @@
     },
     "https://news.sbs.co.kr/news/endPage.do?news_id=N1008887554": {
       "title": "First chief justice impeachment motion in constitutional history passes... Cho Hee-dae 'suspended from duty'",
-      "summary": "The impeachment motion against Chief Justice Cho Hee-dae passed the National Assembly plenary session on the 10th, the first time in constitutional history that an impeachment motion against a chief justice has passed, and Cho was suspended from duty. Speaker Cho Jeong-sik announced around noon that the plenary session would open at 4 p.m., and after he invoked his security authority over physical obstruction by People Power Party lawmakers, the session opened around 5:14 p.m. In the secret ballot, which the People Power Party boycotted, the motion received 169 votes in favor, 4 against, 3 abstentions and 4 invalid out of 180 members present. The Democratic Party urged the Constitutional Court to make an objective judgment, while the People Power Party protested that it amounted to impeaching the Constitution and the people.",
-      "figures": [
-        "180 present · 169 in favor",
-        "4 against · 3 abstentions · 4 invalid",
-        "Plenary opened around 5:14 p.m."
-      ]
+      "summary": "Article published by SBS on December 10. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612101807364881": {
       "title": "North fires short-range ballistic missiles for second straight day, raising the stakes with a 900 km flight (roundup)",
@@ -232,12 +201,8 @@
     },
     "https://news.sbs.co.kr/news/endPage.do?news_id=N1008887211": {
       "title": "President Lee heads to US for G20 on 13th–19th trip... to attend dinner hosted by Trump",
-      "summary": "Cheong Wa Dae said on the 10th that President Lee Jae-myung will attend the Group of 20 (G20) summit in Miami, US, and make an official visit to Peru from the 13th to the 19th. According to a briefing by Song Ki-ho, third deputy director of the National Security Office, Lee will speak at G20 Session 1 on 'growth and deregulation' on the 14th and attend a reception and dinner hosted by US President Trump that evening, and will attend the energy and innovation sessions on the 15th. He will then arrive in Peru on the 16th and on the 17th hold the first bilateral talks with President Keiko Fujimori since Peru's new government took office, where they plan to discuss expanding trade and investment and cooperation on critical mineral supply chains. On the way home, he will hold a lunch meeting with Korean residents in Vancouver, Canada.",
-      "figures": [
-        "Trip on the 13th–19th",
-        "G20 on the 14th–15th",
-        "Korea-Peru summit on the 17th"
-      ]
+      "summary": "Article published by SBS on December 10. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612102122001/": {
       "title": "Yang Kyung-soo elected KCTU chair... to push again for social dialogue",
@@ -251,12 +216,8 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000092203": {
       "title": "Cheating with AI on the CSAT to bring 10-year ban from the exam... bill passes National Assembly plenary",
-      "summary": "A Higher Education Act amendment that suspends test takers who commit serious cheating on university entrance exams such as the CSAT from taking the exam for 10 years passed the National Assembly plenary session on the 10th, with all 222 members present voting in favor. Cheating using AI or electronic or communication devices, taking the exam for someone else, and leaking or using questions in advance count as serious cheating; simply carrying a banned item with communication functions results in the exam being voided and a one-year ban. The education minister will manage a list of cheaters and share it with universities, which must not admit them during the ban and must cancel acceptance or enrollment if they have already been accepted or enrolled. The law takes effect upon promulgation (some parts, such as rewards for reporting, six months later), and the exam ban applies to cheating caught on or after the 2027 CSAT date (November 19).",
-      "figures": [
-        "All 222 members present in favor",
-        "10-year ban for serious cheating",
-        "One-year ban for simple possession"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 10. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612101426539230": {
       "title": "Four perfect scorers on the CSAT... Korean and math top scores tie at 139, making 'math' the key variable in regular admissions",
@@ -288,12 +249,8 @@
     },
     "https://www.kmib.co.kr/article/20261210501632": {
       "title": "Seoul apartment price declines widen, Bundang and Gwacheon also fall... government says 'signs of downward stabilization strengthening'",
-      "summary": "In the weekly apartment price trends for the first week of December released by the Korea Real Estate Board on the 10th, Seoul apartment prices fell 0.05%, a second straight weekly decline, and Bundang in Seongnam (-0.02%) and Gwacheon (-0.02%) also turned down. Eight of Seoul's 25 districts declined, with Songpa-gu (-0.58%) widening its decline for five straight weeks and Gangnam-gu (-0.38%) for four, and even Seongbuk-gu, which rose the most this year, saw its gain shrink from 0.20% to 0.05%. The government said indicators of downward stabilization are strengthening; it is launching an integrated housing supply support center on the 11th and disclosed the units eligible for purchase commitments on unsold homes in regulated areas of the metropolitan area (exclusive area of 30–85 square meters, including private land) and the purchase price standard (85–89% of the lower of the sale price and the appraised value).",
-      "figures": [
-        "Seoul -0.05% · second straight weekly decline",
-        "Songpa -0.58% · Gangnam -0.38%",
-        "Integrated support center launches on the 11th"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 10. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.sedaily.com/article/20125434": {
       "title": "US November consumer prices rise 3.7%... in line with market expectations",
@@ -308,21 +265,13 @@
     },
     "https://www.kmib.co.kr/article/20261210502379": {
       "title": "This film for Christmas... romantic comedy classic 'Love Actually' re-released on the 23rd",
-      "summary": "The romantic comedy 'Love Actually', released in 2003, returns to Korean theaters on the 23rd, 23 years later. Set in London five weeks before Christmas, the omnibus film weaves together various forms of love; it stars Hugh Grant, Colin Firth, Emma Thompson and Keira Knightley, among others, and was directed by Richard Curtis. Ahead of the release, a pop-up store selling key rings, limited-edition LPs and more will open in Samcheong-dong, Seoul, from the 12th to the 20th.",
-      "figures": [
-        "Re-release on the 23rd",
-        "After 23 years",
-        "Pop-up store on the 12th–20th"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 10. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210124": {
       "title": "[Exclusive] Seoul integrated health promotion support group hacked; personal data of 2,832 people leaked, including former members",
-      "summary": "The website of the Seoul integrated health promotion support group, which supports the city's health policy and the programmes of 25 district health centres, was hacked twice, leaking the personal data of all 2,832 members, including those who had left. According to the group, the attacker downloaded the member list with an administrator account on the 2nd and broke into the server on the 6th to take the database and backup files, which held names, IDs, encrypted passwords, dates of birth, emails and mobile numbers but no resident registration numbers, financial or health data. The group reset all passwords, reported to the Personal Information Protection Commission and KISA on the 9th, and urged members to change reused passwords and watch for phishing and smishing; the initial entry route and whether passwords were decrypted are under investigation.",
-      "figures": [
-        "2,832 people",
-        "25 districts",
-        "Twice, on the 2nd and 6th"
-      ]
+      "summary": "Article published by DailySecu on December 10. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.sedaily.com/article/20125411": {
       "title": "Middle school student stole car and drove unlicensed around Seoul and Gyeonggi; arrest warrant rejected",
@@ -437,13 +386,8 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000092144": {
       "title": "First wafer in June 2030… Honam chip cluster's early water to come from dams",
-      "summary": "Water for the Honam semiconductor cluster's first wafer output (June 2030) will come first from existing dams rather than Gwangju's reused sewage water. The Jeonnam-Gwangju Integrated Special City plans to supply 150,000 tonnes a day from the Juam and Boseonggang dams from December 2028 and build a 1.06 million-tonne daily system (650,000 tonnes of corporate demand) including reserves by 2032. About 46% of corporate demand, 300,000 tonnes a day, will come from a 720 billion won reuse facility at the Gwangju No. 1 sewage plant site in Chipyeong-dong, Seo-gu, starting construction in March 2028 and supplying from December 2030, six months after first output. Samsung Electronics and SK hynix submitted letters of intent for 301,500 tonnes a day in October–November. Related costs are estimated at 1.3136 trillion won, with the city's share for the reuse facility put at 504.5 billion won.",
-      "figures": [
-        "First wafer June 2030",
-        "Reused sewage water 300,000 t/day from Dec. 2030",
-        "Reuse facility 720 billion won",
-        "Supply system 1.06 million t/day (2032)"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 10. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.cctoday.co.kr/news/articleView.html?idxno=2241907": {
       "title": "Ji Seong-o, suspect in Daejeon Doan-dong robbery-murder, sent to prosecutors in custody",
@@ -667,12 +611,8 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000092186": {
       "title": "Jeonnam-Gwangju borrows even for disaster funds… deputy mayor admits 'somewhat expedient'",
-      "summary": "The Jeonnam-Gwangju Integrated Special City plans to cover 43.4 billion won needed for its disaster management and relief funds with local bonds, drawing criticism of an 'expedient' in the council. At the budget committee's review on the 10th, Balanced Development Deputy Mayor Baek Seung-ju said bond issuance is limited to certain projects, so the city used the disaster funds, 'though it is somewhat expedient.' The city had miscalculated interest on its 3.519 trillion won debt as if it were 700 million won a day, then corrected it to just over 100 billion won a year. Post-merger gaps between regions were also raised, such as statutory allowances budgeted for 12 months in the Gwangju area but only six in the Jeonnam area; the rural basic income, expanding from four to 12 pilot counties, is short by over 140 billion won, making a supplementary budget unavoidable. Jeonnam's birth basic income was budgeted only through next June in line with the government's new child basic allowance.",
-      "figures": [
-        "Disaster funds via 43.4 billion won in local bonds",
-        "Debt 3.519 trillion won, interest over 100 billion won a year",
-        "Rural basic income short by over 140 billion won"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 10. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=932028": {
       "title": "600 million won spent on cancelled Wangin Festival… Yeongam county's 'lame excuse'",
