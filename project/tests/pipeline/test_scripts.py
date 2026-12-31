@@ -82,7 +82,7 @@ class CopiedSiteTestCase(unittest.TestCase):
         self.assertEqual(validate.check_title_only(DATE, issue, outlets), [])
         article["read"] = True
         self.assertEqual(validate.check_title_only(DATE, issue, {"없는 매체"}), [])
-        issue["date"] = "2026-12-30"
+        issue["date"] = "2026-10-18"
         self.assertEqual(validate.check_title_only(DATE, issue, outlets), [])
         self.assertIn("연합뉴스", validate.title_only_outlets() or json.loads((REPO / "backend-python/pipeline/collect/feeds.json").read_text(encoding="utf-8"))["titleOnly"])
 

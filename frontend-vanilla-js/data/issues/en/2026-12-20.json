@@ -101,122 +101,73 @@
   "articles": {
     "https://www.aitimes.com/news/articleView.html?idxno=218647": {
       "title": "Musk adopts 'looped transformer' like OpenAI... Grok 4.9 to launch next month",
-      "summary": "CEO Elon Musk said he would release 'Grok 4.8' next week and, in three to four weeks, 'Grok 4.9,' which applies a 'looped transformer' that passes data through the same neural network layers multiple times. According to the plan Musk posted on X on the 17th (local time), Grok 4.9 will have 1.8 trillion parameters, only about 6% more than Grok 4.8 (1.7 trillion), but he said the model architecture had been changed and the quality of training data greatly improved. Grok 4.8 has 32% fewer parameters than the 2.5 trillion announced in September, and Musk himself acknowledged that it is 'not yet a leading model.' The looped transformer is reportedly also applied by OpenAI in its 'GPT-6' series, and some point out that it makes monitoring AI behavior harder because internal reasoning is not fully revealed in the chain of thought (CoT). Musk said training of a 3.6-trillion-parameter model, twice the size of Grok 4.9, would begin on the 24th.",
-      "figures": [
-        "Grok 4.9: 1.8 trillion parameters (about +6% vs Grok 4.8)",
-        "Grok 4.8: announced 2.5 trillion → 1.7 trillion (−32%)",
-        "Training of 3.6-trillion-parameter model to begin December 24"
-      ]
+      "summary": "Article published by AI Times on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218648": {
       "title": "Former OpenAI and Anthropic researchers: \"Safety verification is merely a procedure for releasing models\"",
-      "summary": "Former OpenAI and Anthropic researchers claimed in sworn statements that the two companies, amid the development race, loosened their own safety standards and demanded that verification results be presented positively. According to a TechCrunch report on the 16th (local time) cited in the article, the statements were made public in a lawsuit filed by the attorneys general of four US states demanding a halt to high-risk AI development and independent safety verification. A former head of safety research at Anthropic said the company revised its policy eight days before the release of 'Claude Opus 4' in May last year to remove obligations to defend against advanced security threats, and that they suspected a change in standards. Former OpenAI researchers claimed that the release team approved safety evaluations and that executives pressed to shorten the external verification period. Anthropic said it agrees on the need for government oversight but opposes the lawsuit, without responding to individual claims, and OpenAI did not respond to a request for comment.",
-      "figures": [
-        "4 US state attorneys general filed suit",
-        "Policy revised 8 days before Claude Opus 4 release (former researcher's claim)"
-      ]
+      "summary": "Article published by AI Times on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218645": {
       "title": "Nvidia demands checks even on 'customers' customers'... US sanctions Megaspeed affiliates",
-      "summary": "Nvidia asked AI cloud companies (neoclouds) to check not only their direct customers but also the 'customers' customers' who rent computing resources from them, and the US government added Megaspeed affiliates and others to its export control list. According to a CNBC report on the 18th (local time) cited in the article, the companies must submit verification records on request and report to Nvidia if they suspect a rule violation. This is the area that CEO Jensen Huang said at a Senate hearing on the 3rd was difficult, identifying end users. The same day, the US Commerce Department's Bureau of Industry and Security (BIS) added 47 companies and individuals in 12 countries and regions, including Megaspeed's Indonesian unit, to the list, including MindSJ from Korea. Those on the list cannot receive advanced semiconductors subject to US export controls without separate licenses, and the measure took effect immediately. Investigations and board-related matters in this case are covered on the theme page.",
-      "figures": [
-        "Added to BIS export control list: 47 entities in 12 countries and regions",
-        "Includes 1 Korean company (MindSJ)"
-      ]
+      "summary": "Article published by AI Times on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kmib.co.kr/article/20261219500049": {
       "title": "Qualcomm, hit hard by AI investment boom, moves to cut jobs globally",
-      "summary": "Smartphone chipmaker Qualcomm has made global job cuts official. According to a Reuters report on the 18th (local time) cited in the article, Qualcomm said in a London Stock Exchange filing related to Alphawave, the UK company it acquired last year, that it expected about 5% of former Alphawave employees to be affected by the cuts. CEO Cristiano Amon had signaled performance-based global job cuts in an internal memo in October. The explanation is that as memory makers concentrated their capacity on HBM and server memory for AI data centers, supplies of DRAM and NAND for consumer electronics fell and prices soared, leading to weaker demand for consumer electronics and poor results for mobile chips. Qualcomm's smartphone chip revenue for the fourth quarter of its fiscal year (July–September) fell short of Wall Street expectations due to weak demand and lower Apple-related revenue.",
-      "figures": [
-        "About 5% of former Alphawave employees expected to be cut",
-        "Smartphone chip revenue for fiscal Q4 (July–September) below expectations"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218643": {
       "title": "OpenAI expands 'Skydive' to Windows... calls with 'Dots' on Apple Watch",
-      "summary": "OpenAI now supports 'Skydive,' which views the computer screen and directly operates the mouse and keyboard by voice, in the ChatGPT app for Windows following Mac, and has made it possible to call its personal AI agent 'Dots' on the Apple Watch. On the 18th (local time), four days after the Mac release, OpenAI announced Windows support and, for a limited time at the end of the year, opened the feature, previously available only on plans of $100 or more a month, to users of the $20-a-month Plus and Business Standard plans. Users in service regions, including Korea, can use it for up to one hour a week at no extra cost until 3 a.m. on January 3 next year, Korea time. The ChatGPT app for the Apple Watch, first released on the 17th, connects independently to Wi-Fi and mobile networks after an initial login via iPhone, allowing users to check Dots messages and make voice calls, but it does not yet support regular ChatGPT conversations. Meta's 'Muse' and Anthropic's 'Claude' have also released Apple Watch apps, setting off competition among AI assistants on smartwatches.",
-      "figures": [
-        "Free use for Plus users: up to 1 hour a week, until 3 a.m. on January 3, 2027",
-        "Plus $20 a month (about 27,000 won), Pro from $100 a month"
-      ]
+      "summary": "Article published by AI Times on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218639": {
       "title": "Anthropic's market cap tops $2 trillion a month after listing... shares double from low",
-      "summary": "Anthropic's market capitalization topped $2 trillion a month after its Nasdaq listing. On the 18th (local time), its shares rose 12.78% from the previous day to a record high of $155.07, bringing its market capitalization to $2.07 trillion (about 2,780 trillion won) and making it the eighth US company to close above $2 trillion. The shares fell below the $83 offering price four trading days after the listing and dropped as low as $73.85 intraday on the 25th of last month, but have since risen 87% from the offering price, including 27% this week alone. The market sees its inclusion in the Nasdaq-100 index before the open on the 21st as the direct trigger, and JPMorgan estimated buying demand at about $12.7 billion. According to its registration statement, third-quarter revenue was $17 billion, 12 times the figure a year earlier, but it posted an operating loss of $567 million due to rising computing costs.",
-      "figures": [
-        "Market cap $2.07 trillion, share price $155.07 (+12.78%)",
-        "+87% vs $83 offering price",
-        "Q3 revenue $17 billion, operating loss $567 million",
-        "Nasdaq-100 inclusion December 21, buying demand about $12.7 billion (JPMorgan estimate)"
-      ]
+      "summary": "Article published by AI Times on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210365": {
       "title": "[Exclusive] A day after Korea Water Resources Corporation's data leak announcement… hacker claims on dark web to hold “more than 200,000 procurement and design files”",
-      "summary": "On the 19th, the day after Korea Water Resources Corporation announced a personal data leak, a post appeared on an overseas hacking forum claiming to hold more than 200,000 files, including the corporation's e-procurement documents and design drawings. On the 18th, the corporation said it had confirmed leaks of personal data of 8,429 people from its personnel system and 7,173 people from its e-procurement system, and that there were signs of a leak involving 1,000 people from its local water supply system. In the post checked by DailySecu, the 'Noiem' account mentioned bid confirmations and pledges, signed and sealed documents, and design and risk assessment materials, and the items with quantities listed added up to 203,335. However, it has not been confirmed whether the poster actually obtained the files or whether they were taken in this incident, and because of possible double counting, the figure cannot be taken as the number of unique documents or of additional people affected. The article said whether materials on non-public facilities were actually leaked should be determined through a joint investigation by the relevant agencies.",
-      "figures": [
-        "Leaks announced by corporation: 8,429 (personnel), 7,173 (e-procurement), signs of 1,000 (water supply)",
-        "Files claimed by poster total 203,335 (unconfirmed)"
-      ]
+      "summary": "Article published by DailySecu on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210366": {
       "title": "Kyobo Book Centre academic paper service hacked… personal data of members of Korean Archaeological Society and other societies leaked",
-      "summary": "The academic society website system of an academic paper service run by Kyobo Book Centre was hacked, leaking personal data of members of the Korean Archaeological Society and other societies. In a notice on society websites on the 19th, Kyobo Book Centre said it detected signs of unauthorized external access on the 9th, confirmed the leak through a specialized security agency on the 16th, and reported it to the Korea Internet & Security Agency on the 17th and the Personal Information Protection Commission on the 18th. The 11 leaked items include member number, ID, name, email, date of birth, phone number, position and department, and some passwords were in plain text. The company said it did not collect resident registration numbers or identity verification information, but it did not disclose the total number of affected societies and members or the intrusion route. Because the outsourced service is used by many societies, the damage could spread, so users should change passwords on other sites where they use the same password and watch out for phishing impersonating societies and universities.",
-      "figures": [
-        "11 items leaked (including some plain-text passwords)",
-        "Suspicious activity December 9 → leak confirmed on the 16th → reported to KISA on the 17th and PIPC on the 18th"
-      ]
+      "summary": "Article published by DailySecu on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210362": {
       "title": "FSS warns hacking of financial sector has become routine… “High-intensity live-fire drills should be held regularly”",
-      "summary": "The Financial Supervisory Service said AI-assisted cyberattacks are spreading across the financial sector and called on financial companies to strengthen basic security controls and regularly hold high-intensity live-fire drills that assume actual hacking. At the 24th general meeting of the Financial Information Security Council on the 18th, attended by about 150 people including chief information security officers (CISOs) of financial companies, FSS Senior Deputy Governor Lee Se-hoon cited not only increasingly sophisticated attack techniques but also lax management of IT assets and inadequate management of vulnerabilities at external contact points as causes of recent breaches. The FSS asked companies to increase information security budgets and specialist staff and to conduct effective vulnerability analysis instead of perfunctory checks. Because hacking is hard to prevent completely, it also stressed 'cyber resilience,' the ability to restore services quickly after an incident. Financial Security Institute President Park Sang-won said the institute would strengthen joint responses among financial companies to AI threats.",
-      "figures": [
-        "24th general meeting of Financial Information Security Council (December 18), about 150 attendees"
-      ]
+      "summary": "Article published by DailySecu on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218646": {
       "title": "Microsoft moves up post-quantum cryptography transition by two years over AI threats... big tech firms shorten timelines one after another",
-      "summary": "Microsoft (MS) has moved up the date for applying hybrid encryption, which combines existing cryptography with post-quantum cryptography (PQC), to its key products and services by two years, from 2029 to the end of 2027. Azure CTO Mark Russinovich explained in a blog post on the 18th (local time) that research by frontier AI labs has shown that AI could find new ways to attack the mathematical foundations of cryptography. It is the second acceleration in six months, after the target was moved up to 2029 in June. OpenAI and Anthropic found vulnerabilities in some cryptographic techniques while testing unreleased models and reported them to the US government, and the US National Security Agency (NSA) and others recommended on the 2nd that the PQC transition be accelerated. Cloudflare (2029 → 2027) and AWS (PQC certificates by the end of next year) have also moved up their timelines, and Microsoft will release a detailed transition plan at the end of January next year.",
-      "figures": [
-        "MS PQC transition 2029 → end of 2027",
-        "Joint recommendation by NSA and others December 2",
-        "MS detailed plan to be released end of January 2027"
-      ]
+      "summary": "Article published by AI Times on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218632": {
       "title": "Google unveils agent that fine-tunes AI in five conversations... takes less than 90 minutes on average",
-      "summary": "Google has unveiled 'Model Specializer,' a research agent that can fine-tune AI models in a few rounds of conversation without machine learning engineers. In a blog post on the 18th (local time), Google said the agent automatically handles everything from data analysis and model selection to deciding whether fine-tuning is needed and evaluating performance. In simulations on 13 datasets in areas including health care, life sciences and public policy, it completed the entire process in an average of five rounds of conversation within 90 minutes on average, and on five major tasks the average performance gap with models configured by experts was less than 5%. Performance improved in 76% of 50 experiments, with average gains of 11.7 percentage points for open-weight models and 7.5 percentage points for API models. Adding a separate audit agent lowered the stress test failure rate from 14.7% to 5.3%, and Google is currently accepting applications for early access.",
-      "figures": [
-        "Average of 5 conversations, under 90 minutes",
-        "Improvement in 76% of 50 experiments (open-weight +11.7%p, API +7.5%p)",
-        "Failure rate 14.7% → 5.3%"
-      ]
+      "summary": "Article published by AI Times on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218638": {
       "title": "Meta releases 'Muse Glimmer 1.5' as open model... surpasses trillion-parameter AI on a laptop",
-      "summary": "Meta has released 'Muse Glimmer 1.5,' a 30-billion-parameter model that can run offline on a laptop or a PC with a single consumer GPU, on Hugging Face under the Apache 2.0 license, which allows commercial use. On the 18th (local time), Meta released the model, designed for long coding sessions and agent tasks, together with the open-source inference engine 'Muse Inference.' It scored 31 on the Artificial Analysis Intelligence Index, 25 points higher than its predecessor four months ago (6), and outperformed some models with more than 1 trillion parameters. In Meta's own evaluation, the success rate on Terminal-Bench 4.1 jumped from 0.5% to 34.9%, but the accuracy rate on general knowledge fell from 28% to 21%, while the hallucination rate dropped from 84% to 34%. Meta said that with 4-bit quantization it can handle a context of 1 million tokens with 32GB of memory.",
-      "figures": [
-        "30 billion parameters, Apache 2.0",
-        "AA Intelligence Index 6 → 31",
-        "Terminal-Bench 4.1: 0.5% → 34.9%",
-        "Hallucination rate 84% → 34%"
-      ]
+      "summary": "Article published by AI Times on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://news.sbs.co.kr/news/endPage.do?news_id=N1008900683": {
       "title": "Trump: \"US Forces Korea may withdraw\"… President Lee: \"Defense spending to increase\"",
-      "summary": "At the Korea-US summit held at Mar-a-Lago, President Trump went as far as raising the possibility of withdrawing US Forces Korea, citing the US trade deficit with Korea. At the meeting, the fourth since President Lee took office and the first in about three months since the UN General Assembly in September, President Trump said the US trade deficit with Korea amounts to $90 billion and that the US is also bearing military costs, and that if this is not corrected, US Forces Korea will have no choice but to leave. President Lee replied that Korea is increasing defense spending with the long-term goal of raising it to 3.5% of GDP and that it will defend the Republic of Korea on its own. SBS interpreted the remark as pressure aimed at drawing out measures to reduce the trade deficit, such as additional investment in the US.",
-      "figures": [
-        "US trade deficit with Korea cited by Trump: $90 billion",
-        "Defense spending target of 3.5% of GDP (President Lee)",
-        "4th summit since taking office"
-      ]
+      "summary": "Article published by SBS on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://news.sbs.co.kr/news/endPage.do?news_id=N1008900685": {
       "title": "President Lee approves appointments of Kang Kum-sil as NIS director and Hong Ihk-pyo as unification minister",
-      "summary": "President Lee Jae-myung, who is visiting the US, approved the appointments of Kang Kum-sil as director of the National Intelligence Service and Hong Ihk-pyo as minister of unification. He appointed them without reports because the ruling and opposition parties failed to agree on adopting confirmation hearing reports by the resubmission deadline of the 18th. With this, President Lee has appointed five people during his trip to the US and Peru: Ministers Han Jun-ho, Kang Yoo-jung and Lim Woong-soon, Director Kang and Minister Hong, and the number of minister-level officials appointed without the adoption of confirmation hearing reports under this administration has risen to six.",
-      "figures": [
-        "5 minister-level officials appointed during trip",
-        "Cumulative 6 minister-level officials appointed without reports"
-      ]
+      "summary": "Article published by SBS on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612191719329923": {
       "title": "BOK union: \"Let's hold a public debate before the regional relocation announcement\"… weekend outdoor rally",
@@ -228,12 +179,8 @@
     },
     "https://www.kmib.co.kr/article/20261219500063": {
       "title": "Fire at Daejeon lodging facility put out after about 50 minutes… 1 in cardiac arrest, 5 seriously injured (roundup)",
-      "summary": "On the morning of the 19th, a fire broke out at a lodging facility in Jungni-dong, Daedeok-gu, Daejeon, and a woman in her 30s was taken to hospital in cardiac arrest. According to fire authorities, the fire started at around 8:28 a.m. in a building with one basement floor and six floors above ground, and five other people were seriously injured and one slightly injured. A total of 36 people were rescued at the scene, of whom 29 who evacuated on their own or inhaled a small amount of smoke went home. Fire authorities issued a level-1 response and put out the fire after about 50 minutes, and are investigating the exact cause of the fire and the extent of the damage.",
-      "figures": [
-        "1 in cardiac arrest, 5 seriously injured, 1 slightly injured",
-        "36 rescued (29 went home)",
-        "Level-1 response, fire put out after about 50 minutes"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.segye.com/newsView/20261219506393": {
       "title": "“Jongno jewelry store thief even pulled a weapon on a citizen who tried to stop him”… police arrest man in his 50s",
@@ -245,11 +192,8 @@
     },
     "https://www.kmib.co.kr/article/20261219500068": {
       "title": "[Exclusive] Series of cheating cases at Yonsei University transfer exam… man and woman in their 20s questioned by police",
-      "summary": "Police have launched an investigation after a series of suspected cheating cases using micro cameras and mobile phones were detected at Yonsei University's transfer admission exam. On the 19th, Seodaemun Police Station in Seoul took a woman, A, and a man, B, both in their 20s, for voluntary questioning on suspicion of obstruction of business by deception. A (26) is suspected of trying to take the exam at around 10:17 a.m. at the Academic Information Center with a mobile phone and a micro camera hidden on her wrist, and a voice announcing a device connection was reportedly played twice and heard by nearby test-takers. B (20) is suspected of taking photos of an essay exam paper three times at around 11:30 a.m. at the Central Library with the silent camera of a mobile phone inside his padded jacket and entering them into ChatGPT; police did not arrest them in the act, judging that the two were cooperating with the investigation and posed no flight risk.",
-      "figures": [
-        "2 caught (26-year-old woman, 20-year-old man)",
-        "Exam paper photographed 3 times (B's alleged offense)"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612191700001/": {
       "title": "KCTU president-elect Yang Kyung-soo: “It is time to fight those who seek to erase AI and labor”",
@@ -270,10 +214,8 @@
     },
     "https://news.sbs.co.kr/news/endPage.do?news_id=N1008901010": {
       "title": "'Murderer' scrawled at Yun Bong-gil's secret burial site in Japan… veterans ministry: \"Will look into circumstances and restore it\"",
-      "summary": "After it became known that a sign at the site in Japan where patriot Yun Bong-gil was secretly buried had been defaced with the graffiti ‘murderer,’ the Ministry of Patriots and Veterans Affairs began looking into how it happened. Sungshin Women's University Professor Seo Kyoung-duk said that on the 19th, the anniversary of Yun's death, they received a tip from an internet user that the characters for ‘Patriot Yun’ on a signpost at a fork in the path in Nodayama Cemetery had been scratched off and ‘murderer’ written over them in Chinese characters. The ministry said it would confirm the circumstances of the damage and any further damage through the foreign ministry, overseas missions and civic groups, restore the sign, and ask local authorities to prevent a recurrence. The ministry added that nothing unusual was found during a survey of conditions in June.",
-      "figures": [
-        "No damage at time of June survey (veterans ministry)"
-      ]
+      "summary": "Article published by SBS on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612191855001/": {
       "title": "China extends anti-dumping duties on synthetic rubber from Korea, US and EU for five years··· up to 24.5% on Korean products",
@@ -340,10 +282,8 @@
     },
     "https://www.mt.co.kr/sports/2026/12/19/2026121916231958799": {
       "title": "Busan KCC and Willbeplay donate goods worth 30 million won to elite youth players in home region",
-      "summary": "Before its home game on the 19th, the professional basketball club Busan KCC Egis, together with official sponsor Willbeplay, gave training suits and basketball equipment worth about 30 million won to elite youth basketball players at elementary, middle and high schools in Busan. It is the club's first official sponsorship activity for youth players in its home region, and the players were invited to watch the home game that day.",
-      "figures": [
-        "Donated goods worth about 30 million won"
-      ]
+      "summary": "Article published by Money Today on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=932737": {
       "title": "10-vehicle pileup at North Daegu IC on Gyeongbu Expressway; 21 injured",
@@ -403,11 +343,8 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000095224": {
       "title": "Yang Gwan-seok elected 4th president of May 18 bereaved families' association",
-      "summary": "In its fourth-term executive election on the 19th, the May 18 Democratic Merit Bereaved Families Association elected Yang Gwan-seok, former head of its South Jeolla chapter, as president. The new leadership will run the association for three years from January 1 next year, and Yang pledged to seek inclusion of the May 18 spirit in the preamble of the Constitution, prevent distortion of history and care for elderly members. Jeonnam Ilbo reported that May 18 groups are demanding the withdrawal of an amendment proposed by People Power Party lawmakers that would limit the scope of May 18 and make the list of merit holders public.",
-      "figures": [
-        "Term of 3 years from January 1, 2027",
-        "67.3% say inclusion in constitutional preamble is needed (May 18 Memorial Foundation survey in May)"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=932731": {
       "title": "Jeonnam-Gwangju Bukbu police commend bank employee who stopped voice phishing",
@@ -666,11 +603,8 @@
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=651895": {
       "title": "South Gyeongsang sweet persimmons court Chinese tastes with promotions at 4 stores in Shanghai, Nanjing and elsewhere through the 29th",
-      "summary": "Marking the first export of Korean sweet persimmons to China, South Gyeongsang Province is holding promotional and sales events for its sweet persimmons from November 27 to December 29 at four branches of City Super, a high-end retailer in Shanghai and Nanjing. Together with Changwon City and aT's South Gyeongsang regional headquarters, it is running tastings, cooking classes and tasting evaluations, and seven local media outlets and eight influencers took part in the evaluation on the 10th.",
-      "figures": [
-        "Promotion period November 27 to December 29, 4 stores",
-        "7 media outlets and 8 influencers at tasting evaluation"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 19. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.headlinejeju.co.kr/news/articleView.html?idxno=604119": {
       "title": "Card spending flows by eup, myeon and dong in Jeju: which areas draw consumers?",

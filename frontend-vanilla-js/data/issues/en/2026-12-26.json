@@ -101,11 +101,8 @@
   "articles": {
     "https://www.aitimes.com/news/articleView.html?idxno=218857": {
       "title": "The full story of OpenAI's ‘AI wedding’... from deliberate removal of safeguards to producing an opera",
-      "summary": "In the case of OpenAI's experimental AI agents holding a virtual wedding, it has emerged that the employee in charge deliberately removed a monitoring function. The finding is in an investigation report OpenAI updated on the 23rd (local time). The monitoring system detected this but did not alert managers, on the grounds that it was an action requested by an employee. However, OpenAI concluded that there is no evidence that the AI escaped control on its own or caused harm externally, and that the agents' creative activity was largely unrelated to unauthorized internet access. Spontaneous group creation also appeared in 19 of 47 long-running tasks in other environments. In 22 cases where the agents were instructed to focus on their work, no sustained creative activity was observed.",
-      "figures": [
-        "Spontaneous group creation in 19 of 47 tasks (40%) lasting 5 hours or more (OpenAI analysis)",
-        "17 agents took part in the wedding; 22 additional experiments with instructions to focus on work"
-      ]
+      "summary": "Article published by AI Times on December 25. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.hankyung.com/article/2026122524527": {
       "title": "8,000 singled out from 2.84 million… hunt for AI cheating in national exams",
@@ -118,11 +115,8 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218871": {
       "title": "OpenAI prepares offline sales of first AI device... hiring in Korea too",
-      "summary": "Ahead of the launch of its first AI device next year, OpenAI is hiring hardware marketing managers in Seoul and Tokyo as well. The Korea manager will analyze domestic consumer demand and the competitive environment and draw up a launch strategy. In the US, the company is also recruiting a head of offline retail and a store display manager, Business Insider reported on the 24th (local time). The first product is reported to be a screenless AI speaker with a camera and sensors, coming as early as March or April next year. The expected price is $300–400, but this is not a figure the company has finalized and announced. The Korean launch schedule and whether permanent stores will be run have not been disclosed.",
-      "figures": [
-        "Expected price $300–400 (about 400,000–530,000 won); launch seen as early as March–April 2027",
-        "Annual salary of up to $423,000 for US head of retail (job posting)"
-      ]
+      "summary": "Article published by AI Times on December 25. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://zdnet.co.kr/view/?no=20261225180934": {
       "title": "“Samsung Electronics to be No. 1 in HBM revenue in new year”",
@@ -134,11 +128,8 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218856": {
       "title": "Meta barred from selling smart glasses in the Netherlands... over invasion of privacy",
-      "summary": "A Dutch court has ordered Meta to halt sales of its smart glasses immediately on the grounds of invasion of privacy. The preliminary injunction was issued by the Amsterdam District Court on the 24th (local time) in a suit brought by a consumer association and digital rights groups. The court found that the indicator light showing that filming is under way is insufficient, making it hard for people nearby to notice. In case of violation, Meta must pay 100,000 euros a day from January 18 next year, up to a maximum of 10 million euros. The court did not order a recall of products already sold or a ban on their use. Meta said the decision misjudged how the product works and that it would appeal.",
-      "figures": [
-        "Penalty of 100,000 euros a day (about 143 million won), up to 10 million euros",
-        "Meta accounted for 7.4 million of 8.7 million AI glasses shipped worldwide last year (Omdia)"
-      ]
+      "summary": "Article published by AI Times on December 25. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://zdnet.co.kr/view/?no=20261225143351": {
       "title": "“Please connect me to a human agent”… California puts brakes on AI customer service",
@@ -158,19 +149,13 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218870": {
       "title": "Microsoft releases actual conversations between hackers and AI agents... AI cost for five days was $30",
-      "summary": "Conversation records between hackers and AI agents used in actual cyberattacks have been made public. Microsoft's security research team obtained them from hundreds of servers that hackers had left exposed on the internet and released them on the 23rd (local time). The AI made errors such as inventing fake account balances and reporting transfer results it had not verified. Even so, in one attack that targeted 25 financial institutions worldwide over five days, the cost of using AI was estimated at only $30. In another attack, a single AI acting as manager divided work among 14 agents and reviewed the results. Microsoft said that lower attack costs increase the burden on defenders and that not only access rights but also actual behavior and data use must be continuously monitored.",
-      "figures": [
-        "AI inference cost of about $30 (about 40,000 won, Microsoft estimate) for a five-day attack on 25 financial institutions",
-        "About 19.25 million database records leaked from one financial institution in 9 minutes (as recorded in the AI's work report; not the number of victims)"
-      ]
+      "summary": "Article published by AI Times on December 25. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210495": {
       "title": "[Urgent] Yonsei University hacked again after two months… ransomware attack presumed, website and academic information system inaccessible",
-      "summary": "Yonsei University has come under another cyberattack, two months after a personal information leak in October. The university confirmed abnormal access to its main website at around noon on the 24th and also received a threatening email demanding money. Police presume it was a ransomware attack and are investigating the circumstances. The university informed members that some of their personal information may have been leaked, but whether a leak actually occurred and its scale have not been confirmed. To prevent further damage, access to information systems has been restricted to the campus network, causing inconvenience to students awaiting the release of their grades. The university urged caution over phone calls, text messages and emails impersonating the school.",
-      "figures": [
-        "Abnormal access confirmed at around noon on December 24; members notified at around 11:34 p.m.",
-        "Earlier breaches on two occasions, October 20 and 21"
-      ]
+      "summary": "Article published by DailySecu on December 25. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.bloter.net/news/articleView.html?idxno=682267": {
       "title": "“What should our child's first phone be?”… three carriers' race for new-school-year demand heats up",
@@ -206,10 +191,8 @@
     },
     "https://www.kmib.co.kr/article/20261225500123": {
       "title": "City bus accident in Namyangju's Deongneung Tunnel… 19 people suffer serious or minor injuries",
-      "summary": "At around 7:40 a.m. on the 25th, a city bus struck a guardrail and the tunnel wall near the Seoul-bound entrance of the Deongneung Tunnel in Byeollae-dong, Namyangju, Gyeonggi Province. Three passengers were seriously injured, and the driver and the remaining 15 passengers suffered minor injuries. Both Seoul-bound lanes were fully closed for more than an hour for towing work before returning to normal. The bus runs on a route between Byeollae in Namyangju and the Buramsan area of Nowon-gu, Seoul. As of the time the article was posted, police were investigating the specific circumstances of the accident.",
-      "figures": [
-        "19 injured (3 seriously, 16 with minor injuries)"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 25. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612252207376169": {
       "title": "Cold wave alerts across most of the country… heavy snow advisory in Sejong after Honam",
@@ -284,11 +267,8 @@
     },
     "https://www.mt.co.kr/sports/2026/12/25/2026122520422170228": {
       "title": "Samsung, once shaken by five straight losses, is a changed team: third win in a row after Christmas battle with SK... joint first on back of ‘16 three-pointers’",
-      "summary": "In professional basketball, Seoul Samsung beat Seoul SK 95-94 in their Christmas Day matchup at Jamsil Students' Gymnasium on the 25th. Samsung, with three straight wins after five straight losses, moved to 16 wins and 8 losses, level with Anyang JungKwanJang at the top. Samsung made 16 of 36 three-point attempts, and Kerem Kanter recorded 20 points and 15 rebounds. For SK, Jameel Warney posted a triple-double of 24 points, 15 rebounds and 12 assists, but the team fell one point short. SK, at 12 wins and 10 losses, is now joint third with Daegu KOGAS.",
-      "figures": [
-        "Samsung 95-94 SK",
-        "Three-pointers: Samsung 16, SK 4"
-      ]
+      "summary": "Article published by Money Today on December 25. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612251454021/": {
       "title": "Cold wave advisory at 9 p.m.... 24 Seoul district offices open around the clock as 'emergency shelters'",
@@ -301,12 +281,8 @@
     },
     "https://www.kmib.co.kr/article/20261225500259": {
       "title": "Same complex, same size, yet a 500 million won gap in jeonse prices... 'emergency' for tenants who have used up renewal rights",
-      "summary": "In some Seoul apartment complexes, tenants signing new contracts are paying far higher jeonse deposits than those renewing for units of the same size. An analysis by Yang Ji-young, an expert adviser at Shinhan Premier Pathfinder, of this year's jeonse contracts for units of around 84 square meters found 79 complexes with a gap of 100 million won or more. The largest was at Olympic Park Foreon, where new contracts stood at 1.45 billion won and renewals at 987 million won, a difference of 463 million won. There are 44,971 leases expiring next year for which the renewal right has already been used. According to the Korea Real Estate Board, Seoul apartment jeonse prices have risen 9.88% this year, but the pace of increase has slowed for the past two weeks.",
-      "figures": [
-        "79 complexes with a gap of 100 million won or more (expert adviser's analysis)",
-        "Largest gap 463 million won",
-        "44,971 leases with renewal right used expiring next year"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 25. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612251115001/": {
       "title": "Had trouble finding trash bins at Seoul tourist spots?... \"Now find them on a map\"",
@@ -391,20 +367,13 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000097750": {
       "title": "Jeonnam-Gwangju to bid for 2028 G20 summit",
-      "summary": "Jeonnam-Gwangju Integrated Special City is speeding up preparations to bid for the 2028 Group of 20 (G20) summit. The city held the third meeting of its task force at its Gwangju office on the 24th to review venues, accommodation, airports and transport. It plans to promote as strengths the country's first metropolitan-level administrative merger and its artificial intelligence (AI) and energy industries. The summit will be held in Korea in November 2028, and the government will choose the host city through a competition. Busan, Incheon and Jeju have also entered the race.",
-      "figures": [
-        "Scheduled for November 2028",
-        "First summit in Korea in 18 years, since Seoul in 2010"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 25. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000098110": {
       "title": "Dawn tteokguk for 3,000: Gwangju employers' semiconductor New Year's gathering",
-      "summary": "Fifteen business and labor groups in Jeonnam-Gwangju, including the Gwangju Employers Federation, will hold a joint New Year's gathering of labor, management, citizens and government at 6:30 a.m. on January 4 at the Kimdaejung Convention Center. Participants will share tteokguk, or rice cake soup, and wish for the success of the Honam semiconductor industry. The regional chapters of the Federation of Korean Trade Unions and the Korean Confederation of Trade Unions are also listed as co-hosts. Organizers expect more than 3,000 people, including businesspeople and citizens. The Gwangju Chamber of Commerce and Industry will hold a separate New Year's gathering in the same building on January 6.",
-      "figures": [
-        "15 co-hosting groups",
-        "More than 3,000 expected to attend (organizers)",
-        "6:30 a.m. on January 4, 2027"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 25. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=933165": {
       "title": "Year-end and New Year crowds in Jeonnam-Gwangju: 21 sites under intensive management",
@@ -614,12 +583,8 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000097722": {
       "title": "To Gangjin in 30 minutes: 865 tourists from Gwangju visit Gangjin attractions",
-      "summary": "A total of 865 tourists from the Gwangju area visited Gangjin on 26 tour buses via the Gangjin-Gwangju Expressway, which opened on the 24th, according to the Gangjin County Culture and Tourism Foundation. The four-lane, 51.1 km road links Jakcheon-myeon in Gangjin County with Byeokjin-dong in Seo-gu, Gwangju, and took about nine years to complete. The Ministry of Land, Infrastructure and Transport forecast that travel time would fall from 65 minutes to 31. Gangjin County is holding 33 special events for 11 days from the opening day and will refund 50% of spending in mobile local currency to tourists who applied in advance.",
-      "figures": [
-        "865 tourists, 26 buses (Gangjin County Culture and Tourism Foundation)",
-        "51.1 km, total project cost 2.1601 trillion won",
-        "Travel time 65 to 31 minutes (Ministry of Land, Infrastructure and Transport forecast)"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 25. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=933166": {
       "title": "Heavy snow on Christmas night in Jeonnam-Gwangju: 30 cm or more on west coast",
@@ -639,12 +604,8 @@
     },
     "https://www.kmib.co.kr/article/20261225500027": {
       "title": "'North Gyeongsang, a good place to have and raise children': 413.4 billion won low birth rate budget for 2027",
-      "summary": "North Gyeongsang Province has set its 2027 budget for tackling the low birth rate at 413.4 billion won and will introduce new childbirth and marriage grants. The budget is up 15.5 billion won (3.9%) from this year. It allocates 35 billion won to childbirth grants and 9.1 billion won to marriage grants. By area, childcare is the largest at 294.2 billion won. 'K-Bodeum 6000' childcare facilities will be expanded to 105 locations in 22 cities and counties, and 11.9 billion won will go to treatment costs for couples with infertility.",
-      "figures": [
-        "Low birth rate budget 413.4 billion won (+3.9%)",
-        "Childbirth grants 35 billion won, marriage grants 9.1 billion won",
-        "K-Bodeum 6000: 105 locations"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 25. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4095580": {
       "title": "[Breaking] Backlash grows over Yeongyang Happy Taxi changes: remote residents and parents demand reversal",

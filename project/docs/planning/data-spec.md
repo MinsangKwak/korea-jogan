@@ -193,7 +193,7 @@
 | 지역 요약 | `regions.summary`에 시도 이름을 키로 한 한 줄 요약 |
 | 공통 검사 | 기사마다 `https://` 링크와 비어 있지 않은 요약 |
 | 열람 기록 | 본문을 읽지 못했다면 `body_read: false`. 요약도 실제 확인 범위에 한정 |
-| 제목·링크만 싣는 매체 | `feeds.json`의 `titleOnly` 매체 기사는 2026-12-31호부터 `body_read`·`read`가 `false`여야 하고 `lead.url`로 쓸 수 없음. 검사기가 확인 |
+| 제목·링크만 싣는 매체 | `feeds.json`의 `titleOnly` 매체 기사는 모든 호에서 `body_read`·`read`가 `false`여야 하고 `lead.url`로 쓸 수 없음. 검사기가 확인 |
 
 분류 문자열은 [config.js](../../../frontend-vanilla-js/src/core/config.js)에 있습니다. 기사 수·17개 시도 전체 포함 여부·본문 열람의 진위는 현재 검사기가 보장하지 않습니다. 예를 들어 2026-11-08호에는 전국 19건·지역 32건이 있으며, 이는 해당 호의 자료 수이지 검사에 고정한 개수가 아닙니다.
 

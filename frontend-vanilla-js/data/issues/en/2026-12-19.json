@@ -110,12 +110,8 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218614": {
       "title": "OpenAI delays launch of first AI speaker to March–April next year... also pursuing enterprise features",
-      "summary": "The launch of OpenAI's first hardware device has reportedly been delayed from the original February next year to March–April at the earliest. According to a report by The Information on the 17th (local time) cited in the article, one source pointed to supply chain problems as the reason for the delay, and the exact reason is not known. The first product is a screenless, donut-shaped portable AI speaker expected to cost more than $300 (about 400,000 won), and it may recognize surrounding sounds and visual information and be linked with the personal AI agent 'Dots' and others. President Greg Brockman reportedly instructed staff to prepare at least one feature that business customers can use, such as meeting transcripts. Last year OpenAI signed a deal to acquire io, Jony Ive's hardware startup, for about $6.5 billion.",
-      "figures": [
-        "Launch timing February 2027 → March–April",
-        "Expected price more than $300 (about 400,000 won)",
-        "io acquisition about $6.5 billion"
-      ]
+      "summary": "Article published by AI Times on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.techm.kr/news/articleView.html?idxno=158469": {
       "title": "Micron posts record results for November quarter... to build new US packaging fab",
@@ -129,11 +125,8 @@
     },
     "https://www.mt.co.kr/industry/2026/12/18/2026121816153896271": {
       "title": "Samsung Electro-Mechanics starts supplying substrates for Nvidia's 'Rubin'… mass production in second half of next year",
-      "summary": "Samsung Electro-Mechanics formalized a sample order for package substrates (FC-BGA) for Nvidia's next-generation GPU 'Rubin' and began preparing for supply. Samsung Electro-Mechanics said on the 18th that key Nvidia officials visited its Sejong plant, inspected the site of a new plant extension, and held a tape-cutting ceremony and a ceremony to start sample input of substrates for the Rubin GPU. The two companies agreed to cooperate throughout the entire process from sample verification to mass production and large-scale supply, and are discussing further cooperation to expand production infrastructure. This is a follow-up step to the plan, under a strategic partnership signed in October, to jointly invest in expanding dedicated plants for AI chip substrates in Sejong and Busan. The substrates are scheduled for mass production next year, and the article's headline put the timing of mass production in the second half of next year.",
-      "figures": [
-        "FC-BGA sample input ceremony on December 18",
-        "Strategic partnership in October 2026 (expansion in Sejong and Busan)"
-      ]
+      "summary": "Article published by Money Today on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.techm.kr/news/articleView.html?idxno=158493": {
       "title": "Near the top of both major app markets right after launch… Naver's 'Bird' makes its presence felt in AI agent market",
@@ -153,29 +146,18 @@
     },
     "https://www.kmib.co.kr/article/20261218500379": {
       "title": "Indicator lights for smart glasses recording recommended as mandatory… PIPC releases first guidelines",
-      "summary": "The Personal Information Protection Commission issued its first guide saying smart glasses should have indicator lights so people nearby can tell when they are recording video or audio, and that these lights should not be able to be covered or disabled. On the 18th, the commission released the 'Smart Glasses Personal Information Protection Guide,' setting out what developers and manufacturers, service providers, organizations adopting them for work, and individual users should observe. It contains eight principles including proportionality, legality and transparency, and stage-by-stage standards from collection through AI analysis and training, transmission and destruction, presenting legal obligations and recommendations separately. It recommended that manufacturers provide privacy-protective default settings and features to blur or mask the faces of people nearby, and that AI service providers disclose where information is processed and whether it is used for training. It advised individual users to let people know they are recording to the extent possible and to stop immediately if asked.",
-      "figures": [
-        "8 basic principles",
-        "4 types of covered parties (manufacturers, service providers, operators for work, individuals)"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210341": {
       "title": "North Korean hackers stole $8 billion in digital assets this year… a record",
-      "summary": "North Korea-linked hackers are estimated to have stolen about $8 billion in digital assets in 41 hacks this year, a record high. According to a report released on the 18th by blockchain analytics firm Chainalysis, this is about 86% of losses from hacks of digital asset services worldwide, and global thefts from January to early December this year exceeded $10 billion, more than double last year's $4.34 billion. The $6.4 billion Binance hack in October accounted for about 65% of the total, and fake job offers were used in that incident, which the FBI attributed to North Korea. The average time that stolen stablecoins stay in North Korea-linked wallets fell from about 27 hours to 29 minutes, speeding up money laundering. Chainalysis said attacks on code vulnerabilities rose from about two a week to more than four after open-weight AI models were released, citing AI as a factor amplifying the threat.",
-      "figures": [
-        "North Korean thefts about $8 billion (41 incidents, about 86% of total)",
-        "Global thefts more than $10 billion (previous year $4.34 billion)",
-        "Binance hack $6.4 billion",
-        "Wallet holding time about 27 hours → 29 minutes"
-      ]
+      "summary": "Article published by DailySecu on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218615": {
       "title": "AI use in lending and hiring must be disclosed… proposed improvements to 'AI Basic Act' unveiled",
-      "summary": "Proposed improvements to the AI Basic Act have been put forward that would require organizations such as hospitals, banks and hiring companies that use high-impact AI to make decisions about people to inform those affected that AI was used. At a public hearing on the 18th, the Ministry of Science and ICT unveiled the proposals, which 49 experts from academia, industry and civil society discussed 49 times from March to October; the core elements are the creation of an 'AI operator' status and an obligation for human management and oversight of outcomes. For deepfakes, developers would have to label them in a machine-readable way, and people who post them in the course of business would also have to directly label them as 'AI-generated.' The obligations of developers and service providers are divided by stage, and developers of high-performance AI models would have to report serious safety incidents to the government without delay. The ministry plans to supplement the proposals by reflecting opinions and then consult with the National Assembly on an additional public hearing and the introduction of an amendment in the first half of next year.",
-      "figures": [
-        "49 experts in research group, 49 discussions (March–October)",
-        "Additional public hearing and amendment to be discussed in first half of 2027"
-      ]
+      "summary": "Article published by AI Times on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.techm.kr/news/articleView.html?idxno=158512": {
       "title": "Government pushes 'agentic pay' pilot project... tender in March next year, 5–6 billion won expected",
@@ -189,21 +171,13 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218599": {
       "title": "Mistral leaps to third place globally among open models... 1 point behind DeepSeek",
-      "summary": "France's Mistral AI released two open-weight models built with Nvidia, recording the highest intelligence index among open models developed outside China. On the 17th (local time), Mistral released previews of 'Mistral 5 Flash' and 'Nano,' which support a 1 million-token context, and in Artificial Analysis's evaluation Flash scored 40 points, third among open models after Moonshot AI (47 points) and DeepSeek (41 points), while Nano scored 36 points, ranking fifth. Nano can run on a single H100 GPU, and its cost per task was $0.48, about a quarter of that of commercial models with similar performance. The weights can be downloaded from Hugging Face, so companies can install them on their own servers and use them without sending data outside. A modified MIT license allows commercial use, but companies with annual revenue above $1 billion and hosting providers need a separate agreement.",
-      "figures": [
-        "Intelligence index: Flash 40 points (3rd), Nano 36 points (5th)",
-        "Nano cost per task $0.48",
-        "Flash API $0.21 input and $0.6 output per 1 million tokens",
-        "Separate license threshold: annual revenue of $1 billion"
-      ]
+      "summary": "Article published by AI Times on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210338": {
       "title": "PHP fixes 2 critical vulnerabilities in Apache integration module… code execution possible with web server privileges",
-      "summary": "The open-source PHP project released fixed versions that address two critical vulnerabilities in 'mod_php,' the module that runs PHP directly within the Apache web server. The two flaws, fixed on the 17th, scored 9.2 on the international rating standard (CVSS 4.0), and researchers demonstrated that in a test environment with a specific configuration, code could be executed with the privileges of an Apache worker process through web requests alone. However, the PHP project did not disclose any cases of actual attacks or the scale of damage. Sites that run PHP with mod_php inside Apache should check their systems, while configurations that run PHP as a separate process, such as PHP-FPM and PHP-CGI, are not affected. The fixed versions are PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14 and 8.6.1, and those using distribution packages should check each distribution's security advisories.",
-      "figures": [
-        "CVSS 4.0 score 9.2, 2 vulnerabilities",
-        "Fixed versions 8.2.37, 8.3.38, 8.4.29, 8.5.14, 8.6.1"
-      ]
+      "summary": "Article published by DailySecu on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612181848001/": {
       "title": "Government summons Japan's chief minister and defense attaché··· protests security document's description of ‘Dokdo as Japan's inherent territory’",
@@ -215,11 +189,8 @@
     },
     "https://news.sbs.co.kr/news/endPage.do?news_id=N1008900199": {
       "title": "President Lee arrives in US again… 4th meeting with Trump at Mar-a-Lago",
-      "summary": "President Lee Jae-myung, having wrapped up the visit to Peru, arrived in Miami, United States, again for a summit with President Donald Trump. President Lee and the first lady landed at Miami International Airport in the rain at around 4:38 a.m. on the 18th (local time) and were greeted by Minister of Foreign Affairs Lim Woong-soon, appointed the previous day, and Ambassador to the US Kang Kyung-wha. The summit, at President Trump's invitation, will be held at the Mar-a-Lago resort in West Palm Beach at 4 p.m. on the 18th local time, 6 a.m. on the 19th Korea time, and will be the fourth summit since President Lee took office. SBS forecast that security issues such as building nuclear-powered submarines, rights to enrich and reprocess nuclear fuel, and the transfer of wartime operational control will be the focus of discussions, and that trade issues such as investment in the US and Alaska LNG may also come up.",
-      "figures": [
-        "Summit at 6 a.m. on the 19th Korea time",
-        "4th Korea-US summit since taking office"
-      ]
+      "summary": "Article published by SBS on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612181246163837": {
       "title": "Bank of Japan raises policy rate to 1.5%… highest in 31 years",
@@ -232,30 +203,18 @@
     },
     "https://www.mt.co.kr/society/2026/12/18/2026121817345230912": {
       "title": "[Tomorrow's weather] Morning lows ‘plunge’ to minus 7… heavy wet snow in Jeju's mountains",
-      "summary": "On Saturday the 19th, morning temperatures in most parts of the country will fall below zero due to cold air. According to the Korea Meteorological Administration, morning lows on the 19th will be minus 7 to 3°C and daytime highs 0–9°C, and strong winds will make it feel even colder. Morning temperatures are expected to be minus 4°C in Seoul and minus 6°C in Chuncheon. On Jeju Island, rain or snow will fall from the night due to a low-pressure system, with 5–30㎜ of precipitation and 5–15㎝ of snow expected in Jeju's mountain areas, and heavy snow of 1–3㎝ per hour may fall in the mountains from the evening, so caution is needed against damage to facilities.",
-      "figures": [
-        "Morning lows of minus 7 to 3°C, daytime highs of 0–9°C on the 19th",
-        "Seoul low minus 4°C, high 2°C",
-        "Snowfall of 5–15㎝ in Jeju's mountain areas"
-      ]
+      "summary": "Article published by Money Today on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kmib.co.kr/article/20261218500277": {
       "title": "Korea and Peru join hands amid strong El Niño… strengthening weather and climate cooperation",
-      "summary": "The Korea Meteorological Administration signed a memorandum of understanding on weather and climate cooperation with Peru's National Meteorology and Hydrology Service (SENAMHI) to respond to an El Niño that is developing to the strongest level on record. The KMA said on the 18th that it signed the agreement at the presidential palace in Lima on the 17th (local time) on the occasion of the Korea-Peru summit. The El Niño that began in May this year is expected to peak between December and January next year, and in Peru, torrential rains from January to March this year killed about 90 people and displaced about 23,000. The two agencies will cooperate on modernizing observation networks, improving climate outlooks including El Niño monitoring, early warning, and numerical model- and AI-based forecasting, and the KMA plans to identify specific projects based on its experience with the Korean Integrated Model (KIM) and others.",
-      "figures": [
-        "El Niño expected to peak December–January next year",
-        "Peru January–March torrential rains: about 90 dead, about 23,000 displaced"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kmib.co.kr/article/20261218500106": {
       "title": "Lee's approval rating at 31%, lowest since taking office… 54% oppose impeachment [Gallup Korea]",
-      "summary": "Positive ratings of President Lee Jae-myung's job performance were 31%, the lowest since taking office according to Gallup Korea surveys. In a survey Gallup Korea conducted on the 15th–17th of 1,004 people aged 18 or older nationwide through telephone interviewers, positive ratings fell 4 percentage points from the previous survey and negative ratings were 61% (margin of error ±3.1 percentage points at a 95% confidence level, response rate 12.0%). The leading reasons for negative ratings were personnel appointments (25%) and the impeachment of the Chief Justice and pressure on the judiciary (13%), and in party support the People Power Party had 33% and the Democratic Party 32%, swapping places within the margin of error. On the impeachment of Chief Justice Cho Hee-dae, 32% were in favor and 54% against, with opposition rising sharply after the National Assembly passed the motion on the 10th.",
-      "figures": [
-        "Positive 31% (−4%p), negative 61%",
-        "Survey on the 15th–17th, 1,004 people, ±3.1%p, response rate 12.0%",
-        "Parties: People Power Party 33%, Democratic Party 32%",
-        "Impeachment: 32% in favor, 54% against"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612181723001/": {
       "title": "Ruling camp and BOK clash head-on over ‘relocating the BOK outside the capital region’… finance and land vice ministers say “BOK going too far”; BOK holds first outdoor rally in 29 years",
@@ -268,20 +227,13 @@
     },
     "https://www.kmib.co.kr/article/20261218500497": {
       "title": "Standards for ballot sorting machines relaxed, bid-rigging allegations⋯ arrest warrants sought for 2 NEC officials",
-      "summary": "On the 18th, the National Election Commission special counsel team sought arrest warrants for two grade-5 officials formerly of the National Election Commission's Election Infrastructure Division on charges of giving preferential treatment to a specific company in a tender for ballot sorting machines. They are accused of relaxing standards so that the company would be selected, obstructing the tender and causing losses to the NEC (breach of trust under the Act on the Aggravated Punishment of Specific Economic Crimes, preparing and using false official documents, leaking official secrets, and obstruction of bidding), and the special counsel cited the seriousness of the charges and concerns about destruction of evidence. The gist of the allegations is that the NEC signed a contract for 1,381 ballot sorting machines for 14.7 billion won in March 2023, the inspection standard was lowered from 350 sheets per minute to 340 in November that year, and 1,181 machines were passed even though they fell short of the relaxed standard. Whether they will be detained will be decided after a warrant hearing.",
-      "figures": [
-        "Contract for 1,381 machines, 14.7 billion won (March 2023)",
-        "1,181 machines fell short of relaxed standard (more than 85%)",
-        "29 machines met original standard (2.1%)"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kmib.co.kr/article/20261218500174": {
       "title": "Jeonju Public Prosecution Office indicts Lee Jung-hak in ‘Sergeant Baek murder case’ after 24 years",
-      "summary": "Lee Jung-hak, 55, has been put on trial 24 years after the incident on charges of murdering Sergeant Baek Seon-gi at a police box in Jeonju, North Jeolla Province, in 2002. The Serious Crimes Indictment Division of the Jeonju District Public Prosecution Office said on the 18th that it indicted Lee on charges of robbery-murder; Lee is accused of killing Sergeant Baek, who was working alone at the Geumam 2 police box on September 20, 2002, and taking the sergeant's pistol and bullets. Lee is serving a life sentence that was finalized for the Kookmin Bank robbery-murder case in Daejeon, and denied the charges during the investigation. The investigation reached a turning point in 2023 when the missing pistol was found based on a tip from accomplice Lee Seung-man, and the prosecution office explained that it verified the credibility of the tip through a full review of seized items, including 400 letters, and analysis of statements.",
-      "figures": [
-        "Incident on September 20, 2002; 24 years until indictment",
-        "Full review of 400 seized letters"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612180853077324": {
       "title": "Foods advertised for improving infertility and achieving pregnancy caught... 38 companies sold 16.7 billion won worth",
@@ -511,12 +463,8 @@
     },
     "https://www.kmib.co.kr/article/20261218500215": {
       "title": "Shelves collapse at Pyeongtaek hazardous materials warehouse... both trapped workers found dead",
-      "summary": "Two workers who were trapped when seven-tier steel shelves about 20m high collapsed at a hazardous materials storage warehouse in Cheongbuk-eup, Pyeongtaek, Gyeonggi Province, on the 17th were both found dead on the morning of the 18th, 21 hours after the accident. The worker in his 30s was found at 10:13 a.m., and the worker in his 40s who had been driving a forklift at around 11:14 a.m.; casualties were tallied at two dead and one slightly injured. Firefighters lifted the level 1 response at 12:21 p.m., and 243 personnel and 46 pieces of equipment were deployed in the rescue. Police plan to investigate how the accident happened and whether safety rules were followed, and authorities will investigate the items stored and whether designated quantities were observed.",
-      "figures": [
-        "2 dead, 1 injured",
-        "243 personnel and 46 pieces of equipment deployed",
-        "Shelves about 20m high"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.incheonilbo.com/news/articleView.html?idxno=1339749": {
       "title": "Yongin semiconductor discharge water dispute reaches turning point toward 'resolution'... Anseong signs additional agreement on bypass and damage compensation",
@@ -528,11 +476,8 @@
     },
     "https://www.kmib.co.kr/article/20261218500381": {
       "title": "Goyang designates and announces Baeksong Village special redevelopment zone... first step for Ilsan reconstruction",
-      "summary": "Goyang City said on the 18th that it had designated and announced Baeksong Village Complexes 1, 2, 3 and 5, a leading district of Ilsan's aging planned city, as the city's first special redevelopment zone. It is the first designation under the special act on aging planned cities, and the existing 2,732 households are set to be rebuilt into a complex of 3,675 households, 943 more, with buildings of up to 49 stories. The process went through receipt of residents' proposals in April and urban planning committee review on October 28, and Apartment Zones 7 and 16 are awaiting urban planning committee review this month. Redevelopment plan drafting and project implementation procedures will follow.",
-      "figures": [
-        "2,732→3,675 households",
-        "Up to 49 stories"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kado.net/news/articleView.html?idxno=2092477": {
       "title": "Apartment fire in Chuncheon forces 30 residents to evacuate... fires and accidents follow one after another",
@@ -625,18 +570,13 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000094927": {
       "title": "Sinan County Council urges designation as area surrounding military airport relocation",
-      "summary": "In connection with the relocation of the Gwangju military airport to Muan, the Sinan County Council demanded that the government and the Jeonnam-Gwangju Integrated Special City designate Sinan County as an 'area surrounding the relocation' and prepare support measures for residents. At its plenary session on the 18th, the council adopted a proposal and pointed out that the joint agreement between the integrated special city and Muan County announced on the 2nd left out measures for neighboring areas. It made four demands: designation and public notice as an area surrounding the relocation, inclusion in the survey scope of the strategic environmental impact assessment, a joint study of the impact on agriculture, fisheries and sea salt, and the formation of an official consultative body.",
-      "figures": [
-        "4 demands"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000095115": {
       "title": "'Romance of winter nights': Hampyeong Winter Light Festival opens with about 5,000 attending",
-      "summary": "The '2026 Hampyeong Winter Light Festival' opened on the 18th and will run for 14 days through the 31st. Hampyeong County said it expanded the festival space, previously centered on Hampyeong Expo Park, to the 'Street of Light' in the town's downtown area, and that more than 5,000 people attended the opening ceremony. The festival runs daily from 4 p.m. to 9 p.m. and features media art, a giant tree and a market for local agricultural specialties.",
-      "figures": [
-        "More than 5,000 at opening ceremony",
-        "Runs December 18 to 31, daily 4 p.m. to 9 p.m."
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 18. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=932717": {
       "title": "Jeonnam-Gwangju, with 126 Sunlight Income Villages selected, rated top local government in the country",

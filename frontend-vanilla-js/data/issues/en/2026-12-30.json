@@ -112,11 +112,8 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218954": {
       "title": "HyperExcel to begin full mass production of Samsung 4-nanometer AI inference chip in third quarter of next year",
-      "summary": "South Korean AI semiconductor company HyperExcel said on the 29th that it will mass-produce its AI inference chip ‘Bertha 500,’ targeting the third quarter of next year. It will use Samsung Electronics' foundry 4-nanometer process, and SEMIFIVE will handle everything from design to mass production supply. Bertha 500 is a product for data centers and enterprises. The company is running its first overseas trial at a logistics center in Thailand with AI video analysis company PiaSpace. CCTV footage is analyzed on site, without being sent outside, to give alerts on fires, falls, intrusions and the like.",
-      "figures": [
-        "Chip area over 500 mm² (company announcement)",
-        "50 CCTV channels analyzed at the trial site in Thailand (company announcement)"
-      ]
+      "summary": "Article published by AI Times on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.techm.kr/news/articleView.html?idxno=158759": {
       "title": "“From ‘messenger’ to ‘AI platform’”: Kakao launches ‘Hearts’... KakaoTalk's evolution gets into full swing",
@@ -127,11 +124,8 @@
     },
     "https://www.mt.co.kr/tech/2026/12/29/2026122919134753413": {
       "title": "Claude collected smartphone information too… Anthropic: “Deleting it”",
-      "summary": "Money Today reported that the AI service ‘Claude’ was confirmed to have collected users' device information not only on PCs but also in its smartphone app. The controversy began when an outside developer disclosed ‘Umber Finch,’ an undisclosed checking program contained in the PC app. Critics said it was no different from spyware because users were not sufficiently informed. Developer Anthropic explained that it was a test intended to detect mass account creation and the resale of subscriptions, and that it did not collect the contents of conversations or documents or keyboard input. However, it acknowledged that it had included code capable of accessing information beyond what was necessary, and said it had halted the function and was deleting the data. It did not disclose the period, scale or detailed items of collection in the smartphone app, and its notice contained no direct apology.",
-      "figures": [
-        "PC app collection period December 15–27, covering less than 10% of personal accounts (Anthropic announcement)",
-        "System information queried 153 times, report with 136 items generated (results of an outside developer's run)"
-      ]
+      "summary": "Article published by Money Today on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.techm.kr/news/articleView.html?idxno=158756": {
       "title": "After Dongwon and Ottogi, now Maeil Dairies and Paldo… ‘supply chain hacking’ fears hit retail industry",
@@ -167,19 +161,13 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218955": {
       "title": "OpenAI lets users build and test iPhone apps on an iPhone... no Mac needed",
-      "summary": "OpenAI has added a feature to its AI coding tool ‘Codex’ for building iPhone and iPad apps and testing them right away. It said on the 28th (local time) that it had introduced a real-time preview to Codex cloud. When users describe the app they want in words, Codex writes the code, and users can operate the app themselves in a browser. However, installing the finished app on an iPhone still requires a Mac and Xcode, Apple's development tool. Direct distribution to the App Store is not yet supported either.",
-      "figures": [
-        "Available to users on ChatGPT Plus, Pro and Business plans"
-      ]
+      "summary": "Article published by AI Times on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218984": {
       "title": "AI trained on Riemann hypothesis proof code... Qwen's math proof success rate rises from 39% to 70%",
-      "summary": "A joint research team from China's Shanghai Jiao Tong University, Shenzhen University and others has released ‘Riemann-8K,’ a dataset that turns mathematical proof code made by AI into training material for other AI. The underlying material is code that a mathematician at Anthropic released last month, saying it proved the Riemann hypothesis using Claude. The researchers created problems by showing a proof only partway and having the model complete the rest. After training on them, Alibaba's open model ‘Qwen’ greatly raised its success rate in a math proof evaluation and also used less computation to solve problems. The data and the further-trained Qwen model were released on GitHub and Hugging Face.",
-      "figures": [
-        "Qwen 3.8-27B's miniF2F success rate rose from 39.34% to 70.49% (based on four attempts, researchers' announcement)",
-        "8,058 verified solution records, 4,782 problems (researchers' announcement)",
-        "Average token use per proof attempt down about 38% (researchers' announcement)"
-      ]
+      "summary": "Article published by AI Times on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612292051005/": {
       "title": "‘0 punished, 0 answers’: two years on, only anger has built up… remembrance ceremony for Jeju Air disaster held in place of ‘memorial ceremony’",
@@ -199,11 +187,8 @@
     },
     "https://www.kmib.co.kr/article/20261229501292": {
       "title": "Seosomun Overpass collapse: poor safety management compounded structural deterioration",
-      "summary": "The collapse during demolition work on the Seosomun Overpass in Seoul in May resulted from a combination of structural deterioration and poor safety management, according to investigation findings released on the 29th. The construction accident investigation committee said the steel tendons inside the girders supporting the deck had corroded, reducing their cross-sectional area by 84–96%. The contractor and the supervision team were found to have cut the deck and cross beams at the same time, contrary to the design, without formally reporting this to the Seoul city government, which had commissioned the work. During the cutting work a level difference widened to as much as 35 mm, but they did not recognize the risk of collapse. The committee concluded that the collapse would have been hard to prevent even if the work had followed the original design. The Seoul city government countered that demolition according to the original design would have been safe, and claimed that it had not known of the change in demolition method either.",
-      "figures": [
-        "3 dead, 3 injured",
-        "Cross-sectional area of steel tendons inside girders reduced by 84–96% (construction accident investigation committee)"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612292117015/": {
       "title": "Two lowest income tax brackets raised… worker earning 50 million won a year to pay 190,000 won less tax",
@@ -239,11 +224,8 @@
     },
     "https://www.mt.co.kr/politics/2026/12/29/2026122916471150874": {
       "title": "Foreign Ministry: “No South Korean residents wish to leave Cuba… watching developments closely”",
-      "summary": "The Foreign Ministry said on the 29th that none of the some 20 South Koreans staying in Cuba, which was hit by US airstrikes, had asked to leave. It was also confirmed that no South Koreans had been harmed. Immediately after the airstrikes the ministry held a response meeting chaired by the minister and activated a task force for the protection of nationals abroad. The travel alert for all of Cuba was raised from a special travel advisory to Level 3, advice to leave, as of 8 p.m. on the 28th. The ministry advised residents to stay at home and refrain from going out. It said it understands that flights by US airlines are banned but that other airlines are operating.",
-      "figures": [
-        "Some 20 South Koreans staying in Cuba, 0 wishing to leave (Foreign Ministry)",
-        "Travel alert for all of Cuba: Level 3 (advice to leave)"
-      ]
+      "summary": "Article published by Money Today on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612292113005/": {
       "title": "Cuba cuts diplomatic ties with US… “We will not strike back, but will not give up right to self-defense either”",
@@ -255,26 +237,18 @@
     },
     "https://www.mt.co.kr/world/2026/12/29/2026122920363672747": {
       "title": "Red Sea tensions rise again… Houthis: “At least 28 killed in Saudi airstrike on port of Mokha”",
-      "summary": "Yemen's Houthi rebels said on the 29th (local time) that at least 28 people were killed in a Saudi Arabian airstrike on the Red Sea coastal city of Mokha. The Houthis claimed that laborers working on the shore and rescue workers were attacked. An official of the Saudi-backed Yemeni government forces said the attack was on an armed Houthi group and denied the claim that civilians were targeted. Mokha is near the Bab el-Mandeb Strait, a major sea transport route for Gulf oil producers. Fighting between the two sides had died down with a 2022 truce but resumed after the Houthis declared an end to the truce in July this year.",
-      "figures": [
-        "At least 28 dead, 12 injured (claimed by the Houthi rebels' health ministry)"
-      ]
+      "summary": "Article published by Money Today on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.mt.co.kr/society/2026/12/29/2026122917092182387": {
       "title": "[Tomorrow's weather] Mostly clear nationwide, cold continues… low of minus 4°C in Seoul",
-      "summary": "The Korea Meteorological Administration forecast that the 30th will be mostly clear nationwide, with clouds increasing from the morning. Morning lows will be minus 11 to 1°C and daytime highs 3 to 9°C, similar to the average for the time of year. Cold wave alerts are in effect in northern Gyeonggi and northern Gangwon. Rain or snow will fall in Jeju from late at night. On the east coast of Gangwon and the northern east coast of North Gyeongsang, dry weather advisories are in effect and winds are also strong, so caution is needed over wildfires and other fires. Fine dust levels will be ‘good’ to ‘moderate’ in all regions.",
-      "figures": [
-        "Morning lows on the 30th: Seoul −4°C, Chuncheon −10°C, Daegu −4°C, Busan −1°C (Korea Meteorological Administration forecast)",
-        "Daytime highs on the 30th: Seoul 5°C, Gwangju 8°C, Jeju 12°C (Korea Meteorological Administration forecast)"
-      ]
+      "summary": "Article published by Money Today on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.mt.co.kr/culture/2026/12/29/2026122920162097373": {
       "title": "KLPGA Tour grows to ‘36.8 billion won in total prize money’ as LPGA event BMW Championship officially joins",
-      "summary": "The Korea Ladies Professional Golf Association (KLPGA) announced its 2027 regular tour schedule on the 29th. Thirty tournaments will be held from March to November next year, with record total prize money of about 36.8 billion won. The BMW Ladies Championship, the only US Ladies Professional Golf Association (LPGA) Tour event held in South Korea, will be incorporated as an official event of the KLPGA regular tour. Thirty KLPGA players will compete in it. The newly created Incar Financial Classic and the Taiwan Mobile Ladies Open, held in Taiwan, have also been added to the schedule.",
-      "figures": [
-        "30 tournaments in the 2027 season, total prize money of about 36.8 billion won (29 tournaments and 33.5 billion won in the 2026 season)",
-        "Average prize money of about 1.23 billion won per tournament (KLPGA)"
-      ]
+      "summary": "Article published by Money Today on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612292054005/": {
       "title": "'Organized cheating' on U.S. college admissions tests... dozens caught at Gangnam study-abroad agencies",
@@ -297,11 +271,8 @@
     },
     "https://www.mt.co.kr/estate/2026/12/29/2026122916594210136": {
       "title": "\"We were not aware the demolition method had changed\"... Seoul City rebuts government findings on 'Seosomun Overpass collapse'",
-      "summary": "Seoul City rebutted criticism from the Ministry of Land, Infrastructure and Transport's construction accident investigation committee over the collapse during demolition of the Seosomun Overpass. Announcing its findings on the 29th, the committee said the city's management and supervision had been inadequate. Its reasoning was that although the contractor and the supervision company did not formally report the change in the demolition method, they had submitted related material in the safety management plan and other documents. The city said it could not have known, because the slab shape in the attached material differed from the actual one and the changed method was not indicated. It also argued that the committee's estimate that the overpass would have collapsed even if demolished as originally designed is not true. The city plans to commission an outside specialist institution to verify the matter and announce the results in January next year, and says it will impose administrative penalties on the contractor and the supervision company and file criminal complaints against them.",
-      "figures": [
-        "Findings announced on the 29th (land ministry investigation committee)",
-        "Results of Seoul City's outside verification due in January next year"
-      ]
+      "summary": "Article published by Money Today on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kookje.co.kr/news2011/asp/newsbody.asp?code=0300&key=20261230.22001009713": {
       "title": "Jeon Jae-su: 'Bukhang dome must be selected to overcome dominance of the capital area'",
@@ -379,12 +350,8 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000100556": {
       "title": "A day after 'dissolution' was raised, Gwangju FC faces intensive audit",
-      "summary": "Jeonnam-Gwangju Integrated Special City said on the 29th that it will audit the overall operations of the professional football club Gwangju FC. The announcement came a day after Mayor Min Hyeong-bae said three options, including dissolving the club, were under review. The audit covers five areas: management and personnel, the appointment and contracts of head coaches, player signings and dealings with agents, internal spending, and bidding and service contracts. The city plans to look into how capital erosion and debt grew even though it provides 10 billion won a year in support. In January next year it will hold a shareholders' meeting, openly recruit a chief executive and form a new board. Winter training, which was to be held overseas, will also take place in the Jeonnam-Gwangju area.",
-      "figures": [
-        "10 billion won a year in financial support from the city",
-        "Target of 1.9 billion won for resolving capital erosion next year",
-        "Plan to form a citizens' participatory management group of 100 to 200 people (Jeonnam-Gwangju City)"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=933486": {
       "title": "Fallout from Taiwan Pavilion controversy: motion to dismiss Gwangju Biennale head Yun Beom-mo put to board",
@@ -479,12 +446,8 @@
     },
     "https://www.mt.co.kr/policy/2026/12/29/2026122917474657868": {
       "title": "490,000-square-meter company relocation complex confirmed inside Yongin semiconductor national industrial complex... land ministry approval",
-      "summary": "Yongin City said the second revision of the industrial complex plan for the advanced system semiconductor cluster national industrial complex was approved by the Ministry of Land, Infrastructure and Transport and officially announced on the 29th. The revision places within the complex's boundaries a relocation site for companies that must move their premises because of the complex's construction. The site will cover about 490,000 square meters within the national industrial complex, which totals about 7.77 million square meters. A new distribution reservoir supplying 32,000 cubic meters of domestic water a day will also be built. The complex is where Samsung Electronics will build six semiconductor production lines, and site preparation for the first section began in October.",
-      "figures": [
-        "Company relocation complex of about 490,000 square meters",
-        "National industrial complex about 7.77 million square meters in total",
-        "Distribution reservoir able to supply 32,000 cubic meters a day"
-      ]
+      "summary": "Article published by Money Today on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kyeongin.com/article/1777947": {
       "title": "Goyang City extends Sanhwang-dong golf course expansion by six months... operator and civic groups push back",
@@ -496,11 +459,8 @@
     },
     "https://www.kmib.co.kr/article/20261229502010": {
       "title": "One company limited to 5 contracts, 200 million won a year... Goyang urban management corporation caps negotiated contracts",
-      "summary": "The Goyang urban management corporation said on the 29th that it is introducing a 'cap on single-quote negotiated contracts' to keep such contracts from being concentrated in particular companies. The step follows a revision of the Ministry of the Interior and Safety's contract execution standards. Contracts with one company in the same fiscal year will be limited to five, with a cumulative value of no more than 200 million won. Construction, service and goods contracts will be added up by company regardless of which department places the order. Contracts exceeding the limit will need prior review by the contract deliberation committee, and contracts allowed as exceptions are to be disclosed on the corporation's website.",
-      "figures": [
-        "No more than 5 contracts a year per company",
-        "Cumulative contract value of no more than 200 million won"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kado.net/news/articleView.html?idxno=2094368": {
       "title": "Pocheon-Cheorwon expressway project passes preliminary feasibility study",
@@ -604,18 +564,13 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000100548": {
       "title": "Gwangju Airport domestic flights 'to Muan by end of 2027', national plan now states",
-      "summary": "The end of 2027 has been written into a national plan as the deadline for moving Gwangju Airport's domestic flights to Muan International Airport. It is contained in the seventh comprehensive airport development plan, which the government finalized on the 28th after deliberation by the Aviation Policy Committee. The draft released on the 7th said only that the move would be timed to match events such as the opening of the second phase of the Honam high-speed railway. The key is when Muan Airport, closed since the passenger jet disaster in December 2024, will reopen. The Ministry of Land, Infrastructure and Transport plans to reopen it after finishing runway reinforcement and improvements to air navigation safety facilities by the end of next year. The full plan will be released on the 31st.",
-      "figures": [
-        "Deadline for moving domestic flights: end of 2027 (seventh comprehensive airport development plan)",
-        "About 1 trillion won in support for the relocation area (joint agreement between Jeonnam-Gwangju City and Muan County)"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000100507": {
       "title": "'We waited two years and nothing has changed': Muan Airport disaster families angry at government",
-      "summary": "Bereaved families protested delays in establishing the truth at a remembrance ceremony held at Muan International Airport on the 29th for the second anniversary of the Jeju Air passenger jet disaster. After the event, they pressed Land, Infrastructure and Transport Minister Hong Ji-seon, who was visiting the site, on why there had been no admission of responsibility and official apology over the concrete mound. Hong said the plan had been to apologize that day but that it was put off because the families' side said the occasion was not appropriate, and that the date and format would be discussed. The families' representative objected that there had been ample time to apologize over the past two years. The bereaved families' council pointed out that a study analyzing the key cause was commissioned only in October and that its report will come out in March or April next year.",
-      "figures": [
-        "Report on the key analysis expected in March or April next year (bereaved families' council)"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=933453": {
       "title": "Half of farmers 'dissatisfied with income'; South Jeolla farm household income lowest",
@@ -652,25 +607,18 @@
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=652558": {
       "title": "'South Gyeongsang residents reject a public institution relocation plan without principles or criteria'",
-      "summary": "A rally of South Gyeongsang residents opposed to the government's decision on the second relocation of public institutions was held in front of the South Gyeongsang provincial government building on the 29th. The province-wide committee to attract institutions, which organized the event, put attendance at more than 12,000 people from the 18 cities and counties. The committee demanded that the government disclose its criteria for assigning institutions and its decision-making process and fully review the relocation plan. One provincial council member and one Jinju city council member had their heads shaved. Governor Park Wan-su said the details of consultations with the government would all be disclosed to residents. Choi In-ho, senior presidential secretary for political affairs, said in Jeju the same day that there would be no review of the relocation plan.",
-      "figures": [
-        "More than 12,000 participants (organizers' count)"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=652518": {
       "title": "Kyongnam Bank union calls for halt to merger review and bank president's resignation",
-      "summary": "The Kyongnam Bank branch of the Korean Financial Industry Union held a press conference at the bank's head office in Changwon on the 29th and demanded that BNK Financial Group stop reviewing a merger of Kyongnam Bank and Busan Bank. The union claimed that the group says integration could cut 100 billion won in overlapping costs but does not present the basis for the calculation. In a letter to employees on the 24th, bank president Kim Tae-han described the review of integrating the two banks as 'one of the realistic alternatives'. The union said 99.15% of its members had signed a petition for the bank president's resignation.",
-      "figures": [
-        "99.15% participation in the resignation petition (union announcement)",
-        "100 billion won cut in overlapping costs if integrated (group's explanation as conveyed by the union)"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=652517": {
       "title": "Nammyeong Library opens in Jinju Innovation City, coming to fruition after 8 years",
-      "summary": "The South Gyeongsang education office opened Nammyeong Library in Chungmugong-dong, Jinju, on the 29th. It comes eight years after the education office, South Gyeongsang Province, Jinju City and Korea Land and Housing Corporation signed an agreement in December 2018. The building, with one basement level and four floors above ground, has a performance hall, exhibition space, a space for teenagers, a children's reading room and a general reading room. It also has special collections on the thought of Nammyeong Jo Sik and the history of Jinju. Opening events including humanities lectures, performances and family activities continue through the 31st.",
-      "figures": [
-        "Total floor area of 4,357 square meters, 1 basement level and 4 floors above ground"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 29. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jejusori.net/news/articleView.html?idxno=509750": {
       "title": "[On the scene] Black oil hits white sand beach: cleanup battle from Woljeong to Haengwon in Jeju",

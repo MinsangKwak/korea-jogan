@@ -100,19 +100,13 @@
   "articles": {
     "https://www.aitimes.com/news/articleView.html?idxno=218886": {
       "title": "Clay Institute takes three Millennium Problems with AI solutions off ‘unsolved’ list",
-      "summary": "The Clay Mathematics Institute, which selected the world's seven great mathematical problems, has taken three for which AI-assisted proofs have been announced off its ‘unsolved’ list. They are the Birch and Swinnerton-Dyer (BSD) conjecture, the Navier-Stokes equations and the Riemann hypothesis, now classified on its website as ‘problems in progress.’ This is not official recognition that they have been solved. In a statement on the 23rd (local time), the institute said it would be an arduous process before humans rigorously understand the proofs and that it would keep watching. Review for the prize money proceeds only after a solution has been published in an academic outlet, at least two years have passed and it has gained broad acceptance in the mathematical community. The Poincaré conjecture is still the only problem officially solved.",
-      "figures": [
-        "Of 7 problems, 1 solved, 3 in progress, 3 unsolved (Clay Mathematics Institute classification)",
-        "Prize of $1 million per problem"
-      ]
+      "summary": "Article published by AI Times on December 26. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218887": {
       "title": "SoftBank, ‘all in on OpenAI,’ puts data center subsidiary's listing on hold... borrowing burden grows",
-      "summary": "SoftBank has put on hold plans to list its AI data center subsidiary SB Energy, Bloomberg reported on the 25th (local time), citing sources. SB Energy had planned to raise $5–7 billion through the listing. The company is leading a $500 billion data center project in the US state of Ohio. A company official said it would pursue the listing when market conditions improve. There was also a report that it is preparing for the possibility of the project being delayed by several years, but SB Energy said there is no change to its goal of putting the first facility into operation in 2028. SoftBank posted a net loss of $7 billion for July–September.",
-      "figures": [
-        "Ohio project worth $500 billion (about 670 trillion won); 8 GW, 20-year lease contract with OpenAI worth $430 billion",
-        "SoftBank's cumulative investment in OpenAI: $64.6 billion (as of October)"
-      ]
+      "summary": "Article published by AI Times on December 26. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://zdnet.co.kr/view/?no=20261226113643": {
       "title": "Samsung Electro-Mechanics files additional trademark for glass substrate joint venture ‘Glassem’",
@@ -131,11 +125,8 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218888": {
       "title": "Amazon in shopping partnership talks with OpenAI and Meta... shifting its AI-blocking strategy",
-      "summary": "Amazon, which has been blocking access by outside AI agents, is in talks with OpenAI and Meta on linking shopping services, the Financial Times reported on the 25th (local time), citing sources. On the 21st, Amazon formed its first such partnership, with the AI agent ‘Instinct,’ allowing it to search for and recommend products. Payment can be made only in the Amazon app or on its website. The move is interpreted as stemming from a judgment that Amazon could lose consumers who look for products with AI. However, the talks are reportedly moving slowly because of issues over the scope of customer data to be provided and transaction fees.",
-      "figures": [
-        "Amazon's share of sources in ChatGPT shopping answers during the Cyber Monday period: 61.7% last year, 2.6% this year (BrightEdge)",
-        "Walmart's share in the same survey: 24.1% and 24.8%"
-      ]
+      "summary": "Article published by AI Times on December 26. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.bloter.net/news/articleView.html?idxno=682465": {
       "title": "[On the scene+] “Beyond star balloons to AI”… SOOP maps out its future, unveils 12 billion won blueprint",
@@ -147,11 +138,8 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218889": {
       "title": "North Korean hackers who stole $400 million used US-made AI throughout their crimes",
-      "summary": "North Korean hackers used US-made AI throughout their crimes, from luring victims to creating malware and analyzing stolen data, The Wall Street Journal reported on the 25th (local time). The finding comes from an analysis of a year's worth of records leaked from a server linked to the hacking group. The US Federal Bureau of Investigation (FBI) believes that more than $400 million in crypto assets was stolen in the operation. The hackers also used AI to deceive other people by misusing victims' identities and videos. There were also records of AI refusing some requests, and Anthropic and OpenAI said they had shut down related accounts early this year. The FBI announced last month that it had blocked the infrastructure, but the server in question kept running until the 12th of this month.",
-      "figures": [
-        "More than $400 million stolen (about 536 billion won) (FBI); files of more than 1,400 victims confirmed (The Wall Street Journal)",
-        "Days of AI access: Gemini 121, ChatGPT 107, Claude 49 (The Wall Street Journal)"
-      ]
+      "summary": "Article published by AI Times on December 26. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.digitaltoday.co.kr/news/articleView.html?idxno=725491": {
       "title": "Japan speeds up quantum readiness… key government systems to switch to post-quantum cryptography by 2031",
@@ -179,11 +167,8 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218877": {
       "title": "Microsoft entrusts Windows Photos app development to AI... humans verify and approve",
-      "summary": "Microsoft on the 23rd (local time) disclosed how it used AI coding tools to rebuild the gallery feature of Photos, the default photo app in Windows 11. AI wrote most of the code that makes up the screen, and more than 1,000 code changes were completed in five weeks. However, errors that had already been fixed reappeared and code conflicts increased, so development actually slowed for several weeks. The developers created about 30 sets of work instructions for the AI and had six reviewer AIs check the code first. Final approval is given by humans. The developers explained that the limit is set by how quickly code can be verified.",
-      "figures": [
-        "1,021 code change records in the project's first five weeks (Microsoft)",
-        "About 47,000 photos used to evaluate scrolling performance"
-      ]
+      "summary": "Article published by AI Times on December 26. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.digitaltoday.co.kr/news/articleView.html?idxno=725498": {
       "title": "Development version of ‘AV2’ encoder, with 30% higher compression efficiency than AV1, released",
@@ -212,20 +197,13 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000098561": {
       "title": "‘422 kl of bunker C oil spilled’ in Jindo ship collision… captain and navigation officer booked",
-      "summary": "About 422 kl of bunker C oil is estimated to have spilled into the sea in the Christmas Day ship collision in waters near Donggeochado Island, Jindo. When the Coast Guard checked the damaged oil tank, only 223 kl of the original 645 kl remained. The Coast Guard booked the captain of the chemical tanker and the third officer of the oil product tanker on suspicion of violating the Marine Environment Management Act. It believes both ships were at fault, including for failing to keep a safe distance, and is investigating the circumstances. As of noon on the 26th, there had been no reports of damage to fish farms or the coast. However, there are 32 fishing grounds and fish farms within a radius of about 9.3 km of the accident site, so damage may be confirmed once on-site investigations get fully under way.",
-      "figures": [
-        "Estimated spill of about 422 kl (Coast Guard)",
-        "Hole 5 m wide and 6.8 m high",
-        "32 nearby fishing grounds and fish farms covering 825 hectares"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 26. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kmib.co.kr/article/20261226500075": {
       "title": "Three siblings killed in Christmas tragedy, only tears at the wake… community reaches out as citizens' insurance cannot be paid",
-      "summary": "A wake was set up on the 26th for the three siblings from Jangheung County, Jeonnam-Gwangju, who died in a house fire on Christmas Day. The three, aged 11, 8 and 7, died while their parents were out buying Christmas presents. Because the Commercial Act voids contracts that insure against the death of a person under 15, the bereaved family cannot receive the death benefit from the citizens' safety insurance. Jangheung County plans to pay 10 million won in fire damage support under its ordinance and to cover funeral costs from the county budget. Jeonnam-Gwangju Integrated Special City and Jangheung County are also looking into temporary housing, psychological counseling for the bereaved family and other help. A fundraising drive is being arranged in the community.",
-      "figures": [
-        "Plan to pay 10 million won in fire damage support (Jangheung County)",
-        "Citizens' safety mutual insurance in the former South Jeolla area covers up to 20 million won for death from fire and other causes"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 26. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612262143317727": {
       "title": "Minister Han Jun-ho orders full review of authoritative interpretations after controversy over banner ‘defending Ji Man-won’",
@@ -267,26 +245,18 @@
     },
     "https://www.mt.co.kr/world/2026/12/26/2026122620415447789": {
       "title": "Ebola response blocked by fighting… deaths in DR Congo pass 7,000",
-      "summary": "Cumulative Ebola deaths in the Democratic Republic of the Congo have passed 7,000. According to AP, the country's health ministry on the 26th (local time) put cumulative confirmed cases at 13,946 and deaths at 7,021. It comes about seven months after the outbreak was officially confirmed in May. Intensifying fighting between government forces and rebels in the east is disrupting contact tracing and treatment. There is no approved vaccine or specific treatment for the Bundibugyo virus, the cause of this outbreak. The World Health Organization (WHO) appealed for a halt to the fighting to allow the response to go ahead.",
-      "figures": [
-        "13,946 cumulative confirmed cases, 7,021 deaths (DR Congo health ministry)"
-      ]
+      "summary": "Article published by Money Today on December 26. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kmib.co.kr/article/20261226500020": {
       "title": "Gas station prices fall for 32nd straight week… Seoul gasoline enters 1,850 won range",
-      "summary": "Fuel prices at gas stations nationwide have fallen for a 32nd straight week. According to the Korea National Oil Corporation's Opinet, the average gasoline price in the fourth week of December (20th–24th) was 1,810.8 won per liter, down 22.7 won from the previous week. Diesel fell 21.2 won to 1,803.0 won. Gasoline was 1,850.8 won in Seoul, 1,854.3 won in Jeju, the most expensive region, and 1,785.5 won in Daegu, the cheapest. Dubai crude, by contrast, rose $3.4 from the previous week to $84.1 per barrel. International oil prices are usually reflected in domestic prices with a lag of two to three weeks.",
-      "figures": [
-        "Gasoline 1,810.8 won, diesel 1,803.0 won (national average per liter, Opinet)",
-        "14th oil price cap: gasoline 1,724 won (for two weeks from the 25th)"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 26. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.mt.co.kr/sports/2026/12/26/2026122618162817257": {
       "title": "JungKwanJang race to sole first place with fourth-quarter comeback win! ‘29 points from Bass’ ends KT's three-game losing streak (roundup)",
-      "summary": "In professional basketball, Anyang JungKwanJang beat Wonju DB 76-71 in an away game in Wonju on the 26th. They trailed 37-42 at halftime but turned the game around in the fourth quarter. The win came with several key players out injured. JungKwanJang, now at 17 wins and 8 losses, pushed Seoul Samsung down to second and took sole possession of first place. On the same day, Suwon KT beat Busan KCC 87-78 to end a three-game losing streak. Paris Bass recorded 29 points, 10 rebounds and 7 assists.",
-      "figures": [
-        "JungKwanJang 76-71 DB",
-        "KT 87-78 KCC"
-      ]
+      "summary": "Article published by Money Today on December 26. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612260934001/": {
       "title": "Dangerous outside the covers!... Seoul feels like minus 20 degrees, bitter cold to last until tomorrow",
@@ -389,11 +359,8 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000098677": {
       "title": "179 names called again in a snowstorm: second anniversary of December 29 Jeju Air disaster",
-      "summary": "A citizens' memorial rally was held at Gwangju's May 18 Democracy Square on the afternoon of the 26th, ahead of the second anniversary of the December 29 Jeju Air passenger jet disaster. It was hosted by the bereaved families' association and a citizens' task force. The head of the families' association stressed that finding the truth and preventing a recurrence are the state's duty. The citizens' task force argued that although 179 people died, no one has been punished and no trial has been held. Participants marched to Chungjang-ro, and a second-anniversary remembrance ceremony is scheduled for 9 a.m. on the 29th at Muan International Airport.",
-      "figures": [
-        "179 victims",
-        "Second-anniversary remembrance ceremony at 9 a.m. on December 29, 2nd floor of Muan International Airport"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 26. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=933185": {
       "title": "10 culture and arts public institutions confirmed for move to Jeonnam-Gwangju",
@@ -594,11 +561,8 @@
     },
     "https://www.kmib.co.kr/article/20261226500088": {
       "title": "Drunk driver in their 60s carrying 4-year-old granddaughter crashes going wrong way in Gochang; 3 slightly injured",
-      "summary": "A car driven by a person in their 60s was going the wrong way when it collided with an oncoming vehicle on a road near the Gochang IC bridge in Gochang-eup, Gochang County, North Jeolla, at around 7:39 p.m. on the 26th. Three people were slightly injured: the driver, the driver's 4-year-old granddaughter, who was in the car, and the driver of the other vehicle. The driver's blood alcohol level, measured at the scene, was high enough for license revocation. Police are investigating the driver on suspicion of drunk driving under the Road Traffic Act. A heavy snow warning was in effect in Gochang at the time.",
-      "figures": [
-        "3 slightly injured (Jeonbuk fire headquarters)",
-        "Blood alcohol at license revocation level (0.08% or higher, measured by police)"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 26. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.domin.co.kr/news/articleView.html?idxno=1579933": {
       "title": "Serving police officer booked in Gunsan over hit-and-run on parked car",
@@ -626,18 +590,13 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000098639": {
       "title": "They had welfare support and a fire detector: questions left by the deaths of three siblings in Jangheung",
-      "summary": "After three young siblings died in a house fire in Jangheung on Christmas Day, there are calls to review safety management for people vulnerable to disasters. The family received livelihood and medical benefits and had a stand-alone fire alarm at home, but it could not automatically alert the fire service. Jangheung County will provide 10 million won in fire victim support and funeral costs, and is considering counseling. Because all three children were under 15, death benefits from the citizens' safety insurance cannot be paid under the Commercial Act. The county is also considering a full survey of home safety in households with people with disabilities.",
-      "figures": [
-        "10 million won in fire victim support (Jangheung County)"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 26. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000097702": {
       "title": "Gwangyang zip line 'Seomjingang Starlight Sky' to open at 7 a.m. on New Year's Day",
-      "summary": "Gwangyang City will open the 'Seomjingang Starlight Sky' zip line at Mangdeok Pogu port at 7 a.m. on January 1, two hours earlier than usual. The Korea Astronomy and Space Science Institute expects the first sunrise of the year in Gwangyang at 7:37 a.m. The facility has a 12-seat monorail and four zip lines about 898 meters long. Tickets cost 25,000 won for adults, 20,000 won for teenagers and 10,000 won for children, with a 50% discount for Gwangyang residents.",
-      "figures": [
-        "Opens at 7 a.m. on January 1 (usually 9 a.m.)",
-        "Adults 25,000 won, teenagers 20,000 won, children 10,000 won"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 26. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.yeongnam.com/web/view.php?key=20261226027009022": {
       "title": "41 cm 'snow bomb' hits Ulleungdo, burying cars and villages",
@@ -680,10 +639,8 @@
     },
     "https://www.idomin.com/news/articleView.html?idxno=2023063": {
       "title": "'Merry Christmas!': Busan-bound intercity bus driver wears Santa suit for ninth year",
-      "summary": "An intercity bus driver in their 50s who runs between Masan and Busan has been driving in a Santa suit every December for nine years. Since 2018, the driver has put on the suit on December 1 each year and greeted passengers in it until Christmas. The driver started it voluntarily, wanting to bring passengers happiness in the last month of the year. The driver said it feels really good when passengers smile.",
-      "figures": [
-        "Ninth year since 2018"
-      ]
+      "summary": "Article published by Gyeongnam Domin Ilbo on December 26. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jejusori.net/news/articleView.html?idxno=509679": {
       "title": "Heavy snow and wind damage spreads across Jeju, from icy road accidents to stranded vehicles",

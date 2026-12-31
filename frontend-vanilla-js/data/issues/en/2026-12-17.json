@@ -101,30 +101,18 @@
   "articles": {
     "https://www.dailysecu.com/news/articleView.html?idxno=210272": {
       "title": "NICE Information & Telecommunication posts notice of suspected local currency card data leak on the 16th… 13,516 records from 7 local governments under investigation",
-      "summary": "Abnormal access was detected in the local currency system operated by NICE Information & Telecommunication, raising the possibility that 13,516 card records from 7 local governments were leaked, and on the 16th the company opened a service for checking whether users are suspected of being affected. According to investigation results disclosed by Daejeon City, NICE Information & Telecommunication, Hana Bank and Hana Card, abnormal access occurred at around 10 p.m. on the 12th, and a compressed file containing card information was found on an internal server. Those affected are in Daejeon; Gongju, South Chungcheong; Gumi and Cheongdo, North Gyeongsang; Gimje and Buan, North Jeolla; and Jeju, with Ontong Daejeon accounting for 12,259 records (90.7%), 42 of which also included the card security code (CVC). So far no trace of external transmission or damage from fraudulent use has been confirmed, it said, and the company recommended card reissuance to 328 people at high risk of misuse. Users can check whether they are affected on the company website and the Ontong Daejeon app, and the company noted that it does not ask for card information by text message or phone.",
-      "figures": [
-        "13,516 card records from 7 local governments under investigation",
-        "Ontong Daejeon 12,259 records (90.7%), 42 including CVC",
-        "Reissuance recommended to 328 people",
-        "Abnormal access around 10 p.m. on the 12th"
-      ]
+      "summary": "Article published by DailySecu on December 16. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210268": {
       "title": "CJ Logistics confirms personal data leak through O-NE chatbot… mobile phone numbers, initially excluded, may also have been leaked",
-      "summary": "CJ Logistics officially confirmed a personal data leak through the chatbot of its O-NE parcel delivery service and added phone numbers, which it had initially said were not involved, to the items possibly leaked. In an additional notice on its website on the 15th, the company said the names, neighborhood-level addresses and some phone numbers of parcel recipients, based on waybill numbers, may have been leaked. It discovered abnormal automated mass access around November 16 and said in its first notice on November 18 that mobile phone numbers were not affected, but changed this 27 days later. Unique identifiers such as resident registration numbers and connecting information (CI) were not included, and because the access was hard to distinguish from normal lookups, the scale of the leak and those affected have not yet been identified, it said. The company said it would notify those affected individually as soon as they are identified and urged caution against calls, text messages and emails impersonating parcel services.",
-      "figures": [
-        "Abnormal mass access discovered around November 16",
-        "First notice November 18 → additional notice on the 15th (27 days later)"
-      ]
+      "summary": "Article published by DailySecu on December 16. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210285": {
       "title": "Theori's Xint discovers critical Oracle DB zero-day hidden for 24 years",
-      "summary": "A critical vulnerability allowing server commands to be executed without authentication was discovered in Oracle Database, and Oracle released a security patch. Security firm Theori said on the 16th that the research team of its AI security platform Xint found 'Oracle24Shell' (CVE-2026-127507, CVSS score 9.8), explaining that it existed for about 24 years, from version 9.2.0.1 in 2002 to the latest version 23.26.3.0.0. Because of a memory flaw in authentication handling in XML DB (XDB), a built-in default feature, commands with Oracle account privileges can be executed without logging in through the default port (TCP 1521), and it can be exploited even under default settings, the company said. Theori advised institutions and companies running the database to apply the patch immediately and, if that is difficult, to block external access to port 1521 and unnecessary XDB HTTP paths.",
-      "figures": [
-        "CVE-2026-127507, CVSS score 9.8",
-        "Affected versions 9.2.0.1 (2002) to 23.26.3.0.0, about 24 years",
-        "Attack path: TCP port 1521"
-      ]
+      "summary": "Article published by DailySecu on December 16. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612161826189847": {
       "title": "FSS takes aim at hacking and crimes against ordinary people… creates 4 departments and adds 100 staff",
@@ -153,18 +141,13 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218527": {
       "title": "Deputy Prime Minister Bae Kyung-hoon: \"Considering linking AI for All with Pickle… requesting a meeting\"",
-      "summary": "A plan to link the private AI agent 'Pickle' to the government's public AI service 'AI for All' is under consideration. Bae Kyung-hoon, Deputy Prime Minister and Minister of Science and ICT, said on CBS Radio on the 15th that the government had decided to consider how to link with Pickle and is also requesting a meeting. However, he cited as a difference that Pickle is a service based on foreign AI, and stressed that the top principle for linking external services is 'safety.' Pickle is an AI assistant for proxy reservations and bookings made by a Korean-American startup in the United States, and it recently became the subject of controversy after Naver, Coupang and others blocked its access. On the 'data dividend' proposed by the president, he said the government had not yet considered going as far as paying dividends and is first reviewing giving vouchers or points to users who use the service heavily and give feedback.",
-      "figures": [
-        "Deputy Prime Minister Bae's remarks on CBS Radio on the 15th"
-      ]
+      "summary": "Article published by AI Times on December 16. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218505": {
       "title": "Google offers Gemini for Mac 'computer use' for free... Korea included",
-      "summary": "The 'computer use' feature, in which Gemini operates files and programs on a Mac on the user's behalf, is now available for free in Korea as well. Google said on the 15th (local time) that it is opening the feature, first released to paid subscribers on November 19, in English to users with personal accounts aged 18 or older in Korea, the United States, Japan and India. It can be used on Apple silicon-based macOS Sequoia 15.0 or later, and while there are usage limits, the specific free quota was not disclosed. It runs on a separate virtual screen so it does not take over the user's screen, and it asks for approval before sensitive tasks, Google explained. The Windows app gained local folder connection, screen sharing and an 'Alt+G' shortcut to call it up.",
-      "figures": [
-        "4 countries (Korea, US, Japan, India), aged 18 or older",
-        "macOS Sequoia 15.0 or later, Apple silicon"
-      ]
+      "summary": "Article published by AI Times on December 16. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612162055025": {
       "title": "Humans to review when AI is used in education",
@@ -176,21 +159,13 @@
     },
     "https://www.mt.co.kr/tech/2026/12/16/2026121617580923251": {
       "title": "DMB effectively on its way out… SK Broadband's data center business split approved",
-      "summary": "At a plenary meeting on the 16th, the Korea Media and Communications Commission decided to accept closure notices from broadcasters that wish to end DMB services from next year. DMB, which began full broadcasting in December 2005, once had a usage rate above 30% but fell to 1.6% last year, and 16 services are currently operating. KBS DMB will be maintained in consideration of its role as a wartime and disaster medium. The commission also approved SK Broadband's split transferring its data center and submarine cable businesses to a newly established company, on condition of additional investment in content and facilities worth about 870 billion won. It imposed a fine of 1.44 billion won and a corrective order on SK Telink, which signed users up for subscription-type international calling plans without properly confirming their intent to subscribe; some 24,000 subscribers paid 5.2 billion won in subscription fees without ever using the service, and some 11,000 have not yet received refunds.",
-      "figures": [
-        "DMB usage rate above 30%→1.6% (last year), 16 operating",
-        "SKB split condition: additional investment of about 870 billion won",
-        "SK Telink fine of 1.44 billion won",
-        "Some 24,000 non-using subscribers paid 5.2 billion won; some 11,000 not yet refunded"
-      ]
+      "summary": "Article published by Money Today on December 16. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.mt.co.kr/politics/2026/12/16/2026121623383696623": {
       "title": "China sentences Korean engineer who informed NIS of 'chip technology leak' to 8 years in prison",
-      "summary": "A Korean engineer who was reportedly detained in China on espionage charges after reporting signs of a leak of Korean semiconductor technology to the National Intelligence Service was sentenced to 8 years in prison at first instance. The Ministry of Foreign Affairs confirmed in a press notice on the 16th that a first-instance sentence had been handed down but did not disclose details. According to a Reuters report cited in the article, a court in Hefei, China, sentenced Mr. Nam, who worked at ChangXin Memory Technologies (CXMT), to 8 years in prison and a fine of 100,000 yuan, and Nam was sentenced about 3 years after being detained in December 2023. Nam, who worked at Samsung Electronics for about 20 years, is known to be the first Korean arrested on charges of violating China's revised Counter-Espionage Law, which took effect in July 2023. The ministry said whether to appeal is up to Nam himself and that it will continue consular assistance and communication with the Chinese side.",
-      "figures": [
-        "8 years in prison, fine of 100,000 yuan (Reuters report)",
-        "Detained December 2023, sentenced about 3 years later"
-      ]
+      "summary": "Article published by Money Today on December 16. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.hankyung.com/article/2026121648467": {
       "title": "North Korea fires ballistic missiles into West Sea… right after Korea-US summit schedule announced",
@@ -211,12 +186,8 @@
     },
     "https://news.sbs.co.kr/news/endPage.do?news_id=N1008896641": {
       "title": "Government to announce second plan to relocate public institutions to the provinces on the 23rd… briefing by Prime Minister Han",
-      "summary": "The government will announce its second plan to relocate public institutions to the provinces on the 23rd. The Prime Minister's Office said on the 16th that Prime Minister Han Sung-sook, Local Era Committee Chairman Park Jung-hyun and Minister of Land, Infrastructure and Transport Hong Ji-sun will hold a briefing to disclose the institutions to be relocated, the criteria and results of regional placement, support for relocating institutions and employees, and measures to improve living conditions in innovation cities. Attention is on whether state-run banks such as the Korea Development Bank, the Export-Import Bank of Korea and IBK Industrial Bank, as well as the National Agricultural Cooperative Federation and the Korea Racing Authority, will be included. In September, Prime Minister Han said that, for some 350 public institutions in the capital area and under the 'principle of minimizing those that remain,' the government would release a plan within the year and begin relocations from next year.",
-      "figures": [
-        "Announcement on December 23",
-        "Some 350 public institutions in the capital area under review",
-        "44 central administrative agencies and others to move to Sejong in 2027–2031 (finalized in October)"
-      ]
+      "summary": "Article published by SBS on December 16. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612162048005/": {
       "title": "23 new expressways including Jeonju–Gwangju–Goheung",
@@ -265,29 +236,18 @@
     },
     "https://www.mt.co.kr/society/2026/12/16/2026121617322537270": {
       "title": "Bleach mixed into injection fluid without hospital director's knowledge… radiographer in their 30s sent to prosecutors under arrest",
-      "summary": "A radiographer in their 30s accused of mixing bleach and dish detergent into patients' injection fluid at a clinic in Gangseo-gu, Seoul, was sent to prosecutors under arrest. Seoul Gangseo Police Station said on the 16th that it referred the radiographer, surnamed Song, to the Seoul Southern District Public Prosecution Office under arrest on charges of special injury, obstruction of business and violation of the Medical Service Act. Song is accused of committing the act in October at the clinic where they worked, and the clinic director is understood to have administered the fluid to patients without knowing it was contaminated. Eight victims have been confirmed so far, and Song reportedly stated in effect that the act was motivated by dissatisfaction with the clinic director.",
-      "figures": [
-        "8 victims",
-        "Arrest warrant issued December 10"
-      ]
+      "summary": "Article published by Money Today on December 16. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.mt.co.kr/policy/2026/12/16/2026121620551988031": {
       "title": "Heavy snow advisory for 6 Gangwon mountain areas… up to 15㎝ or more of snow by midday on the 17th",
-      "summary": "A heavy snow advisory was issued for the Gangwon mountains, with heavy snow forecast until midday on the 17th. The Korea Meteorological Administration issued a heavy snow advisory for the mountains of Goseong, Inje, Yangyang, Hongcheon, Pyeongchang and Jeongseon at 6:30 p.m. on the 16th, and also issued preliminary heavy snow warnings for the mountains of Yanggu, Gangneung and Samcheok as well as Taebaek, Cheorwon and Hwacheon. Snow and rain will continue until 12–3 p.m. on the 17th, with expected snowfall of 3–10㎝ in the mountains, 2–7㎝ inland and 15㎝ or more in the northern mountains, and heavy snow of 1–3㎝ per hour may fall until early morning on the 17th. The KMA urged people to equip winter gear in preparation for black ice and icy roads.",
-      "figures": [
-        "Heavy snow advisory for 6 Gangwon mountain areas (18:30 on the 16th)",
-        "Expected snowfall: mountains 3–10㎝, inland 2–7㎝, northern mountains 15㎝ or more",
-        "Heavy snow of 1–3㎝ per hour (until early morning on the 17th)"
-      ]
+      "summary": "Article published by Money Today on December 16. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.mt.co.kr/sports/2026/12/16/2026121618534032932": {
       "title": "Busan, 'home of Lotte,' vs Gwangmyeong and Cheonan; Incheon, Suwon and Daegu in an 'SSG, KT, Samsung clash' as lineups are set! Only one dome stadium to be picked in each category",
-      "summary": "Six sites have passed the first-round document evaluation in the Ministry of Culture, Sports and Tourism's call for candidate sites for a dome stadium combining sports and performances. Busan, Gwangmyeong and Cheonan advanced in the large category of 40,000 seats or more, and Incheon, Suwon and Daegu in the medium category of 20,000–40,000 seats. An evaluation committee of outside experts will conduct site inspections and presentation evaluations on the 17th–28th and choose one site in each category, two in total, at the end of December. The final sites will go through a basic survey and master plan in the first half of next year and a preliminary feasibility study in the second half, with completion targeted for 2034.",
-      "figures": [
-        "6 sites pass first round (3 large, 3 medium)",
-        "Site inspections and presentation evaluations December 17–28",
-        "Completion targeted for 2034"
-      ]
+      "summary": "Article published by Money Today on December 16. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612161614203528": {
       "title": "KOSPI regains 5,000 level on chip rebound… foreigners net sellers for 9th day [fn market close]",
@@ -400,7 +360,7 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000094326": {
       "title": "Suspected leak of Chosun University medical school exam questions; university launches fact-finding probe",
-      "summary": "Chosun University's College of Medicine has confirmed signs that questions from its own curriculum assessment were leaked and has launched a full investigation. The university believes some students captured screens of the questions during a computer-based test (CBT) in an attempt to compile a so-called jokbo (collection of past exam questions), and since an anonymous tip it has been interviewing students and receiving voluntary reports and written statements. The newspaper reported that if cheating is confirmed, the course will be given an F grade, which could lead to students being held back a year under academic rules."
+      "summary": "Article published by Jeonnam Ilbo on December 16. Under the editorial policy it is not summarized; only the title and the link to the original are carried."
     },
     "https://www.namdonews.com/news/articleView.html?idxno=932570": {
       "title": "Gangsters who brawled at funeral hall even erased CCTV",
@@ -618,10 +578,8 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000094349": {
       "title": "Three-vehicle collision in Hwasun's Gyori Tunnel; driver in his 70s taken to hospital unconscious",
-      "summary": "At around 1:56 p.m. on the 16th in Gyori Tunnel in Hwasun-eup, an SUV driven by a man in his 70s crossed the center line and struck an oncoming car and an SUV, sending three people to hospital. The driver in his 70s is unconscious, and two occupants of the other vehicles suffered minor injuries. Police believe the vehicle skidded on the wet road and crossed the center line, and are investigating the circumstances.",
-      "figures": [
-        "3 injured (1 unconscious)"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 16. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=932533": {
       "title": "Sinan County secures 2.7 billion won for permanent drought measures",
@@ -665,12 +623,8 @@
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=651784": {
       "title": "Oceans ministry terminates implementation agreement with Geoje Gohyeon Port redevelopment developer",
-      "summary": "The Ministry of Oceans and Fisheries has decided to terminate its implementation agreement with Big Island in Geoje PFV, the operator of the Gohyeon Port redevelopment project in Geoje, 12 years after it was signed in 2014. Of the project's total cost of 703.9 billion won, Phase 4 (a 33,000-square-meter cultural park and a 337-space underground parking lot, 77.3 billion won) could not even break ground because of the largest shareholder's financial difficulties, and the project period has ended. The ministry plans to negotiate a settlement within 90 days and seek a new developer in the first half of next year, but the newspaper reported that a follow-up project is uncertain, depending on profitability and the outcome of a lawsuit over the Phase 3 settlement.",
-      "figures": [
-        "Total project cost 703.9 billion won",
-        "Phase 4 project cost 77.336 billion won",
-        "Call for new developer in first half of 2027"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 16. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://news.knn.co.kr/news/article/195888": {
       "title": "South Gyeongsang RSV detection rate surges in just one week",
@@ -681,12 +635,8 @@
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=651809": {
       "title": "Changwon's Seomasan–Wanam underground expressway and Bieumsan Tunnel included in national plan",
-      "summary": "Changwon City said on the 16th that Changwon's Seomasan–Wanam underground expressway and the Changwon–Gimhae Bieumsan Tunnel were included in the 3rd Expressway Construction Plan. The underground expressway, a 9 km four-lane road from Seomasan JCT to Wanam IC (901.8 billion won), aims to ease congestion around Seomasan IC, used by more than 80,000 vehicles a day, while the Bieumsan Tunnel, first proposed in 2004, is 10.2 km long (569.3 billion won) and will divide traffic with the Changwon and Bulmosan tunnels. The two projects have a combined length of 19.2 km and a total project cost of 1.4711 trillion won.",
-      "figures": [
-        "Total project cost 1.4711 trillion won, 19.2 km",
-        "Underground expressway 9 km, 901.8 billion won",
-        "Bieumsan Tunnel 10.2 km, 569.3 billion won"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 16. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jejunews.com/news/articleView.html?idxno=2229493": {
       "title": "Hail-damaged tangerines bought at 210 won per kg: 'What about a whole year of farming?'",

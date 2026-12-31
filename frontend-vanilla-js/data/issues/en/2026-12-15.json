@@ -110,27 +110,18 @@
     },
     "https://www.mt.co.kr/thebio/2026/12/14/2026121420155430982": {
       "title": "Hacking incident at Hanmi Pharmaceutical Group… customer data including names and resident registration numbers leaked",
-      "summary": "Hanmi Pharmaceutical, its holding company Hanmi Science and affiliate Online Pharm said the three companies were hit by a cyberattack and documents containing customers' personal information were leaked. The breach occurred at around 3 a.m. on the 10th; the company confirmed it on the 11th, blocked the attacking IPs and unauthorized logins, and reported it to the relevant authorities. The leaked items the company listed include names, mobile phone numbers, resident registration numbers, account numbers, health and medical information, license numbers and number of shares held, while the items actually leaked for each individual and the overall scale and circumstances are still being confirmed. In its apology, the company said that anyone harmed can claim damages or statutory damages under the Personal Information Protection Act.",
-      "figures": [
-        "3 companies affected (Hanmi Pharmaceutical, Hanmi Science, Online Pharm)",
-        "Breach around 3 a.m. on December 10, confirmed on the 11th",
-        "Scale of leak unconfirmed"
-      ]
+      "summary": "Article published by Money Today on December 14. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218443": {
       "title": "LG CNS finds possible leak of employee and partner personal data during hacking investigation",
-      "summary": "LG CNS announced on the 14th that it found signs of unauthorized outside access to its systems while investigating a breach, and that employee numbers, names and virtual machine (VM)-related information of some current and former employees and partner company staff may have been leaked. On the 6th, the company found signs of a suspected breach in the cloud PC (VDI) environment it provides to LG affiliates, blocked the system and reported it to the Korea Internet & Security Agency and others. Whether data was actually leaked and to what extent have not yet been confirmed, and the company urged caution against impersonation calls, text messages and emails. The Ministry of Science and ICT, judging the incidents at LG CNS, LG Energy Solution and LG Electronics to be related, formed a joint public-private investigation team on the 11th.",
-      "figures": [
-        "Suspected breach found December 6",
-        "Joint public-private investigation team formed December 11 (LG CNS, LG Energy Solution, LG Electronics)"
-      ]
+      "summary": "Article published by AI Times on December 14. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210233": {
       "title": "Bon IF, operator of 'Bonjuk and Bon Dosirak,' shows signs of ransomware attack... ordering and payment systems disrupted",
-      "summary": "Bon IF, the operator of Bonjuk and Bon Dosirak, was hit by a ransomware attack that disrupted its own online ordering and the ordering and payment systems at some franchise stores. Bon Group confirmed the attack at around 11 p.m. on the 12th, shut down the related servers entirely, reported it to the relevant authorities and is investigating the circumstances and the extent of the damage. On the 14th, the ordering app 'Bon Order' carried a notice that orders could not be placed due to a server failure, so users need to check with stores instead of ordering through the app. Whether personal data was leaked was not confirmed in the article.",
-      "figures": [
-        "Attack confirmed around 11 p.m. on December 12"
-      ]
+      "summary": "Article published by DailySecu on December 14. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.hankyung.com/article/202612149599i": {
       "title": "80 US government agencies breached by 2 AI-armed hackers… including NASA and nuclear research facilities",
@@ -150,30 +141,18 @@
     },
     "https://www.mt.co.kr/society/2026/12/14/2026121417574653047": {
       "title": "Camera attached to correction tape… top tax accountant exam scorer demonstrates 'AI cheating' before police",
-      "summary": "The top scorer on the tax accountant exam, surnamed Han (34), who turned himself in for cheating on the exam using generative AI, demonstrated his method for about three hours under police supervision at the National Forensic Service in Wonju, Gangwon Province, on the 14th. According to police, Han photographed the questions with a tiny camera hidden in correction tape, sent them via a smartphone in his waist belt to a laptop at home, viewed the answers solved by AI on a tiny monitor under his clothes, and also used a modified calculator. Police focused on checking whether he could have automated and carried it out alone, as Han claims he acted alone. Han is accused of cheating on the first and second rounds of the 63rd exam in April and July, and a court rejected an arrest warrant for him on the 3rd.",
-      "figures": [
-        "Demonstration about 3 hours (December 14, National Forensic Service headquarters in Wonju)",
-        "Exam involved: 63rd tax accountant exam, rounds 1 and 2 (April, July)"
-      ]
+      "summary": "Article published by Money Today on December 14. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218419": {
       "title": "OECD: \"Only 6% of adults use AI daily at work\"... falling short of market expectations",
-      "summary": "A survey found that while most adults in OECD member countries have tried AI, only 6% on average use it daily at work. According to results the OECD released on the 10th (local time) from a survey of 71,652 adults in 62 countries conducted with Google and Ipsos, 60–75% of adults in member countries use AI, but 20% of employed people use AI for core tasks. The OECD estimated that the current level of adoption could raise member countries' annual productivity growth by 0.2–0.6%p, but judged this to fall short of market expectations. People who had never used AI were five times more likely than regular users to perceive greater risks.",
-      "figures": [
-        "Daily AI use at work: 6% on average",
-        "Adults using AI: 60–75%",
-        "Survey: 71,652 people in 62 countries",
-        "Effect on productivity growth: 0.2–0.6%p"
-      ]
+      "summary": "Article published by AI Times on December 14. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218437": {
       "title": "AI for All Q&A: free period, public API opening and liability for incidents",
-      "summary": "The government said at a Q&A session at the launch event on the 14th that, to keep 'AI for All,' launching on the 15th, free to use, it will maintain the current support structure until at least 2030, and general-purpose chatbot and public service functions will be provided free with no usage limits. It said some specialized services with large user benefits may gradually become paid. Agents act only with the user's explicit approval and do not handle financial transactions or tasks requiring resident registration or account numbers, and in case of an incident, the platform or the user is liable depending on who is at fault. Of the 250 billion won 2027 budget, 170 billion won in infrastructure support will be allocated differentially according to user numbers and satisfaction, with deductions for security incidents.",
-      "figures": [
-        "Free support structure until at least 2030",
-        "170 billion won in differential support out of 250 billion won 2027 budget",
-        "Performance over 90% of GPT-5.6 Luna (internal tests by the three companies)"
-      ]
+      "summary": "Article published by AI Times on December 14. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.hankyung.com/article/2026121492041": {
       "title": "Meta's 10th outage this year… Instagram and Facebook access disrupted",
@@ -185,13 +164,8 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218409": {
       "title": "RideFlux runs Korea's first robotaxis with 'empty driver's seat' for the general public",
-      "summary": "RideFlux said it will operate robotaxis with empty driver's seats for ordinary citizens from the 15th in an area of about 1.2㎢ in the Sangam-dong autonomous driving pilot zone in Seoul. As a Seoul city pilot project, under the conditions of the Ministry of Land, Infrastructure and Transport's temporary operation permit, one safety manager rides in the front passenger seat, and a safety operator sits in the driver's seat when it rains or snows. Service starts with one vehicle, with one more added this month, and runs on weekdays from 10 a.m. to 5 p.m.; it can be hailed initially through Hyundai Motor's 'Shucle' app, and from January next year also through Kakao T and Tmoney GO. It is free for roughly the first 10 months.",
-      "figures": [
-        "Operating area about 1.2㎢ (Sangam)",
-        "Weekdays 10 a.m.–5 p.m.",
-        "Free for about the first 10 months",
-        "1 vehicle → 2 within this month"
-      ]
+      "summary": "Article published by AI Times on December 14. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612141354048405": {
       "title": "Semiconductor cluster designation process begins… applications accepted until January 27 next year",
@@ -203,18 +177,13 @@
     },
     "https://news.sbs.co.kr/news/endPage.do?news_id=N1008891723": {
       "title": "President Lee arrives in Miami for G20… Trump: \"I will meet President Lee\"",
-      "summary": "President Lee Jae-myung arrived in Miami in the United States to attend the Group of 20 (G20) summit, and US President Trump said he is \"going to meet\" him, raising the likelihood of a Korea-US summit. According to SBS, the summit will be held for two days from the 15th Korea time on themes including growth, energy cooperation and innovation, and President Lee is also scheduled to attend a reception and dinner hosted by President Trump. In a CNBC interview before the US trip, President Lee said the long-term goal of denuclearizing the Korean Peninsula cannot be abandoned, but that in the short term, stopping the advance of North Korea's nuclear and missile programs is what can be done right now. The official schedule begins early on the 15th Korea time.",
-      "figures": [
-        "G20 summit for two days from the 15th Korea time"
-      ]
+      "summary": "Article published by SBS on December 14. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://news.sbs.co.kr/news/endPage.do?news_id=N1008891971": {
       "title": "JCS chairman nominee: \"'North Korean regime and military are the enemy' should stay in defense white paper\"",
-      "summary": "Joint Chiefs of Staff Chairman nominee Kim Kyu-ha said the defense white paper's phrase 'the North Korean regime and North Korean military are our enemy' should be kept. Kim gave this answer in a written response submitted on the 14th to Rep. Yu Yong-won of the National Assembly National Defense Committee; the phrase was introduced in 2010, deleted in 2018 and revived in 2022, and the Lee Jae-myung government is about to publish its first defense white paper, the '2026 Defense White Paper.' On the format of Korea-US combined exercises, he hinted at possible changes, saying \"optimized combined exercises need to be carried out,\" and said he would closely review the effectiveness of loudspeakers aimed at the North. He also answered that \"no North Korean military incursions across the MDL have been identified since mid-November.\"",
-      "figures": [
-        "Defense white paper published every 2 years",
-        "'Enemy' phrase: introduced 2010, deleted 2018, revived 2022"
-      ]
+      "summary": "Article published by SBS on December 14. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612142150001/": {
       "title": "Halted Uijeongbu–Changdong trains resume single-track service after 4 hours··· \"toppled ladder truck cleared\"",
@@ -285,12 +254,8 @@
     },
     "https://www.mt.co.kr/world/2026/12/14/2026121422042645291": {
       "title": "Damage from magnitude 5.8 earthquake in China's Gansu grows… 62 dead, 121 injured",
-      "summary": "The death toll from the magnitude 5.8 earthquake that struck Gansu Province in northwestern China on the 14th rose to 62. According to China's CCTV, cited by Money Today, 60 people died in Gansu Province and 2 in the Ningxia Hui Autonomous Region, 121 were injured in total, and around 41 people were believed trapped under rubble in subfreezing cold. The quake struck Huining County at 5:13 a.m. local time (the US Geological Survey put it at magnitude 5.4), and more than 6,300 homes collapsed or were damaged. Chinese authorities raised the emergency response to level 2, deployed 921 rescue workers and allocated about 280 million yuan in relief funds.",
-      "figures": [
-        "62 dead, 121 injured",
-        "More than 6,300 homes collapsed or damaged",
-        "921 rescue workers, about 280 million yuan in relief funds (about 55.5 billion won)"
-      ]
+      "summary": "Article published by Money Today on December 14. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612142110025/": {
       "title": "Marathons banned in national parks for 10 years",
@@ -302,12 +267,8 @@
     },
     "https://www.kmib.co.kr/article/20261214501147": {
       "title": "‘Seoul Station Plaza’ to double in size... plan to create a mixed cultural hub",
-      "summary": "The Seoul Metropolitan Government said on the 14th that it will rearrange transport facilities to roughly double Seoul Station Plaza from the current 9,600㎡ to 18,400㎡ and turn it into a mixed cultural hub. The plan was announced after Mayor Oh Se-hoon toured examples of mixed-use railway station development such as Takanawa Gateway City in Tokyo. Pedestrian routes from the plaza to Culture Station Seoul 284 and the area around the north side of the station will also be improved. The city will also push to secure a pedestrian path of about 525m from Noryangjin Station to Yeouido Hangang Park and a road connecting Noryangjin and Yeouido. The plaza expansion is planned in two phases: phase 1 in 2029, timed to the completion of the north station area development, and phase 2 in 2031, timed to the opening of GTX-B.",
-      "figures": [
-        "Seoul Station Plaza 9,600㎡→18,400㎡",
-        "Noryangjin-Yeouido pedestrian path about 525m",
-        "Phase 1 in 2029, phase 2 in 2031"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 14. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612141834094900": {
       "title": "\"Gangnam's three districts and Han River belt on the decline\"... extension of land transaction permit zones in 12 Seoul and Gyeonggi areas likely for 1 year",
@@ -419,11 +380,8 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000093373": {
       "title": "Shinsegae's 'Gwangcheon Terminal redevelopment' to get separate traffic impact assessment after all... concerns over project delays",
-      "summary": "The South Jeolla-Gwangju city government decided to conduct the traffic impact assessment separately from the architecture and landscape reviews in its review of the new department store annex in Gwangju Shinsegae's Gwangcheon Terminal mixed-use redevelopment project. At the first meeting of the 'rapid administrative council on semiconductor living conditions' on the 14th, it judged that the annex, as a traffic-inducing building of 100,000 m² or more, is subject to a separate review, but said it would instead run the two procedures in parallel and reach a conclusion in January. Shinsegae has demanded an integrated review out of concern over construction delays, and with the district unit plan to be announced at the end of this month followed by filing with the Seo-gu district office, reviews and a building permit, the exact start of construction is hard to predict.",
-      "figures": [
-        "Traffic-inducing building threshold: 100,000 m² or more",
-        "Target for review conclusion: January"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 14. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=932311": {
       "title": "Dong-gu, South Jeolla-Gwangju, to lift restrictions on 'Mom Taxi' use from next year",
@@ -516,12 +474,8 @@
     },
     "https://www.kmib.co.kr/article/20261214501545": {
       "title": "Goyang to raise volume-based garbage bag prices about 6% next year",
-      "summary": "Goyang in Gyeonggi said on the 14th that it will raise the retail prices of volume-based garbage bags by about 6% for each size from January 1 next year. The 20L bag will go from 800 won to 840 won, the 10L bag from 400 won to 420 won and the 5L bag from 200 won to 210 won, and the 120L food waste payment sticker will rise from 4,630 won to 4,870 won. The move is the third year of a five-year phased increase plan for 2025-2029 reflecting rising household waste treatment costs, and increases of a similar size will continue each year through 2029. Bags already purchased can be used until they run out.",
-      "figures": [
-        "20L 800 won→840 won",
-        "Increase takes effect January 1, 2027",
-        "About 6% increase every year through 2029"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 14. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.incheonilbo.com/news/articleView.html?idxno=1339372": {
       "title": "Gyeonggi Provincial Council moves to reduce astronomical revenue shortfalls and estimation errors",
@@ -694,19 +648,13 @@
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=651624": {
       "title": "South Gyeongsang installs nation's first 'multipurpose freshwater weir' for wildfire response in Sancheong",
-      "summary": "South Gyeongsang Province installed the nation's first multipurpose freshwater weir for wildfire response on the Deokcheon River in Samjang-myeon, Sancheong County, and checked its operation on the 14th. The movable weir, 71 m long and 1.5 m high, built with more than 3.3 billion won in provincial funds, can secure more than 19,200 t of firefighting water; it holds water during the wildfire caution period from November to May of the following year and is laid down to open the waterway during the flood season. It was pursued after river water from an existing weir was used to fight the large Sancheong-Hadong wildfire in March last year, and it shortens the distance firefighting helicopters travel to draw water and will also be used for agricultural water. The province plans to complete the project within this month.",
-      "figures": [
-        "Project cost more than 3.3 billion won in provincial funds",
-        "71 m long, 1.5 m high",
-        "More than 19,200 t of firefighting water"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 14. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=651611": {
       "title": "South Gyeongsang: 23 cases, 240 million won lost to fake letters impersonating fire authorities... caution urged",
-      "summary": "The South Gyeongsang Fire Headquarters said on the 14th that there have been 23 cases this year in South Gyeongsang of people sending money after being deceived by fake official letters impersonating fire authorities, with losses totaling 241.25 million won. The letters, sent by fax or text message, claimed that fines would be imposed unless AI fire detectors, lithium-ion fire extinguishers and the like were installed by December, and lodging and religious facilities, factories and others sent payment but never received the goods. The letters listed personal mobile phone numbers and public officials' integrated email addresses, and the headquarters urged people to first check with their local fire station, noting that fire authorities do not give guidance by fax or phone on purchasing specific firefighting products.",
-      "figures": [
-        "23 cases, 241.25 million won in losses"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 14. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.ksilbo.co.kr/news/articleView.html?idxno=1075088": {
       "title": "Linking Bukjeong-dong and Busan's Nopo Station, Yangsan Urban Railway opens on the 31st",

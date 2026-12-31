@@ -662,7 +662,7 @@
           "title": "미국 중간선거에서 민주당 상·하원 탈환 보도",
           "url": "https://www.yna.co.kr/view/AKR20261104094751071",
           "date": "2026-11-04",
-          "read": true,
+          "read": false,
           "region": "국내"
         },
         {
@@ -670,7 +670,7 @@
           "title": "코스피, 내내 출렁이다 0.6% 상승 마감…코스닥도 1.5% 올라",
           "url": "https://www.yna.co.kr/amp/view/AKR20261104133200008",
           "date": "2026-11-04",
-          "read": true,
+          "read": false,
           "region": "국내"
         },
         {
@@ -678,7 +678,7 @@
           "title": "美중간선거 한국 경제 영향 분석",
           "url": "https://www.news1.kr/economy/trend/6341823",
           "date": "2026-11-04",
-          "read": true,
+          "read": false,
           "region": "국내"
         },
         {
@@ -686,7 +686,7 @@
           "title": "미 중간선거 민주당 우세에…환율 0.5원 오른 1,341.5원",
           "url": "https://www.yna.co.kr/amp/view/AKR20261104141900002",
           "date": "2026-11-04",
-          "read": true,
+          "read": false,
           "region": "국내"
         }
       ],
@@ -844,8 +844,8 @@
         "outlet": "연합뉴스",
         "url": "https://www.yna.co.kr/view/AKR20261104094751071",
         "date": "2026-11-04",
-        "body_read": true,
-        "summary": "민주당이 미 상원과 하원 다수당을 차지할 것으로 보도됐습니다. 개표 보도 기준입니다.",
+        "body_read": false,
+        "summary": "연합뉴스가 11월 4일 게시한 기사입니다. 운영 원칙에 따라 요약하지 않고 제목과 원문 링크만 싣습니다.",
         "figures": []
       },
       {
@@ -894,8 +894,8 @@
         "outlet": "연합뉴스",
         "url": "https://www.yna.co.kr/view/AKR20261104149600083",
         "date": "2026-11-04",
-        "body_read": true,
-        "summary": "중국 외교부는 미국 중간선거 관련 질문에 미·중 정상 합의를 계속 이행하겠다는 입장을 밝혔습니다.",
+        "body_read": false,
+        "summary": "연합뉴스가 11월 4일 게시한 기사입니다. 운영 원칙에 따라 요약하지 않고 제목과 원문 링크만 싣습니다.",
         "figures": []
       },
       {
@@ -914,8 +914,8 @@
         "outlet": "연합뉴스",
         "url": "https://www.yna.co.kr/amp/view/AKR20261104178900079",
         "date": "2026-11-04",
-        "body_read": true,
-        "summary": "이란 최고지도자는 미국 내 당파적 변화로 대이란 정책이 달라질 것이라는 기대를 일축했습니다. 이란 측 입장입니다.",
+        "body_read": false,
+        "summary": "연합뉴스가 11월 4일 게시한 기사입니다. 운영 원칙에 따라 요약하지 않고 제목과 원문 링크만 싣습니다.",
         "figures": []
       },
       {
@@ -924,8 +924,8 @@
         "outlet": "SBS",
         "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008829217",
         "date": "2026-11-04",
-        "body_read": true,
-        "summary": "4일 예보에 따르면 비는 제주에서 시작해 5일 전국으로 확대될 전망입니다. 입동인 7일 서울의 아침 기온은 영하권으로 예상됐습니다.",
+        "body_read": false,
+        "summary": "SBS가 11월 4일 게시한 기사입니다. 운영 원칙에 따라 요약하지 않고 제목과 원문 링크만 싣습니다.",
         "figures": []
       },
       {
@@ -987,8 +987,8 @@
         "outlet": "뉴스1",
         "url": "https://www.news1.kr/local/moi/6341974",
         "date": "2026-11-04",
-        "body_read": true,
-        "summary": "서울시가 잠실대교 일부 구간에서 걷기와 달리기를 할 수 있는 한강 일출 행사를 예고했습니다.",
+        "body_read": false,
+        "summary": "뉴스1이 11월 4일 게시한 기사입니다. 운영 원칙에 따라 요약하지 않고 제목과 원문 링크만 싣습니다.",
         "figures": [],
         "region": "서울"
       },

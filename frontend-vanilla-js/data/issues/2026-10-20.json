@@ -871,7 +871,7 @@
           "title": "코스피, 공포 딛고 1.76% 올라 5700선 회복…코스닥도 1.78% 상승(2보)",
           "url": "https://www.news1.kr/finance/market-exr/6324741",
           "date": "2026-10-19",
-          "read": true
+          "read": false
         },
         {
           "outlet": "머니투데이",
@@ -879,7 +879,7 @@
           "title": "[속보] 코스피, 99.96포인트(1.76%) 오른 5768.01 마감",
           "url": "https://www.mt.co.kr/stock/2026/10/19/2026101915144182274",
           "date": "2026-10-19",
-          "read": true
+          "read": false
         },
         {
           "outlet": "이투데이",
@@ -887,7 +887,7 @@
           "title": "[속보] 코스피 99.96포인트(1.76%) 오른 5768.01(마감)",
           "url": "https://www.etoday.co.kr/news/view/2637470",
           "date": "2026-10-19",
-          "read": true
+          "read": false
         },
         {
           "outlet": "한국경제",
@@ -1099,7 +1099,7 @@
           "title": "Finance Minister projects 3.4–3.6% growth this year, plans to increase economic forecasts from 2 to 3 a year (영문판)",
           "url": "https://www.mt.co.kr/en/economy/2026/10/19/2026101905255663910",
           "date": "2026-10-19",
-          "read": true
+          "read": false
         },
         {
           "outlet": "코리아타임스",
@@ -1115,7 +1115,7 @@
           "title": "Morning Briefing: Korea's Growth Forecast, Chief Justice Impeachment Push, and National Museum Director's Apology (October 19, 2026)",
           "url": "https://news.sbs.co.kr/english/article.do?news_id=N1008804384",
           "date": "2026-10-19",
-          "read": true
+          "read": false
         },
         {
           "outlet": "이코노믹리뷰",
@@ -1226,7 +1226,7 @@
           "title": "李대통령 \"전작권 반드시 조기 환수해야…충분히 할 수 있어\"",
           "url": "https://view.asiae.co.kr/article/2026101917362318705",
           "date": "2026-10-19",
-          "read": true
+          "read": false
         },
         {
           "outlet": "서울신문",
@@ -1234,7 +1234,7 @@
           "title": "李대통령 “전작권 환수 한미 간 잘 협의”…취임 500일 깜짝 간담회 공개",
           "url": "https://www.seoul.co.kr/news/politics/2026/10/19/20261019500302",
           "date": "2026-10-19",
-          "read": true
+          "read": false
         },
         {
           "outlet": "한국일보",
@@ -1324,14 +1324,9 @@
         "outlet": "이투데이",
         "url": "https://www.etoday.co.kr/news/view/2637285",
         "date": "2026-10-19",
-        "body_read": true,
-        "summary": "자녀가 있는 25~39세 기혼 청년은 하루 4시간 15분을 가사·돌봄에 써 미혼 청년(52분)보다 크게 길었고 여가는 1시간 29분 짧았습니다. 맞벌이 부부의 남녀 가사·돌봄 격차는 10년 새 3시간 16분에서 1시간 43분으로 줄었습니다.",
-        "figures": [
-          "유자녀 기혼 청년 가사·돌봄 4시간 15분 (미혼 52분)",
-          "여가 3시간 13분 (미혼 대비 89분 적음)",
-          "맞벌이 남녀 격차 1시간 43분 (2014년 3시간 16분)"
-        ],
-        "figure_source": "국가데이터처 생활시간조사(2024)",
+        "body_read": false,
+        "summary": "이투데이가 10월 19일 게시한 기사입니다. 운영 원칙에 따라 요약하지 않고 제목과 원문 링크만 싣습니다.",
+        "figures": [],
         "region": "전국"
       },
       {
@@ -1401,14 +1396,9 @@
         "outlet": "서울신문",
         "url": "https://www.seoul.co.kr/news/society/2026/10/19/20261019500011",
         "date": "2026-10-19",
-        "body_read": true,
-        "summary": "18일 오후 전남 담양 죽녹원 안의 한옥 체험공간 '우송당'에서 불이 나 약 2시간 48분 만에 꺼졌습니다. 인명 피해는 없었고, 경찰과 소방이 원인과 피해 규모를 조사하고 있습니다.",
-        "figures": [
-          "18일 오후 5시 9분쯤 발생",
-          "오후 7시 57분 완진",
-          "인명피해 없음"
-        ],
-        "figure_source": "소방당국",
+        "body_read": false,
+        "summary": "서울신문이 10월 19일 게시한 기사입니다. 운영 원칙에 따라 요약하지 않고 제목과 원문 링크만 싣습니다.",
+        "figures": [],
         "region": "전남"
       },
       {

@@ -96,11 +96,8 @@
   "articles": {
     "https://www.aitimes.com/news/articleView.html?idxno=218912": {
       "title": "OpenAI claims complete proof of Millennium Prize problem ‘BSD conjecture’... verification under way",
-      "summary": "OpenAI claimed to have proved even the strong form of the ‘Birch and Swinnerton-Dyer (BSD) conjecture,’ one of the world's seven great unsolved math problems. On the 27th (local time) it released eight papers and code for verifying them by computer. The research used an internal model that has not been released to the public. Verification by outside researchers is not yet finished. Mathematicians must also separately check whether the propositions expressed in code accurately capture the content of the actual conjecture. The Clay Mathematics Institute reclassified the problem on the 23rd as one under verification, while stressing that rigorous verification will take considerable time.",
-      "figures": [
-        "70 of 88 checks on the new proof passed (MIT professor Andrew Sutherland, released on the 27th)",
-        "Millennium Prize of $1 million; can be reviewed only after at least two years have passed since publication in an academic outlet (Clay Mathematics Institute criteria)"
-      ]
+      "summary": "Article published by AI Times on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612281746527153": {
       "title": "Senior AI secretary Lee Hae-min: “We acknowledge AI for Everyone's gap in high-difficulty reasoning”",
@@ -136,33 +133,23 @@
     },
     "https://www.mt.co.kr/society/2026/12/28/2026122821485269005": {
       "title": "Doctors' personal information stolen too… Korean Medical Association noticed hack only after three days",
-      "summary": "The Korean Medical Association's website was hacked and members' personal information was leaked. The hacker was found to have broken into the website on the 24th, created an administrator account without authorization and then downloaded member information. The association reportedly learned of this only three days later, through the company that manages the website. The leaked information is reported to include personal details, education, license acquisition dates and medical specialties. The association said passwords were not leaked, and the number of members affected and the overall scale have not been confirmed. The association has reportedly blocked the account created by the hacker and reported the case to the Korea Internet & Security Agency (KISA) and the Personal Information Protection Commission.",
-      "figures": [
-        "About 143,000 members in the association in total (number of members affected by the leak not confirmed)"
-      ]
+      "summary": "Article published by Money Today on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210568": {
       "title": "PIPC sets standards for AI agents' handling of personal information… operators responsible even when processing is autonomous",
-      "summary": "The Personal Information Protection Commission (PIPC) on the 28th published a ‘Guide to Personal Information Processing for Agentic AI.’ It made clear that even when an AI assistant processes personal information on its own, responsibility for protection lies with the operator processing it. Access rights are to be limited to the scope needed for the task the user requested. The guide says information needed to carry out a requested task can be collected on the basis of performance of a contract, and can also be provided to outside parties without separate consent if legal requirements are met. For tasks that have a major impact or are hard to reverse, the user's intention is to be confirmed in advance. It also covers the risk of information leaking when AI follows malicious instructions hidden in emails or web pages, and ways to respond.",
-      "figures": [
-        "Basis for collection and use: Article 15, Paragraph 1, Subparagraph 4 of the Personal Information Protection Act; basis for provision to outside parties: Article 17, Paragraph 4 (PIPC guide)"
-      ]
+      "summary": "Article published by DailySecu on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.dailysecu.com/news/articleView.html?idxno=210566": {
       "title": "FSC steps up financial sector's shift to post-quantum cryptography… starting with internet banking and card payments",
-      "summary": "The Financial Services Commission (FSC) held a meeting on the 28th and announced a plan to switch the financial sector's cryptographic systems to post-quantum cryptography. Post-quantum cryptography is encryption technology designed to be safe even against future attacks using quantum computers. The shared electronic banking network and large financial companies' internet banking and card payment systems, among others, will be switched first. The commission plans to build a joint test network with an environment similar to actual transactions to verify compatibility and processing performance in advance. It will also pursue a plan to have virtual asset exchanges assess the security of an asset's cryptographic system when reviewing it for listing.",
-      "figures": [
-        "Joint public-private transition council to be formed in January 2027 (FSC)",
-        "Virtual asset operators' internal computer systems scheduled to be switched in stages from the fourth quarter of 2027 (FSC)"
-      ]
+      "summary": "Article published by DailySecu on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kmib.co.kr/article/20261228501437": {
       "title": "No more need for a ‘second phone for work’… KT introduces 5G ‘app slicing’",
-      "summary": "KT said on the 28th that it has introduced ‘app slicing,’ which separates the networks used by work apps and personal apps on a single smartphone, to its wireless service for businesses. Work apps such as electronic approval and in-house AI connect to the company's internal 5G network, while personal apps such as news and video connect to the ordinary internet. Companies can protect data on their internal networks, and employees can be spared the inconvenience of carrying a separate work phone. It is based on ‘5G SA,’ a method that uses 5G base stations on their own without an LTE network. KT plans to increase the number of supported devices.",
-      "figures": [
-        "Currently supports 30 Samsung Electronics Galaxy smartphone models (KT)",
-        "KT commercialized 5G SA in July 2021, the first of the three mobile carriers"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612281459436036": {
       "title": "[Exclusive] Trusted with everything from login to payment… but 3 of 4 AI assistants fall outside mandatory security certification",
@@ -174,17 +161,13 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218909": {
       "title": "Chinese developers hit back at Anthropic en masse... string of ‘Claude ban’ licenses",
-      "summary": "Chinese developers and companies are applying, one after another, terms of use that bar Anthropic from using their software and AI models. On the 22nd, Ant Group's AI research organization applied to its own AI model terms that take the existing MIT license and exclude Anthropic and its affiliates. This is a backlash against Anthropic's announcement on the 18th that it would restrict outside users from using the latest Claude models to research large language model pretraining. Anthropic cited safety as the reason, but its decision not to place the same restriction on its models for internal research sparked controversy over a technology monopoly. The article explained that licenses excluding particular users are, strictly speaking, not open source.",
-      "figures": [
-        "17,455 public GitHub repositories and 4,310 owners have adopted the license (license tracking site, as of the 28th)"
-      ]
+      "summary": "Article published by AI Times on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218927": {
       "title": "Mistral's AI coding tool ‘Vibe’ hacked... users notified about 50 days later",
-      "summary": "AI company Mistral acknowledged on the 27th (local time) that some cloud workspaces of ‘Vibe,’ its AI tool for coding and work, had been hacked. An unidentified third party gained unauthorized access to some workspaces created on November 3–4. Users' source code, uploaded files, AI conversation records, passwords and API keys, among other things, may have been leaked. The company said it cannot determine exactly what was actually copied. It said the unauthorized access was blocked within hours and advised users to change all their passwords and API keys. It did not disclose why notification took about 50 days or how many users were affected.",
-      "figures": [
-        "Affected workspaces created November 3–4; notification email to users December 24 (Mistral)"
-      ]
+      "summary": "Article published by AI Times on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612281137584611": {
       "title": "Four parties in broader ruling bloc: “If dispatch motions go first, we won't cooperate in ending filibusters”",
@@ -204,11 +187,8 @@
     },
     "https://www.kmib.co.kr/article/20261228501320": {
       "title": "Special counsel requests arrest warrants for two NEC employees… accused of ‘covering up poor security management’",
-      "summary": "The election commission special counsel on the 28th requested arrest warrants for two National Election Commission (NEC) employees. The charges include abuse of authority and obstruction of the exercise of rights, falsifying and using public electronic records, and preparing and using false official documents. The special counsel believes they manipulated inspection scores and submitted them to the National Intelligence Service (NIS) in order to hide poor security management of election-related information and communications systems. They are also accused of writing false reports, as if harmful IP addresses had been blocked immediately at the time of a security breach, and submitting them to the National Assembly and the NIS. On the same day, the special counsel again questioned former NEC chair Rho Tae-ak as a suspect over the alleged improper payment of fair-election promotion activity expenses.",
-      "figures": [
-        "Arrest warrants requested for 2 people (election commission special counsel)",
-        "Period when checks of protective measures and other steps were not properly carried out: 2021–2022 (special counsel investigation)"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612282122001/": {
       "title": "Two years since the day they lost their families… bereaved families of Jeju Air disaster gather at Muan Airport [Photos from the scene]",
@@ -236,10 +216,8 @@
     },
     "https://www.mt.co.kr/politics/2026/12/28/2026122817195410943": {
       "title": "Lim Woong-soon receives US Ambassador Steel… “Discussed ways to implement JFS swiftly” (roundup)",
-      "summary": "Foreign Minister Lim Woong-soon met US Ambassador to South Korea Michelle Steel on the 28th for the first time since taking office. The two discussed ways to swiftly implement the joint fact sheet (JFS) from the South Korea-US summit. The document includes approval for South Korea to build nuclear-powered submarines and cooperation on securing authority for uranium enrichment and spent nuclear fuel reprocessing. The two countries held their first working-level talks in Seoul in June, but a second round has not been held for more than half a year. Minister Lim is scheduled to hold talks with US Secretary of State Rubio in Washington in January next year.",
-      "figures": [
-        "First working-level talks in June 2026; second round not held"
-      ]
+      "summary": "Article published by Money Today on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612281743333068": {
       "title": "Trump refuses to sign chip control act, citing ‘harm to farmers and attack on Taiwan’",
@@ -267,11 +245,8 @@
     },
     "https://www.mt.co.kr/society/2026/12/28/2026122817083335895": {
       "title": "[Tomorrow's weather] “Dress warmly for the morning commute”… minus 6°C in Seoul",
-      "summary": "The Korea Meteorological Administration forecast that the 29th will be mostly clear nationwide but cold because of strong winds. Morning lows will be minus 11 to 0°C and daytime highs 0 to 8°C, similar to the average for the time of year. In the early hours, less than 1 mm of rain or less than 1 cm of snow will fall in parts of South Chungcheong and western North Jeolla. On the east coast of Gangwon and North Gyeongsang, where dry weather advisories are in effect, the air is very dry, so caution is needed over wildfires and other fires. Fine dust levels will be ‘good’ to ‘moderate’ in all regions.",
-      "figures": [
-        "Morning lows on the 29th: Seoul −6°C, Chuncheon −10°C, Daegu −2°C, Busan 0°C (Korea Meteorological Administration forecast)",
-        "Daytime highs on the 29th: Seoul 2°C, Gwangju 7°C, Jeju 10°C (Korea Meteorological Administration forecast)"
-      ]
+      "summary": "Article published by Money Today on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612280218555298": {
       "title": "Son Heung-min's 333-game record passed in just 149 games.... Haaland, with 128 goals, is a real monster!",
@@ -390,19 +365,13 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000099829": {
       "title": "Gwangju FC, which made history by reaching Asia's last eight, now 'facing possible dissolution'",
-      "summary": "Min Hyeong-bae, mayor of Jeonnam-Gwangju Integrated Special City, said on the 28th that three options are under review for the professional football club Gwangju FC: dissolution, conversion to a corporate-owned club, and a cooperative-style citizens' club. Min criticized the fact that no one knows how the debt built up and no one is taking responsibility. Gwangju FC's capital is completely eroded, and it has 3.8 billion won in outstanding borrowings including interest. The club was founded in 2010 with shares sold to citizens, and last year it became the first Korean club owned by a local government or citizens to reach the quarterfinals of the Asian Champions League. The club is due to discuss at a board meeting on the 29th whether to accept a reform plan, and Min said he would decide on a direction within this week.",
-      "figures": [
-        "10 billion won in operating support for next year",
-        "3.8 billion won in borrowings including interest"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000099741": {
       "title": "Year-end giving 'slows': Gwangju's Love Thermometer 3.1 degrees below last year",
-      "summary": "Gwangju's Love Thermometer donation tower stood at 41.9 degrees as of the 27th, below the 45 degrees of the same period last year. According to the Gwangju branch of the Community Chest of Korea, 2.26423 billion won was raised from the 1st to the 27th. This year's target is 5.4 billion won. Individual donations fell 21.3%, from 5,982 to 4,710. Corporate donations also declined, from 280 to 258. Citizens cited tighter household finances and companies cited the weak economy as reasons it has become harder to give.",
-      "figures": [
-        "41.9 degrees, 2.26423 billion won in total (Gwangju Community Chest, as of the 27th)",
-        "4,710 individual donations (5,982 in the same period last year)"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.cctoday.co.kr/news/articleView.html?idxno=2242903": {
       "title": "Daejeon to issue 1.5 trillion won in Ontong Daejeon next year... cashback of up to 16%",
@@ -496,11 +465,8 @@
     },
     "https://www.kmib.co.kr/article/20261228501047": {
       "title": "Red-light district to be returned to citizens... Paju begins compensation for 'gender equality space'",
-      "summary": "Paju City has begun securing land for a project to turn part of the Yeonpung-ri red-light district into public space. From the 28th it is going through the compensation plan notice, appraisal and negotiated compensation. The project covers about 14,000 square meters. The city plans to create a multipurpose space there for care, education and community exchange. In May it gave public notice of approval of the implementation plan for a family center and other social welfare facilities and roads. 'Gender equality space' is a provisional name, and the official name will be chosen through a public contest after completion.",
-      "figures": [
-        "Project area about 14,000 square meters",
-        "Compensation procedures began on the 28th"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kado.net/news/articleView.html?idxno=2094046": {
       "title": "18.5 cm of snow in Bangsan, Yanggu... another 1 to 2 cm to come nationwide",
@@ -652,25 +618,18 @@
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=652470": {
       "title": "South Gyeongsang and its 18 cities and counties protest, 'urging review of second public institution relocation'",
-      "summary": "South Gyeongsang Province and the heads of its 18 cities and counties issued a joint resolution on the 28th urging the government to fully review its second plan for relocating public institutions. Under the plan announced on the 23rd, six of 174 institutions were assigned to South Gyeongsang. They called on the government to disclose its regional placement criteria and the grounds for its selections, and to assign institutions linked to the province's strategic industries. Governor Park Wan-su said the presidential office and the Ministry of Land, Infrastructure and Transport had not explained the reasons for the assignments. Park said the government keeps repeating that it will actively look after local issues if they are proposed.",
-      "figures": [
-        "6 of 174 institutions assigned to South Gyeongsang (3.4%)"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=652468": {
       "title": "Most of South Gyeongsang now 'super-aged', with 24.57% aged 65 or over",
-      "summary": "Sixteen of South Gyeongsang's 18 cities and counties, all except Gimhae and Geoje, have passed the 20% share of older residents that defines a super-aged society. The figures are from the Ministry of the Interior and Safety's resident registration statistics as of November this year. The share of people aged 65 or over in the province was 24.57%, continuing to rise from 21.82% in 2024 and 23.24% in 2025. Hapcheon County was highest at 49.53%, followed by Sancheong County and Uiryeong County. Yangsan became a super-aged society for the first time this year at 20.28%. The share of young people aged 19 to 34 was 15.02%, the lowest after North Gyeongsang.",
-      "figures": [
-        "783,207 people aged 65 or over, 24.57% (Ministry of the Interior and Safety, as of November)",
-        "Hapcheon 49.53%, Gimhae 17.45%"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=652457": {
       "title": "South Gyeongsang special judicial police catch 7 auto repair businesses over unauthorized modification and illegal painting",
-      "summary": "South Gyeongsang Province's special judicial police have caught seven businesses in the province and are investigating them on suspicion of painting vehicles or modifying truck cargo beds without registration. They said on the 28th that a targeted investigation from the 9th of last month to the 22nd of this month found 10 violations. Seven were violations of the Motor Vehicle Management Act and three of the Clean Air Conservation Act. One business was found to have released harmful gases from painting work in an urban area without purifying them. Another serviced diesel particulate filters without registration while advertising itself as a legitimate business.",
-      "figures": [
-        "7 businesses, 10 violations (South Gyeongsang special judicial police)"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 28. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.jejusori.net/news/articleView.html?idxno=509720": {
       "title": "Oil spilled off Jindo reaches 13 km from Jeju Port; cleanup on emergency footing",

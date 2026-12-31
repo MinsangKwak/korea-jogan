@@ -96,19 +96,13 @@
   "articles": {
     "https://www.aitimes.com/news/articleView.html?idxno=218905": {
       "title": "Claude improves performance by fixing its own harness... all 7 AI models succeed at self-improvement",
-      "summary": "A study has found that AI can improve its performance by fixing on its own the ‘harness,’ the software environment in which it works. The paper was released online on the 24th (local time) by a joint research team including the University of Waterloo in Canada and Carnegie Mellon University in the US. When the AI models were made to fix things such as work procedures and tool use, without the models themselves being retrained, the overall scores of all seven models rose. The model with the biggest gain was Anthropic's Claude Opus 5. However, only 32 of 140 attempted modifications met the criteria for performance improvement, and in some cases scores on new tasks actually fell. The article said this is still some distance from the stage of creating more powerful AI without human intervention.",
-      "figures": [
-        "Average gain of 3.75 points across 7 models; Claude Opus 5 rose from 36.42 to 44.75 points (researchers' experiment)",
-        "Average cost per verification task: $294.30 for Claude Opus 5, $57.74 for Kimi K3 (researchers' experiment)"
-      ]
+      "summary": "Article published by AI Times on December 27. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218903": {
       "title": "EU's independent AI ‘Europa’ to be released within months... challenging US and China in race for cutting-edge models",
-      "summary": "‘Europa,’ an independent AI model being developed with support from the European Union (EU), is due to present an early version within months, the Financial Times reported on the 27th (local time). A consortium led by Italian AI company Domyn is training the model on European supercomputers such as Germany's ‘Jupiter.’ Europa is being developed as an open-source model supporting the EU's 24 official languages and will be provided to companies, research institutes and public institutions. The EU's position is that it will speed up its own development so as not to depend only on foreign companies' models. The huge funding required, a fragmented market structure and high energy costs are cited as obstacles.",
-      "figures": [
-        "Up to 2.5% of the computing resources of Europe's joint supercomputers provided for one year (EU)",
-        "About 23 billion euros (about 33 trillion won) needed to build the capacity to keep developing cutting-edge general-purpose AI (estimate in report by EU industrial AI envoy)"
-      ]
+      "summary": "Article published by AI Times on December 27. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.etnews.com/20261227000005": {
       "title": "SK hynix begins early mass production of 8-layer ‘HBM4E,’ an industry first",
@@ -175,11 +169,8 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218894": {
       "title": "Nvidia recreates ‘GPT-Ada’ video with coding AI... releases 3D production tool",
-      "summary": "Nvidia researchers on the 24th (local time) released as open source ‘Nano Code2Video,’ a tool that creates 3D video with code. Multiple AIs divide up roles like a film production team to build scenes and implement physical motion and camera work. With this tool, the researchers recreated a car race video presented by OpenAI's unreleased model ‘GPT-Ada’ using only existing AI models. Not only the finished video but also the 3D production materials remain, so just the desired parts can be fixed separately. However, it is hard to compare the performance of the two models directly, because the researchers made some corrections by hand and referred to the original video.",
-      "figures": [
-        "For a 40-second video: 515 AI agent runs, 33 hours of production time, about $4,500 in model usage costs (GPU costs separate)",
-        "Token usage down 68.7% and model usage costs down 53.2% when using the tool (researchers' own evaluation)"
-      ]
+      "summary": "Article published by AI Times on December 27. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://zdnet.co.kr/view/?no=20261227121552": {
       "title": "Government to release 94,000 CCTV images free of charge… supporting development of disaster and safety AI",
@@ -209,26 +200,18 @@
     },
     "https://www.kmib.co.kr/article/20261227500692": {
       "title": "Two workers fall to their deaths at construction site for semiconductor testing plant",
-      "summary": "At around 10:44 a.m. on the 27th, two workers fell to their deaths at the construction site of a semiconductor testing plant in Seonghwan-eup, Seobuk-gu, Cheonan, South Chungcheong Province. Police believe they fell when an H-beam staircase they were installing collapsed. Police are investigating whether safety rules were violated, among other matters.",
-      "figures": [
-        "2 dead (police)"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 27. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kmib.co.kr/article/20261227501114": {
       "title": "Oil spilled from tanker in Jindo collision found in waters off Jeju… Coast Guard responds",
-      "summary": "Oil presumed to have spilled in the Christmas Day ship collision in waters off Jindo has been found in waters off Jeju. The Jeju Coast Guard has been running a regional pollution response headquarters since 9 a.m. on the 27th. At around 3:49 p.m. that day, several irregular patches of pollution were confirmed in waters west of Hwado Island, which lies about 27.5 km northwest of Jeju Port. On the afternoon of the 26th, fist-sized lumps of oil were found in waters southwest of Chujado Island, and response vessels worked to collect them. The Jeju Coast Guard said no pollution damage has been confirmed in Jeju waters so far, but that more oil could flow in.",
-      "figures": [
-        "19 patrol vessels and 3 aircraft deployed (Coast Guard)",
-        "Pollution patches found in waters about 7.4 km west of Hwado Island"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 27. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kmib.co.kr/article/20261227500541": {
       "title": "Provision allowing ‘Sewol response costs’ to be claimed from Yoo Byung-eun's children… Constitutional Court rules it “constitutional”",
-      "summary": "The Constitutional Court has upheld as constitutional a special act provision that allows the cost of responding to the Sewol ferry disaster to be claimed from those who caused the accident. The decision, made unanimously by the nine justices on the 23rd, became known on the 27th. On the basis of this provision, the government filed a 421.3 billion won reimbursement suit against the three children of the late Yoo Byung-eun, former chairman of Semo Group, and others. In 2020, the court of first instance recognized the former chairman's responsibility and ruled that the children should bear about 170 billion won. On appeal, the children argued that the provision was retroactive legislation and an infringement of property rights, and the appeals court referred it for constitutional review in 2024. The Constitutional Court said the provision could not be seen as creating a new liability or shifting costs onto them after the fact.",
-      "figures": [
-        "Unanimously ruled constitutional by 9 justices (decision on December 23)",
-        "Government claim of 421.3 billion won; about 170 billion won recognized at first instance"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 27. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.khan.co.kr/article/202612272035005/": {
       "title": "Lifetime probability of developing cancer: 43% for men, 37% for women",
@@ -287,12 +270,8 @@
     },
     "https://www.kmib.co.kr/article/20261227501197": {
       "title": "Nearly 6 cm of snow piles up in Seoul... more to pour down in the early hours",
-      "summary": "Nearly 6 cm of snow piled up in parts of Seoul on the 27th, as the city had its first heavy snow advisory of the winter. As of 7 p.m., snow depth was 5.7 cm in Guro-gu, 5.4 cm in Dongjak-gu and 5.1 cm in Gwanak-gu, while the Seoul weather station, the city's main observation point, had 0.8 cm. Heavy snow of 1 to 3 cm an hour is forecast at times until the early hours of the 28th. The Korea Meteorological Administration urged caution, saying low temperatures could cause black ice and icy roads. Korail will run 13 extra metropolitan subway trains during the morning rush on the 28th.",
-      "figures": [
-        "Guro 5.7 cm, Dongjak 5.4 cm, Gwanak 5.1 cm (7 p.m. on the 27th)",
-        "1 to 3 cm an hour forecast in the early hours of the 28th",
-        "13 extra metropolitan subway trains"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 27. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612271312011360": {
       "title": "Late-night self-driving taxis in Seoul can now be hailed on Kakao T and Tmoney GO",
@@ -406,11 +385,8 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000099041": {
       "title": "Youth unemployment in Gwangju and South Jeolla more than three times overall rate; construction jobs worsen",
-      "summary": "The youth unemployment rate in the third quarter of this year was 6.7% in Gwangju and 9.5% in South Jeolla. That is more than three times the overall rates of 2.2% in Gwangju and 2.0% in South Jeolla. The figures are from a Gwangju economy and employment trends report released on the 22nd by the Gwangju Economic Promotion and Win-Win Jobs Foundation. The number of people who left construction jobs involuntarily rose 47.9% from a year earlier to 10,462 in Gwangju and 41.3% to 27,928 in South Jeolla. To prepare for construction of a semiconductor industrial complex, the foundation proposed a workforce training program that links safety and practical training to hiring.",
-      "figures": [
-        "Youth unemployment rate 6.7% in Gwangju, 9.5% in South Jeolla (third quarter)",
-        "Involuntary departures from construction jobs: 10,462 in Gwangju, 27,928 in South Jeolla"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 27. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.daejonilbo.com/news/articleView.html?idxno=2323400": {
       "title": "Seonambu Bus Terminal files for closure again, old downtown to lose transport hub",
@@ -666,18 +642,13 @@
     },
     "https://www.gnnews.co.kr/news/articleView.html?idxno=652360": {
       "title": "Worker in their 40s on aerial work platform falls to death at large Geoje shipyard on the 25th",
-      "summary": "At around 3:22 p.m. on the 25th, a transport vehicle moving a block at a large shipyard in Geoje hit an aerial work platform vehicle that was in use. A worker in their 40s on the platform fell about 10 meters and was taken to hospital but died. The worker was reportedly wearing safety gear at the time. The union halted work that evening. The Ministry of Employment and Labor and police are investigating the exact cause, and the company said it would cooperate with the investigation.",
-      "figures": [
-        "Fall of about 10 meters"
-      ]
+      "summary": "Article published by Gyeongnam Ilbo on December 27. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.idomin.com/news/articleView.html?idxno=2023194": {
       "title": "South Gyeongsang to pay 3.7 billion won in disaster relief by year-end to farms hit by spinach waterlogging and apple cracking",
-      "summary": "South Gyeongsang Province plans to pay 3.7 billion won in disaster relief by the end of the year to spinach and apple farms hit by abnormal weather. It will go to 4,923 farms in 14 cities and counties. Frequent rain in October caused root rot in spinach across 1,073.3 hectares, and apple skin cracking was recorded across 185.7 hectares. The relief comes to 3.076 billion won for spinach farms and 615 million won for apple farms. The province asked the Ministry of Agriculture, Food and Rural Affairs to recognize the damage as an agricultural disaster, then carried out a detailed survey, and will draw on reserve funds.",
-      "figures": [
-        "4,923 farms, about 3.7 billion won (South Gyeongsang Province)",
-        "Support per hectare: 2.59 million won for vegetables, 3.33 million won for fruit"
-      ]
+      "summary": "Article published by Gyeongnam Domin Ilbo on December 27. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.imaeil.com/page/view/2026122417564283326": {
       "title": "'500 won diner' expands from Jinhae to Changwon and Masan areas",

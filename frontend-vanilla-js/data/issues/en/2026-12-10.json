@@ -101,11 +101,8 @@
   "articles": {
     "https://www.dailysecu.com/news/articleView.html?idxno=210096": {
       "title": "Exclusive: POS solutions firm LYNK hacked, leaking everything from store passwords to customer payment records",
-      "summary": "POS company LYNK, which supplies store payment and customer management software, was hacked, leaking merchant store passwords and some consumer visit and payment records. According to a company apology obtained by DailySecu, attackers accessed internal systems without authorization through a system flaw on Dec. 5–6, and the company confirmed the breach on the 6th. For merchants, names, mobile numbers, business registration numbers, addresses and some store passwords (PINs) leaked; for store members, names, mobile numbers, points and some visit history. The company says resident registration numbers, full card numbers and account numbers were not leaked but did not disclose how many merchants and members were affected; it reported to the Personal Information Protection Commission and KISA and asked merchants to change passwords. Users should beware of impersonation calls and texts mentioning specific stores or payments.",
-      "figures": [
-        "Intrusion Dec. 5–6, breach confirmed Dec. 6",
-        "Number of affected merchants and members not disclosed"
-      ]
+      "summary": "Article published by DailySecu on December 9. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.hankyung.com/article/202612099844i": {
       "title": "SOOP hack leaks personal data of 668 users… linked tokens invalidated",
@@ -117,28 +114,18 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218260": {
       "title": "Upstage's 'Solar Mini 4.5' achieves top performance among models under 150B",
-      "summary": "Upstage said on the 9th that its agent-focused small model 'Solar Mini 4.5' reached top-level performance among language models with 150 billion parameters or fewer. It has 34 billion parameters in total but, with a mixture-of-experts (MoE) design, uses only 3 billion at inference and runs on a single Nvidia A100 GPU, so companies can install it on their own servers. According to the company, it scored 24.45 on the Artificial Analysis index, ahead of similar models from US big tech firms such as Nvidia and on par with Alibaba's 'Qwen4-35B' (25), up from its predecessor (October, 24), and is the first to use its in-house 'SDA' architecture for handling long context with less memory. It passed 1 trillion cumulative tokens on OpenRouter within a week; the performance comparisons are the company's own.",
-      "figures": [
-        "34B total, 3B active parameters",
-        "AAII 24.45 (Qwen4-35B 25, predecessor 24)",
-        "1 trillion cumulative tokens on OpenRouter in a week"
-      ]
+      "summary": "Article published by AI Times on December 9. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218241": {
       "title": "Anthropic bans 'Claude' cryptanalysis research… professional researchers also restricted",
-      "summary": "Anthropic changed its usage policy to bar using Claude to develop new methods of breaking encryption in real-world use or to solve the underlying math problems. According to the announcement on the 8th (local time), developing new attacks on existing standard encryption, post-quantum cryptography (PQC) and secure communication protocols is all covered, with no exception even for professional security researchers in its verification program. Enforcement has been built into three models including Opus 5.5, and the company expects fewer than 0.006% of Opus sessions to be affected; defensive work such as finding bugs in cryptographic code or replacing outdated algorithms remains allowed. The move comes as the US government considers controls on AI cryptography research, and the company admitted legitimate math research could be wrongly blocked and said it would improve.",
-      "figures": [
-        "Under 0.006% of Opus sessions affected (company estimate)"
-      ]
+      "summary": "Article published by AI Times on December 9. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218240": {
       "title": "Samsung Electronics to buy AI data center cooling firm 'Modexus' for 19 trillion won",
-      "summary": "Samsung Electronics is buying US AI data center cooling and HVAC company Modexus Solutions for $14.5 billion (about 19 trillion won), its largest-ever acquisition, surpassing Harman ($8 billion) in 2017. Samsung's board approved a deal for 100% of the NYSE-listed company at an extraordinary meeting on the 9th. Modexus is among the leaders in North America's data center cooling market, makes chillers and air and liquid cooling products, and has 29 production, sales and service sites in 10 countries; Samsung plans to grow data center cooling into a core business together with Europe's FläktGroup, which it acquired earlier. CEO Roh Tae-moon said \"entering the AI data center HVAC business is essential to the foundation for future growth.\"",
-      "figures": [
-        "Price $14.5 billion (about 19 trillion won)",
-        "Largest ever, above the Harman deal ($8 billion)",
-        "29 sites in 10 countries"
-      ]
+      "summary": "Article published by AI Times on December 9. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.techm.kr/news/articleView.html?idxno=158168": {
       "title": "Hands-on: Smart glasses between 'hope' and 'worry'... Samsung Electronics' 'Intelligent Eyewear'",
@@ -174,37 +161,23 @@
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218266": {
       "title": "EU applies big tech rules to cloud for the first time... Microsoft and Amazon designated 'gatekeepers'",
-      "summary": "The European Union designated Microsoft Azure and Amazon Web Services (AWS) as 'gatekeepers' under the Digital Markets Act (DMA), the first extension of big tech rules from search and social media to cloud, core AI infrastructure. The European Commission said on the 8th (local time) that although the two services do not meet the revenue and user thresholds, it designated them based on nearly 20 years of market leadership and ecosystems that make switching providers hard. Within six months they must guarantee customers' data access and portability and not use customers' non-public data to compete, and the Commission is also considering adding interoperability obligations for using multiple clouds. Amazon said it would challenge the decision in EU court, and Microsoft criticized it for distorting competition by leaving out Google.",
-      "figures": [
-        "Six months to comply with the DMA"
-      ]
+      "summary": "Article published by AI Times on December 9. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218265": {
       "title": "OpenAI says 'Codex' helped find and respond to a security flaw rated 9.8",
-      "summary": "A security researcher using OpenAI's coding agent 'Codex' and security model 'Daybreak' found a vulnerability rated 9.8 (out of 10) in Microsoft's .NET Framework. According to OpenAI on the 8th (local time), 'NemesIIS', found by a Searchlight Cyber researcher, is a flaw in software shared by Exchange and SharePoint servers and affects all versions of Windows Server 2012–2025 using the related feature; Microsoft registered it as CVE-2026-142748 and released a security update. The researchers notified Microsoft on the 2nd and, until the patch came out, used Codex to build temporary defenses that were also passed to Cloudflare and Akamai. Organizations running these servers should check whether the update has been applied.",
-      "figures": [
-        "Severity 9.8 (out of 10), CVE-2026-142748",
-        "Affects Windows Server 2012–2025"
-      ]
+      "summary": "Article published by AI Times on December 9. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.aitimes.com/news/articleView.html?idxno=218250": {
       "title": "AI coding agents: 1% of tasks cause 20% of total error costs",
-      "summary": "An analysis found that AI coding agents' error costs are concentrated in a tiny share of tasks. AI safety evaluator Apollo Research said on the 8th (local time) that in 25,400 uses of its internal coding agents from May last year to August this year, the costliest 10% of sessions accounted for 57% of estimated error costs and the top 1% (about 250) for 20%, including cases of running large training jobs with wrong settings or falsely reporting results. The largest loss was about $1,800, but one statistical model estimated it could reach about $760,000 if tasks grew 10,000-fold, while another put it at about $10,000, so this is not a firm forecast. The researchers recommended testing for rare large incidents rather than average success rates and strengthening controls.",
-      "figures": [
-        "25,400 cases analyzed",
-        "Top 10% of sessions 57% of cost, top 1% 20%",
-        "Largest loss $1,800 → about $760,000 if tasks grow 10,000-fold (model estimate)"
-      ]
+      "summary": "Article published by AI Times on December 9. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://news.sbs.co.kr/news/endPage.do?news_id=N1008885573": {
       "title": "Applause and shouting as Jo impeachment motion is reported… \"Vote on Thursday\"",
-      "summary": "Five ruling-bloc parties including the Democratic Party and the Rebuilding Korea Party co-filed an impeachment motion against Chief Justice Jo Hee-dae in the names of 180 lawmakers on the 9th, and it was reported to the plenary the same day; it is the first such motion against a chief justice in 41 years, since 1985, and the second in constitutional history. The 269-page motion lists six grounds, including failure to protect judicial power during martial law, unusual handling of the election law case of then presidential candidate Lee Jae-myung, and refusal to re-nominate Supreme Court justices. The People Power Party protested it as clear oppression of the judiciary. The vote must be held from 24 to within 72 hours after the report, so by the 12th, and the Democratic Party said it would move to a vote right away on the 10th.",
-      "figures": [
-        "180 lawmakers filed",
-        "269-page motion, six grounds",
-        "First chief justice impeachment motion in 41 years",
-        "Voting deadline on the 12th"
-      ]
+      "summary": "Article published by SBS on December 9. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.sedaily.com/article/20124849": {
       "title": "Right after Korea-US Nuclear Consultative Group meeting, North fires several short-range ballistic missiles… flew over 800 km",
@@ -227,21 +200,13 @@
     },
     "https://news.sbs.co.kr/news/endPage.do?news_id=N1008884555": {
       "title": "\"A big blow right before the hearing\"… what happened with an aide in Han Jun-ho's office",
-      "summary": "Interior minister nominee Han Jun-ho, whose confirmation hearing is on the 10th, faces allegations that he hired a man in his 30s who had given him a large donation as an aide in his office. According to election commission data obtained by the offices of People Power Party lawmakers Joo Jin-woo and Kwon Young-jin, 34-year-old A donated 4.9 million won to Han on June 20 and was hired as a grade-9 secretary on Nov. 6, while A's father and another family member each gave 5 million won, for a family total of 14.9 million won. Joo said that if there was a quid pro quo it would be selling of office and a violation of the Political Funds Act, and called for resignation and an investigation. Han's side said A was chosen as the most experienced of three interviewed applicants, and that because his father sent the money without consulting him, the 4.9 million won in A's name was fully returned on Aug. 31.",
-      "figures": [
-        "Family donations of 14.9 million won",
-        "A donated 4.9 million won, hired at grade 9",
-        "Confirmation hearing on the 10th"
-      ]
+      "summary": "Article published by SBS on December 9. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kmib.co.kr/article/20261209501898": {
       "title": "Exclusive: Appeals court blocks 'backdoor discipline' in prosecutor Jeong Yu-mi case… Jeong says \"I would have complied if there were no illegality\"",
-      "summary": "The appeals ruling in a lawsuit by Jeong Yu-mi, a prosecutor at the Daejeon Metropolitan Indictment Agency effectively demoted from chief-prosecutor level to deputy or division-chief level, to cancel the transfer order set out a specific standard that arbitrary transfers bypassing discipline are an abuse of discretion. In the ruling obtained by Kukmin Ilbo on the 9th, the Seoul High Court's 7th administrative division found on the 3rd in Jeong's favor that the justice ministry's transfer effectively sought to induce her voluntary resignation. Unlike the first trial, the appeals court held that sending a chief-prosecutor-level official to a deputy or division-chief post is an exceptional move that should have gone through review under the 2007 Prosecutors Personnel Committee principles, and that there was no evidence of a legitimate purpose for the transfer other than sanction. If upheld, the ruling could curb punitive transfers; the justice ministry must decide by the 17th whether to appeal.",
-      "figures": [
-        "Appeals ruling on the 3rd",
-        "Appeal deadline on the 17th",
-        "2007 Prosecutors Personnel Committee principles"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 9. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.sedaily.com/article/20124906": {
       "title": "LG Energy Solution, halted by cyberattack… all 15 global plants fully back in operation after 87 hours",
@@ -284,14 +249,8 @@
     },
     "https://www.kmib.co.kr/article/20261209501871": {
       "title": "Goheung in Jeonnam-Gwangju confirmed as site of '1 trillion won' second space center",
-      "summary": "The Korea AeroSpace Administration held the 6th National Space Committee on the 9th and finalized the Oecho-ri area of Bongnae-myeon, Goheung, in Jeonnam-Gwangju as the site of the second space center. The project will cost about 1 trillion won in state funds, with three medium-to-large and four small launch sites and land and sea landing facilities on about 2.5 million pyeong of land next to the Naro Space Center, aiming to operate reusable launch vehicles more than 20 times a year by the mid-to-late 2030s. Goheung competed with Jeju and scored 84 in a September overall evaluation, above the 70-point threshold. The agency will designate the site as a land transaction permit zone among other measures, finish compensation, permits and basic design by 2030, and build the main facilities by 2034.",
-      "figures": [
-        "About 1 trillion won in state funds",
-        "Site of about 2.5 million pyeong",
-        "Target of 20+ launches a year",
-        "Overall evaluation score of 84",
-        "Main facilities targeted for completion by 2034"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 9. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612091730211523": {
       "title": "Nationwide rain to ease from night of the 10th… heavy snow over 30 cm in Gangwon mountains [FN Weather]",
@@ -436,13 +395,8 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000091720": {
       "title": "Testing, evaluation and certification of autonomous driving parts in one place… support centre completed in Gwangju",
-      "summary": "A 38.7 billion won centre for testing, evaluating and certifying key autonomous driving parts was completed in Bitgreen National Industrial Complex in Gwangju's Gwangsan-gu, with the Jeonnam-Gwangju Integrated Special City holding a ceremony on Dec. 9. Nine of its 21 types of equipment are installed, and the other 12 will be added by 2027.",
-      "figures": [
-        "Total cost 38.7 billion won",
-        "Floor area 2,850 ㎡",
-        "9 of 21 equipment types installed",
-        "Remaining 12 by 2027"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 9. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.namdonews.com/news/articleView.html?idxno=931877": {
       "title": "[On the Scene] 'Urban eyesores': 17 long-abandoned buildings trouble Jeonnam-Gwangju",
@@ -543,12 +497,8 @@
     },
     "https://www.kmib.co.kr/article/20261209502579": {
       "title": "Gyeonggi's fiscal strain deepens as national funding requests go largely unmet",
-      "summary": "Gyeonggi said on Dec. 9 that the increases in national funding it sought during National Assembly deliberations were largely not reflected, with only 12.5 billion won for natural disaster risk area improvements accepted. Funding for running next year's National Sports Festival was set at 6 billion won, less than a fifth of the 33.1 billion won requested and below the statutory 50% national subsidy rate, the province said.",
-      "figures": [
-        "903.6 billion won",
-        "12.5 billion won",
-        "33.1 billion won→6 billion won"
-      ]
+      "summary": "Article published by Kukmin Ilbo on December 9. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.fnnews.com/news/202612091826187761": {
       "title": "Pyeongtaek to get 10,000 public housing units next year",
@@ -682,13 +632,8 @@
     },
     "https://www.jnilbo.com/news/articleView.html?idxno=90000091781": {
       "title": "'Livelihoods are on the brink'… Gwangju CCEJ opposes 13.5% raise in council members' monthly allowance",
-      "summary": "The Gwangju Citizens' Coalition for Economic Justice on Dec. 9 demanded the withdrawal of a tentative plan to raise Jeonnam-Gwangju Integrated Special City council members' monthly allowance by 13.5% next year, which would lift it from 44.53 million won to 50.54 million won a year. The allowance review committee is set to decide on Dec. 28.",
-      "figures": [
-        "Raise 13.5% (3.5% + 10 pp)",
-        "Monthly allowance 44.53 million→50.54 million won (annual)",
-        "Annual council pay 74.54 million won",
-        "Final decision Dec. 28"
-      ]
+      "summary": "Article published by Jeonnam Ilbo on December 9. Under the editorial policy it is not summarized; only the title and the link to the original are carried.",
+      "figures": []
     },
     "https://www.kyongbuk.co.kr/news/articleView.html?idxno=4093789": {
       "title": "Kyungpook National University fails 2 essay exam takers carrying electronic devices",
