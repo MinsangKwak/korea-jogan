@@ -312,6 +312,11 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         continue-on-error: true
         run: sh project/tools/minify.sh "$RUNNER_TEMP/jogan-pages"
+      # 첫 진입 지면은 CSS를 HTML 안에 넣는다. 실패하면 CSS 파일을 받는 원본 그대로 나간다
+      - name: 첫 진입 지면에 CSS 넣기
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: python3 backend-python/pipeline/build/inline_styles.py "$RUNNER_TEMP/jogan-pages"
       - name: Cloudflare Pages 배포
         if: steps.gate.outputs.run == 'true'
         working-directory: ${{ runner.temp }}
