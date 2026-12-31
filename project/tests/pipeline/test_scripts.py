@@ -61,6 +61,31 @@ class CopiedSiteTestCase(unittest.TestCase):
             issue["lead"]["url"] = wrong
             self.assertTrue(any("lead.url" in error for error in validate.check_structure(issue, DATE)), wrong)
 
+    def test_title_only_outlets_cannot_be_carried_as_read(self):
+        issue = json.loads((REPO / f"frontend-vanilla-js/data/issues/{DATE}.json").read_text(encoding="utf-8"))
+        issue["date"] = validate.TITLE_ONLY_FROM
+        article = issue["themes"][0]["articles"][0]
+        item = issue["national"]["items"][0]
+        outlets = {article["outlet"], item["outlet"]}
+        article["read"], item["body_read"] = True, True
+        issue["lead"]["url"] = article["url"]
+        errors = validate.check_title_only(DATE, issue, outlets)
+        self.assertTrue(any("주제" in e for e in errors) and any("national[0]" in e for e in errors) and any("lead.url" in e for e in errors), errors)
+        # 제목·링크만 실으면 통과하고, 기준일 앞의 호와 목록 밖 매체는 보지 않는다
+        for a in (x for t in issue["themes"] for x in t["articles"] if x["outlet"] in outlets):
+            a["read"] = False
+        for section in ("national", "it", "regions"):
+            for x in issue.get(section, {}).get("items", []):
+                if x["outlet"] in outlets:
+                    x["body_read"] = False
+        issue["lead"]["url"] = "https://other.example/a"
+        self.assertEqual(validate.check_title_only(DATE, issue, outlets), [])
+        article["read"] = True
+        self.assertEqual(validate.check_title_only(DATE, issue, {"없는 매체"}), [])
+        issue["date"] = "2026-12-30"
+        self.assertEqual(validate.check_title_only(DATE, issue, outlets), [])
+        self.assertIn("연합뉴스", validate.title_only_outlets() or json.loads((REPO / "backend-python/pipeline/collect/feeds.json").read_text(encoding="utf-8"))["titleOnly"])
+
     def test_tracker_unknown_period_and_phase_validation(self):
         path = self.tmp / "frontend-vanilla-js/data/trackers.json"
         data = json.loads(path.read_text())
