@@ -7,10 +7,6 @@
     "standfirst": "The ‘Nationwide Joint Action of University Student Councils for the Defense of the Democratic Constitutional Order,’ formed by university student councils opposed to the impeachment of Chief Justice Cho Hee-dae, held a meeting of representatives at Korea University on the 20th and said it would hold a rally in Sinchon, Seoul, at 5 p.m. on the 23rd and then march to the National Assembly. The turnout figure is the joint action's own expectation of ‘about 5,000,’ and the group said its own survey released at the same time (13,803 responses) found 94.78% opposed to the impeachment. The survey's sampling method was not disclosed. In the same week, Chung-Ang University and Pusan National University (the 21st) and Seoul National University and Yonsei University (the 22nd) are holding student general assemblies, while Hannam University in Daejeon canceled its assembly after failing to meet the attendance requirement.\n\nAt a press conference, Democratic Party leader Kim Min-seok called the impeachment “growing pains of democracy” and said he would “listen gravely” to university students' views, while People Power Party leader Jang Dong-hyuk pushed back, calling it “a remark that shortens the life of the administration.” Preparations for the Constitutional Court trial are also picking up pace: the National Assembly's impeachment prosecution team announced a nine-member legal team including Han Dong-soo, former inspection chief of the Supreme Prosecutors' Office, and Chief Justice Cho's side is scheduled to submit a response on the 21st arguing that the National Assembly abused its power of impeachment. There is no precedent of the Constitutional Court dismissing a case on the grounds of abuse of impeachment power.",
     "facts": [
       {
-        "t": "Mass rally",
-        "v": "5 p.m. on the 23rd, Sinchon"
-      },
-      {
         "t": "Expected turnout",
         "v": "About 5,000"
       },
@@ -25,14 +21,6 @@
       {
         "t": "Student general assemblies",
         "v": "Chung-Ang and Pusan National on the 21st; Seoul National and Yonsei on the 22nd"
-      },
-      {
-        "t": "Leader Kim Min-seok",
-        "v": "“Growing pains of democracy”"
-      },
-      {
-        "t": "Legal teams",
-        "v": "National Assembly 9 vs Chief Justice Cho's side 4"
       },
       {
         "t": "Constitutional Court schedule",
@@ -670,19 +658,10 @@
   ],
   "agenda": [
     {
-      "t": "Coldest Monday morning commute of the winter so far · morning lows of minus 8 to 2°C (5°C on Jeju), daytime highs of 1–9°C, with wind making it feel colder (Korea Meteorological Administration forecast on the 20th) · morning temperatures in major cities: Seoul minus 4°C, Incheon, Suwon and Daejeon minus 5°C, Daegu minus 2°C, Busan and Ulsan 2°C · snow or rain until dawn on the Gangwon east coast and mountains and in inland Gyeongsang, and until morning on the North Gyeongsang east coast and in Busan and Ulsan; raindrops and snow flurries (less than 0.1㎝) on the west coast of Incheon and Gyeonggi and the northern west coast of South Chungcheong from afternoon to night · expected snowfall on the 20th–21st of 5–20㎝ in the Gangwon mountains (30㎝ or more in the southern Gangwon mountains) and 5–15㎝ in the northeastern mountains of North Gyeongsang · gusts of around 55㎞/h on Jeju and the South Jeolla coast until morning; caution for swells on the east coast and on the coast east of Busan and Geoje (Money Today)"
-    },
-    {
       "t": "Deadline set by the Constitutional Court for Chief Justice Cho Hee-dae's side to submit its response · the legal team aims to submit before the Constitutional Court's second justices' meeting at 3 p.m., arguing for early dismissal centered on 'abuse of impeachment power' and also rebutting the six grounds for impeachment (Financial News, Maeil Shinmun) · after submitting the response, the team plans to discuss whether to seek an injunction to suspend the suspension from duty and whether to file a motion to recuse justices · extraordinary meeting of the National Conference of Judges' Representatives (10 a.m., Judicial Research and Training Institute, Goyang; agenda item 'statement of opinion on the National Assembly's resolution to impeach the Chief Justice') · judges' meetings the same day at the Seoul Administrative Court, Suwon High Court, Daejeon High Court, Busan Bankruptcy Court, Daegu Bankruptcy Court and the Goyang Branch of the Uijeongbu District Court (Financial News)"
     },
     {
       "t": "Chung-Ang University student general assembly (5:30 p.m.) · Yonsei University student general assembly (midnight the same day) · Seoul National University at around 6:30 p.m. on the 22nd (Korea Economic Daily, 'according to universities on the 20th') · Hanyang University and Ewha Womans University secured enough joint signatures to convene; joint petitions under way at Sungkyunkwan University, Kyung Hee University and Sogang University (Korea Economic Daily) · Sookmyung Women's University began collecting joint signatures on the 20th to demand a student general assembly (Financial News) · Hannam University in Daejeon decided not to hold the student general assembly it had planned for the 21st because the requirements for holding it were not met (central steering committee announcement on the 20th) (Chungcheong Today)"
-    },
-    {
-      "t": "President Lee Jae-myung is scheduled to return home on the morning of the 21st Korea time after concluding his trip to the US and Peru (Financial News, Kookmin Ilbo) · after departing on the 13th, he attended the G20 summit in Miami, made an official visit to Peru and held his fourth summit since taking office with President Trump at Mar-a-Lago on the 18th (local time) · the presidential plane stops over in Anchorage, Alaska (Kookmin Ilbo)"
-    },
-    {
-      "t": "The 12·29 Jeju Air disaster bereaved families' council begins a nationwide tour calling for the truth to be uncovered, starting with a press conference at Gwanghwamun Square in Seoul (Kyunghyang Shinmun) · some bereaved families who want funerals will hold a third round of burials of additionally recovered remains from the 21st to the 28th at the Green Funeral Culture Center and Yeongnak Park area in Buk-gu, Jeonnam-Gwangju (Jeonnam Ilbo) · in a statement on the 20th, the council announced it would not attend the government's second-anniversary memorial ceremony on the 29th and would postpone the joint funeral (Kyunghyang Shinmun, Kookmin Ilbo, Jeonnam Ilbo)"
     },
     {
       "t": "Deadline set by the Constitutional Court for both the National Assembly and Chief Justice Cho to submit evidence lists and plans for proof (Financial News, Maeil Shinmun) · on the 20th, the National Assembly impeachment prosecution team released the names of its nine-member legal team, including attorney Han Dong-soo, and will submit powers of attorney soon (Financial News)"
@@ -704,9 +683,6 @@
     },
     {
       "t": "Constitutional Court's first preparatory hearing in the impeachment trial of Chief Justice Cho Hee-dae (3 p.m.) (Financial News, Maeil Shinmun) · National Assembly plenary session the same day (push to pass sunset bills) (Korea Economic Daily) · Chief Justice Cho's mandatory retirement date is June 5 next year (Maeil Shinmun)"
-    },
-    {
-      "t": "Second anniversary of the 12·29 Jeju Air passenger plane disaster at Muan Airport · the bereaved families' council will not attend the government-hosted memorial ceremony · the council will hold its own remembrance ceremony at Muan International Airport with the citizens' task force (Kyunghyang Shinmun, Kookmin Ilbo) · the accident investigation briefing the government had planned to hold within the year appears likely to be pushed to next year (Kyunghyang Shinmun) · the time of the families' own event (9:03 a.m.) is based on a Jeonnam Ilbo report of November 30"
     }
   ],
   "themes": {

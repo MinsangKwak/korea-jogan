@@ -4,7 +4,7 @@
  "lead": {
   "kicker": "Politics & Courts · Chief Justice impeachment",
   "headline": "Democrats to file impeachment motion against Chief Justice Jo on the 9th and vote this week without committee review; vote expected on the 10th–12th",
-  "standfirst": "Democratic Party leaders decided at a closed-door meeting on the evening of the 8th to put the impeachment motion against Chief Justice Jo Hee-dae to a vote this week without sending it to the Legislation and Judiciary Committee. If it is filed and reported to the plenary on the morning of the 9th, the law requires a vote 24 to 72 hours later, so the vote is expected between the 10th and 12th. Party leader Kim Min-seok said the decision rests on 'strong confidence' that the Constitutional Court will uphold it, and with 161 seats the party can pass it alone (Hankyoreh).\n\nThe motion lists six grounds, including failure to protect judicial power during the Dec 3 martial law. The People Power Party is weighing a full boycott and filibusters, a UN special rapporteur called the move a threat to judicial independence, and the foreign ministry said her view is not legally binding. If passed, Jo will be suspended and Justice Chun Dae-yeop will act in his place.",
+  "standfirst": "Democratic Party leaders decided at a closed-door meeting on the evening of the 8th to put the impeachment motion against Chief Justice Jo Hee-dae to a vote this week without sending it to the Legislation and Judiciary Committee. If it is filed and reported to the plenary on the morning of the 9th, the law requires a vote 24 to 72 hours later, so the vote is expected between the 10th and 12th.\n\nThe motion lists six grounds, including failure to protect judicial power during the Dec 3 martial law. The People Power Party is weighing a full boycott and filibusters, a UN special rapporteur called the move a threat to judicial independence, and the foreign ministry said her view is not legally binding. If passed, Jo will be suspended and Justice Chun Dae-yeop will act in his place.",
   "facts": [
    {
     "t": "Leadership decision",
@@ -15,28 +15,12 @@
     "v": "Filed and reported 9th → vote 10th–12th"
    },
    {
-    "t": "Party leader Kim Min-seok",
-    "v": "'Strong confidence it will be upheld'"
-   },
-   {
-    "t": "Passing threshold",
-    "v": "Majority of members · Democrats hold 161 seats"
-   },
-   {
     "t": "The motion",
     "v": "Six grounds · about 260 pages"
    },
    {
-    "t": "People Power Party",
-    "v": "Weighing full boycott, filibusters, rallies"
-   },
-   {
     "t": "UN and foreign ministry",
     "v": "Rapporteur: 'threat to judicial independence'"
-   },
-   {
-    "t": "Courts",
-    "v": "Daegu: 23 of 32 senior judges back resolution"
    }
   ]
  },
@@ -527,20 +511,8 @@
    "cat": "Society"
   },
   {
-   "t": "Cloudy with rain across most of the country; rain or snow in Gangwon and some mountains, 30–50 cm of snow in northern Gangwon mountains",
-   "cat": "Weather"
-  },
-  {
    "t": "US FOMC decision at 4 a.m. KST and Fed chair press conference at 4:30 a.m.; Korean brokers expect a 0.25%p hike",
    "cat": "Economy"
-  },
-  {
-   "t": "Confirmation hearings for second-term cabinet nominees begin, including interior minister nominee Han Jun-ho",
-   "cat": "National Assembly"
-  },
-  {
-   "t": "All-judges meetings at Daegu District and High Courts",
-   "cat": "Courts"
   },
   {
    "t": "Next witness hearing in the 'Roh Tae-woo slush fund' case involving Roh Soh-yeong (Seoul Central District Court)",

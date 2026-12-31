@@ -7,18 +7,6 @@
     "standfirst": "The National Assembly passed the impeachment motion against Chief Justice Cho Hee-dae at a plenary session on the afternoon of the 10th, with 169 votes in favor, 4 against, 3 abstentions and 4 invalid out of 180 members present. The People Power Party did not take part in the vote. It is the first time in constitutional history that the National Assembly has passed an impeachment motion against a chief justice. When the impeachment resolution was served at around 7:09 p.m., Cho was suspended from duty, and Justice Chun Dae-yeop is acting in his place. The Constitutional Court received the resolution, assigned it case number ‘2026Hun-Na1’, and will begin practical work such as assigning a presiding justice from the 11th (Seoul Economic Daily).\n\nAt a press conference right after the vote, Cho expressed “regret”, rebutted the six grounds for impeachment one by one, and said he would explain in detail at the trial why they are unjust. The Democratic Party spoke of a “sense of historic mission”, and Cheong Wa Dae said it “respects the constitutional process”. The People Power Party takes its fight outside the Assembly on the 11th with an on-site caucus meeting and a denunciation rally in front of the Constitutional Court. The court's decision deadline is June 8 next year, but it is not binding, and Cho's mandatory retirement date (June 5 next year) comes before it.",
     "facts": [
       {
-        "t": "Vote result",
-        "v": "169 for · 4 against · 3 abstentions · 4 invalid"
-      },
-      {
-        "t": "Plenary session",
-        "v": "Opened around 5:14 p.m. · passed at 6:01"
-      },
-      {
-        "t": "Suspension from duty",
-        "v": "Around 7:09 p.m. on the 10th"
-      },
-      {
         "t": "Acting chief justice",
         "v": "Justice Chun Dae-yeop"
       },
@@ -755,19 +743,10 @@
       "t": "Snow and rain end at dawn in the Seoul metropolitan area, central and northern North Chungcheong and northern North Gyeongsang, and in the morning in Gangwon · a further 3–10 cm of snow (15 cm or more in the northern mountains) in Gangwon's mountain areas through the morning of the 11th · morning lows fall from 0 to 7 degrees Celsius on the 11th to minus 5 to plus 4 degrees on the 12th, with sub-zero temperatures mainly inland over the weekend; watch for icy roads · rain returns from the 13th, mainly in Gangwon's Yeongdong region, the south and Jeju (Korea Meteorological Administration, Kyunghyang Shinmun) · in the Chungcheong region, cloudy on the 11th with brief raindrops at dawn; watch for black ice on roads during the morning commute (Daejeon Ilbo)"
     },
     {
-      "t": "President Lee Jae-myung departs on a trip to the US and Peru (13th–19th) · dinner meeting with Korean residents in Miami on the evening of the 13th · Cheong Wa Dae said it is pursuing bilateral summits with major countries, including the US, on the occasion of the G20; whether a Korea-US summit will take place is undecided (briefing on the 10th by Song Ki-ho, third deputy director of the National Security Office; Financial News, SBS)"
-    },
-    {
-      "t": "G20 summit in Miami, US (14th–15th) · on the 14th, remarks at Session 1 on 'growth and deregulation', and in the evening a reception and dinner hosted by President Trump · on the 15th, Session 2 (energy abundance), a working lunch doubling as Session 3 (innovation), the closing ceremony and the presidency handover ceremony (Financial News, SBS)"
-    },
-    {
       "t": "Supreme Court Second Division rules on the appeal of former Interior and Safety Minister Lee Sang-min on charges including engaging in critical duties of an insurrection (11 a.m.) · his detention period at the Supreme Court runs to the 18th · sentenced to 7 years in prison at first instance and 9 years on appeal · the case had been referred to the full bench, but since the full-bench ruling in former Prime Minister Han Duck-soo's case on the 19th of last month settled the issues, it is being decided by a panel (Kyunghyang Shinmun)"
     },
     {
       "t": "National Assembly plenary session scheduled (another on the 22nd) · the People Power Party, protesting the passage of the chief justice impeachment motion, is considering skipping both plenary sessions and boycotting the Assembly schedule as a whole (Financial News)"
-    },
-    {
-      "t": "Korea-Peru summit (Lima) · official visit at the invitation of President Keiko Fujimori (16th–17th), the first bilateral summit since Fujimori's new government took office · wreath-laying at the Pantheon of Heroes, small-group and expanded talks, MOU exchange ceremony, joint press announcement, and after lunch a tour of a Peruvian Navy shipyard · talks on trade and investment, critical mineral supply chains and defense cooperation · departs Lima on the night of the 17th and returns home on the 19th Korea time after a lunch meeting with Korean residents in Vancouver, Canada (Financial News, SBS)"
     }
   ],
   "themes": {
