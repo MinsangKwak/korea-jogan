@@ -4,20 +4,8 @@
   "lead": {
     "kicker": "Economy & Markets · KOSPI plunge",
     "headline": "KOSPI plunges 5.36% to 5064.32 as foreigners sell over 2.69 trillion won amid US AI data center funding woes and fears of further tightening",
-    "standfirst": "The KOSPI closed at 5064.32 on the 11th, down 286.77 points (5.36%). A sell-side sidecar, the 35th this year, was triggered around 9:07 a.m., seven minutes after the open, and the index fell as low as 5064.08 during the session (Money Today). The KOSDAQ also ended down 3.53% at 707.88. Foreigners net sold over 2.69 trillion won on the main board, and individuals bought 2.3548 trillion won but could not stop the fall. Samsung Electronics fell 5.89% and SK hynix 8.12%.\n\nOutlets pointed to the previous day's sharp drop on Wall Street, driven by the halt of construction on a US data center by Britain's Nscale, in which Nvidia has invested, combined with fears of further tightening by the Fed. Stocks in Japan (-3.76%) and Taiwan (-5.31%) also fell sharply. Seoul Economic Daily noted it was the steepest drop in a week, since the 4th of this month (-5.01%). Next week brings earnings from Oracle (14th) and Micron (17th) and a Bank of Japan meeting (17th–18th). Many in the securities industry said cautious trading could continue, though some said buying could come in around the 5,000 level.",
+    "standfirst": "The KOSPI closed at 5064.32 on the 11th, down 286.77 points (5.36%). The KOSDAQ also ended down 3.53% at 707.88. Foreigners net sold over 2.69 trillion won on the main board, and individuals bought 2.3548 trillion won but could not stop the fall. Samsung Electronics fell 5.89% and SK hynix 8.12%.\n\nOutlets pointed to the previous day's sharp drop on Wall Street, driven by the halt of construction on a US data center by Britain's Nscale, in which Nvidia has invested, combined with fears of further tightening by the Fed. Stocks in Japan (-3.76%) and Taiwan (-5.31%) also fell sharply. Seoul Economic Daily noted it was the steepest drop in a week, since the 4th of this month (-5.01%). Next week brings earnings from Oracle (14th) and Micron (17th) and a Bank of Japan meeting (17th–18th). Many in the securities industry said cautious trading could continue, though some said buying could come in around the 5,000 level.",
     "facts": [
-      {
-        "t": "KOSPI",
-        "v": "5064.32 (−286.77p, −5.36%)"
-      },
-      {
-        "t": "KOSDAQ",
-        "v": "707.88 (−25.90p, −3.53%)"
-      },
-      {
-        "t": "Sell-side sidecar",
-        "v": "Around 9:07 a.m. · 35th this year"
-      },
       {
         "t": "By investor",
         "v": "Foreigners −₩2.6909 trillion · Individuals +₩2.3548 trillion"
@@ -25,18 +13,6 @@
       {
         "t": "Two chip giants",
         "v": "Samsung Electronics −5.89% · SK hynix −8.12%"
-      },
-      {
-        "t": "US stocks (10th)",
-        "v": "Dow −3.13% · S&P 500 −2.91% · Nasdaq −3.03%"
-      },
-      {
-        "t": "Asia & FX",
-        "v": "Nikkei −3.76% · Taiwan −5.31%"
-      },
-      {
-        "t": "Next week",
-        "v": "Oracle on the 14th · Micron earnings on the 17th"
       }
     ]
   },

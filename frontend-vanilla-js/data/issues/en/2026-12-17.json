@@ -7,10 +7,6 @@
     "standfirst": "President Lee Jae-myung has changed his G20 trip schedule and will hold a summit with President Trump at Mar-a-Lago in Florida, United States, at 6 a.m. on the 19th Korea time (4 p.m. on the 18th local time). National Security Adviser Wi Sung-lac announced it in Miami on the 15th (local time); it is the first time in Trump's second term that an Asian leader will hold talks at Mar-a-Lago. President Lee left for Peru on the 16th and, after finishing a two-day, one-night official visit, will travel to the United States again. Nuclear-powered submarines, enrichment and reprocessing, the transfer of wartime operational control, shipbuilding cooperation and investment in the United States are cited as agenda items, and a senior Cheong Wa Dae official said there are no plans for a joint statement.\n\nOn the 16th, ahead of the summit, Korean media relayed that the UK's Financial Times (FT) reported that US Commerce Secretary Howard Lutnick demanded a 15% stake in Samsung from President Lee just before his visit to the United States in August last year, and that President Lee, enraged, raised the possibility of canceling the visit. Cheong Wa Dae rebutted the report as ‘not true,’ and Secretary Lutnick also called it ‘fake news’ and demanded an apology from the FT. This newspaper was unable to verify the original FT article. On the same day, North Korea fired short-range ballistic missiles into the West Sea.",
     "facts": [
       {
-        "t": "Korea-US summit",
-        "v": "6 a.m. on the 19th (Korea) · 4 p.m. on the 18th (local)"
-      },
-      {
         "t": "Change in trip schedule",
         "v": "Returns to US after two days, one night in Peru"
       },
@@ -21,10 +17,6 @@
       {
         "t": "FT report (as relayed by Korean media)",
         "v": "‘Demanded 15% stake in Samsung in August last year’"
-      },
-      {
-        "t": "Cheong Wa Dae rebuttal",
-        "v": "Notice to press corps: “not true”"
       },
       {
         "t": "Lutnick and Kim Jung-kwan",
@@ -694,9 +686,6 @@
   ],
   "agenda": [
     {
-      "t": "Rain or snow in most parts of the country until the morning, stopping around 12–3 p.m. and clearing from the afternoon (mostly cloudy in the Chungcheong region and North Jeolla) · expected rainfall of 5–20㎜ in Seoul, Incheon and Gyeonggi; 5–20㎜ in Daejeon, Sejong, South Chungcheong and North Chungcheong; 5–10㎜ in North Jeolla, South Jeolla, Busan, Ulsan and South Gyeongsang; 5–20㎜ on Jeju Island · expected snowfall of 3–10㎝ in the Gangwon mountains (15㎝ or more in some places in the northern mountains), 2–7㎝ in inland Gangwon, 1–3㎝ in northeastern Gyeonggi · heavy snow advisory for the mountains of Goseong, Inje, Yangyang, Hongcheon, Pyeongchang and Jeongseon at 6:30 p.m. on the 16th; heavy snow of 1–3㎝ per hour in the early morning · morning lows of 1–9°C, daytime highs of 3–11°C (Seoul 3°C/5°C); strong winds with gusts of around 55㎞/h in most of the country · watch out for black ice on roads (Korea Meteorological Administration, Money Today)"
-    },
-    {
       "t": "Constitutional Court holds its first full-bench deliberation since receiving the impeachment trial of Chief Justice Cho Hee-dae (on the 10th) (all day, closed-door) · 'We will talk about the progress tomorrow' (Justice Kim Hyung-doo); other cases due for rulings on the 23rd also expected to be discussed · the same day at 9:30 a.m., the 12th Supreme Court Justices' Council (chaired by Acting Chief Justice Chun Dae-yup; the first regular meeting since Chief Justice Cho was suspended from duty; six agenda items, none related to the acting arrangement) (Financial News, Kyunghyang Shinmun)"
     },
     {
@@ -706,16 +695,10 @@
       "t": "President Lee Jae-myung, after finishing the G20 summit, arrived in Peru on the 16th (local time) and held a meeting with Korean residents · summit with Peruvian President Fujimori on the 17th; talks expected on defense (supply of tanks and armored vehicles, joint submarine development), AI, critical minerals and support for Korean companies entering the market · after the Peru visit, he will travel back to the United States instead of returning home via Vancouver, Canada (Financial News)"
     },
     {
-      "t": "Judges' meetings over the impeachment motion against Chief Justice Cho Hee-dae continue · Incheon District Court meeting of senior judges on the 18th (68 senior judges; at the single-judge meeting on the 16th, 21 attended and a statement was adopted with 18 in favor) · the same day, Supreme Court First Division rules on one special counsel case · Gwangju District Court's all-judges meeting on the 16th (51 of 83 judges present) passed an agenda item on expressing an opinion on judicial independence and will resume the meeting at 12:30 p.m. on the 23rd to finalize the content (Financial News, Jeonnam Ilbo) · judges' meetings at the Seoul Southern, Northern and Western district courts scheduled for the 18th, as confirmed the previous day (Financial News)"
-    },
-    {
       "t": "Korea-US summit · 4 p.m. on the 18th (local time), 6 a.m. on the 19th Korea time, at Mar-a-Lago in Palm Beach, Florida, US (at President Trump's invitation; the fourth since President Lee took office) · building nuclear-powered submarines, uranium enrichment and spent fuel reprocessing, transfer of wartime operational control and shipbuilding cooperation cited as agenda items · senior Cheong Wa Dae official: 'emphasis on shipbuilding cooperation' · original plan to return home via Vancouver adjusted; return date not confirmed in the articles (National Security Adviser Wi Sung-lac's briefing on the 15th; Financial News, Kyunghyang Shinmun)"
     },
     {
       "t": "Special counsel on fabricated indictments to finish its 20-day preparation period and hold a signboard-hanging ceremony on the 21st at its office near Seoul Station (7th–9th floors of the Greats Sungnye Building) before beginning its full investigation · on the 10th–11th requested 253 dispatched personnel from 11 agencies, including 150 from the National Police Agency and 40 from the Serious Crimes Investigation Agency (special counsel's press notice on the 16th) · accepting applications from dispatched prosecutors until the 21st and from special investigators until the 18th (Financial News, Seoul Economic Daily) · the same day, deadline for Chief Justice Cho's side to submit a written answer (Financial News) · extraordinary meeting of the National Conference of Judges' Representatives and all-judges meeting at the Suwon High Court (4:30 p.m.) as confirmed the previous day (Financial News)"
-    },
-    {
-      "t": "Government announces its second plan to relocate public institutions to the provinces (attended by Prime Minister Han Sung-sook, Local Era Committee Chairman Park Jung-hyun and Minister of Land, Infrastructure and Transport Hong Ji-sun) · institutions to be relocated, criteria and results of regional placement, support for relocating institutions and their employees, measures to improve living conditions in innovation cities and future plans to be disclosed · leading relocations using leased buildings to begin next year (government announcement on the 16th, Money Today) · the Financial Supervisory Service and state-run banks are seen as likely to stay in Seoul, while the Land Ministry's position is that the timing, targets and placement have not all been finalized (Financial News)"
     },
     {
       "t": "Supreme Court Second Division (Justice Kim Sung-soo in charge) rulings · 10:20 a.m.: second appeal in the property division lawsuit between SK Group Chairman Chey Tae-won and Art Center Nabi Director Roh Soh-yeong · 11 a.m.: appeal in the case of former President Yoon Suk Yeol and Myung Tae-kyun on violating the Political Funds Act (as confirmed the previous day, Financial News) · Christmas parole releases scheduled; the Ministry of Justice parole review committee screened 1,479 people on the 15th and found 837 eligible (to be released after approval by the Minister of Justice) · Lee Hwa-young, former vice governor for peace affairs of Gyeonggi Province, excluded from screening for not meeting the sentence-served requirement; Lee's side submitted a letter to the Ministry of Justice urging his parole (Maeil Shinmun)"
