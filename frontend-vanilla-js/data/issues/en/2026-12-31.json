@@ -32,7 +32,7 @@
       },
       {
         "t": "Serious Crimes Investigation Agency staffing level",
-        "v": "66.1%"
+        "v": "About 66%"
       }
     ]
   },
@@ -60,16 +60,16 @@
   ],
   "it": {
     "flow": [
-      "In AI, the government decided to invest 4.645 trillion won in the new year to set up, together with the private sector, a company that will take on the challenge of building one of the world's top models. Anthropic drew a backlash from corporate customers by requiring API customers of its latest model to accept 30-day data retention. In development and open source, a Chinese startup released a real-time conversational AI that also runs on an iPad, and attempted attacks were detected targeting an unpatched vulnerability in the npm release of ByteDance's open AI agent.",
-      "In semiconductors and devices, SK hynix decided to buy about 9.3135 trillion won worth of lithography equipment from ASML. The annual authorization for bringing US-made equipment into the Chinese plants of Samsung Electronics and SK hynix is due to expire on the 31st. In telecoms and policy, it was reported that the creation of a ‘Ministry of Cyber Security’ under the prime minister is being pursued, and the government drew up standards for handling phone calls made by AI assistants to public institutions.",
-      "In platforms and services, Coupang's simple payment service Rocket Pay began a pilot at convenience stores and elsewhere, and the Korea Media Communications Commission voted to issue corrective orders to 17 operators that displayed floating ads that were hard to close. In security and privacy, Google's parent company Alphabet disclosed that the code of two Gemini 4 models had been leaked in a hack. The hacking of overseas analytics platform Mixpanel was confirmed to have affected services in South Korea including Air Premia, Likey and Taling."
+      "In AI, the government decided to invest 4.645 trillion won in the new year to set up, together with the private sector, a company that will take on the challenge of building one of the world's top models. It also emerged belatedly that Meta's head of AI development said at a private gathering that AI will replace even startup founders. In development and open source, the Ministry of Government Legislation released through an open API about 770,000 data items linking court precedents with the statutory provisions in force at the time of the rulings, and Soongsil University students found some 70 security flaws in Windows, MySQL and other software and received international identification numbers for them.",
+      "In semiconductors and devices, SK hynix decided to buy about 9.3135 trillion won worth of lithography equipment from ASML. The annual authorization for bringing US-made equipment into the Chinese plants of Samsung Electronics and SK hynix is due to expire on the 31st. In telecoms and policy, it was reported that the creation of a ‘Ministry of Cyber Security’ under the Prime Minister's Office is being considered as the leading option, and the government drew up standards for handling phone calls made by AI assistants to public institutions.",
+      "In platforms and services, Coupang's simple payment service Rocket Pay began a pilot at convenience stores and elsewhere, and the Korea Media Communications Commission voted to issue corrective orders to 17 operators that displayed floating ads that were hard to close. In security and privacy, Google's parent company Alphabet disclosed that the code of two Gemini 4 models had been leaked in a hack. TVING is to receive an administrative fine of 11.25 million won and a corrective order for violating its duty to take safety measures, in connection with the leak of some 13.23 million items of connecting information in May."
     ]
   },
   "national": {
     "flow": [
       "Oil spilled in waters off Jindo spread to the coast of Jeju, and some 1,200 people took part in the cleanup on the 30th. The grace period for direct investigations by prosecutors of the Public Prosecution Office ended that day, and remaining cases will be handed over to the Serious Crimes Investigation Agency, the police and others. A 210-strong Drug-Zero Joint Investigation Headquarters was also launched. Snow or rain is forecast nationwide on the 31st and severe cold on New Year's Day.",
       "The KOSPI finished the year's trading at 5,177.80. It rose 22.9% from a year earlier but is 43.2% below its June peak. November retail sales fell for a second straight month. Recruitment of tenants began for 900 Deundeun Jeonse homes, which can be rented for a deposit of about 90% of market prices.",
-      "Kim Jong-un said he has good feelings toward President Trump but that South Korea is to be rejected. The pope urged the United States and Cuba to hold dialogue. The death toll from an apartment building collapse in Germany rose to eight. New York stocks fell for a second straight day amid rising Treasury yields."
+      "Kim Jong-un said he has good feelings toward President Trump but that South Korea is to be rejected. The pope urged the United States and Cuba to hold dialogue. The Ministry of Foreign Affairs stressed the principle of non-intervention in the war in response to Iran's protest over the expansion of the Cheonghae Unit's area of operations. New York stocks fell for a second straight day amid rising Treasury yields."
     ]
   },
   "regions": {
@@ -78,7 +78,7 @@
       "부산": "Gangseo-gu's budget for next year failed to pass for a third time, bringing a provisional budget system closer; the government's decision to set up an insurer-run hospital outside the capital area raised hopes for the normalization of Chimrye Hospital; and the city will spend 9 billion won next year on improving child protection zones.",
       "대구": "The city decided to supply 50 billion won in special guarantees to Daedong's suppliers, victims of jeonse deposit fraud filed a group criminal complaint against a landlord, and an audit of 13 apartment complexes found 314 violations.",
       "인천": "Saekdongwon, a residential facility for people with disabilities in Ganghwa-gun where residents were sexually assaulted, will close on the 31st. The car ferry on the Incheon-Deokjeok route is expected to keep running after the operator withdrew its plan to shut down, but residents objected. Disability groups called for the head of a psychiatric hospital where four patients died to be detained and investigated.",
-      "광주": "City Hall was searched over the suspected embezzlement of 1.5 billion won in hometown love donations, a motion to dismiss the head of the Gwangju Biennale passed the board, and nine people were indicted on charges including research fund fraud and bribery over rental apartments.",
+      "광주": "City Hall was searched over the suspected embezzlement of 1.5 billion won in hometown love donations, a motion to dismiss the head of the Gwangju Biennale passed the board, and five people were indicted on charges of research and development fund fraud and stock front-running.",
       "대전": "Chungnam National University's council again rejected the proposal to submit a merger application with Kongju National University. A fire at a secondhand goods store in Seonhwa-dong forced 180 patients of the nursing hospital next door to evacuate. Daejeon City notified merchants occupying the Jungangno Underground Shopping Center without permission to leave by the end of this month.",
       "울산": "The chairman of the lead contractor's group was indicted over a fatal fall at an apartment construction site, the Donghae Line metropolitan train is due to run as far as Bugulsan Station from the 31st, and third-quarter growth was -5.7%, the lowest in the country.",
       "세종": "Sejong City proposed to the Bank of Korea and the government a three-party council to discuss the central bank's relocation. The metropolitan bus rapid transit line linking Sejong and Gongju will begin service on January 30 next year. Next year the city will set up a unit to support relocating institutions and push for early passage of the administrative capital special act.",
@@ -86,10 +86,10 @@
       "강원": "Power was cut off to a hotel building in Chuncheon that was 176 million won behind on its electricity bills. A backlash continues in the region after Gangneung Asan Hospital was left out of the tertiary general hospital designations. A total of 418 public rental homes will be built in Taebaek, Yanggu, Inje and Goseong.",
       "충북": "A fire broke out at an apartment construction site in Cheongju, where 14 people were rescued and two evacuated on their own. Construction of a civilian-only runway at Cheongju Airport was included in the national airport development plan. North Chungcheong Province expressed regret that the high-speed rail Sejong connecting line was included in the national railway network plan and opposed the building of a new KTX Sejong Station.",
       "충남": "The Inju-Yeomchi section of the Dangjin-Cheongju Expressway in Asan will open on the 31st. South Chungcheong Province will remove the limit on the number of infertility treatments it subsidizes from next year. Five railway lines in the province were included in the 5th National Railway Network Plan.",
-      "전북": "Gochang County decided to buy a breeding pig farm that has drawn continuing odor complaints for 12.5 billion won, former Namwon mayor Choi Gyeong-sik was questioned by police over suspected interference in personnel matters, and Gunsan Airport will halt flights for 120 days from March next year.",
-      "전남": "Land compensation procedures began for the artificial sun research facility in Naju, the election for the first integrated sports council president fell through after all candidates' registrations were invalidated, and Yeosu manufacturers' business outlook for the first quarter of next year worsened sharply.",
+      "전북": "Gochang County decided to buy a breeding pig farm that has drawn continuing odor complaints for 12.5 billion won, former Namwon mayor Choi Gyeong-sik was questioned by police over suspected interference in personnel matters, and Jeonju's anonymous donor, the \"faceless angel,\" gave for the 27th year.",
+      "전남": "Yeongsanpo-eup in Naju is to be revived after 45 years and launched on New Year's Day, the election for the first integrated sports council president fell through after all candidates' registrations were invalidated, and Yeosu manufacturers' business outlook for the first quarter of next year worsened sharply.",
       "경북": "Poor management was pointed out in Gyeongju City's process of bringing in seasonal workers, concern grew over gaps in emergency medical care in the northern area ahead of the New Year holiday, and Buddhist paintings from Bogyeongsa Temple in Pohang that were stolen and later returned were given advance notice of designation as a Treasure.",
-      "경남": "The Yangsan Urban Railway linking Yangsan and Busan held its opening ceremony, a regional newspaper's count put the number of people who died at work this year at 57, and Hadong County will pay residents a basic income of 50,000 won a month next year.",
+      "경남": "The Yangsan Urban Railway linking Yangsan and Busan held its opening ceremony, Gyeongnam Science High School was confirmed for conversion into a science academy for the gifted specializing in aerospace, and Hadong County will pay residents a basic income of 50,000 won a month next year.",
       "제주": "More than 1,200 people were deployed to clean up oil on the Gujwa-eup coast but shortages of supplies were pointed out, a comprehensive audit of Jeju City led to demands for 68 measures, and 16 more police officers were disciplined over the false closure of a missing person report."
     }
   },
@@ -103,11 +103,11 @@
         "Private investment by an ordinary consortium to total at least 6.968 trillion won cumulatively by 2030"
       ]
     },
-    "https://www.aitimes.com/news/articleView.html?idxno=219020": {
-      "title": "Anthropic now faces backlash from corporate customers... 30-day data retention made mandatory",
-      "summary": "Anthropic is facing a backlash from corporate customers after requiring those who use its latest model, ‘Claude Opus 5.6,’ through the API to accept, in principle, 30-day retention of their data. The article cites a report by US outlet The Information on the 29th (local time). Until now, customers could use Opus models on the condition that inputs and responses were not stored, but they must now accept the retention condition unless they meet separate eligibility requirements. Software companies that have promised their customers zero data retention said it has become difficult to adopt the latest model. Anthropic explained that retention is needed to detect cyberattacks that span multiple sessions and that it does not use corporate data to train models without permission. Users of the general Claude app are not affected by this change.",
+    "https://www.newsis.com/view/NISX20261230_0003929487": {
+      "title": "“Humans are so dumb… AI will be better at making money”: Meta AI chief's private remarks revealed",
+      "summary": "It has emerged that Alexandr Wang, the chief AI officer leading Meta's artificial intelligence (AI) development, said at a private gathering this summer that AI will replace not only workers but also startup founders. The article cites a report published on the 29th (local time) by The New York Times, which obtained an audio recording. Wang told founders that “humans are so dumb” and that AI will be better at building businesses. In a statement, Wang explained that the excerpts were taken out of context and that it was a discussion in which he had been asked to present provocative scenarios. The New York Times noted that the remarks contrast with the public statements of chief executive Mark Zuckerberg, who has stressed that AI should be used to enhance workers' capabilities.",
       "figures": [
-        "Opus 5.6 API data retention period of 30 days (with exceptions for customers that meet eligibility requirements)"
+        "45 minutes of private discussion (New York Times report)"
       ]
     },
     "https://www.etnews.com/20261230000441": {
@@ -149,19 +149,19 @@
         "2 models whose code was leaked, intrusion on December 24–25 (Alphabet filing)"
       ]
     },
-    "https://www.dailysecu.com/news/articleView.html?idxno=210609": {
-      "title": "[Analysis] Global data analytics platform ‘Mixpanel’ hacked… supply chain security alarm over personal information in South Korean web and app services",
-      "summary": "Mixpanel, an overseas platform that analyzes the behavior of web and app users, was hacked, and personal information from services in South Korea was also leaked. According to Mixpanel, the attacker broke in on November 26 using a vulnerability in external open-source software, and the company detected signs of abnormality four days later. In South Korea, airline Air Premia, content platform Likey and education platform Taling were confirmed to have been affected. Air Premia gave notice that names, dates of birth, phone numbers and other information may have been leaked, but has not determined the number of people affected. Mixpanel did not disclose the total number of client companies affected or the scale of the leak, and it has not been confirmed whether other South Korean companies using the service were also affected.",
+    "https://www.bloter.net/news/articleView.html?idxno=682876": {
+      "title": "Safety measures ‘inadequate’ even after leak of 13.23 million items… TVING finally hit with ‘iron hammer’",
+      "summary": "The Korea Media Communications Commission on the 30th voted to impose an administrative fine and a corrective order on TVING for violating its duty to take safety measures for connecting information. Connecting information (CI) is resident registration numbers encrypted to identify individuals online, and TVING suffered a large-scale leak in May. In a special inspection, the commission confirmed facts including that TVING had not prepared internal rules or breach response procedures. TVING asked for a reduction, saying there was no confirmed harm to users and that it had corrected the shortcomings on its own, but this was not accepted. A measure to limit the number of people handling the information to a minimum was found not to have been implemented yet. Commissioners pointed out that an administrative fine alone is not a sufficient sanction and that legal revisions, such as introducing penalty surcharges, should be considered.",
       "figures": [
-        "Information of 60 Likey users leaked (company announcement)",
-        "Information of 101 Taling members leaked, corrected from an initial 85 (reported by DailySecu)"
+        "13,235,452 items of connecting information leaked (Korea Media Communications Commission)",
+        "Administrative fine of 11.25 million won, a 50% increase on the base amount of 7.5 million won (Korea Media Communications Commission)"
       ]
     },
-    "https://www.boannews.com/news/articleView.html?idxno=148369": {
-      "title": "Cyber czar takes shape under Prime Minister's Office... creation of Ministry of Cyber Security being pursued",
-      "summary": "Boan News, citing the security industry and academia, reported that the body to oversee national cybersecurity is being pursued as a ‘Ministry of Cyber Security’ under the prime minister. The government is reportedly coordinating its functions and the scope of its authority. Critics have pointed out that because different institutions are now responsible for breaches in the private, financial and public sectors, investigations overlap and cooperation is difficult. An agency-level body (‘cheong’) had initially been mentioned as an option, so its status has in effect been raised to that of a ministry-level body (‘cheo’). People involved said discussions are moving toward dividing the unique roles of each institution while unifying breach response and investigation. There has been no official government announcement yet.",
+    "https://www.etnews.com/20261230000320": {
+      "title": "Creation of ‘Ministry of Cyber Security’ under Prime Minister's Office seen as likely",
+      "summary": "The Electronic Times, citing the security industry and government circles, reported that the government is considering, as the leading option, placing a ‘Ministry of Cyber Security (tentative name)’ to oversee cybersecurity functions under the Prime Minister's Office. It would be one level higher than the ‘Cyber Security Agency’ initially mentioned. At present, responsibility is divided among the National Intelligence Service for the public sector, the Ministry of Science and ICT for the private sector, the Ministry of National Defense for the military and the financial authorities for finance. How much of each ministry's authority to transfer is the key issue, and the Office of National Security has begun final consultations with the relevant ministries. The announcement, planned for early this month, was reportedly delayed while differences among ministries were being coordinated. Even once the plan is finalized, related laws must be revised, so it is expected to take considerable time before the body actually operates.",
       "figures": [
-        "The second vice minister of science and ICT said at the National Assembly on the 29th that the formation of a dedicated body would be “announced soon”"
+        "The presidential office said in a briefing on the 29th that it would announce the plan soon"
       ]
     },
     "https://www.techm.kr/news/articleView.html?idxno=158789": {
@@ -172,21 +172,20 @@
         "616 AI calls received by Seoul's 120 Dasan Call Foundation through the 15th"
       ]
     },
-    "https://www.aitimes.com/news/articleView.html?idxno=219026": {
-      "title": "China releases open-source AI agent that converses while it works, even on an iPad",
-      "summary": "Chinese AI startup ModelBest and open-source project OpenBMB on the 29th released the weights and source code of the AI model ‘MiniCPM-o 5.5.’ The model recognizes video and audio in real time and handles tasks while conversing with the user. It is under the Apache 2.0 license, which also permits commercial use. The development team explained that it greatly reduced memory use so that the model also runs on an iPad with an M4 chip. In the desktop app, tasks can also be delegated to external AI agents such as Codex or Claude Code.",
+    "https://zdnet.co.kr/view/?no=20261230165814": {
+      "title": "Ministry of Government Legislation to reduce AI legal search errors… opens 770,000 data items linking precedents and statutory provisions",
+      "summary": "The Ministry of Government Legislation said on the 30th that it has released, through an open API, data linking court precedents with the statutory provisions applied at the time of the rulings. The data can be used at the Korean Law Information Center and the Public Data Portal. It is expected to help reduce errors in which AI, when explaining past rulings, cites current statutory provisions instead of those in force at the time. Legal service companies and research institutions can use the data to develop AI legal search services and to study laws and regulations. The ministry also plans to add a lookup function to its legal information service based on MCP, a standard protocol that connects AI models with external data.",
       "figures": [
-        "35 billion total parameters, 3 billion active parameters used in actual computation",
-        "Runtime memory cut by 82% to about 8 GB (development team announcement)",
-        "Two-way voice evaluation FDB v1.5: 86.4 points, versus 80.1 for OpenAI's GPT-Live-1 (development team's own evaluation)"
+        "About 770,000 linked data items for court precedents and statutory interpretations (Ministry of Government Legislation announcement)",
+        "Linked data for Constitutional Court decisions scheduled to be opened in early 2027"
       ]
     },
-    "https://www.dailysecu.com/news/articleView.html?idxno=210607": {
-      "title": "Attempts to exploit flaw in ByteDance AI agent detected… npm release vulnerable even with same ‘1.2.4’ version",
-      "summary": "Attempted attacks have been detected targeting a vulnerability in ByteDance's open-source AI agent ‘UI-TARS’ that allows an outsider to give commands to a server without authentication. The development team fixed the source code on GitHub on July 1. However, when security company Pluto Security checked on the 28th, the fix had not been reflected in the latest release on npm, a JavaScript package repository. Because both releases are labeled version ‘1.2.4,’ it is difficult to tell from the number alone whether a release is safe. DailySecu advised checking for external exposure first on servers installed from npm and run in HTTP mode. The number of organizations confirmed to have actually been compromised was not disclosed.",
+    "https://www.newsis.com/view/NISX20261230_0003928704": {
+      "title": "Soongsil University's AI college finds some 70 security flaws in software including Windows and Azure",
+      "summary": "Soongsil University said on the 30th that students at its AI college found security flaws this year in software used worldwide and received international vulnerability identification numbers (CVE). The software includes Microsoft's Windows and Azure, Oracle's MySQL and the development tool Spring Framework. Before disclosing the flaws, the students notified the developers and operating organizations so that action could be taken. The student team ‘Agent-Zero’ built ‘Crayfisher,’ an AI agent that automatically finds flaws, and discovered vulnerabilities in AI agent programs and open source software.",
       "figures": [
-        "Vulnerability CVE-2026-81735, severity 10.0 (the highest score under CVSS 4.0)",
-        "86,603 downloads of the related npm library from August 27 to December 26 (Pluto Security, may include repeated installations)"
+        "Some 70 security flaws found this year (Soongsil University announcement)",
+        "One third-year student found 24 in the Windows kernel, file system and elsewhere (Soongsil University announcement)"
       ]
     },
     "https://www.hankookilbo.com/news/article/A2026123014330000373": {
@@ -197,12 +196,11 @@
         "167 tons of waste collected on the 28th–29th (135 tons at sea, 32 tons on land)"
       ]
     },
-    "https://www.seoul.co.kr/news/politics/north/2026/12/31/20261231001001": {
-      "title": "Kim Jong-un: “No reason to be on bad terms with US… South Korea to be rejected unconditionally”",
-      "summary": "North Korean leader Kim Jong-un, president of the State Affairs Commission, said in a policy speech at the Supreme People's Assembly on the 29th that he still has good feelings toward US President Trump. North Korea's Rodong Sinmun reported this on the 30th. Kim demanded that the United States withdraw its hostile policy and said there is no change in his hard line toward the United States or his position on possessing nuclear weapons. He reaffirmed his hostile stance toward South Korea, saying it must be rejected unconditionally. He also said that two missile units will enter combat readiness with mobile intercontinental ballistic missiles (ICBMs) from January next year. The presidential office said it will continue diplomatic efforts so that dialogue between North Korea and the United States takes place soon.",
+    "https://www.pressian.com/pages/articles/2026123008544237004": {
+      "title": "Kim Jong-un: “My response to Trump? I have good feelings… South Korea must be rejected unconditionally”",
+      "summary": "North Korean leader Kim Jong-un, president of the State Affairs Commission, said in a policy speech at the Supreme People's Assembly on the 29th that he still has good feelings toward US President Trump. The Korean Central News Agency reported this on the 30th. Kim said there is no reason the two sides cannot get along if the United States respects North Korea's status and withdraws its hostile policy. However, he said possessing nuclear weapons is a line from which he cannot retreat, stating that he will not accept demands for denuclearization. He said South Korea must be rejected unconditionally. He condemned the US airstrikes on Cuba as a grave violation of sovereignty.",
       "figures": [
-        "ICBMs deployed in 3 directions this year, with 2 more units to be added from January next year (claimed by Kim)",
-        "First direct mention of President Trump in about 1 year and 3 months, since September last year"
+        "Second session of the 15th Supreme People's Assembly held December 28–29 (Korean Central News Agency)"
       ]
     },
     "https://www.khan.co.kr/article/202612301805001": {
@@ -213,12 +211,12 @@
         "Deadline for disposing of remaining prosecutor-initiated cases: January 8, 2027 (Public Prosecution Office)"
       ]
     },
-    "https://www.seoul.co.kr/news/society/2026/12/30/20261230500239": {
-      "title": "Serious Crimes Investigation Agency, police, customs and others launch ‘Drug-Zero Joint Investigation Headquarters’… 210 personnel",
-      "summary": "The ‘Drug-Zero Joint Investigation Headquarters,’ in which the Serious Crimes Investigation Agency, the National Police Agency, the Korea Customs Service and others take part, was launched on the 30th. It comes three months after the previous joint investigation headquarters for drug crimes ended its activities with the abolition of the prosecution service in October. The headquarters is based at the Seoul Serious Crimes Investigation Agency, whose head will lead it. It will focus its crackdown on online distribution via Telegram and the dark web, illegal distribution of medical narcotics, and clubs and entertainment venues, among others. A special crackdown will run from January to March next year. It also plans to work with the Financial Intelligence Unit and the National Tax Service to trace money laundering using virtual assets.",
+    "https://www.fnnews.com/news/202612301639175929": {
+      "title": "Serious Crimes Investigation Agency, police, customs and others pool ‘drug investigation’ capabilities... 210-strong joint investigation headquarters launched",
+      "summary": "It was announced on the 30th that the ‘Drug-Zero Joint Investigation Headquarters,’ in which the Serious Crimes Investigation Agency, the National Police Agency, the Korea Customs Service and others take part, has been launched. The headquarters is based at the Seoul Serious Crimes Investigation Agency, whose head will lead it. The Korea Coast Guard, the Ministry of Food and Drug Safety, the National Tax Service, the National Intelligence Service and others also take part. It will investigate online drug crimes via Telegram and the dark web and illegal distribution of medical narcotics. A special crackdown will run from January to March next year. It also plans to strengthen investigations into money laundering using virtual assets.",
       "figures": [
-        "Some 10 institutions, 210 personnel (Serious Crimes Investigation Agency)",
-        "The previous joint headquarters had 8 institutions and 86 people"
+        "Some 10 agencies, 210 personnel",
+        "Drug smuggling offenders rose from 807 in 2021 to 1,772 last year"
       ]
     },
     "https://www.khan.co.kr/article/202612301708001": {
@@ -229,11 +227,11 @@
         "KOSPI market capitalization 4,238 trillion won, up 760 trillion won in a year"
       ]
     },
-    "https://news.sbs.co.kr/news/endPage.do?news_id=N1008916175": {
-      "title": "Consumption frozen by high prices and high interest rates… facility investment also down for second month",
-      "summary": "According to the November industrial activity trends released by the Ministry of Data and Statistics on the 30th, retail sales fell 1.8% from the previous month, a second straight monthly decline. It is the first time since January–February 2020 that durable, semi-durable and non-durable goods have all fallen for two straight months. Output in the accommodation and food service sector also fell 1.2%. All-industry production rose 0.6%, returning to growth after one month, but facility investment fell 1.3%. The ministry explained that rising interest rates and prices and falling asset values are likely to have been factors that dampened consumer sentiment.",
+    "https://www.imaeil.com/page/view/2026123014265894790": {
+      "title": "Gloomy year-end consumption slump shows in industrial activity indicators… consumption and facility investment fall for second month",
+      "summary": "According to the November industrial activity trends released by the Ministry of Data and Statistics on the 30th, retail sales fell 1.8% from the previous month. It is the first time since January–February 2020 that durable, semi-durable and non-durable goods have all fallen together for two straight months. Output in the accommodation and food service sector also fell 1.2%. All-industry production rose 0.6%, rebounding after one month, but facility investment fell 1.3%, a second straight monthly decline. The ministry explained that high interest rates, high prices and falling asset values may have been factors that dampened consumer sentiment.",
       "figures": [
-        "November retail sales −1.8% from the previous month, passenger car sales −5.1% (Ministry of Data and Statistics)",
+        "November retail sales −1.8% from the previous month, durable goods −3.6% (Ministry of Data and Statistics)",
         "All-industry production +0.6%, facility investment −1.3%, construction completed +4.3% (Ministry of Data and Statistics)"
       ]
     },
@@ -261,44 +259,43 @@
         "The United States and Cuba restored diplomatic relations in July 2015 after 54 years"
       ]
     },
-    "https://www.ytn.co.kr/_ln/0104_202612302044482431": {
-      "title": "Eight dead in German apartment building collapse... resident in 50s under investigation",
-      "summary": "The death toll from the collapse of a four-story apartment building in Leverkusen, western Germany, has risen to eight. Rescue authorities said on the 30th (local time) that they had recovered four more bodies after searching through the night and had found all eight people listed as missing. The search is continuing in case there are missing people who have not been identified. Investigators are looking into the possibility that the explosion that led to the collapse was caused by a man in his 50s who lived in the building. The man was seriously injured and hospitalized and has not yet been questioned. Prosecutors said that no motive for a crime has been confirmed and that the presumption of innocence applies.",
+    "https://www.newsis.com/view/NISX20261230_0003929975": {
+      "title": "Foreign ministry on Iran's protest over ‘Cheonghae Unit deployment extension’: “Strengthening its original mission under the principle of non-intervention in the war”",
+      "summary": "In response to Iran's protest over the extension of the Cheonghae Unit's deployment, the Ministry of Foreign Affairs said on the 30th that the unit's mission is being strengthened under the principle of non-involvement and non-intervention in the war. A motion expanding the Cheonghae Unit's area of operations from the Gulf of Aden off Somalia to the open sea south of Oman passed the National Assembly plenary session on the 29th. Iran's foreign ministry spokesperson claimed the same day that the decision cannot be justified and that the South Korean government will bear responsibility for the consequences. The Ministry of Foreign Affairs said it will be faithful to protecting South Korean nationals and ships and is continuing to communicate with Iran and other countries concerned.",
       "figures": [
-        "8 dead, 4 injured (German rescue authorities)"
+        "Additional forces to be deployed: 1 maritime patrol aircraft, an explosive ordnance disposal team, unmanned minesweeping equipment"
       ]
     },
-    "https://www.donga.com/news/Society/article/all/20261230/135291738/1": {
-      "title": "Sunset hard to see tomorrow because of snow and rain… sunrise through clouds in severe cold",
-      "summary": "The Korea Meteorological Administration forecast that the 31st, the last day of the year, will be mostly cloudy nationwide with snow or rain in many places, making the sunset hard to see. On New Year's Day, severe cold will arrive, with morning temperatures falling to as low as minus 15°C. In Seoul, the low is expected to be minus 12°C and the wind chill minus 20°C or below. The first sunrise will be visible through clouds in regions other than the west coast of South Chungcheong, the Honam region and Jeju. Heavy snow will fall in the Chungcheong and Honam regions and Jeju on the 1st, and heavy snow alerts may be issued.",
+    "https://www.newsis.com/view/NISX20261230_0003929290": {
+      "title": "Snow and rain nationwide on the 31st… New Year sunrise through clouds, wind chill plunges to minus 20°C",
+      "summary": "The Korea Meteorological Administration forecast that snow or rain will fall nationwide on the 31st, the last day of the year, making the sunset hard to see in most regions. On New Year's Day, the morning low in Seoul will be minus 12°C, 10 degrees lower than the previous day. The wind chill may fall to minus 20°C or below in some areas. The first sunrise will be visible through clouds in regions other than the west coast of South Chungcheong, the Jeolla region and Jeju, among others. Snow will fall mainly in Chungcheong, Jeolla and Jeju on the 1st, and heavy snow alerts may be issued.",
       "figures": [
         "Expected snowfall on the 31st: 2–7 cm in northeastern Gyeonggi and inland and mountainous Gangwon, 1–5 cm in the capital area and Chungcheong (Korea Meteorological Administration forecast)",
-        "Sunrise on the 1st: Dokdo 7:26 a.m., Busan, Ulsan and Pohang 7:32 a.m., Seoul 7:47 a.m."
+        "Sunrise on the 1st: Busan, Ulsan and Pohang 7:32 a.m., Gangneung 7:40 a.m., Seoul 7:47 a.m."
       ]
     },
-    "https://news.sbs.co.kr/news/endPage.do?news_id=N1008916196": {
-      "title": "Shiffrin takes first Alpine Skiing World Cup win of season… ‘111 wins’ in career",
-      "summary": "Mikaela Shiffrin of the United States won the women's slalom at the International Ski Federation (FIS) Alpine Ski World Cup in Gosau, Austria, on the 29th (local time). It was her first World Cup win of the season and the 111th of her career. Shiffrin holds the record for the most wins in the competition among both men and women. She was second after the first run but beat Paula Moltzan by 0.66 seconds with a combined time of 1 minute 50.69 seconds. Shiffrin does not plan to compete in the slalom in Flachau, Austria, early next month.",
+    "https://www.hankyung.com/article/202612301458i": {
+      "title": "‘Still radiant’ Kim Hye-ja… best actress at Chunsa film festival",
+      "summary": "Actor Kim Hye-ja won the best actress award at the 30th Chunsa International Film Festival, held on the 29th at the Construction Hall in Nonhyeon-dong, Seoul. The award was for ‘Still Radiantly’, directed by Song Il-gon and released in October. In the film, Kim plays Sun-ok, who is reunited with a best friend after 60 years. It is Kim's return to the screen after nine years, following ‘The Way’ in 2017. The Chunsa International Film Festival is an awards ceremony held by the Korean film directors' association in honor of Chunsa Na Woon-gyu.",
       "figures": [
-        "111 career World Cup wins, 74 of them in slalom",
-        "101 career podium finishes in slalom"
+        "Debuted in 1961, 65-year acting career"
       ]
     },
-    "https://www.mt.co.kr/estate/2026/12/30/2026123017220517192": {
-      "title": "First reconstruction excess profit levy in Gangnam area... Banpo Hyundai charge set at 218.5 million won per member",
-      "summary": "Seocho-gu in Seoul on the 30th gave the Banpo Hyundai (now Banpo Centreville Asterium) reconstruction association final notice of a reconstruction levy of 17.48 billion won. That works out to an average of 218.5 million won for each of the association's 80 members. It is the first time a levy has been imposed in Seoul's Gangnam area under the reconstruction excess profit recovery system. The association objected to the calculation the day before, and Seocho-gu completed its review on the 30th, the legal deadline for imposing the levy. The association is expected to file an administrative appeal or an administrative lawsuit. According to a Seoul City tally as of November last year, 53 complexes in Seoul are expected to face the levy.",
+    "https://www.khan.co.kr/article/202612302102005": {
+      "title": "Seocho-gu imposes reconstruction excess profit levy of 218.5 million won per member on Banpo Hyundai",
+      "summary": "Seocho-gu in Seoul on the 30th imposed a charge of about 17.48 billion won on the Banpo Hyundai (now Banpo Centreville Asterium) reconstruction association under the reconstruction excess profit levy. Based on 80 association members, that averages about 218.5 million won each. It is the first time the levy has actually been imposed on a reconstruction complex in the Gangnam area since the system was introduced in 2006. The association had requested a review of its objection the day before, and Seocho-gu gave notice of the result within a day to meet the deadline for imposing the levy. The association plans to file a lawsuit to cancel the levy and to apply for a stay of execution. Seoul City estimated reconstruction levies in Seoul at 4.3595 trillion won for 53 complexes as of the 2nd of last month.",
       "figures": [
-        "Total levy of 17.48 billion won (Seocho-gu notice)",
-        "80 members, average of 218.5 million won each",
-        "53 complexes in Seoul expected to be charged 4.3595 trillion won (Seoul City tally, as of November last year)"
+        "Levy of about 17.48 billion won (imposed by Seocho-gu)",
+        "Average of about 218.5 million won each, based on 80 association members",
+        "4.3595 trillion won in total for 53 complexes in Seoul (Seoul City estimate, as of November 2)"
       ]
     },
-    "https://www.donga.com/news/Society/article/all/20261230/135288796/2": {
-      "title": "Overnight fires in Seoul's Jungnang and Yongsan districts... two men in their 60s killed",
-      "summary": "Overnight fires in Jungnang-gu and Yongsan-gu, Seoul, killed two men in their 60s and injured one firefighter. According to fire authorities, a fire broke out at about 12:15 a.m. on the 30th on the second floor of a three-story house in Mangu-dong, Jungnang-gu, killing one person. Earlier, at about 11:21 p.m. on the 29th, a fire broke out on the first floor of an apartment building in Itaewon-dong, Yongsan-gu. One person taken from there to hospital in cardiac arrest also died. One firefighter battling the blaze suffered second-degree burns. Police and fire authorities are investigating the causes of the fires.",
+    "https://www.newsis.com/view/NISX20261230_0003928663": {
+      "title": "Overnight fires in Seoul's Jungnang and Yongsan districts... two men in their 60s killed (roundup)",
+      "summary": "Overnight fires in Jungnang-gu and Yongsan-gu, Seoul, killed two men in their 60s. According to fire authorities, a fire broke out at about 12:15 a.m. on the 30th on the second floor of a three-story low-rise apartment building in Mangu-dong, Jungnang-gu, killing one person at the scene, while eight residents evacuated on their own. Earlier, at about 11:21 p.m. on the 29th, a fire broke out on the first floor of an apartment building in Itaewon-dong, Yongsan-gu. One person taken from there to hospital in cardiac arrest also died. Two residents of the apartment building were rescued and 17 evacuated on their own, and one firefighter was also reported injured. Police and fire authorities are investigating the causes of the fires.",
       "figures": [
-        "2 killed, 1 injured (fire authorities)",
-        "Mangu-dong fire put out in about 1 hour 30 minutes"
+        "2 killed, 1 firefighter injured",
+        "8 in Jungnang-gu and 17 in Yongsan-gu evacuated on their own, 2 rescued in Yongsan-gu (fire authorities)"
       ]
     },
     "https://www.khan.co.kr/article/202612301200011": {
@@ -396,12 +393,12 @@
         "16th Gwangju Biennale held September 5 to November 15"
       ]
     },
-    "https://www.jnilbo.com/news/articleView.html?idxno=90000101228": {
-      "title": "2.8 billion won in research funds siphoned off, apartment bribery and stock front-running: Gwangju Public Prosecution Office indicts nine",
-      "summary": "The Gwangju District Public Prosecution Office on the 30th indicted nine people without detention in three cases involving research fund fraud, rental apartment bribery and stock front-running. Two people, including the head of a filter materials company, are accused of using false documents to obtain about 2.8 billion won in research funds while carrying out nine national research and development projects from 2015 to 2024. A former district office official is accused of arranging, while handling approvals for the conversion of public rental apartments to sale, for the official, acquaintances and others to buy five apartments below market price. Three others, including company officials, were indicted together in this case. Another three are accused of making about 1.7 billion won in unfair profits by running a free stock recommendation channel, recommending stocks they had bought in advance and then selling them.",
+    "https://www.newsis.com/view/NISX20261230_0003930186": {
+      "title": "R&D funds siphoned off and stock front-running... Gwangju Public Prosecution Office indicts five",
+      "summary": "The Gwangju District Public Prosecution Office on the 30th indicted five people without detention in cases involving national research and development fund fraud and stock front-running. Two people, including the head of a filter materials manufacturer, are accused of using false documents to obtain 2.8 billion won while carrying out nine national research and development projects from August 2015 to July 2024. Investigators also found that they had registered three people who did not take part in the projects as researchers and received labor costs for them. Three others are accused of attracting subscribers with free stock recommendations, encouraging them to buy stocks the three had bought in advance, and selling when prices rose. The office believes they made 1.7 billion won in unfair profits from 470 stocks.",
       "figures": [
-        "9 people indicted without detention in 3 cases (Gwangju District Public Prosecution Office)",
-        "About 2.8 billion won in research funds allegedly obtained by fraud",
+        "5 people indicted without detention in 2 cases (Gwangju District Public Prosecution Office)",
+        "2.8 billion won in research and development funds allegedly obtained by fraud",
         "Front-running in 470 stocks, about 1.7 billion won in unfair profits"
       ]
     },
@@ -430,12 +427,12 @@
         "36 shops not vacated (Daejeon City)"
       ]
     },
-    "https://www.kmib.co.kr/article/20261230501787": {
-      "title": "Ulsan District Public Prosecution Office indicts lead contractor's chairman over subcontract worker's fatal fall at Ulsan apartment site",
-      "summary": "The Ulsan District Public Prosecution Office said on the 30th that it had indicted without detention the chairman of the lead contractor's construction group and the head of a subcontractor over a fatal fall at an apartment construction site, on charges of violating the Serious Accidents Punishment Act. In December 2023, a subcontract worker in their 60s died after falling 2.8 meters through an opening used for hoisting materials at a construction site in Ulju County. The office said its investigation found that the opening had no cover at the time and that the lead contractor and subcontractor had ignored the problem although it had been pointed out several times. The office believes the chairman tried to avoid punishment by putting forward a subordinate as the person responsible for management. The site managers of the lead contractor and subcontractor and two corporations were also sent to trial.",
+    "https://www.fnnews.com/news/202612301650166054": {
+      "title": "Construction company owner who put up a 'figurehead president' indicted in the end... Serious Accidents Punishment Act charges applied over subcontract worker's fatal fall",
+      "summary": "The Ulsan District Public Prosecution Office said on the 30th that it had indicted six parties without detention, including the chairman of the lead contractor's construction group and two corporations, on charges including violating the Serious Accidents Punishment Act over a fatal fall at an apartment construction site. On December 26, 2023, a subcontract worker in their 60s died after falling 2.8 meters through an opening used for hoisting materials at a new construction site in Ulju County. The office's investigation found that the missing cover on the opening had been pointed out several times up until just before the accident, but that the lead contractor and subcontractor had not taken effective action. The office believes the lead contractor tried to keep the chairman from being punished by making a general affairs department manager appear to be the person actually responsible for management. The head of the subcontractor, the site managers of the lead contractor and subcontractor, and the two corporations were also sent to trial.",
       "figures": [
-        "Fall of 2.8 meters, 1 dead",
-        "Accident in December 2023, indictment announced on December 30, 2026"
+        "6 indicted, including 2 corporations (Ulsan District Public Prosecution Office)",
+        "Fall of 2.8 meters, 1 dead (December 26, 2023)"
       ]
     },
     "https://www.munhwa.com/article/11642381": {
@@ -597,19 +594,20 @@
         "Two searches, in June and November last year"
       ]
     },
-    "https://www.ytn.co.kr/_ln/0115_202612301620188359": {
-      "title": "Gunsan Airport to suspend operations for 120 days from March next year for repair work",
-      "summary": "Flights between Gunsan and Jeju will stop for about four months from March next year. According to Gunsan City and others, Gunsan Airport is due to suspend aircraft operations from March 2 to June 29 next year. This follows a decision to carry out repair work by the U.S. Air Force in Korea, which has jurisdiction over the runway. Flights were also suspended for about five months in April 2023 because of repair work by the U.S. Air Force.",
+    "https://www.khan.co.kr/article/202612302014035": {
+      "title": "Jeonju's 'faceless angel' returns this year for 27th year of giving... donations total 1.2 billion won",
+      "summary": "Jeonju City said on the 30th that the city's anonymous donor, known as the \"faceless angel,\" had donated 90,038,620 won this year as well. The donor phoned the Nosong-dong community center and told staff where to find a box containing bundles of 50,000-won notes, a piggy bank and a short letter. The letter expressed the hope that the money would be a small help where it is really needed. The donations, which began in 2000, are now in their 27th year, and the cumulative total from 28 donations is 1,224,921,140 won.",
       "figures": [
-        "Suspension from March 2 to June 29, 2027, 120 days (Gunsan City and others)"
+        "This year's donation of 90,038,620 won (Jeonju City)",
+        "Cumulative total of 1,224,921,140 won from 28 donations (Jeonju City)"
       ]
     },
-    "https://www.jnilbo.com/news/articleView.html?idxno=90000101079": {
-      "title": "Naju begins land compensation for '1.4813 trillion won artificial sun' research facility; negotiated purchases from March next year",
-      "summary": "Naju City has begun land compensation procedures for the site of an artificial sun research facility with a total project cost of 1.4813 trillion won. The city said on the 30th that it had held a meeting of those involved in the appraisal on the 29th. Of the total 534,000 square meters to be incorporated, the 349,000 square meters outside the energy national industrial complex are subject to this appraisal. The plan is to finish the appraisal by February next year and begin negotiated purchases in March. Compensation will be set by averaging the valuations of three appraisal firms. The project passed its preliminary feasibility study in November.",
+    "https://www.newsis.com/view/NISX20261230_0003929590": {
+      "title": "Naju's Yeongsanpo-eup revived after 45 years... to launch on New Year's Day",
+      "summary": "Naju City on the 30th promulgated an ordinance merging Yeonggang-dong, Yeongsan-dong and Ichang-dong and restoring them as Yeongsanpo-eup. Yeongsanpo-eup is scheduled to launch on January 1 next year. It comes 45 years after the eup was abolished with the launch of Geumseong City in 1981. It is the first case in the country to apply the Local Autonomy Act as amended on June 2, under which two or more dong can be merged and restored to their former eup, even with a population under 20,000, if adjustment is needed because of population decline or other reasons. The existing Ichang-dong administrative welfare center will be renovated for use as the integrated office, and the city plans to place unmanned civil document kiosks at the Yeonggang-dong and Yeongsan-dong centers.",
       "figures": [
-        "Total project cost of 1.4813 trillion won",
-        "349,000 square meters subject to appraisal, 534,000 square meters to be incorporated in total (Naju City)"
+        "3 dong merged (Yeonggang-dong, Yeongsan-dong and Ichang-dong)",
+        "Re-established 45 years after its abolition in 1981 (Naju City)"
       ]
     },
     "https://www.hankookilbo.com/news/article/A2026123013550004184": {
@@ -660,20 +658,20 @@
         "Bukjeong-Nopo cut from about 55 minutes to 25 minutes (South Gyeongsang Province)"
       ]
     },
-    "https://www.idomin.com/news/articleView.html?idxno=2023489": {
-      "title": "One person every 6 days did not make it home from work in South Gyeongsang this year",
-      "summary": "At least 57 people are confirmed to have died while working in South Gyeongsang this year as of December 29, according to a count by Gyeongnam Domin Ilbo. The count was made by checking data from the South Gyeongsang branch of the Korean Confederation of Trade Unions against data from the Ministry of Employment and Labor, the Korea Workers' Compensation and Welfare Service and others. It includes business owners, truck owner-drivers, farmers and fishers, and in some cases a link to work has not yet been established. According to Korea Workers' Compensation and Welfare Service data, survivors' benefits were approved for 48 deaths from work-related accidents in South Gyeongsang through November this year. Of these, 27 involved accidents that happened this year, and 24 occurred at workplaces with fewer than 50 workers.",
+    "https://www.hankookilbo.com/news/article/A2026122923030004087": {
+      "title": "South Gyeongsang's first aerospace science academy for the gifted confirmed... Gyeongnam Science High School to become UNIST affiliate",
+      "summary": "South Gyeongsang Province said on the 30th that Gyeongnam Science High School will become a science academy for the gifted specializing in aerospace and affiliated with the Ulsan National Institute of Science and Technology (UNIST). The school was selected in the Ministry of Science and ICT's open call for the designation and conversion of science academies for the gifted, and the goal is to open in March 2029. South Gyeongsang has had no science academy for the gifted until now. Students will study basic science, artificial intelligence and data analysis, and will also be able to take advanced university-level courses in aerospace. A plan to give priority in admission to South Gyeongsang students for up to 50% of places is being pursued, with specific criteria to be set later.",
       "figures": [
-        "57 deaths (Gyeongnam Domin Ilbo count, as of December 29)",
-        "48 survivors' benefit approvals through November (Korea Workers' Compensation and Welfare Service)"
+        "100 students per grade, 300 in total (South Gyeongsang Province)",
+        "Goal of opening in March 2029"
       ]
     },
-    "https://www.gnnews.co.kr/news/articleView.html?idxno=652630": {
-      "title": "'Hadong-style rural basic income' of 50,000 won a month to start in new year",
-      "summary": "Hadong County will run its own rural basic income pilot project from January next year. Throughout 2027, it will pay each person 50,000 won a month, or 600,000 won a year, in Hadong Sarang gift certificates. County residents who have actually lived in Hadong for 30 days or more can apply. The project cost of 24.4 billion won will be paid entirely from county funds. Applications will be accepted at eup and myeon offices from January, and the first payment is scheduled for the end of February. Residents of myeon areas must in principle spend the money in the 12 myeon, excluding the eup, but the county plans to allow some types of business, such as hospitals and pharmacies, to be used regardless of place of residence.",
+    "https://www.newsis.com/view/NISX20261230_0003929471": {
+      "title": "Hadong County to launch rural basic income with 24.4 billion won of its own funds",
+      "summary": "Hadong County will pay residents a rural basic income of 50,000 won a month per person from next year. It is for county residents who have actually lived in Hadong for 30 days or more, and over the course of next year it will pay 600,000 won for the year in Hadong Sarang gift certificates. The project cost of 24.4 billion won comes entirely from county funds. Applications will be accepted at eup and myeon offices from January, and the first payment is scheduled for the end of February. Residents of myeon areas are to spend the money in the 12 myeon, excluding the eup, but the county plans to make an exception for seven types of business in the eup, such as hospitals and pharmacies. Whether to continue the project from 2028 will be decided according to the direction of government policy.",
       "figures": [
         "50,000 won a month per person, 600,000 won a year",
-        "Project cost of 24.4 billion won, entirely from county funds (Hadong County)"
+        "Project cost of 24.4 billion won, entirely from county funds; 40,000 expected recipients (Hadong County)"
       ]
     },
     "https://www.jemin.com/news/articleView.html?idxno=856345": {
@@ -752,25 +750,25 @@
   ],
   "agenda": [
     {
-      "t": "Mostly cloudy nationwide with rain or snow in most regions, and the sunset is expected to be hard to see · morning lows of minus 5 to 4°C, daytime highs of 1 to 11°C, Seoul minus 3 to 3°C · expected snowfall of 2–7 cm in northeastern Gyeonggi and inland and mountainous Gangwon, and 1–5 cm in Seoul, Incheon, the rest of Gyeonggi and the Chungcheong region · temperatures to drop sharply as cold air moves in from the night (Korea Meteorological Administration, Money Today, reported on the 30th)"
+      "t": "Mostly cloudy nationwide with rain or snow in most regions, and the sunset is expected to be hard to see · morning lows of minus 5 to 4°C, daytime highs of 1 to 11°C, Seoul minus 3 to 3°C · expected snowfall of 2–7 cm in northeastern Gyeonggi and inland and mountainous Gangwon, and 1–5 cm in Seoul, Incheon, the rest of Gyeonggi and the Chungcheong region · temperatures to drop sharply as cold air moves in from the night (Korea Meteorological Administration, Newsis, reported on the 30th)"
     },
     {
-      "t": "Deadline for handling the sunset bills, covering provisions that expire at the end of this year · five bills remain: revisions of the Framework Act on Local Taxes, the Local Tax Act, the Framework Act on the Management of Local Government Funds, the Sejong City Special Act and the Local Education Subsidy Act · the People Power Party plans to continue its filibuster until midnight on the 31st; ending it requires at least 180 votes in favor, but four parties in the broader ruling bloc say they will not cooperate · Democratic Party floor leader Han Byung-do urged the People Power Party to withdraw the filibuster and cooperate in passing the bills, while People Power Party floor leader Jeong Jeom-sig countered that the ruling party is trying to blame the opposition for the lapse of the sunset laws (Financial News, SBS, Kyunghyang Shinmun, reported on the 30th)"
+      "t": "Deadline for handling the sunset bills, covering provisions that expire at the end of this year · five bills remain: revisions of the Framework Act on Local Taxes, the Local Tax Act, the Framework Act on the Management of Local Government Funds, the Sejong City Special Act and the Local Education Subsidy Act · the People Power Party plans to continue its filibuster until midnight on the 31st; ending it requires at least 180 votes in favor, but four parties in the broader ruling bloc say they will not cooperate · Democratic Party floor leader Han Byung-do urged the People Power Party to withdraw the filibuster and cooperate in passing the bills, while People Power Party floor leader Jeong Jeom-sig countered that the ruling party is trying to blame the opposition for the lapse of the sunset laws (Financial News, Newsis, Kyunghyang Shinmun, reported on the 30th)"
     },
     {
-      "t": "Whether three revisions that passed the plenary session on the 29th, of the Special Act on the Promotion of Youth Employment, the Depositor Protection Act and the Restriction of Special Local Taxation Act, will be promulgated within the year · the Democratic Party claims that their transfer to the government and promulgation are being delayed because the plenary session cannot be adjourned, while the People Power Party demands their immediate transfer, saying that transfer after adjournment is only a custom with no legal basis (Kyunghyang Shinmun, SBS, reported on the 30th)"
+      "t": "Whether three revisions that passed the plenary session on the 29th, of the Special Act on the Promotion of Youth Employment, the Depositor Protection Act and the Restriction of Special Local Taxation Act, will be promulgated within the year · the Democratic Party claims that their transfer to the government and promulgation are being delayed because the plenary session cannot be adjourned, while the People Power Party demands their immediate transfer, saying that transfer after adjournment is only a custom with no legal basis (Kyunghyang Shinmun, Newsis, reported on the 30th)"
     },
     {
-      "t": "Pre-detention hearing for two National Election Commission (NEC) employees for whom the election commission special counsel requested arrest warrants · it was scheduled for the 30th but was postponed by a day at the request of the defense · they are accused of hiding poor security management of election-related information and communications systems and submitting false documents to other state institutions (YTN, reported on the 30th)"
+      "t": "Pre-detention hearing for two National Election Commission (NEC) employees for whom the election commission special counsel requested arrest warrants (10 a.m. and 2 p.m., Seoul Central District Court) · it was scheduled for the 30th but was postponed by a day at the request of the defense · they are accused of hiding poor security management of election-related information and communications systems and making false reports to related agencies (Aju Business Daily, reported on the 30th)"
     },
     {
-      "t": "Joint action group of student councils from some 30 universities nationwide to hold a representatives' meeting (1 p.m.) · it will discuss follow-up demands and response plans regarding the impeachment of the Chief Justice (Maeil Shinmun, reported on the 30th) · it is reportedly gathering opinions on a range of options, from further rallies to a provisional suspension of activities (YTN, reported on the 30th)"
+      "t": "Joint action group of student councils from some 30 universities nationwide to hold a representatives' meeting (1 p.m.) · it will discuss follow-up demands and response plans regarding the impeachment of the Chief Justice (Maeil Shinmun, reported on the 30th)"
     },
     {
-      "t": "National Assembly confirmation hearing process for prosecutor general nominee Lee Jeong-hyun · the president nominated Lee on the 30th on the recommendation of the justice minister · a request for a confirmation hearing is to be sent to the National Assembly, and the hearing date is undecided · Money Today expected that the nominee is likely to be appointed as early as around mid-January after the hearing (Financial News, Money Today, reported on the 30th)"
+      "t": "National Assembly confirmation hearing process for prosecutor general nominee Lee Jeong-hyun · the president nominated Lee on the 30th on the recommendation of the justice minister · if appointed after a National Assembly confirmation hearing, Lee will be the first head of the Public Prosecution Office, which was launched in October (Financial News, reported on the 30th)"
     },
     {
-      "t": "Ministry of Culture, Sports and Tourism scheduled to announce candidate sites for domed stadiums combining sports and performances · Gwangmyeong in Gyeonggi, Busan and Asan in South Chungcheong are competing for the large type, and Daegu, Suwon in Gyeonggi and Incheon for the medium type, with one site to be selected for each · the state will cover 30% of construction costs (Money Today, Maeil Shinmun, reported on the 30th)"
+      "t": "Ministry of Culture, Sports and Tourism scheduled to announce candidate sites for domed stadiums combining sports and performances · Gwangmyeong in Gyeonggi, Busan and Asan in South Chungcheong are competing for the large type, and Daegu, Suwon in Gyeonggi and Incheon for the medium type, with one site to be selected for each · the state will cover 30% of construction costs (Maeil Shinmun, reported on the 30th)"
     },
     {
       "t": "Ministry of Science and ICT to open a call for private consortiums for the frontier AI project (until March 30) · it plans to launch a company jointly funded by the public and private sectors in July next year (TechM, reported on the 30th)"
@@ -779,7 +777,7 @@
       "t": "Annual authorization for bringing US-made equipment into the Chinese semiconductor plants of Samsung Electronics and SK hynix expires · review of the authorization for 2027 is under way, and there was no news of approval as of the time of reporting on the 30th · equipment already installed can be operated even if the authorization lapses (Electronic Times, reported on the 30th)"
     },
     {
-      "t": "Ministry of Data and Statistics to release consumer price trends for December and the full year (8 a.m.) · consumer prices for January–November this year rose 2.7% from the same period last year (Hankook Jungkyung Shinmun, reported on the 27th) · domestic stock market closed from the 31st to January 3 (Money Today, reported on the 30th)"
+      "t": "Ministry of Data and Statistics to release consumer price trends for December and the full year (8 a.m.) · consumer prices for January–November this year rose 2.7% from the same period last year (Hankook Jungkyung Shinmun, reported on the 27th) · domestic stock market closed from the 31st to January 3 (Financial News, reported on the 30th)"
     },
     {
       "t": "Temporary New Year ceasefire between Russia and Ukraine begins (48 hours from 6:01 a.m. Korean time) · during the Christmas ceasefire, each side claimed the other had violated the agreement · the next ceasefire, timed for Russian Orthodox Christmas, is scheduled for 48 hours from January 6 (Newsis, reported on the 30th)"
@@ -791,7 +789,7 @@
       "t": "Deadline for Chungnam National University and Kongju National University to submit their merger application to the Ministry of Education · in the reconsideration on the 30th, Chungnam National University's university council voted it down with 10 in favor and 12 against, while Kongju's passed it · Chungnam National University's administration explained that if it is not submitted by the 31st, at least 50% of total Glocal University funding will be cut, and that if it is still not submitted by the end of February, the designation may be canceled (Newsis, reported on the 30th)"
     },
     {
-      "t": "Final first-trial hearing in the martial law-related case of Cho Sung-hyun (colonel), former head of the 1st Security Group of the Capital Defense Command (2 p.m., Seoul Central District Court, Aju Business Daily, Seoul Shinmun, reported on the 27th)"
+      "t": "Final first-trial hearing in the martial law-related case of Cho Sung-hyun (colonel), former head of the 1st Security Group of the Capital Defense Command (2 p.m., Seoul Central District Court, Aju Business Daily, reported on the 27th)"
     },
     {
       "t": "Government to release ‘What Changes from 2027,’ a collection of systems that change in the new year (Sankyung Today, reported on the 26th) · the Seoul city government is also scheduled to release ‘Changes to Life in Seoul in 2027,’ covering 67 projects (Financial News, reported on the 29th)"
@@ -806,19 +804,19 @@
       "t": "Severe cold wave on New Year's Day · morning lows of minus 15 to minus 3°C, daytime highs of minus 9 to 0°C, with wind chill below minus 20°C in some areas · expected snowfall of 3–8 cm on the west coast of South Chungcheong, 5–10 cm on the west coast and in the southern inland areas of North Jeolla (15 cm or more in places with heavy snow), and 5–15 cm in the mountains of Jeju (20 cm or more in places with heavy snow) · sunrise at 7:32 a.m. in Busan, Ulsan and Pohang and 7:47 a.m. in Seoul (Korea Meteorological Administration, Kyunghyang Shinmun, reported on the 30th)"
     },
     {
-      "t": "Series of New Year sunrise events canceled · Homigot in Pohang, the Tomb of King Munmu in Gyeongju, Ulleung, Uljin, Cheongsong and Gyeongsan (Kyongbuk Ilbo, reported on the 30th), Ganjeolgot Cape in Ulsan (YTN), Gaehwasan Mountain in Gangseo-gu, Seoul (Kyunghyang Shinmun) · vehicle restrictions around Homigot run from 2 p.m. on the 31st to 10 a.m. on the 1st, and traffic control and shuttle buses at Ganjeolgot will operate as planned · New Year night hiking on Hallasan Mountain is fully prohibited, and the Seongsan Sunrise Festival is partly adjusted (Newsis, reported on the 30th)"
+      "t": "Series of New Year sunrise events canceled · Homigot in Pohang, the Tomb of King Munmu in Gyeongju, Ulleung, Uljin, Cheongsong and Gyeongsan (Kyongbuk Ilbo, reported on the 30th), Ganjeolgot Cape in Ulsan (Kyungsang Ilbo), Gaehwasan Mountain in Gangseo-gu, Seoul (Kyunghyang Shinmun) · vehicle restrictions around Homigot run from 2 p.m. on the 31st to 10 a.m. on the 1st, and traffic control and shuttle buses at Ganjeolgot will operate as planned · New Year night hiking on Hallasan Mountain is fully prohibited, and the Seongsan Sunrise Festival is partly adjusted (Newsis, reported on the 30th)"
     },
     {
-      "t": "Paper cartons to be disposed of separately from general waste paper at apartment complexes subject to mandatory management, such as those with 300 or more units (Money Today, reported on the 30th) · 2027 minimum wage of 10,700 won an hour takes effect (up 3.7%), the National Pension contribution rate rises from 9.5% to 10%, and the threshold for employment insurance coverage changes from 60 hours of work a month to monthly pay of 800,000 won or more (Daejeon Ilbo, reported on the 30th)"
+      "t": "Paper cartons to be disposed of separately from general waste paper at apartment complexes subject to mandatory management, such as those with 300 or more units (Segye Ilbo, reported on the 27th) · 2027 minimum wage of 10,700 won an hour takes effect (up 3.7%), the National Pension contribution rate rises from 9.5% to 10%, and the threshold for employment insurance coverage changes from 60 hours of work a month to monthly pay of 800,000 won or more (Daejeon Ilbo, reported on the 30th)"
     },
     {
-      "t": "December export figures released (SBS Biz, reported on the 24th)"
+      "t": "December export figures released (Newspim, reported on the 24th)"
     },
     {
-      "t": "US act strengthening controls on semiconductor exports to China expected to take effect early next year · President Trump's position is that he will not sign it but will allow it to become law (Newsis, reported on the 30th) · Kukmin Ilbo expected it to take effect on January 1 (reported on the 28th), while Mega Economy listed as a point to check whether it takes effect on the 2nd, after the veto deadline (January 1) has passed (reported on the 29th)"
+      "t": "US act strengthening controls on semiconductor exports to China expected to take effect early next year · President Trump's position is that he will not sign it but will allow it to become law (Newsis, reported on the 30th) · Mega Economy listed as a point to check whether it takes effect on the 2nd, after the veto deadline (January 1) has passed (reported on the 29th)"
     },
     {
-      "t": "First trading day of the new year on the domestic stock market · because of the Korea Exchange's opening ceremony, the KOSPI and KOSDAQ regular sessions open at 10 a.m., an hour later than usual, and close at 3:30 p.m. · Nextrade will not hold its pre-market and will open its main market at 10:00:30 a.m. (Money Today, Newsis, reported on the 30th)"
+      "t": "First trading day of the new year on the domestic stock market · because of the Korea Exchange's opening ceremony, the KOSPI and KOSDAQ regular sessions open at 10 a.m., an hour later than usual, and close at 3:30 p.m. · Nextrade will not hold its pre-market and will open its main market at 10:00:30 a.m. (Newsis, reported on the 30th; BizWatch, reported on the 17th)"
     },
     {
       "t": "Applications open for regular admissions to universities for the 2027 academic year · four-year universities accept them for at least three days each within January 4–7, and junior colleges on January 4–20 · saving an application alone does not complete it; the application fee must also be paid (Financial News, reported on the 29th)"
@@ -830,22 +828,22 @@
       "t": "Deadline set by the Constitutional Court for written submissions in the impeachment trial of Chief Justice Cho Hee-dae · it is scheduled to receive supplementary briefs and formal applications for each institution and document from the National Assembly side (Financial News, reported on the 30th) · it asked Chief Justice Cho's side to explain matters such as how the trial in President Lee Jae-myung's Public Official Election Act case proceeded (Kyunghyang Shinmun, reported on the 29th)"
     },
     {
-      "t": "First-trial hearing in the martial law-related case of former Prosecutor General Shim Woo-jung and others (10 a.m., Seoul Central District Court, Aju Business Daily, Seoul Shinmun, reported on the 27th)"
+      "t": "First-trial hearing in the martial law-related case of former Prosecutor General Shim Woo-jung and others (10 a.m., Seoul Central District Court, Aju Business Daily, reported on the 27th)"
     },
     {
       "t": "Ministry of Employment and Labor to hold the 18th working-level labor-management-government consultative meeting on the cross-regional special zone act (10 a.m.) · working hours, the right to health, employment types and other matters in the zones are under discussion (Newsis, reported on the 30th)"
     },
     {
-      "t": "US House Democrats to push for a vote on a concurrent war powers resolution prohibiting further attacks on Cuba without congressional approval (local time) · the Democrats become the majority party in both the House and the Senate on January 3 · overriding a presidential veto requires the approval of at least two-thirds in each of the House and Senate (Newsis, Dong-A Ilbo, reported on the 30th)"
+      "t": "US House Democrats to push for a vote on a concurrent war powers resolution prohibiting further attacks on Cuba without congressional approval (local time) · the Democrats become the majority party in both the House and the Senate on January 3 · overriding a presidential veto requires the approval of at least two-thirds in each of the House and Senate (Newsis, reported on the 30th)"
     },
     {
       "t": "Consumer electronics and IT show CES 2027 opens in Las Vegas, US (6th–9th, local time) · Samsung Electronics is reportedly set to unveil a humanoid it developed in-house for the first time, LG Electronics is scheduled to present its humanoid ‘CLOiD,’ and Kia its strategy for taking ‘Atlas’ into the logistics industry and a new logistics robot (Financial News, reported on the 30th)"
     },
     {
-      "t": "Former President Yoon Suk Yeol and former National Security Adviser Shin Won-sik to be examined as witnesses in each other's martial law-related trials (2 p.m., Seoul Central District Court, Aju Business Daily, Seoul Shinmun, reported on the 27th)"
+      "t": "Former President Yoon Suk Yeol and former National Security Adviser Shin Won-sik to be examined as witnesses in each other's martial law-related trials (2 p.m., Seoul Central District Court, Aju Business Daily, reported on the 27th)"
     },
     {
-      "t": "Summit between President Lee Jae-myung and Japanese Prime Minister Sanae Takaichi expected · NHK reported that it will be held in Awara Onsen, Fukui Prefecture, Japan · the presidential office said it is coordinating the specific schedule and venue with a view to holding it in Japan in January (Dong-A Ilbo, reported on the 30th)"
+      "t": "Summit between President Lee Jae-myung and Japanese Prime Minister Sanae Takaichi expected · NHK reported that it will be held in Awara Onsen, Fukui Prefecture, Japan · the presidential office said it is coordinating the specific schedule and venue with a view to holding it in Japan in January (Kyunghyang Shinmun, reported on the 29th)"
     },
     {
       "t": "Democratic Party's party affairs committee scheduled to decide on the method for the by-election for Supreme Council members · it will take place after a Supreme Council meeting around the 6th addresses matters such as a plan to elect a youth Supreme Council member separately · the by-election is to be held before February 21 (Newsis, reported on the 30th)"
@@ -857,13 +855,13 @@
       "t": "US Bureau of Labor Statistics to release the December employment report (8:30 a.m. local time, 10:30 p.m. Korean time) (Bureau of Labor Statistics release schedule)"
     },
     {
-      "t": "Hwacheon Sancheoneo Ice Festival opens in Gangwon (Kukje News, reported on the 20th) · through January 31, Hwacheoncheon Stream area (Money Today Broadcasting, reported on the 1st)"
+      "t": "Hwacheon Sancheoneo Ice Festival opens in Gangwon · through January 31, Hwacheoncheon Stream and Hwacheon-eup area (Aju Business Daily, reported on the 27th)"
     },
     {
       "t": "Date on which Homeplus facility management companies' contracts could end · companies that have not been paid gave notice that their contracts could end on the 10th, and if they are not extended, tenant stores could also have to suspend business · Homeplus explained that it is in talks on extending the contracts (Newsis, reported on the 30th)"
     },
     {
-      "t": "Constitutional Court's second preparatory hearing in the impeachment trial of Chief Justice Cho Hee-dae (3 p.m., Financial News, reported on the 30th) · the court said it will set dates for oral arguments after the preparatory hearings are finished (Munhwa Ilbo, reported on the 30th) · the National Assembly side applied to call 32 judges as witnesses, including six current and former Supreme Court justices (YTN, reported on the 30th)"
+      "t": "Constitutional Court's second preparatory hearing in the impeachment trial of Chief Justice Cho Hee-dae (3 p.m., Financial News, reported on the 30th) · the court said it will set dates for oral arguments after the preparatory hearings are finished (Munhwa Ilbo, reported on the 30th) · the National Assembly side applied to call a total of 32 witnesses, including 26 judges, among them six current and former Supreme Court justices (Newsis, reported on the 23rd)"
     },
     {
       "t": "Bank of Korea Monetary Policy Board to make its first base rate decision of the new year · the base rate is currently 3.25% a year (Mega Economy, reported on the 29th)"
@@ -895,5 +893,5 @@
     "chief-justice-impeachment-1230": "Rep. Kim Eui-kyeom resigns from the impeachment prosecution panel after “not confident the impeachment will be upheld” remark. Five sunset bills at risk of failing this year on second day of filibuster",
     "naver-dunamu-merger-blocked-1230": "KFTC blocks Naver-Dunamu business combination. “Concerns about restricted competition” in a tie-up of the No. 1 companies in simple payment and virtual asset exchanges"
   },
-  "notes": "This morning edition was automatically published at 6 a.m. on December 31. Source articles for the national, IT, regional and media-comparison sections were collected until 11:59 p.m. on December 30. As the 30th was the last trading day of the year, KOSPI, KOSDAQ and won-dollar exchange rate figures are closing values on the 30th; the market is closed on the 31st, and the first trading day of the new year is January 4. New York stock figures are closing values on the 29th local time. There were no new releases for Seoul apartment prices and COFIX, so the values from the previous issue have been left as they were. The length of the prosecutor general vacancy, the number of universities that passed condemnation resolutions and the number of people in declarations on the state of affairs differ by outlet, so the differing figures are given together. The item on the blocking of the Naver-Dunamu combination is based on reports of the KFTC's announcement, and the original text of the written decision has not been checked. Events from the 31st onward are plans as reported up to the 30th."
+  "notes": "This morning edition was automatically published at 6 a.m. on December 31. Source articles for the national, IT, regional and media-comparison sections were collected until 11:59 p.m. on December 30. As the 30th was the last trading day of the year, KOSPI, KOSDAQ and won-dollar exchange rate figures are closing values on the 30th; the market is closed on the 31st, and the first trading day of the new year is January 4. New York stock figures are closing values on the 29th local time. There were no new releases for Seoul apartment prices and COFIX, so the values from the previous issue have been left as they were. The length of the prosecutor general vacancy, the number of universities that passed condemnation resolutions and the number of people in declarations on the state of affairs differ by outlet, so the differing figures are given together. The item on the blocking of the Naver-Dunamu combination is based on reports of the KFTC's announcement, and the original text of the written decision has not been checked. Events from the 31st onward are plans as reported up to the 30th. On the morning of December 31, for articles from outlets whose articles carry a notice prohibiting AI training or use, we kept only the title and the link to the original, and we revised the summaries that had relied on their content to include only what was reconfirmed through other outlets' articles."
 }

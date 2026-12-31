@@ -25,6 +25,41 @@ STATUSES = ("prototype", "draft", "published")
 # 00시 발행 호는 이 시각(발행일 한국 시간) 뒤에 모은 자료를 담지 않는다
 COLLECT_DEADLINE = dt.time(6, 0)
 CORRECTION_KEYS = ("date", "issue", "section", "before", "after", "reason")
+# 본문을 읽지 않고 제목·링크만 싣는 매체(feeds.json의 titleOnly). 이 날짜 호부터 검사한다
+TITLE_ONLY_FROM = "2026-12-31"
+
+
+def title_only_outlets() -> set[str]:
+    path = ROOT / "backend-python" / "pipeline" / "collect" / "feeds.json"
+    try:
+        return set(json.loads(path.read_text(encoding="utf-8")).get("titleOnly", []))
+    except (ValueError, OSError):
+        return set()
+
+
+def check_title_only(name: str, issue: dict, outlets: set[str]) -> list[str]:
+    """제목·링크만 싣는 매체의 기사는 본문을 읽은 기사로 실을 수 없다."""
+    if issue["date"] < TITLE_ONLY_FROM or not outlets:
+        return []
+    errors: list[str] = []
+    unread: set[str] = set()
+    for section in ("national", "it", "regions"):
+        for i, it in enumerate((issue.get(section) or {}).get("items", [])):
+            if it["outlet"] in outlets:
+                unread.add(it["url"])
+                if it.get("body_read") is not False:
+                    errors.append(f"{name}: {section}[{i}] '{it['outlet']}'는 제목·링크만 싣는 매체 (body_read: false가 아님)")
+    for t in issue["themes"]:
+        for j, a in enumerate(t["articles"]):
+            if a["outlet"] in outlets:
+                unread.add(a["url"])
+                if a.get("read") is not False:
+                    errors.append(f"{name}: 주제 '{t['title']}' 기사[{j}] '{a['outlet']}'는 제목·링크만 싣는 매체 (read: false가 아님)")
+    if issue["lead"].get("url") in unread:
+        errors.append(f"{name}: lead.url이 제목·링크만 싣는 매체의 기사임")
+    return errors
+
+
 TRACKER_KEYS = ("id", "title", "status", "summary", "label", "sinceLabel", "next", "note")
 
 
@@ -156,6 +191,7 @@ def check_issue(path: Path) -> list[str]:
         return errors
 
     errors.extend(check_status(name, issue))
+    errors.extend(check_title_only(name, issue, title_only_outlets()))
 
     # 실패 메시지는 고칠 필드와 현재 값을 바로 가리킨다
     for i, m in enumerate(issue["nums"]):
