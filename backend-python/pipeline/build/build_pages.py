@@ -19,6 +19,7 @@ from pathlib import Path
 from urllib.parse import quote, urlencode
 
 from build_it_extras import esc
+from build_info import edition_mark
 from build_security import secure_page
 import build_politics
 import build_discovery
@@ -192,11 +193,10 @@ def embed_data(page: str, issue: dict, index: dict) -> str:
     page = re.sub(r'(<span id="footLimitCount">).*?(</span>)', lambda m: m[1] + f"{len(limits)}건" + m[2], page, count=1)
     page = re.sub(r'(<span id="footEdition">).*?(</span>)',
                   lambda m: m[1] + esc(long_date(issue["date"])) + "호" + m[2], page, count=1)
-    for element_id, data in (("issue-data", issue), ("issue-index", index)):
-        body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-        pattern = re.compile(r'(<script type="application/json" id="' + element_id + r'">).*?(</script>)', re.S)
-        page = pattern.sub(lambda match: match[1] + body + match[2], page, count=1)
-    return page
+    body = json.dumps(index, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    page = re.sub(r'(<script type="application/json" id="issue-index">).*?(</script>)', lambda m: m[1] + body + m[2], page, count=1, flags=re.S)
+    # 호 JSON은 싣지 않고 지문만 남긴다. 배포 확인이 지면과 data/issues의 JSON이 같은 호인지 대조한다
+    return set_attr(page, r'(<meta name="kj-edition" content=")[^"]*(">)', edition_mark(issue))
 
 
 def front_options(issues: list[dict], issue: dict, trackers: dict) -> dict:
@@ -463,7 +463,24 @@ def write_static_spec(source: Path, target: Path) -> None:
     target.write_text(json.dumps(spec, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def split_bills(public: Path) -> None:
+    """입법 캘린더가 보는 달의 법률안만 받게 bills.json을 제안 월별로 나눈다. 원본 파일은 그대로 둔다."""
+    source = public / "law/data/bills.json"
+    if not source.exists():
+        return
+    data = json.loads(source.read_text(encoding="utf-8"))
+    months: dict[str, list] = {}
+    for row in data["bills"]:
+        months.setdefault(row["proposed"][:7], []).append(row)
+    folder = source.with_suffix("")
+    folder.mkdir(exist_ok=True)
+    index = {"asOf": data["asOf"], "coverage": data["coverage"], "months": sorted(months)}
+    for name, body in [("index", index), *months.items()]:
+        (folder / f"{name}.json").write_text(json.dumps(body, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def build() -> list[Path]:
+    split_bills(PUBLIC)
     api_source = ROOT / "backend-python/public/api"
     api_output = PUBLIC / "api"
     shutil.copytree(api_source / "docs", api_output / "docs", dirs_exist_ok=True)
@@ -499,8 +516,8 @@ def build() -> list[Path]:
         data = json.loads(LDJSON.search(template).group(1))
         data["@graph"] = [node for node in data["@graph"] if node.get("@type") != "NewsArticle"]
         template = LDJSON.sub(lambda _: '<script type="application/ld+json">\n' + json.dumps(data, ensure_ascii=False, indent=2).replace("<", "\\u003c") + '\n</script>', template, count=1)
-        for element_id in ("issue-data", "issue-index"):
-            template = re.sub(r'(<script type="application/json" id="' + element_id + r'">).*?(</script>)', r'\g<1>null\2', template, count=1, flags=re.S)
+        template = re.sub(r'(<script type="application/json" id="issue-index">).*?(</script>)', r'\g<1>null\2', template, count=1, flags=re.S)
+        template = set_attr(template, r'(<meta name="kj-edition" content=")[^"]*(">)', "")
         home.write_text(secure_page(template), encoding="utf-8")
         return written
     index = published_index(issues)
@@ -513,18 +530,22 @@ def build() -> list[Path]:
         if issue["date"] in english:
             page = build_english.with_alternates(page, SITE + issue["date"], SITE + "en/" + issue["date"])
         built[issue["date"]] = page
-        out.write_text(build_english.link_english(page, f"/en/{issue['date']}") if issue["date"] in english else page, encoding="utf-8")
+        page = build_english.link_english(page, f"/en/{issue['date']}") if issue["date"] in english else page
+        # 최신 호만 지면 글꼴을 따로 만든다. 지난 호까지 만들면 배포물이 호마다 커진다
+        out.write_text(build_front.page_font(page, PUBLIC, headings=True) if issue is issues[0] else page, encoding="utf-8")
         written.append(out)
     built["home"] = build_english.with_alternates(home_page(template, issues[0], index, front_options(issues, issues[0], trackers)), SITE, SITE + "en/")
     # 첫 화면 제목에 쓰는 글자만 담은 글꼴. 영어 지면은 라틴 조각만 쓰므로 영어 지면을 만든 뒤에 붙인다
-    home.write_text(build_front.page_font(build_english.link_english(built["home"], "/en/"), PUBLIC), encoding="utf-8")
+    home.write_text(build_front.page_font(build_english.link_english(built["home"], "/en/"), PUBLIC, headings=True, preload=True), encoding="utf-8")
     written.append(home)
     # 영어 지면(/en/)은 검색 도착 페이지 검사 대상이 아니어서 written에 넣지 않는다
     build_english.write(PUBLIC, issues, index, built, lambda issue: front_options(issues, issue, trackers))
     for item in extra:
         out = PUBLIC / item["path"]
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(discovery_page(template, item, build_front.load_images(PUBLIC, issues[0]["date"])), encoding="utf-8")
+        page = discovery_page(template, item, build_front.load_images(PUBLIC, issues[0]["date"]))
+        # 메뉴로 바로 가는 모음 지면만 지면 글꼴을 만든다
+        out.write_text(build_front.page_font(page, PUBLIC) if item["path"].count("/") == 1 else page, encoding="utf-8")
         written.append(out)
     # AI 수집·위젯·독자 기능이 읽는 정적 파일(llms.txt, feed.json, it/today.json, 기사별 .md 등)
     build_it_extras.write(PUBLIC, issues)

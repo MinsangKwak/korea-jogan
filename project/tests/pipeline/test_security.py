@@ -71,8 +71,6 @@ class SecurityTest(unittest.TestCase):
         secured = build_pages.issue_page(template, issue, index)
         self.assertNotIn('<script>window.injected=true</script>', secured)
         self.assertEqual(csp(secured), csp(ordinary))
-        embedded = re.search(r'<script type="application/json" id="issue-data">(.*?)</script>', secured, re.S)[1]
-        self.assertEqual(json.loads(embedded)["lead"]["headline"], attack)
 
 
 if __name__ == "__main__":

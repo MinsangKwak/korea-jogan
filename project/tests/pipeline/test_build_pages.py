@@ -145,20 +145,13 @@ class PagesTest(unittest.TestCase):
         for key in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
             self.assertIn(f'<meta {key} content="{build_pages.esc(description)}">', page)
 
-    def test_embeds_issue_and_archive_index(self):
+    def test_embeds_archive_index_and_edition_mark(self):
         build_pages.build()
         page = (build_pages.PUBLIC / "index.html").read_text(encoding="utf-8")
-        for element_id, expected in [("issue-data", self.issue), ("issue-index", {"latest": DATE, "issues": [DATE]})]:
-            match = re.search(r'<script type="application/json" id="' + element_id + r'">(.*?)</script>', page, re.S)
-            self.assertEqual(json.loads(match.group(1)), expected)
-
-    def test_embedded_data_cannot_close_script(self):
-        self.issue["lead"]["headline"] = "</script><script>bad()</script>"
-        template = (build_pages.PUBLIC / "index.html").read_text(encoding="utf-8")
-        page = build_pages.embed_data(template, self.issue, {"latest": DATE, "issues": [DATE]})
-        body = re.search(r'<script type="application/json" id="issue-data">(.*?)</script>', page, re.S).group(1)
-        self.assertNotIn("<", body)
-        self.assertEqual(json.loads(body)["lead"]["headline"], self.issue["lead"]["headline"])
+        match = re.search(r'<script type="application/json" id="issue-index">(.*?)</script>', page, re.S)
+        self.assertEqual(json.loads(match.group(1)), {"latest": DATE, "issues": [DATE]})
+        self.assertIn(f'<meta name="kj-edition" content="{build_pages.edition_mark(self.issue)}">', page)
+        self.assertNotIn('id="issue-data"', page)
 
     def test_home_metadata_stays_stable_when_latest_issue_changes(self):
         title = "대한민국 조간 | 매일 아침 IT·시사 뉴스 요약"
@@ -226,12 +219,9 @@ class PagesTest(unittest.TestCase):
         (self.issues / "index.json").write_text(json.dumps({"latest": draft, "issues": [DATE, draft]}), encoding="utf-8")
         build_pages.build()
         page = (build_pages.PUBLIC / "index.html").read_text(encoding="utf-8")
-        embedded = {}
-        for element_id in ("issue-data", "issue-index"):
-            match = re.search(r'<script type="application/json" id="' + element_id + r'">(.*?)</script>', page, re.S)
-            embedded[element_id] = json.loads(match.group(1))
-        self.assertEqual(embedded["issue-index"], {"latest": DATE, "issues": [DATE]})
-        self.assertEqual(embedded["issue-data"]["date"], DATE)
+        match = re.search(r'<script type="application/json" id="issue-index">(.*?)</script>', page, re.S)
+        self.assertEqual(json.loads(match.group(1)), {"latest": DATE, "issues": [DATE]})
+        self.assertIn(f'<meta name="kj-edition" content="{DATE}:', page)
         self.assertFalse((build_pages.PUBLIC / f"{draft}.html").exists())
 
     def test_drafts_are_skipped(self):

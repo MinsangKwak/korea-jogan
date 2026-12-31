@@ -7,3 +7,4 @@ node_modules/
 backend-python/var/
 .hypothesis/
 frontend-vanilla-js/assets/fonts/serif-page*
+frontend-vanilla-js/law/data/bills/

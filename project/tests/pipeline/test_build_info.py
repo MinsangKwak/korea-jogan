@@ -32,7 +32,7 @@ class BuildInfoTest(unittest.TestCase):
         self.temp.cleanup()
 
     def render(self):
-        page = '<html><head></head><body><script type="application/json" id="issue-index">' + json.dumps(self.index, ensure_ascii=False) + '</script><script type="application/json" id="issue-data">' + json.dumps(self.issue, ensure_ascii=False) + '</script></body></html>'
+        page = '<html><head></head><body><script type="application/json" id="issue-index">' + json.dumps(self.index, ensure_ascii=False) + '</script><meta name="kj-edition" content="' + build_info.edition_mark(self.issue) + '"></body></html>'
         (self.public / "index.html").write_text(page, encoding="utf-8")
         (self.public / "data/issues" / f"{DATE}.json").write_text(json.dumps(self.issue, ensure_ascii=False), encoding="utf-8")
 
@@ -57,7 +57,7 @@ class BuildInfoTest(unittest.TestCase):
     def test_missing_malformed_or_ambiguous_embedded_data_is_rejected(self):
         cases = [
             '<script type="application/json" id="issue-index">null</script>',
-            '<script type="application/json" id="issue-index">{</script><script type="application/json" id="issue-data">null</script>',
+            '<script type="application/json" id="issue-index">{</script><meta name="kj-edition" content="">',
             '<script type="application/json" id="issue-index">{}</script><script type="application/json" id="issue-index">{}</script>',
             '<div id="issue-index"></div>',
             '<script type="application/json" id="issue-index" id="other">{}</script>',

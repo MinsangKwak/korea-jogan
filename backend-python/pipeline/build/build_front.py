@@ -6,11 +6,14 @@ data-n 번호는 front.js와 같은 순서(IT → 종합 → 지역)이고 머�
 from __future__ import annotations
 
 import datetime as dt
+import functools
 import hashlib
 import html
+import io
 import json
 from pathlib import Path
 import re
+import tempfile
 
 from build_it_extras import esc
 from build_security import safe_url
@@ -350,36 +353,94 @@ class Front:
                 + self.archive() + "\n<!-- /kj:front -->")
 
 
+# 화면 스크립트가 나중에 붙이는 한글. 빠지면 글자 하나 때문에 조각 글꼴 하나를 통째로 받는다
+# 첫 화면과 조간은 본문이 고딕이라 명조는 제목류에만 쓴다
 SERIF_TEXT = re.compile(r'<(h1|h2)\b[^>]*>(.*?)</\1>|<h3 class="serif">(.*?)</h3>|<p class="ft-slogan">(.*?)</p>', re.S)
-SERIF_SOURCE = "serif-ko-700.*.woff2"
+SCRIPT_TEXT = ("src/home/front.js", "src/core/favorites.js", "src/core/site.js", "src/core/reader.js", "src/core/discovery.js")
+HANGUL = re.compile(r"[가-힣]")
 # 앞선 빌드가 첫 화면에 붙인 글꼴 선언. 다시 만들 때 틀에서 걷어 낸다
-FONT_RULE = re.compile(r'<link rel="preload" href="/assets/fonts/serif-page-[^"]+" as="font" type="font/woff2" crossorigin>\n<style>@font-face\{font-family:"Jogan Serif Page"[^\n]*</style>\n')
+FONT_RULE = re.compile(r'(?:<link rel="preload" href="/assets/fonts/serif-page-[^"]+" as="font" type="font/woff2" crossorigin>\n)?<style>@font-face\{font-family:"Jogan Serif Page"[^\n]*</style>\n')
 
 
-def page_font(page: str, public: Path = PUBLIC) -> str:
-    """이 지면의 명조 제목에 쓰는 글자만 담은 글꼴을 만든다. fontTools가 없으면 조각 글꼴(serif.css)을 그대로 쓴다."""
+# 글꼴 파일 이름에 내용 해시가 있어 이름이 같으면 같은 글꼴이다
+@functools.lru_cache(maxsize=None)
+def font_source(name: str, folder: Path) -> bytes:
+    """조각 글꼴(serif.css) 하나를 압축만 풀어 둔다."""
+    from fontTools.ttLib import TTFont
+    font = TTFont(folder / name, recalcTimestamp=False)
+    font.flavor = None
+    data = io.BytesIO()
+    font.save(data)
+    return data.getvalue()
+
+
+# 같은 조각과 같은 글자면 결과가 같아 다시 만들지 않는다
+SUBSETS: dict = {}
+
+
+def subset_font(folder: Path, points: tuple[int, ...]) -> tuple[bytes, tuple[int, ...]] | None:
+    """조각 글꼴들에서 points만 골라 한 파일(woff2)로 합친다. (파일 내용, 담은 코드)를 돌려준다."""
+    from fontTools import merge, subset
+    from fontTools.ttLib import TTFont
+    names = tuple(path.name for pattern in ("serif-700-*.woff2", "serif-latin-700.*.woff2") for path in sorted(folder.glob(pattern)))
+    if (names, points) in SUBSETS:
+        return SUBSETS[names, points]
+    with tempfile.TemporaryDirectory() as temp:
+        parts = []
+        for number, name in enumerate(names):
+            font = TTFont(io.BytesIO(font_source(name, folder)), recalcTimestamp=False)
+            cmap = font.getBestCmap()
+            wanted = [point for point in points if point in cmap]
+            if not wanted:
+                continue
+            maker = subset.Subsetter(subset.Options(layout_features=["kern"]))
+            maker.populate(unicodes=wanted)
+            maker.subset(font)
+            parts.append(str(Path(temp) / f"{number}.ttf"))
+            font.save(parts[-1])
+        if not parts:
+            return None
+        font = merge.Merger().merge(parts) if len(parts) > 1 else TTFont(parts[0])
+        # 합친 글꼴은 저장 시각이 새로 찍힌다. 원본 값을 써서 같은 글자면 같은 파일이 되게 한다
+        first = TTFont(parts[0])
+        font["head"].created, font["head"].modified = first["head"].created, first["head"].modified
+        font.recalcTimestamp = False
+        font.flavor = "woff2"
+        data = io.BytesIO()
+        font.save(data)
+    SUBSETS[names, points] = data.getvalue(), tuple(sorted(font.getBestCmap()))
+    return SUBSETS[names, points]
+
+
+def page_font(page: str, public: Path = PUBLIC, headings: bool = False, preload: bool = False) -> str:
+    """이 지면에 나오는 글자만 담은 명조 700 글꼴 하나를 만든다. fontTools가 없으면 조각 글꼴(serif.css)을 그대로 쓴다."""
     try:
-        from fontTools import subset
-        from fontTools.ttLib import TTFont
+        import fontTools  # noqa: F401
     except ImportError:
         return page
-    text = "".join(html.unescape(re.sub(r"<[^>]+>", "", "".join(filter(None, m[1:])))) for m in SERIF_TEXT.findall(page))
-    points = sorted({ord(c) for c in text if not c.isspace()} | {32})
-    source = next((public / "assets" / "fonts").glob(SERIF_SOURCE))
-    font = TTFont(source, recalcTimestamp=False)
-    maker = subset.Subsetter(subset.Options(layout_features=["kern"]))
-    maker.populate(unicodes=points)
-    maker.subset(font)
-    font.flavor = "woff2"
-    target = public / "assets" / "fonts" / "serif-page.tmp"
-    font.save(target)
-    data = target.read_bytes()
+    if headings:
+        text = "".join(html.unescape(re.sub(r"<[^>]+>", "", "".join(filter(None, m[1:])))) for m in SERIF_TEXT.findall(page))
+    else:
+        body = re.sub(r"<(script|style)\b.*?</\1>", " ", page, flags=re.S)
+        text = html.unescape(re.sub(r"<[^>]+>", "", body))
+        for script in SCRIPT_TEXT:
+            path = public / script
+            if path.exists():
+                text += "".join(HANGUL.findall(path.read_text(encoding="utf-8")))
+    # 영문·숫자·기호는 화면 스크립트가 만드는 값에도 나와 모두 담는다
+    points = tuple(sorted({ord(c) for c in text if not c.isspace()} | set(range(32, 127))))
+    folder = public / "assets" / "fonts"
+    made = subset_font(folder, points)
+    if not made:
+        return page
+    data, codes = made
     name = f"serif-page-{hashlib.sha256(data).hexdigest()[:12]}.woff2"
-    target.replace(target.with_name(name))
-    spans = ",".join(f"U+{p:X}" for p in sorted(set(font.getBestCmap())))
+    (folder / name).write_bytes(data)
+    spans = ",".join(f"U+{p:X}" for p in codes)
     url = "/assets/fonts/" + name
-    rule = (f'<link rel="preload" href="{url}" as="font" type="font/woff2" crossorigin>\n'
-            f'<style>@font-face{{font-family:"Jogan Serif Page";src:url("{url}") format("woff2");font-weight:700;font-display:swap;unicode-range:{spans}}}</style>\n')
+    # 첫 화면 글꼴만 먼저 받는다. 다른 지면은 CSS를 밀어내지 않게 그려진 뒤에 받는다
+    preload = f'<link rel="preload" href="{url}" as="font" type="font/woff2" crossorigin>\n' if preload else ""
+    rule = (preload + f'<style>@font-face{{font-family:"Jogan Serif Page";src:url("{url}") format("woff2");font-weight:700;font-display:swap;unicode-range:{spans}}}</style>\n')
     return page.replace("</head>", rule + "</head>", 1)
 
 

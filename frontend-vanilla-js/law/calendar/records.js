@@ -20,13 +20,13 @@ function isOfficial(url) {
     const link = new URL(url);
     return link.protocol === "https:" && !link.username && !link.password && /(^|\.)(assembly\.go\.kr|law\.go\.kr|lawmaking\.go\.kr)$/.test(link.hostname);
 }
-export function parseSnapshot(raw, source) {
+export function parseSnapshot(raw, source, partial = false) {
     if (!raw || typeof raw !== "object")
         throw new Error("자료 형식을 확인해 주세요.");
     const snapshot = raw;
     const { asOf, coverage } = snapshot;
     const rows = snapshot[source];
-    if (!isDate(asOf) || typeof coverage !== "string" || !coverage.trim() || !Array.isArray(rows) || !rows.length) {
+    if (!isDate(asOf) || typeof coverage !== "string" || !coverage.trim() || !Array.isArray(rows) || (!rows.length && !partial)) {
         throw new Error("수록 범위를 확인할 수 없습니다.");
     }
     const events = new Map();
@@ -84,12 +84,34 @@ export function parseSnapshot(raw, source) {
     }
     return { events: Array.from(events.values()), asOf, coverage };
 }
-async function readSource(source, signal) {
-    const file = source === "bills" ? "bills.json" : "law-calendar.json";
-    const response = await fetch(new URL("../data/" + file, import.meta.url), { signal });
-    if (!response.ok)
-        throw new Error("자료를 불러올 수 없습니다.");
-    return parseSnapshot(await response.json(), source);
+// 받은 파일은 다시 받지 않는다. 실패한 요청은 남기지 않아 다시 시도할 수 있다
+const files = new Map();
+function readFile(file, signal) {
+    if (!files.has(file)) {
+        files.set(file, fetch(new URL("../data/" + file, import.meta.url), { signal }).then((response) => {
+            if (!response.ok)
+                throw new Error("자료를 불러올 수 없습니다.");
+            return response.json();
+        }).catch((error) => {
+            files.delete(file);
+            throw error;
+        }));
+    }
+    return files.get(file);
+}
+// 법률안은 만 건이 넘어 배포 때 제안 월별로 나눈다. months가 null이면 전부 읽는다
+async function readBills(months, signal) {
+    let index;
+    try {
+        index = await readFile("bills/index.json", signal);
+    }
+    catch {
+        // 나누지 않은 개발용 원본은 통째로 읽는다
+        return parseSnapshot(await readFile("bills.json", signal), "bills");
+    }
+    const wanted = index.months.filter((month) => !months || months.includes(month));
+    const parts = await Promise.all(wanted.map((month) => readFile("bills/" + month + ".json", signal)));
+    return parseSnapshot({ asOf: index.asOf, coverage: index.coverage, bills: parts.flat() }, "bills", true);
 }
 async function readGazette(signal) {
     const response = await fetch(new URL("../data/gazette-preview.json", import.meta.url), { signal });
@@ -103,7 +125,7 @@ async function readGazette(signal) {
         return;
     return entry;
 }
-export async function loadLegislation(signal) {
+export async function loadLegislation(signal, months = null) {
     const controller = new AbortController();
     const abort = () => controller.abort();
     signal.addEventListener("abort", abort, { once: true });
@@ -112,8 +134,8 @@ export async function loadLegislation(signal) {
     const timeout = window.setTimeout(abort, 45000);
     try {
         const [bills, laws, gazette] = await Promise.allSettled([
-            readSource("bills", controller.signal),
-            readSource("laws", controller.signal),
+            readBills(months, controller.signal),
+            readFile("law-calendar.json", controller.signal).then((raw) => parseSnapshot(raw, "laws")),
             readGazette(controller.signal),
         ]);
         if (signal.aborted || (bills.status === "rejected" && laws.status === "rejected")) {

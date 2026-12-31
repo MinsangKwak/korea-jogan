@@ -72,7 +72,6 @@ class EnglishTest(unittest.TestCase):
         self.assertIn(">IT Briefing<", page)
         self.assertIn('href="/?lang=ko"', page)
         self.assertRegex(page, r'href="/en/"[^>]*aria-current="true" data-lang="en"')
-        self.assertNotIn('id="issue-en"', page)
         # 번역본이 없으면 호별 영어 페이지를 만들지 않고 한국어 호에 짝을 달지 않는다
         self.assertFalse((self.public / "en" / f"{DATE}.html").exists())
         self.assertNotIn('rel="alternate" hreflang="en"', (self.public / f"{DATE}.html").read_text(encoding="utf-8"))
@@ -86,10 +85,9 @@ class EnglishTest(unittest.TestCase):
         page = (self.public / "en" / f"{DATE}.html").read_text(encoding="utf-8")
         self.assertIn("English lead headline", page)
         self.assertIn("Translated first story", page)
-        self.assertIn('id="issue-en"', page)
+        # 번역본은 HTML에 싣지 않고 기사 창을 열 때 data/issues/en에서 받는다
+        self.assertNotIn('id="issue-en"', page)
         self.assertIn(f'<link rel="alternate" hreflang="en" href="https://korea-jogan.com/en/{DATE}">', (self.public / f"{DATE}.html").read_text(encoding="utf-8"))
-        data = json.loads(re.search(r'<script type="application/json" id="issue-en">(.*?)</script>', page, re.S)[1])
-        self.assertEqual(data["articles"][first["url"]]["title"], "Translated first story")
         once = {p: p.read_bytes() for p in (self.public / "en").glob("*.html")}
         build_pages.build()
         self.assertEqual(once, {p: p.read_bytes() for p in (self.public / "en").glob("*.html")})

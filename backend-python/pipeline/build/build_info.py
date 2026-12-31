@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -21,24 +22,28 @@ DATE = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
 
 
 class IssueDataParser(HTMLParser):
+    """운영 HTML의 발행 목록(issue-index)과 호 지문(kj-edition)을 읽는다."""
+
     def __init__(self):
         super().__init__(convert_charrefs=False)
         self.values: dict[str, str] = {}
         self.current = ""
         self.chunks: list[str] = []
-        self.ids: set[str] = set()
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
-        element_id = attributes.get("id")
-        if element_id in ("issue-index", "issue-data"):
-            if element_id in self.ids or len(attributes) != len(attrs):
-                raise ValueError("빌드 HTML의 발행 데이터 ID 또는 속성이 중복됐습니다")
-            self.ids.add(element_id)
-            if tag != "script" or attributes.get("type") != "application/json" or "src" in attributes:
-                raise ValueError("빌드 HTML의 발행 데이터는 인라인 JSON이어야 합니다")
-            self.current = element_id
-            self.chunks = []
+        key = "kj-edition" if tag == "meta" and attributes.get("name") == "kj-edition" else attributes.get("id")
+        if key not in ("issue-index", "kj-edition"):
+            return
+        if key in self.values or self.current == key or len(attributes) != len(attrs):
+            raise ValueError("빌드 HTML의 발행 데이터 ID 또는 속성이 중복됐습니다")
+        if key == "kj-edition":
+            self.values[key] = attributes.get("content") or ""
+            return
+        if tag != "script" or attributes.get("type") != "application/json" or "src" in attributes:
+            raise ValueError("빌드 HTML의 발행 데이터는 인라인 JSON이어야 합니다")
+        self.current = key
+        self.chunks = []
 
     def handle_data(self, data):
         if self.current:
@@ -49,6 +54,12 @@ class IssueDataParser(HTMLParser):
             self.values[self.current] = "".join(self.chunks)
             self.current = ""
             self.chunks = []
+
+
+def edition_mark(issue: dict) -> str:
+    """호 JSON의 지문. 날짜와 내용 해시라 한 글자만 달라도 바뀐다."""
+    body = json.dumps(issue, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return f"{issue['date']}:{hashlib.sha256(body.encode('utf-8')).hexdigest()[:16]}"
 
 
 def valid_date(value) -> bool:
@@ -66,11 +77,10 @@ def build(public: Path, source_sha: str, now: dt.datetime | None = None) -> dict
         raise ValueError("배포 소스에는 고정된 40자리 커밋 SHA가 필요합니다")
     parser = IssueDataParser()
     parser.feed((public / "index.html").read_text(encoding="utf-8"))
-    if set(parser.values) != {"issue-index", "issue-data"} or parser.current:
+    if set(parser.values) != {"issue-index", "kj-edition"} or parser.current:
         raise ValueError("먼저 운영 HTML에 발행 자료를 생성해야 합니다")
     index = json.loads(parser.values["issue-index"])
-    issue = json.loads(parser.values["issue-data"])
-    if not isinstance(index, dict) or not isinstance(issue, dict):
+    if not isinstance(index, dict):
         raise ValueError("빌드 HTML의 발행 자료가 객체가 아닙니다")
     date = index.get("latest")
     dates = index.get("issues")
@@ -78,10 +88,10 @@ def build(public: Path, source_sha: str, now: dt.datetime | None = None) -> dict
         raise ValueError("빌드 HTML의 발행일 또는 발행 목록이 올바르지 않습니다")
     if len(set(dates)) != len(dates) or date != max(dates):
         raise ValueError("빌드 HTML의 최신 호와 발행 목록이 맞지 않습니다")
-    if issue.get("date") != date or issue.get("status") != "published":
+    issue = json.loads((public / "data" / "issues" / f"{date}.json").read_text(encoding="utf-8"))
+    if not isinstance(issue, dict) or issue.get("date") != date or issue.get("status") != "published":
         raise ValueError("운영 HTML의 최신 호는 같은 날짜의 공개 상태여야 합니다")
-    actual = json.loads((public / "data" / "issues" / f"{date}.json").read_text(encoding="utf-8"))
-    if actual != issue:
+    if parser.values["kj-edition"] != edition_mark(issue):
         raise ValueError("운영 HTML과 공개 호 JSON이 다릅니다. 페이지를 다시 생성해야 합니다")
     stamp = now or dt.datetime.now(dt.timezone.utc)
     if stamp.tzinfo is None or stamp.utcoffset() is None:

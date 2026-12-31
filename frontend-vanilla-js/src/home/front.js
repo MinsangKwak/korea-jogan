@@ -83,17 +83,19 @@
     };
     return d;
   }
-  // 호 JSON은 지면에 실려 있다. 비어 있는 지면(개발용 원본)은 발행 목록에서 받는다
+  // 이 지면이 보여 주는 호. 호별 지면은 kj-date, 첫 화면은 최신 호다
+  const editionDate = () => document.querySelector('meta[name="kj-date"]')?.content || parse('issue-index')?.latest || '';
+  // 호 JSON은 HTML에 싣지 않고 처음 필요할 때 받는다. 본문이 이미 구워져 있어 읽기에는 필요 없다
   const load = () => {
     loading = loading || (async () => {
-      let issue = parse('issue-data');
-      if (!issue) {
-        const index = parse('issue-index') || await (await fetch('/data/issues/index.json', { cache: 'no-cache' })).json();
-        issue = await (await fetch(`/data/issues/${index.latest}.json`, { cache: 'no-cache' })).json();
-      }
+      // 비어 있는 지면(개발용 원본)은 날짜를 발행 목록에서 받는다
+      const date = editionDate() || (await (await fetch('/data/issues/index.json', { cache: 'no-cache' })).json()).latest;
+      const response = await fetch(`/data/issues/${date}.json`, { cache: 'no-cache' });
+      if (!response.ok) throw new Error(`issue ${response.status}`);
+      let issue = await response.json();
       if (EN) {
         const [english, words] = await Promise.all([
-          Promise.resolve(parse('issue-en')).then((own) => own || fetch(`/data/issues/en/${issue.date}.json`).then((r) => r.json())).catch(() => null),
+          fetch(`/data/issues/en/${issue.date}.json`, { cache: 'no-cache' }).then((r) => r.json()).catch(() => null),
           fetch('/src/core/i18n-en.json').then((r) => r.json()).then((data) => data.text || {}).catch(() => ({}))
         ]);
         WORDS = words;
@@ -213,8 +215,8 @@
   let opener = null;
   const markRead = () => {
     for (const button of document.querySelectorAll('main .open[data-n]')) {
-      const a = ALL[Number(button.dataset.n)];
-      if (a && read.has(a.url)) button.closest('li')?.classList.add('is-read');
+      // 원문 주소가 있는 카드는 링크라 호 JSON 없이도 읽음을 표시한다
+      if (read.has(button.getAttribute('href'))) button.closest('li')?.classList.add('is-read');
     }
   };
   // 이전·다음은 처음 누른 목록 안에서만 움직인다. 거르기·접힘으로 안 보이는 카드는 뺀다
@@ -261,7 +263,13 @@
   async function openArticle(n, from) {
     const mine = ++request;
     if (from) { opener = from; nav = listOf(from, n); }
-    await load();
+    try {
+      await load();
+    } catch {
+      // 기사 창을 못 채우면 원문으로 보낸다
+      if (mine === request && from?.href) location.assign(from.href);
+      return;
+    }
     if (mine !== request) return;
     const a = n === -1 ? LEAD : ALL[n];
     if (!a) return;
@@ -323,6 +331,10 @@
     event.preventDefault();
     openArticle(Number(button.dataset.n), button);
   });
+
+  // 누르기 직전에 받기 시작해 창이 뜨는 시간을 줄인다
+  const warm = () => { load().catch(() => {}); };
+  for (const type of ['pointerdown', 'focusin']) $('main').addEventListener(type, (event) => { if (event.target.closest('.open[data-n], .btn[data-n]')) warm(); }, { passive: true });
 
   // 찾기 창
   const searchBtn = $('searchBtn');
@@ -400,12 +412,14 @@
   if (searchBtn) searchBtn.disabled = false;
   document.documentElement.dataset.loadState = 'ready';
   setupMetrics();
-  const measured = async () => {
-    try { D = await load(); } catch { trackLoad(false, Math.round(performance.now())); return; }
+  const measured = () => {
+    D = { date: editionDate() };
     markRead();
     trackLoad(true, Math.round(performance.now()));
-    trackView(D.date, document.querySelector('meta[name="kj-date"]') !== null && D.date !== parse('issue-index')?.latest);
+    trackView(D.date, D.date !== (parse('issue-index')?.latest || D.date));
     trackSections();
+    // 다시 온 독자(서비스 워커가 화면을 맡은 상태)는 끊겨도 기사 창이 열리게 호를 보관해 둔다
+    if (navigator.serviceWorker?.controller) warm();
   };
   if (window.requestIdleCallback) requestIdleCallback(measured, { timeout: 2000 });
   else setTimeout(measured, 200);
