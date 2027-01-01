@@ -2202,12 +2202,6 @@
     {
       "day": "12/24",
       "dow": "목",
-      "cat": "생활",
-      "t": "비대면진료 제도 시행(보건복지부, 시행 초기 6개월 계도기간)·초진은 원칙적으로 주소지·실거주지와 같은 시도 의료기관에서 처방 7일 이내·최근 6개월 안에 같은 증상으로 대면진료 받은 의료기관에서는 거주지·처방일수 제한 없음·약은 약국 방문 수령이 원칙(강원도민일보)"
-    },
-    {
-      "day": "12/24",
-      "dow": "목",
       "cat": "사법",
       "t": "배현진 의원이 국민의힘을 상대로 낸 당원권 정지 징계 무효 확인 소송 1심 선고(한국일보·민주신문)"
     },
@@ -2242,7 +2236,7 @@
       "t": "병무청이 안내한 국외여행허가 신청 기한(25세 이상 병역 미필자, 복무 중인 사회복무·산업기능·전문연구요원과 공중보건의사 등)·시스템 개편으로 31일 오후 6시~내년 1월 4일 오전 9시 모든 병무서비스와 정부24 병적증명서 발급 중단(굿모닝충청)"
     }
   ],
-  "agendaSrc": "일정은 22일(한국 시간)에 게시된 기사 본문으로 확인했습니다. 23~26일 날씨는 17:43 한국경제 본문 확인(기상청 22일 오후 5시 예보). 18:14 파이낸셜뉴스 본문 확인. https://www.imaeil.com/page/view/2026122210031165611 23일 영장심사는 17:16 파이낸셜뉴스, 11:25 뉴시스 본문 확인. https://www.fnnews.com/news/202612221705561800 https://www.newsis.com/view/NISX20261222_0003919142 23일 가처분 심문과 24일 1심 선고는 17:46 한국일보, 16:25 민주신문 본문 확인. https://www.hankookilbo.com/news/article/A2026122214370003765 https://www.iminju.net/news/articleView.html?idxno=174529 23일 공공기관 이전 발표는 대전일보, 13:40 파이낸셜뉴스 본문 확인. https://www.daejonilbo.com/news/articleView.html?idxno=2322598 https://www.fnnews.com/news/202612221337572133 23일 총궐기대회·학생총회는 18:16, 17:23, 14:19, 22:51 파이낸셜뉴스와 21:39 경향신문 본문 확인. https://www.fnnews.com/news/202612221816533043 https://www.fnnews.com/news/202612221722323709 https://www.fnnews.com/news/202612221403202861 https://www.fnnews.com/news/202612222214045079 https://www.khan.co.kr/article/202612222139001/ 24일 비대면진료는 17:35 강원도민일보 본문 확인. https://www.kado.net/news/articleView.html?idxno=2093181 28일 재판관회의와 29일 변론준비기일은 00:00 경상일보. https://www.fnnews.com/news/202612222111534871 28일 학생총회는 18:05 매일신문, 19:54, 14:43 파이낸셜뉴스 본문 확인. https://www.imaeil.com/page/view/2026122218055563426 https://www.fnnews.com/news/202612221931571977 https://www.fnnews.com/news/202612221441413050 29일 기억식은 11:28 투데이신문 본문 확인. https://www.ntoday.co.kr/news/articleView.html?idxno=131882 29일 본회의는 14:53 뉴시스, 17:46 서울경제 본문 확인. https://www.newsis.com/view/NISX20261222_0003919509 https://www.sedaily.com/article/20129885 29일 국외여행허가 신청 기한은 04:06 굿모닝충청 본문 확인. https://www.goodmorningcc.com/news/articleView.html?idxno=458123",
+  "agendaSrc": "일정은 22일(한국 시간)에 게시된 기사 본문으로 확인했습니다. 23~26일 날씨는 17:43 한국경제 본문 확인(기상청 22일 오후 5시 예보). 18:14 파이낸셜뉴스 본문 확인. https://www.imaeil.com/page/view/2026122210031165611 23일 영장심사는 17:16 파이낸셜뉴스, 11:25 뉴시스 본문 확인. https://www.fnnews.com/news/202612221705561800 https://www.newsis.com/view/NISX20261222_0003919142 23일 가처분 심문과 24일 1심 선고는 17:46 한국일보, 16:25 민주신문 본문 확인. https://www.hankookilbo.com/news/article/A2026122214370003765 https://www.iminju.net/news/articleView.html?idxno=174529 23일 공공기관 이전 발표는 대전일보, 13:40 파이낸셜뉴스 본문 확인. https://www.daejonilbo.com/news/articleView.html?idxno=2322598 https://www.fnnews.com/news/202612221337572133 23일 총궐기대회·학생총회는 18:16, 17:23, 14:19, 22:51 파이낸셜뉴스와 21:39 경향신문 본문 확인. 28일 재판관회의와 29일 변론준비기일은 00:00 경상일보. https://www.fnnews.com/news/202612222111534871 28일 학생총회는 18:05 매일신문, 19:54, 14:43 파이낸셜뉴스 본문 확인. https://www.imaeil.com/page/view/2026122218055563426 https://www.fnnews.com/news/202612221931571977 https://www.fnnews.com/news/202612221441413050 29일 기억식은 11:28 투데이신문 본문 확인. https://www.ntoday.co.kr/news/articleView.html?idxno=131882 29일 본회의는 14:53 뉴시스, 17:46 서울경제 본문 확인. https://www.newsis.com/view/NISX20261222_0003919509 https://www.sedaily.com/article/20129885 29일 국외여행허가 신청 기한은 04:06 굿모닝충청 본문 확인. https://www.goodmorningcc.com/news/articleView.html?idxno=458123",
   "limits": [
     "자료 기준은 2026-12-22 23:59 KST입니다. 12월 23일 0시 이후 게시된 기사는 쓰지 않았습니다. 본문을 읽은 기사와 제목·링크만 확인한 기사의 read/body_read를 구분했습니다. 전국 12건·IT 12건·지역 51건은 지면별 수록 건수입니다.",
     "RSS 32개 중 31개 피드 성공(1,769건). MBC 피드는 받지 못했고 동아일보·한겨레·Korea Times·Guardian 피드는 0건이었습니다. 연합뉴스·조선일보는 운영 원칙에 따라 본문을 읽지 않았고, 전국·IT·지역에는 싣지 않고 주제 기사 목록에만 제목·링크로 실었습니다.",
